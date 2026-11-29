@@ -32,6 +32,10 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Changed
+
+- `sigmaloop`, `sigmaship`, `sigmaclimb`: verified host facts against T3 Code 0.1.13, Antigravity CLI 1.5.16–1.5.20 / App 2.36.0, Claude Code 2.1.332, Codex 0.172.0, and Gemini CLI 0.71.0. Added explicit 1x-quota guidance for Gemini 4 subagents in T3 Code and Antigravity: use `delegate_task` (1x ACP) for command/worktree workers and built-in `invoke_subagent` (`self`/`research`) for short read-only lookups; never pass `--agent <name>` or invoke custom `.agents/agents/*` / plugin agents (`agy` 1.5.17+ bills them at 4x quota). Documented Claude Code `/goal` trust/hooks requirements and new bundled `/ship`, `/steward`, `/verify`, `/run`, and `/batch` skills, T3 Code PR-watch parent ownership and durable TypeScript Workflows, and Antigravity 1.5.16–1.5.20 ACP fixes.
+- `sigmacreate`: updated Antigravity global skill discovery for CLI 1.5.16+ and App 2.36.0+ (`~/.agents/skills/` is now read alongside `~/.gemini/config/skills/`, with `~/.gemini/config/skills/` taking precedence).
 - `sigmadebug`: each topic is now one short card: the decision as the title, then Why, Done, Left and Pick. Done holds the state now instead of replaying "what I said / what you answered", and each option says what it costs and whether it can be undone. The voice rules fit in one paragraph, the Algorithm quotes became one line, and the skill is shorter.
 
 ## [0.32.0] — 2026-11-27
