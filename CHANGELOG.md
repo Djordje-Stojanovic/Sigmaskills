@@ -32,6 +32,8 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.32.1] — 2026-11-29
+
 ### Changed
 
 - `sigmaloop`, `sigmaship`, `sigmaclimb`: verified host facts against T3 Code 0.1.13, Antigravity CLI 1.5.16–1.5.20 / App 2.36.0, Claude Code 2.1.332, Codex 0.172.0, and Gemini CLI 0.71.0. Added explicit 1x-quota guidance for Gemini 4 subagents in T3 Code and Antigravity: use `delegate_task` (1x ACP) for command/worktree workers and built-in `invoke_subagent` (`self`/`research`) for short read-only lookups; never pass `--agent <name>` or invoke custom `.agents/agents/*` / plugin agents (`agy` 1.5.17+ bills them at 4x quota). Documented Claude Code `/goal` trust/hooks requirements and new bundled `/ship`, `/steward`, `/verify`, `/run`, and `/batch` skills, T3 Code PR-watch parent ownership and durable TypeScript Workflows, and Antigravity 1.5.16–1.5.20 ACP fixes.
@@ -1082,7 +1084,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.0...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.1...HEAD
+[0.32.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.0...v0.32.1
 [0.32.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.31.8...v0.32.0
 [0.31.8]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.31.7...v0.31.8
 [0.31.7]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.31.6...v0.31.7
