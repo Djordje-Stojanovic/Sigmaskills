@@ -32,6 +32,8 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.32.2] — 2026-11-29
+
 ### Changed
 
 - `sigmacourse`: lessons from an interactive 3D course built in five versions. Delivery now fixes one shared look and narrator voice before the first part, counts only the first load against the budget (heavy files load per part; a budget that forces fakes is the defect), saves progress with one visible restart, and has the builder and a fresh reviewer look at full-size phone, desktop and close-up screenshots beside real reference pictures. The build method prefers real open-licensed assets over code-built stand-ins, keeps narration optional and captioned with clips keyed to their text, and gives each part time for two or three render-look-fix rounds. `lessons.md` adds nine lessons (21 to 29) with their evidence; variety adds a "real record beside the model" shape and "find it on the model" and "two learners at once" tasks. A new test checks that every numbered `lessons.md` pointer resolves.
@@ -1088,7 +1090,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.1...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.2...HEAD
+[0.32.2]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.1...v0.32.2
 [0.32.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.0...v0.32.1
 [0.32.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.31.8...v0.32.0
 [0.31.8]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.31.7...v0.31.8
