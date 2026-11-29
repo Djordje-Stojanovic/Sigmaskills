@@ -47,7 +47,7 @@ Read the map, then run each step whose condition is true. Write the result as a 
 | Variety draw | more than one lesson per ability, or the same task type would repeat | [variety.md](references/variety.md) |
 | Delivery checks | always: plain text gets one of them | step 5 |
 
-Before any unattended run, read [lessons.md](references/lessons.md): what a real long build learned.
+Before any unattended run, or any build with 3D, narration or play, read [lessons.md](references/lessons.md): what two real builds learned.
 
 ## 4. Teach by what works (each check is what the reviewer tests)
 
