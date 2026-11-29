@@ -13,11 +13,11 @@ Draw at random from the shapes that can carry the node's proof task, seeded by t
 
 ## Shapes
 
-Work first, then teach · Guess, then reveal · Hunt for something hard to find in real material · Error hunt in real work · Guided build with checkpoints · Derivation with a problem set · Timed drill · Read a real document, then decide by a deadline · Case discussion · Compare a success and a failure from the same start · Book chapter, then a task · Video that pauses and asks · Long lecture · Documentary · Teacher debate, the learner writing their own rule · Interview a teacher · Oral defence · Role-play a real situation · Explorable (move a control, see the effect) · Branching scenario · Quick mixed quiz · Write or teach back · Field task revisited later · Explain, example, practice (for fast basics).
+Work first, then teach · Guess, then reveal · Hunt for something hard to find in real material · Error hunt in real work · Guided build with checkpoints · Derivation with a problem set · Timed drill · Read a real document, then decide by a deadline · Case discussion · Compare a success and a failure from the same start · Book chapter, then a task · Video that pauses and asks · Long lecture · Documentary · Teacher debate, the learner writing their own rule · Interview a teacher · Oral defence · Role-play a real situation · Explorable (move a control, see the effect) · Real record beside the model (a scan, chart or document lined up with the 3D view or diagram it explains) · Branching scenario · Quick mixed quiz · Write or teach back · Field task revisited later · Explain, example, practice (for fast basics).
 
 ## Task types
 
-In your head · pen and paper · with the field's tool · recall from memory · predict before the reveal · estimate · spot the error · rank or sort · build from blank · write · speak · perform or demonstrate · teach back · timed drill · open-book research · capstone · pick the best of several strong candidates · decide with a deadline.
+In your head · pen and paper · with the field's tool · recall from memory · predict before the reveal · find it on the model · two learners at once, each holding part of the answer · estimate · spot the error · rank or sort · build from blank · write · speak · perform or demonstrate · teach back · timed drill · open-book research · capstone · pick the best of several strong candidates · decide with a deadline.
 
 ## Levels
 
@@ -41,6 +41,6 @@ When the field has cases (a past decision, a patient, a match to analyse, a bug)
 
 ## Media
 
-A piece of media earns its place by teaching what text cannot: a demonstration, a real moment on tape, a mechanism in motion, a voice. One that reads the text aloud fails review. Real footage beats a generated scene when it shows the same point. Every piece ends in active work. Kinds to draw from: a film where a whole module needs a story, a lesson video, a slice of real footage, a long lecture, a short explainer, an animation from calculated data, a 3D shot where depth teaches, an audio version, diagrams and charts. Generated images serve atmosphere only, never data.
+A piece of media earns its place by teaching what text cannot: a demonstration, a real moment on tape, a mechanism in motion, a voice. One that reads the text aloud fails review. Real footage beats a generated scene when it shows the same point, and a real model, scan or recording beats one built in code. Every piece ends in active work. Kinds to draw from: a film where a whole module needs a story, a lesson video, a slice of real footage, a long lecture, a short explainer, an animation from calculated data, a 3D shot where depth teaches, an audio version, diagrams and charts. Generated images serve atmosphere only, never data.
 
 When the user names a lecture they love, fetch it, check its title, date and length, and write it as the rubric for long lectures. Estimate render hours from measured speeds before an unattended run.

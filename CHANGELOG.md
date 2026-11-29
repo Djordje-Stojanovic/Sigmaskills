@@ -32,6 +32,10 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Changed
+
+- `sigmacourse`: lessons from an interactive 3D course built in five versions. Delivery now fixes one shared look and narrator voice before the first part, counts only the first load against the budget (heavy files load per part; a budget that forces fakes is the defect), saves progress with one visible restart, and has the builder and a fresh reviewer look at full-size phone, desktop and close-up screenshots beside real reference pictures. The build method prefers real open-licensed assets over code-built stand-ins, keeps narration optional and captioned with clips keyed to their text, and gives each part time for two or three render-look-fix rounds. `lessons.md` adds nine lessons (21 to 29) with their evidence; variety adds a "real record beside the model" shape and "find it on the model" and "two learners at once" tasks. A new test checks that every numbered `lessons.md` pointer resolves.
+
 ## [0.32.1] — 2026-11-29
 
 ### Changed
