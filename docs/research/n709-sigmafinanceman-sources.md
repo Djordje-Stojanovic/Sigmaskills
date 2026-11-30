@@ -141,151 +141,151 @@ Why it beats what we have: the full skeleton of a sell-side stock report.
 Proof: none: opinion of the source
 
 ### B · equity · Publish the screen funnel
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/us-undervalued-growth-screener/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/us-undervalued-growth-screener/SKILL.md
 Idea: Name the starting universe, each exclusion, and the number of companies examined at each stage before ranking. Attach the strongest rejected candidate and explain its rejection.
 Why it beats what we have: Makes the word best auditable.
 Proof: none: opinion of the source
 
 ### B · equity · Match forecast periods in comparisons
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/us-undervalued-growth-screener/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/us-undervalued-growth-screener/SKILL.md
 Idea: Compare each contender on the same forward horizon and multiple definition. Label estimates built from operating drivers separately from published expectations.
 Why it beats what we have: Prevents different fiscal periods masquerading as a discount.
 Proof: none: opinion of the source
 
 ### B · equity · Make dilution a forecast
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/us-undervalued-growth-screener/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/us-undervalued-growth-screener/SKILL.md
 Idea: Reconcile basic shares, diluted shares and share-based pay before forecasting per-share value. Show how projected buybacks offset issuance before crediting them as a return of capital.
 Why it beats what we have: Makes it harder to overstate owner cash flow.
 Proof: none: opinion of the source
 
 ### B · numbers-and-sources · Catch proxy scale errors
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/data-quality-checker/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/data-quality-checker/SKILL.md
 Idea: Read each displayed number with its instrument, units and date. Flag a futures level copied into an ETF row or a percentage change copied into a percentage-point column.
 Why it beats what we have: Catches errors that arithmetic alone misses.
 Proof: none: opinion of the source
 
 ### B · numbers-and-sources · Replace paid screener with a shortlist
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/value-dividend-screener/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/value-dividend-screener/SKILL.md
 Idea: The FMP stock screener needs an entitled plan and FINVIZ Elite is optional. Screen a disclosed subset on public FINVIZ, then confirm payouts and cash flow in issuer filings.
 Why it beats what we have: Preserves the shortlist workflow without paid bulk coverage.
 Proof: File's Prerequisites section documents the endpoint entitlement and optional Elite key.
 
 ### B · numbers-and-sources · Separate price pullback from dividend trend
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/dividend-growth-pullback-screener/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/dividend-growth-pullback-screener/SKILL.md
 Idea: The FMP screener endpoint needs an entitled plan and FINVIZ Elite is optional. Use public FINVIZ to find a shortlist, issuer dividend notices for growth, and public exchange history for the price test.
 Why it beats what we have: Replaces the two paid screening paths with a manual sample.
 Proof: File's Prerequisites section documents the endpoint and optional key.
 
 ### B · numbers-and-sources · Disclose incomplete price coverage
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/vcp-screener/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/vcp-screener/SKILL.md
 Idea: The file recommends paid FMP for its full S&P 500 scan. Use a published constituent list and exchange historical charts for a modest sample, and disclose which names the sample missed.
 Why it beats what we have: Avoids claiming broad coverage from a partial scan.
 Proof: File's full-universe options identify the paid-tier recommendation.
 
 ### B · numbers-and-sources · Treat screening ratios as leads
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/canslim-screener/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/canslim-screener/SKILL.md
 Idea: The file recommends a paid FMP plan for a wider batch. For a manual run use public FINVIZ for leads and check actual EPS periods in issuer quarterly reports.
 Why it beats what we have: Filters lead to evidence instead of serving as evidence.
 Proof: The file's API Requirements distinguish the free tier from the paid recommendation.
 
 ### B · numbers-and-sources · A denied feed is missing evidence
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/economic-calendar-fetcher/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/economic-calendar-fetcher/SKILL.md
 Idea: Replace an FMP economic-calendar endpoint that needs a paid entitlement with central-bank calendars and statistics-agency release calendars. Mark the calendar partial if any required region is missing.
 Why it beats what we have: An incomplete calendar cannot quietly become an empty calendar.
 Proof: The file documents the restricted-endpoint response and coverage failure.
 
 ### B · numbers-and-sources · Rebuild the event sample from issuers
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/earnings-trade-analyzer/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/earnings-trade-analyzer/SKILL.md
 Idea: The file recommends paid FMP for broad scans or longer history. Use issuer earnings releases and dated price and volume data from a public exchange chart for selected names.
 Why it beats what we have: Works for a small, auditable sample without scraping a broad feed.
 Proof: The file's Prerequisites name the paid recommendation.
 
 ### B · numbers-and-sources · Separate price coverage from listing coverage
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/pair-trade-screener/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/pair-trade-screener/SKILL.md
 Idea: The FMP screener and history endpoints depend on subscription. Use a public exchange or index list for membership and aligned historical bars for selected pairs. Skip a statistical result if the complete shared observation window is unavailable.
 Why it beats what we have: Missing data cannot become fictitious evidence of cointegration.
 Proof: The file identifies both subscription-dependent endpoints.
 
 ### B · numbers-and-sources · Read 13F as delayed holdings
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/institutional-flow-tracker/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/institutional-flow-tracker/SKILL.md
 Idea: FMP needs a key and paid tiers expand screening capacity. Use SEC 13F filings for a named manager and compare like quarter-ends, checking amended filings before calculating a change.
 Why it beats what we have: Public filings support targeted work without a bulk entitlement.
 Proof: The file lists official filing data and paid-tier limits.
 
 ### B · numbers-and-sources · Read positioning at the original source
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/cot-contrarian-detector/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/cot-contrarian-detector/SKILL.md
 Idea: The file needs an FMP key. Take positioning from public CFTC Commitments of Traders reports and preserve the contract, trader class and observation date when comparing extremes.
 Why it beats what we have: Removes an intermediary and keeps unlike series from blending.
 Proof: The file identifies its FMP key dependency and the underlying CFTC reports.
 
 ### B · numbers-and-sources · Distinguish follow-through from a stale chart
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/ftd-detector/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/ftd-detector/SKILL.md
 Idea: The file needs an FMP key. Use dated public exchange price and volume bars if available, and classify only completed sessions on the same index or proxy throughout.
 Why it beats what we have: Prevents an incomplete session or instrument switch becoming a signal.
 Proof: The file's Prerequisites document the key requirement.
 
 ### B · numbers-and-sources · Use one consistent ETF series
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/ibd-distribution-day-monitor/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/ibd-distribution-day-monitor/SKILL.md
 Idea: The file needs an FMP key. Use public historical close and volume for the same ETF each day and distinguish unverified days from days that did not qualify.
 Why it beats what we have: Makes a manual distribution-day count reproducible.
 Proof: The file documents the FMP requirement and QQQ/SPY inputs.
 
 ### B · numbers-and-sources · A price proxy must share the event window
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/news-reaction-failure-analyzer/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/news-reaction-failure-analyzer/SKILL.md
 Idea: FMP access depends on the plan. If public exchange history replaces it, record the price instrument and bound the window to the same event cutoff. If data remain sparse, return insufficient evidence.
 Why it beats what we have: Preserves the test when the data provider changes.
 Proof: The file documents the historical price entitlement and insufficiency verdict.
 
 ### B · numbers-and-sources · Use a user-supplied holdings snapshot
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/portfolio-manager/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/portfolio-manager/SKILL.md
 Idea: Replace the credentialed Alpaca lookup with a dated, redacted list of holdings, cash and weights supplied in chat. If it covers only one account, calculate allocation for that account.
 Why it beats what we have: Works in a phone chat and respects the actual portfolio boundary.
 Proof: The file documents its Alpaca integration.
 
 ### B · core-method · Price the implementation of the backtest
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/backtest-expert/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/backtest-expert/SKILL.md
 Idea: Stress slippage and fees and inspect neighboring parameter settings before trusting the best result. Check whether the headline survives an untouched period.
 Why it beats what we have: Separates a robust hypothesis from a fitted combination.
 Proof: none: opinion of the source
 
 ### B · core-method · Declare the benchmark before measuring edge
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/residual-edge-analyzer/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/residual-edge-analyzer/SKILL.md
 Idea: Name the plausible exposures before explaining performance and test whether the result survives a second reasonable baseline. Show when gains came from market or sector exposure.
 Why it beats what we have: Gives the user an opportunity-cost comparison they can check.
 Proof: none: opinion of the source
 
 ### B · core-method · Grade the decision before showing the outcome
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/stockbee-setup-fluency-trainer/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/stockbee-setup-fluency-trainer/SKILL.md
 Idea: Hide subsequent returns during replay and grade adherence to the original rule separately from realized profit or loss.
 Why it beats what we have: Reduces outcome bias in a repeatable exercise.
 Proof: none: opinion of the source
 
 ### B · core-method · Record skipped candidates too
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/signal-postmortem/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/signal-postmortem/SKILL.md
 Idea: Log misses, false positives and trades that were skipped, alongside the ones acted on. Retain the original signal and regime so later diagnosis has the ex-ante context.
 Why it beats what we have: Prevents review from learning only from trades the user remembers.
 Proof: none: opinion of the source
 
 ### B · core-method · Convert a stop into monetary exposure
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/position-sizer/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/position-sizer/SKILL.md
 Idea: Divide the allowed trade loss by entry-to-stop distance to derive initial shares. Apply cash and concentration limits and explain how a gap can make the loss exceed the plan.
 Why it beats what we have: Connects a trade setup to what the user can lose.
 Proof: none: opinion of the source
 
 ### B · core-method · Freeze the thesis before outcome review
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/trader-memory-core/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/trader-memory-core/SKILL.md
 Idea: Record the purchase rationale, invalidating observation and next review date in the original answer. Compare later evidence with that snapshot.
 Why it beats what we have: Prevents a weak original thesis from being rewritten after the fact.
 Proof: none: opinion of the source
 
 ### B · grill · Identify a revenge trade before analyzing it
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/pre-trade-discipline-gate/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/pre-trade-discipline-gate/SKILL.md
 Idea: When the user wants to win back a recent loss, ask which independent signal justifies the new position and what standing risk cap applies. Keep the analysis conditional when the cap is unknown.
 Why it beats what we have: Distinguishes a new decision from a reaction to the last outcome.
 Proof: none: opinion of the source
 
 ### B · grading-loop · Split source and judgment checks
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/dual-axis-skill-reviewer/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/dual-axis-skill-reviewer/SKILL.md
 Idea: Judge arithmetic, cited evidence and requested deliverables separately from the quality of analysis and prose. Keep the findings separate when an attractive report has a broken model.
 Why it beats what we have: Prevents style from masking a measurable defect.
 Proof: none: opinion of the source
@@ -731,7 +731,7 @@ Why it beats what we have: Makes the dependence on edge estimates explicit.
 Proof: Kelly, A New Interpretation of Information Rate, uses a modeled distribution and log wealth growth.
 
 ### B · core-method · Precommit a response to drawdown
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/drawdown-circuit-breaker/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/drawdown-circuit-breaker/SKILL.md
 Idea: Record what makes the user cut risk, pause new entries or resume trading. In chat, use their stated thresholds and current realized losses as inputs.
 Why it beats what we have: Makes the response testable before losses provoke a change of plan.
 Proof: none: opinion of the source
@@ -784,7 +784,7 @@ Idea: When asking for a hard-to-find input, say where it appears, such as dilute
 Why it beats what we have: Prevents the interview from stalling on technical terms.
 Proof: GOV.UK Design System recommends short hints about where to find answers.
 
-## A: rollingSirius equity-research-skill (C:\Users\djord\AppData\Local\Temp\n709\equity-research-skill)
+## A: rollingSirius equity-research-skill (rollingSirius/equity-research-skill)
 
 Paths below are relative to that clone. Source text is mostly Chinese; ideas translated.
 
@@ -1233,7 +1233,7 @@ Why it beats what we have: Avoids treating a small apparent lead as decisive evi
 Proof: Chiang et al., Chatbot Arena pairwise evaluation methodology.
 
 ### B · grading-loop · Keep a blind family of cases outside tuning
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/backtest-expert/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/backtest-expert/SKILL.md
 Idea: Group cases by source scenario so near variants stay together. Tune on one partition, reserve a blind partition and add fresh tasks after recurring real failures.
 Why it beats what we have: Prevents memorized cases from looking like improvement.
 Proof: none: opinion of the source
@@ -1263,13 +1263,13 @@ Why it beats what we have: Prevents chart styling from creating differences in g
 Proof: ONS small multiples guidance.
 
 ### B · output · Keep the company comparison aligned by metric
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/us-stock-analysis/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/us-stock-analysis/SKILL.md
 Idea: Use companies as rows and like-for-like metrics as columns, then explain the leading differences in words. Publish enough of the basis for a reader to repeat the comparison.
 Why it beats what we have: Prevents a different story or time horizon for each company.
 Proof: none: opinion of the source
 
 ### B · output · Rank a news report by impact on the decision
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/market-news-analyst/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/market-news-analyst/SKILL.md
 Idea: Sort events by how much they change cash flow, financing or the thesis. Describe both the event and any measured market reaction with the observation window.
 Why it beats what we have: Prevents recency from determining what leads the report.
 Proof: none: opinion of the source
@@ -1771,7 +1771,7 @@ Why it beats what we have: Avoids leaking later reports into a point-in-time tra
 Proof: CFTC Commitments of Traders schedules and reporting methodology.
 
 ### B · numbers-and-sources · Use issuer calendars when there is no earnings feed
-Source: C:/Users/djord/AppData/Local/Temp/n709/claude-trading-skills/skills/earnings-calendar/SKILL.md
+Source: tradermonty/claude-trading-skills/skills/earnings-calendar/SKILL.md
 Idea: Check each shortlisted issuer's investor relations calendar and mark the event confirmed or estimated. For a phone-only session, ask the user to paste the issuer notice if timing changes the decision.
 Why it beats what we have: Preserves the distinction between dates the company gives and calendar guesses.
 Proof: The file documents a manual data-entry fallback.
@@ -1790,7 +1790,7 @@ Proof: Serbian Tax Administration provides regulations and asset-specific filing
 
 ## A: model makers' prompting docs (one long prompt for Claude, Gemini and GPT)
 
-Paths below are relative to C:\AI\Thinkcenter_Setup\docs\vendor.
+Paths below are relative to the owner's vendor docs folder.
 
 ### A · core-method · Long data on top, the question at the end
 Source: Claude_Prompting_docs/claude-prompting-best-practices.md "Long context prompting"; Gemini_Models_docs/prompting-strategies.md "Core prompting principles"
