@@ -32,9 +32,12 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
-### Changed
+### Added
 
 - **One harness file for every skill.** `registry/harnesses.md` is the one source for how each harness (Claude Code, Codex, Antigravity, T3 Code, Cursor, OpenCode, pi, Gemini CLI) starts, messages and stops agents and runs headless. It holds the T3 Code `acp-mcp-call delegate_task` bridge for Antigravity threads that lack the tool, and the `agy` 1.5.17+ 1x/4x quota rule. `npm run harnesses:sync` copies it into sigmaloop, sigmaship, sigmaclimb, sigmacourse, sigmareview, sigmadebug and sigmacreate, so each still installs alone.
+
+### Changed
+
 - The copied T3 and quota paragraphs in sigmaloop `hosts.md`, sigmacourse `hosts.md`, sigmaclimb `run.md`, sigmaship `review-round.md` and sigmacreate are gone; each links its `harnesses.md`.
 - `test/harnesses.test.js` fails when a copy drifts, a target skill stops linking it, the source loses a fact, or any other skill file repeats the quota rule or the bridge.
 
