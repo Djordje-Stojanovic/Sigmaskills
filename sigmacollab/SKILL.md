@@ -45,18 +45,15 @@ From [Colab's FAQ](https://research.google.com/colaboratory/faq.html#disallowed-
 
 ## 5. Run on Colab
 
-`colab run` starts a runtime, runs one script and stops it, also when the script fails. For files in and out, keep the runtime and stop it yourself:
+`colab run` starts a runtime, runs one script and stops it, also when the script fails. It fits a short job. For files in and out, keep the runtime (`new`, `upload`, `exec`, `download`, `stop`) and stop it yourself. Flags change: read `colab --help` and `colab <command> --help` before each run, and never copy a flag combo from memory.
 
-```sh
-colab --auth adc run -s JOB-NAME --gpu L4 --timeout 0 job.py ARGS   # --tpu V6E1, --high-mem, nothing for CPU
-colab --auth adc new -s JOB-NAME --gpu L4
-colab --auth adc upload -s JOB-NAME inputs.zip content/inputs.zip   # the target starts with content/
-colab --auth adc exec -s JOB-NAME --timeout 0 -f job.py   # can exit 0 when the code raised: print a marker last, check it
-colab --auth adc download -s JOB-NAME content/out.mp4 out.mp4
-colab --auth adc stop -s JOB-NAME
-```
+A long job never hangs on one open connection. A dropped socket can kill a blocking `run` or `exec`, or leave it hanging while the runtime burns units. So:
 
-- Big uploads, a long process's output, a Windows program under Wine: [references/long-jobs.md](references/long-jobs.md).
+- **Detach.** Start the long work as a background process on the runtime, so it lives on when your connection drops. Each `exec` after that is short.
+- **Write the state to disk.** The job writes its log, its progress and, last, an exit marker with its exit code, to files on the runtime. A short status check reads them and knows at once: running, failed or done. Never trust an exit code of 0 from `exec` alone: it can be 0 when the code raised.
+- **Stop on its own step.** Teardown and the spend check are a separate step, tied to the unit and time cap, not to one command ending cleanly. When the marker says done or failed, or the cap is reached, download what is there and stop the runtime.
+
+- Big uploads, a detached job's output, a Windows program under Wine: [references/long-jobs.md](references/long-jobs.md).
 - A crew of parallel workers gets one runtime each (`-s JOB-1`, `-s JOB-2`), so no two wait on one build lock; each sends its work back as a `git bundle`. Drive a runtime with `colab exec`: a runtime takes a limited number of SSH sessions, set by the plan, and answers `429` past it.
 - Name every runtime of the job; touch only those names. Other workers' runtimes are not yours: never `stop --all`.
 - Before a big card, stop your own idle runtimes: they burn units, and it may clear a 412.
