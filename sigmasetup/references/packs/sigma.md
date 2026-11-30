@@ -64,6 +64,10 @@ Needs: Python, git, a browser. Setup: none.
 
 Needs: Python 3.10+ and `pip install openpyxl python-pptx`. Optional: LibreOffice and `pdftoppm`. Setup: set `SEC_USER_AGENT="Name email"` in the environment (never in the repo).
 
+### sigmagamemaster
+
+Needs: nothing beyond the agent host. A simulation it writes uses whatever the game's repo already runs (Python, Node). Setup: none.
+
 ### sigmacourse
 
 Needs: nothing beyond the agent host. The goal prompt it ends with needs `sigmaloop`; research steps use `sigmaresearch` and `sigmadeeplook` when installed. Setup: none; it sets up the course repo it plans.
