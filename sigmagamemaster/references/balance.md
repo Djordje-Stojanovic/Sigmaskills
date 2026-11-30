@@ -146,7 +146,7 @@ Method:
 
 For a three-option cycle there is a shortcut: **each option's share equals the stake of the matchup it is not part of.** Spear beats Rider for a net 80, Rider beats Archer for 52, Archer beats Spear for 36. The mix is Spear 52 : Archer 80 : Rider 36, about 31% / 48% / 21%.
 
-The consequence surprises most people: **raising the reward for A beating B raises the share of whatever beats A**, and A's own share stays put. In plain rock-paper-scissors, if a win with rock counts double, the equilibrium is rock 1 : paper 2 : scissors 1. To make a unit more common, raise the stakes of the matchup between the other two. To make it rarer, make its counter cheaper to field. Test any change in the solver before shipping it, because intuition points the wrong way here.
+The consequence surprises most people: **raising the reward for A beating B raises the share of whatever beats A**, and A's own share falls. In plain rock-paper-scissors, if a win with rock counts double, the equilibrium is rock 1 : paper 2 : scissors 1. To make a unit more common, raise the stakes of the matchup between the other two. To make it rarer, lower those stakes. Test any change in the solver before shipping it, because intuition points the wrong way here.
 
 A solver that needs no linear algebra (fictitious play: both sides keep best-responding to the other's history, and the pick frequencies converge to the mix in zero-sum games):
 
