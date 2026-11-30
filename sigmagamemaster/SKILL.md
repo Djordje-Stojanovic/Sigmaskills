@@ -1,6 +1,6 @@
 ---
 name: sigmagamemaster
-description: 'Use when asked for sigmagamemaster or to design, balance or diagnose a game: units, characters and factions, cost curves, counters, economy, randomness, difficulty, playtest numbers. Loads only the knowledge files the task needs. Do not use to review game code for bugs (SigmaReview).'
+description: 'Use when asked for sigmagamemaster or to design, balance or diagnose a game: units, characters and factions, cost curves, counters, economy, randomness, difficulty, playtest numbers. Loads only the knowledge files the task needs. Do not use for bugs (SigmaReview).'
 ---
 
 # SigmaGameMaster
