@@ -14,7 +14,7 @@ The harness the user names wins. Else read your own tool names: `Agent` is Claud
 |---|---|---|---|---|
 | Claude Code | `Agent` (`isolation: "worktree"`, background); its notice wakes you | `SendMessage` to its id or name | `TaskStop` | `claude -p "…" < /dev/null` |
 | Codex | `spawn_agent`, then `wait_agent` | `send_input` | `close_agent` | `codex exec "…" < /dev/null` |
-| Antigravity `agy` | `invoke_subagent` (`TypeName: "self"` or `"research"`; `Workspace: "branch"` for a worktree) | `send_message` | `manage_subagents` | `agy -p "…" < /dev/null` (no `--agent`) |
+| Antigravity `agy` | `invoke_subagent` (`TypeName: "self"`, `"research"` or `"browser"`; `Workspace: "branch"` for a worktree, `"inherit"` or `"share"`) | `send_message` | `manage_subagents` | `agy -p "…" < /dev/null` (no `--agent`) |
 | T3 Code, any provider | `delegate_task` (`isolation:'worktree'`, `mode:'async'`); completion wakes the parent | `t3_thread_send` to the child's thread | `task_cancel` with the task id | start the run inside a T3 thread |
 | Cursor | its `task` sub-agent | message the parent | Stop | `agent -p "…" < /dev/null` |
 | OpenCode | its own sub-agents | message the parent | Stop | `opencode run "…" < /dev/null` |
@@ -31,7 +31,7 @@ The harness the user names wins. Else read your own tool names: `Agent` is Claud
 T3 Code drives other harnesses (Claude Code, Codex, Cursor, Antigravity, OpenCode, pi, and more). It has no loop of its own: a `/goal` goes to the provider.
 
 1. Call `orchestrator_capabilities` once per thread, before the first `delegate_task`. It lists the providers, models and options. Never guess a model id.
-2. Every worker that runs commands is a `delegate_task` child, on every provider. The provider's own sub-agents show in T3 as read-only: the user cannot message or stop them.
+2. Every worker that runs commands is a `delegate_task` child, on every provider: `isolation:'worktree'`, `mode:'async'`, a `target` (`providerInstanceId`, `model`, `options`; `environmentId` for another machine) and a `task` that stands alone. The provider's own sub-agents show in T3 as read-only: the user cannot message or stop them.
 3. A child never runs wider than its parent: start the parent at **Full access** and leave `runtimeMode` out.
 4. Children cannot watch pull requests. The parent calls `watch_pull_request`, and `unwatch_pull_request` before it hands back.
 5. T3 tools can load late: try a tool's name once before you call it absent.
