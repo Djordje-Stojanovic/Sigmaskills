@@ -41,7 +41,7 @@ Read the map, then run each step whose condition is true. Write the result as a 
 | Fresh review by an agent that did not write it | always; its size follows the map (one read for one node, a batch review per part for many); with no second agent, hold it open and say so | SigmaReview lenses |
 | Spec, done list, user sign-off | the build needs more than one agent session, so others must work from a written contract, or the user asks for one; leave out each spec line the course has no answer for | [repo-setup.md](references/repo-setup.md) |
 | Queue, check script | more than one job to track | [repo-setup.md](references/repo-setup.md) |
-| Run file, goal prompt | more sessions than the user will watch | [build.md](references/build.md), SigmaLoop for the user's harness ([hosts.md](references/hosts.md)) |
+| Run file, goal prompt | more sessions than the user will watch | [build.md](references/build.md), SigmaLoop for the user's harness ([hosts.md](references/hosts.md), [harnesses.md](references/harnesses.md)) |
 | Decision map (`wayfinder` or `docs/course/map.md`) | open decisions block later parts | [repo-setup.md](references/repo-setup.md) |
 | Personas | the user names real or invented teachers | [build.md](references/build.md#personas) |
 | Variety draw | more than one lesson per ability, or the same task type would repeat | [variety.md](references/variety.md) |

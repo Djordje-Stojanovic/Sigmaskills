@@ -65,7 +65,7 @@ At once, append a plan to `fix-issues-plan-temp-<dd-mm-yyyy>.md` beside the .txt
 
 ## 4. Ship in the background
 
-Hand the plan to a background worker (the harness's background agent, else its CLI run headless, else ship the plans in turn when the talk ends) and go straight to the next topic. The brief:
+Hand the plan to a background worker (the harness's background agent, named in [harnesses.md](references/harnesses.md), else its CLI run headless, else ship the plans in turn when the talk ends) and go straight to the next topic. The brief:
 
 - the plan, the repo path, its own worktree and branch, and `/sigmaship` end to end (PR, review, merge, close the ticket, deploy with proof, clean up); `sigmaship stop` only when the owner says so;
 - the model the owner names, else the harness's mid-tier model at medium effort;

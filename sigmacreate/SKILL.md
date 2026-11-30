@@ -78,15 +78,7 @@ Run the target repo's own private-name check too, if it has one. Replace each hi
 
 **Local:** copy the folder where the agents of that place load skills. Find which agents run there (their config folders, the user's words). Claude Code reads `.claude/skills/<name>/` (project) and `~/.claude/skills/<name>/` (machine); Codex, pi and most others read `.agents/skills/` and `~/.agents/skills/`. Antigravity (app, `agy`, T3 Code's Antigravity) reads `.agents/skills/` and `~/.gemini/config/skills/<name>/` (CLI 1.5.16+ and App 2.36.0+ also read `~/.agents/skills/`, with `~/.gemini/config/skills/` taking precedence); on Windows keep `~/.gemini/config/skills/<name>/` as a real copy, since `agy` lists no skill behind a junction. For any other agent, the Sigma installer's host list (`registry/agent-hosts.json` in the Sigmaskills repo) or the agent's own docs name the folder. A project skill goes into that repo's git with the change it belongs to; a machine skill stays on the machine.
 
-Prove that a fresh agent sees it: start it headless in the target folder with closed input and ask for its skills, for example:
-
-```bash
-claude -p "List the names of the skills you can use, one per line." < /dev/null | grep -x '<name>'
-codex exec "List the names of the skills you can use, one per line." < /dev/null | grep '<name>'
-agy -p "List the names of the skills you can use, one per line." < /dev/null | grep '<name>'
-```
-
-Another agent's docs name its headless flag.
+Prove that a fresh agent sees it: start it headless in the target folder with closed input and ask for its skills: `<headless command> "List the names of the skills you can use, one per line." < /dev/null | grep '<name>'`. The headless command of each harness is in [harnesses.md](references/harnesses.md).
 
 **Done when** the name comes back from a fresh agent on every machine the skill is meant for.
 

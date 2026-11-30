@@ -72,6 +72,7 @@
     "release": "node scripts/release.js",
     "packs:update": "node ./scripts/packs-update.js",
     "registry:sync": "node ./scripts/registry/sync.js",
-    "registry:validate": "node ./test/registry-validate-cli.mjs"
+    "registry:validate": "node ./test/registry-validate-cli.mjs",
+    "harnesses:sync": "node ./scripts/sync-harnesses.js"
   }
 }

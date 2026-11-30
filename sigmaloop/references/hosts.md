@@ -31,15 +31,17 @@ One skeleton for every host with a native `/goal` (Claude Code, Codex, Antigravi
 - Watchdog on: add `Keep the loop file's watchdog timer set.`
 - A goal changes how the agent stops, not what it may do. Tell the user to set the permission mode first, or the run stalls on a prompt.
 
-## Workers, warm messages, watchdog
+## Workers and watchdog
 
-| Host | Start a worker | Message a warm worker | Watchdog |
-|---|---|---|---|
-| Claude Code | An `Agent` call with `isolation: "worktree"`, in the background; its completion notice starts the next turn (doc) | `SendMessage` to its id or name (doc) | Built into `/goal`: a check-in after 30 minutes of running background work. `CLAUDE_CODE_GOAL_CHECKIN_MINUTES=15` sets it; later check-ins back off (doc). No timer of your own |
-| Codex | `spawn_agent` (doc) | `send_input` (doc) | None: the CLI has no timer (doc). The Stuck rule runs when any worker reports |
-| Antigravity | `invoke_subagent` (`TypeName: "self"`, `Workspace: "branch"` for a worktree) (doc) | `send_message` wakes an idle sub-agent with its context (doc) | `schedule` with `DurationSeconds: 900`, `TimerCondition: "any"`: any incoming message cancels it and wakes the agent itself, so nothing piles up (doc) |
-| T3 Code | `delegate_task` (`isolation:'worktree'`, `mode:'async'`); completion wakes the parent (ran) | `t3_thread_send` to the child's thread (ran: `mode:'steer'`) | Antigravity thread: its native `schedule` (ran). Other providers: the wake task of the scheduler skeleton below |
-| pi, Gemini CLI | None | None | None |
+Start, message and stop workers, and the Antigravity quota rule: [harnesses.md](harnesses.md), one file for every Sigma skill.
+
+| Host | Watchdog |
+|---|---|
+| Claude Code | Built into `/goal`: a check-in after 30 minutes of running background work. `CLAUDE_CODE_GOAL_CHECKIN_MINUTES=15` sets it; later check-ins back off (doc). No timer of your own |
+| Codex | None: the CLI has no timer (doc). The Stuck rule runs when any worker reports |
+| Antigravity | `schedule` with `DurationSeconds: 900`, `TimerCondition: "any"`: any incoming message cancels it and wakes the agent itself, so nothing piles up (doc) |
+| T3 Code | Antigravity thread: its native `schedule` (ran). Other providers: the wake task of the scheduler skeleton below |
+| pi, Gemini CLI | None |
 
 ## Claude Code
 
@@ -75,9 +77,9 @@ Checked against CLI 1.5.16–1.5.20 and App 2.36.0 ([`/goal`](https://antigravit
 
 - **`/goal`**: no turn cap. A stop hook blocks an early stop and asks for evidence against real output; it waits for sub-agents and background tasks first. Starting a new `/goal`, or telling it to stop, cancels it (doc). `--input-format stream-json --output-format stream-json` runs many turns in one warm process (doc).
 - **`schedule`**: a one-shot timer (`DurationSeconds`, `Prompt`, `TimerCondition`: `never`, `any`, or a sub-agent or task id) or a five-field `CronExpression` (`MaxIterations`, `IsDaemon`). Timers belong to the conversation; `manage_task` or `/tasks` lists and kills them (doc). `-p` waits for timers up to `--print-timeout` (ran).
-- **Sub-agents and 1x quota**: `invoke_subagent` with built-in `TypeName` `self`, `research`, or `browser`, `Workspace` `inherit`, `branch` (its own worktree) or `share`, and `Model` `inherit`, `flash_lite`, `flash` or `pro`. A sub-agent starts with no parent history; `manage_subagents` kills one and cleans its worktree; nesting stops at depth 10 (doc). **Quota guard:** `agy` 1.5.17+ bills `--agent <name>`, custom `.agents/agents/*` definitions, and plugin agents at **4x quota**; default sessions, `agy acp`, and built-in `self`/`research` sub-agents stay at **1x quota**. Never pass `--agent` in headless runs or invoke custom `.agents/agents/*` definitions for routine workers or reviewers. `/swarm`, `/run-workflow`, `/teamwork` and `/boost` are the built-in crews; use one only when the user names it.
+- **Sub-agents**: `Model` `inherit`, `flash_lite`, `flash` or `pro`. A sub-agent starts with no parent history; `manage_subagents` kills one and cleans its worktree; nesting stops at depth 10 (doc). The tools and the 1x/4x quota rule: [harnesses.md](harnesses.md#antigravity-and-gemini-the-1x4x-quota-rule).
 - **Permissions and resume**: `--mode auto` is the default since 1.5.7 where an OS sandbox exists (1.5.16+ and App 2.36.0+ also approve safe edits in other VCS repos outside the workspace). Headless `-p` soft-denies unapproved calls unless `--dangerously-skip-permissions` or `permissions.allow` in `~/.gemini/antigravity-cli/settings.json` covers them (doc). Resume with `agy -c`, or `agy -r <id>` (1.5.16+); `1.5.19` fixed sessions going quiet while background tasks/sub-agents run, and `1.5.20` added `agy conversations compact`.
-- **Skills**: CLI 1.5.16+ and App 2.36.0+ also discover `~/.agents/skills`, with `~/.gemini/config/skills` taking precedence (doc). Windows still needs a real copy in `~/.gemini/config/skills`, not a junction (ran); `sigmaskills install sigmaloop --global --agent agy --yes` writes it.
+- **Skills**: where Antigravity looks is in [harnesses.md](harnesses.md#antigravity-and-gemini-the-1x4x-quota-rule); `sigmaskills install sigmaloop --global --agent agy --yes` writes the real copy Windows needs.
 
 Gemini CLI (v0.71.0, legacy, not run): the plain instruction, or an `AfterAgent` hook returning `decision: "deny"`.
 
@@ -108,15 +110,14 @@ Checked against T3 Code 0.1.13 (`docs/user/` and live runs). T3 Code starts othe
 
 The crew:
 
-1. First turn: `orchestrator_capabilities` once. Write the provider, model and options into the loop file's Models line; never guess a model id.
-2. **Every worker that runs commands is a `delegate_task` child**, on every provider: `isolation:'worktree'`, `mode:'async'`, a `target` (`providerInstanceId`, `model`, `options`; `environmentId` for another machine), and a `task` that is the spec path, the done line and the loop file's worker rule (Crew, Bootstrap), since the child sees no parent history. End the turn; completion wakes the orchestrator (ran). A child cannot run wider than its parent (source): start the orchestrator at **Full access** and leave `runtimeMode` out.
-3. **Antigravity / Gemini 4 1x-quota rule:** T3 Code runs Antigravity through `agy acp` (default agent, **1x quota**). Keep command-running and worktree workers on `delegate_task` (each child is a separate 1x ACP thread with its own composer). Keep native `invoke_subagent` for short read-only lookups using built-in `TypeName: "self"` or `"research"` only: `agy` 1.5.16+ fixed the 60 s `agy acp` sub-agent approval stall, but native sub-agents stay read-only in T3 Code (the user cannot message or stop them directly, doc). Never launch workers with `agy --agent <name>` or custom `.agents/agents/*` / plugin agent definitions (`agy` 1.5.17+ bills them at **4x quota**).
-4. A fix goes to the warm child with `t3_thread_send`: a send to a finished child starts a new task on its thread and returns the task id (ran: live tool list). A review is a fresh `delegate_task`. `task_status` and `task_cancel` take the task id. A child that ends on a usage or rate-limit error is the Provider rule's signal.
-5. Wait on a child's result or status file, not its thread: `t3_thread_read` starts at the first message and costs a lot (ran).
-6. `t3_thread_launch` makes a new top-level thread: only when the owner asks for one.
-7. Landing: the worker opens the pull request. Delegated sub-agents cannot watch PRs — the parent thread owns `watch_pull_request` and calls `unwatch_pull_request` before handback (doc). Write the merge permission in the loop file: some models will not merge without it. A question to the owner goes through the harness's question tool, or the thread looks finished.
+1. Workers, PR watching, the 1x/4x quota rule and the bridge for a missing `delegate_task`: [harnesses.md](harnesses.md#t3-code). Write the provider, model and options `orchestrator_capabilities` returns into the loop file's Models line.
+2. **Every worker that runs commands is a `delegate_task` child.** Its `task` is the spec path, the done line and the loop file's worker rule (Crew, Bootstrap), since the child sees no parent history. End the turn; completion wakes the orchestrator (ran).
+3. A fix goes to the warm child with `t3_thread_send`: a send to a finished child starts a new task on its thread and returns the task id (ran: live tool list). A review is a fresh `delegate_task`. `task_status` and `task_cancel` take the task id. A child that ends on a usage or rate-limit error is the Provider rule's signal.
+4. Wait on a child's result or status file, not its thread: `t3_thread_read` starts at the first message and costs a lot (ran).
+5. `t3_thread_launch` makes a new top-level thread: only when the owner asks for one.
+6. Landing: the worker opens the pull request; the parent watches it. Write the merge permission in the loop file: some models will not merge without it. A question to the owner goes through the harness's question tool, or the thread looks finished.
 
-Antigravity threads (managed CLI 1.5.12+ recommended; 1.5.16+ fixes ACP sub-agent stalls): native `/goal`, `schedule` and the T3 tools (`mcp_t3-code_*`) work (ran). T3 tools can load late: try the name once before you call it absent. If one is still absent, on Windows pipe JSON to `$env:T3_ACP_MCP_CALL` (`'{}' | & $env:T3_ACP_MCP_CALL orchestrator_capabilities -`); on POSIX follow the `acp-mcp-call` line in the thread's T3 instructions. Even in Full access Antigravity may still send native approval prompts or fixed-choice questions (doc).
+Antigravity threads (managed CLI 1.5.12+ recommended; 1.5.16+ fixes ACP sub-agent stalls): native `/goal`, `schedule` and the T3 tools (`mcp_t3-code_*`) work (ran). A T3 tool missing from the list: [harnesses.md](harnesses.md#t3-code), items 5 and 6. Even in Full access Antigravity may still send native approval prompts or fixed-choice questions (doc).
 
 Stopping a goal: Claude keeps the goal after Stop and re-checks at the next message (`/goal clear` removes it). Codex and OpenCode pause on Stop (`/goal resume`). Antigravity stops the turn; then tell it to stop pursuing the goal, since T3 has no goal status, pause or clear for it (doc). Claude's `/loop` has no T3 handling (source): clock wakes use `schedule_task`.
 
