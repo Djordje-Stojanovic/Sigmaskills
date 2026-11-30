@@ -32,6 +32,8 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.33.0] — 2026-11-30
+
 ### Added
 
 - **One harness file for every skill.** `registry/harnesses.md` is the one source for how each harness (Claude Code, Codex, Antigravity, T3 Code, Cursor, OpenCode, pi, Gemini CLI) starts, messages and stops agents and runs headless. It holds the T3 Code `acp-mcp-call delegate_task` bridge for Antigravity threads that lack the tool, and the `agy` 1.5.17+ 1x/4x quota rule. `npm run harnesses:sync` copies it into sigmaloop, sigmaship, sigmaclimb, sigmacourse, sigmareview, sigmadebug and sigmacreate, so each still installs alone.
@@ -1099,7 +1101,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.2...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.33.0...HEAD
+[0.33.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.2...v0.33.0
 [0.32.2]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.1...v0.32.2
 [0.32.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.0...v0.32.1
 [0.32.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.31.8...v0.32.0
