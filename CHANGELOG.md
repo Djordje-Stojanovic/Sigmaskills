@@ -32,6 +32,14 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Added
+
+- **sigmagamemaster (new).** Game design knowledge as on-demand files. `SKILL.md` is a small map of ten areas (balance, combat and mechanics, economy and progression, characters and factions, quests and levels, lore and worldbuilding, AI and difficulty, multiplayer and meta, playtesting and telemetry, game feel and UX); the agent reads only the one to three files a task needs. The first file, `references/balance.md`, is an original synthesis of the method in *Game Balance* (Ian Schreiber and Brenda Romero, 2021): anchors, curves, cost curves, shadow costs, payoff matrices for counters, combat math, asymmetric factions, feedback loops, luck and skill, economies, difficulty, simulation and telemetry, a red-flag list and a one-page `BALANCE.md` template. The other nine areas get a file when a book has been read for them.
+
+### Changed
+
+- **sigmacreate: three host facts and one pattern.** Descriptions are now written short on purpose: every installed skill's description loads on every turn, and Claude Code and Codex cut the list when it outgrows its share of the context. `SKILL.md` stays under 500 lines. A skill that holds a field of knowledge is built as a small map plus one file per area, read on demand. Antigravity can load a shared skills folder through `~/.gemini/config/skills.json`.
+
 ## [0.33.0] — 2026-11-30
 
 ### Added

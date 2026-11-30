@@ -105,6 +105,11 @@
       "needsReferences": true
     },
     {
+      "id": "sigmagamemaster",
+      "title": "SigmaGameMaster",
+      "needsReferences": true
+    },
+    {
       "id": "sigmasetup",
       "title": "SigmaSetup",
       "needsReferences": true
