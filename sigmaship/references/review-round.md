@@ -14,7 +14,7 @@ Do it on your own diff, after the full checks are green:
 
 ## When the user asks for a reviewer
 
-"with review", "reviewer: <model>" or "SigmaShip reviewer: <model>" turn on review rounds. Start a fresh sub-agent of your harness (one model up from the builder when it has one), or the named model by any route that reaches it (see the last section). Give it the handoff below; it must stand alone. The reviewer fixes findings on the branch without waiting for approval and reports in the `CLEAN | FIXED | BLOCKED` form. Round 2 reviews the fix commits, sent to the same reviewer by a follow-up message when the harness has one. At most 2 rounds: a round 2 that still finds P0–P2 problems means the ticket or design is wrong, so stop and ask the user.
+"with review", "reviewer: <model>" or "SigmaShip reviewer: <model>" turn on review rounds. Start a fresh sub-agent of your harness ([harnesses.md](harnesses.md) names the tool; one model up from the builder when it has one), or the named model by any route that reaches it (see the last section). Give it the handoff below; it must stand alone. The reviewer fixes findings on the branch without waiting for approval and reports in the `CLEAN | FIXED | BLOCKED` form. Round 2 reviews the fix commits, sent to the same reviewer by a follow-up message when the harness has one. At most 2 rounds: a round 2 that still finds P0–P2 problems means the ticket or design is wrong, so stop and ask the user.
 
 ## Handoff template
 
@@ -75,4 +75,4 @@ Prose in `.md` files and test files do not count by themselves. When in doubt, l
 
 ## Reaching a named reviewer
 
-When the harness cannot run the model the user named, any route that reaches it works; log which one did. Routes that work: a harness that runs several providers from one place (T3 Code does; read its own docs for the command), the model's own CLI run headless in the branch worktree with closed input, or its API with the handoff as the prompt. For Antigravity / Gemini 4 reviewers, use T3 Code `delegate_task` (1x ACP quota) or plain `agy -p` without `--agent`: `agy` 1.5.17+ bills `--agent <name>` and custom `.agents/agents/*` definitions at 4x quota. When none reaches it, say so in one line and use a fresh sub-agent of your harness.
+When the harness cannot run the model the user named, any route that reaches it works; log which one did. Routes that work: T3 Code's `delegate_task`, which runs several providers from one place; the model's own CLI run headless in the branch worktree with closed input; or its API with the handoff as the prompt. Commands and the Antigravity quota rule: [harnesses.md](harnesses.md). When none reaches it, say so in one line and use a fresh sub-agent of your harness.
