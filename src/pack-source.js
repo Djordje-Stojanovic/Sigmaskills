@@ -90,9 +90,10 @@ export function stageSkills(source, from, repoRoot, outDir) {
   const olds = Object.keys(rename).map((id) => {
     const name = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     // A hyphenated id is never prose. A plain word (teach) only where it is written as a name: /x, `x`, **x**, $x, name: x, x/.
+    // A file name (access.json) is not the skill's name and stays.
     const pattern = id.includes('-')
       ? `(?<![\\w-])${name}(?![\\w-])`
-      : `(?:(?<=[/\`*$])|(?<=^name:[ \\t]*))${name}(?![\\w-])|(?<![\\w-])${name}(?=[\`*/])`;
+      : `(?:(?<=[/\`*$])|(?<=^name:[ \\t]*))${name}(?![\\w-]|\\.\\w)|(?<![\\w-])${name}(?=[\`*/])`;
     return [new RegExp(pattern, 'gm'), rename[id]];
   });
   const rewrite = (dir) => {
