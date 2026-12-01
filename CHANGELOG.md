@@ -41,6 +41,9 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ### Changed
 
+- **sigmafinanceman is one file.** `SKILL.md` now holds the whole skill, up to 100,000 tokens, with no `references/` folder: an opening and a legend, then eleven topics (Grill, Method, Numbers, Stocks: valuation, Stocks: the business, Other investments, Personal finance, Buying, selling, planning, Austria, Europe and other countries, Output). It judges any money decision, opens with the few questions that change the verdict, and works with or without tools. `test/sigmafinanceman.test.js` holds a token cap per topic and the heading list. The Python in `scripts/` stays as an optional calculator; `--principles` reads its tags from `assets/masters.md`. The README row, the sigmasetup guide and the catalog line say the same.
+- **sigmasetup asks one more question:** where the repo's review board is (the page where the owner answers and grades). The answer goes into `docs/agents/issue-tracker.md` of the repo being set up.
+
 - **sigmacreate: three host facts and one pattern.** Descriptions are now written short on purpose: every installed skill's description loads on every turn, and Claude Code and Codex cut the list when it outgrows its share of the context. `SKILL.md` stays under 500 lines. A skill that holds a field of knowledge is built as a small map plus one file per area, read on demand. Antigravity can load a shared skills folder through `~/.gemini/config/skills.json`.
 
 ## [0.33.0] — 2026-11-30
