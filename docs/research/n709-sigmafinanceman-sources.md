@@ -2529,3 +2529,28 @@ Source: the topic's own source list (Item 1, ten years of letters, proxy, 8-Ks) 
 Idea: The history part listed seven things to collect and six kinds of source, with no order for a short budget. A fixed order makes it doable: Item 1 and the selected ten-year figures; the first and the latest shareholder letter; the largest deal and the worst year. From memory the same five lines are possible when each carries its year and is marked as memory.
 Why it beats what we have: a model with ten minutes could not tell which of the sources to open.
 Proof: reading of the topic as a tired reader.
+## W3: third C, lap 1 (Europe and other countries)
+
+### W3 · europe-world · EU consumer protections, from the Commission's citizen pages
+Source: https://europa.eu/youreurope/citizens/consumers/financial-products-and-services/ (sub-pages bank-accounts-eu, consumer-credits-and-loans, investment-products, mortgages; last checked dates in 2026; opened 2026-12-01); https://finance.ec.europa.eu/banking/banking-regulation/deposit-guarantee-schemes_en (17 Jul 2026)
+Idea: Deposits protected to EUR 100,000 per depositor per institution, accounts at one bank combined; right to a basic payment account. Consumer credit of EUR 200 to 75,000: APR, standard information form, 14 calendar days to withdraw, early repayment with compensation no higher than the interest forgone. Mortgages: ESIS, APRC, at least 7 days to reflect, creditworthiness check, exchange-rate examples for foreign-currency loans, insurance may not be tied. KID: at most 3 A4 pages, risk 1 to 7, four scenarios, costs over time in money and percent. Authorised firms are in ESMA's register; FIN-NET for cross-border disputes.
+Why it beats what we have: one sourced table of what holds in all 27 states; the earlier B entries named two of these without the terms.
+Proof: Your Europe pages (European Commission).
+
+### W3 · europe-world · Serbia: income tax on capital, gains, rent; filing deadlines
+Source: https://www.paragraf.rs/propisi/zakon-o-porezu-na-dohodak-gradjana.html (consolidated text listing Sl. glasnik RS 80/2026; opened 2026-12-01)
+Idea: Income from capital 15% (Art 64); interest on dinar savings and on bonds of the Republic, province, municipalities or NBS exempt (Art 65). Capital gains on real estate, shares, securities, fund units and digital assets 15% (Art 72, 77), purchase price indexed by consumer prices (Art 74); exemptions include first-line inheritance, transfers between spouses and direct relatives and a ten-year holding (Art 72a: check which assets it covers before relying on it); losses offset and carried forward five years (Art 78); housing reinvestment within 90 days exempt, within 12 months refunded (Art 79). Rent over 30 days: 20% after 25% flat costs (Art 65v, 65g). Annual tax above three average yearly salaries: 10%, then 15% above six (Art 87-89). Payer withholds on capital income (Art 99, 101); otherwise self-assessment (Art 100a); returns within 30 days of a property or share transfer, 30 days after each half-year for securities, 120 days after the quarter for digital assets, annual return by 15 May (Art 92, 95).
+Why it beats what we have: replaces the earlier B entry's headline rate with the rules, exemptions and deadlines.
+Proof: the consolidated law at Paragraf; purs.gov.rs was not opened for forms this pass.
+
+### W3 · europe-world · Serbia: property transfer, inheritance, yearly property tax, deposits, dinar
+Source: https://www.paragraf.rs/propisi/zakon_o_porezima_na_imovinu.html (consolidated to Sl. glasnik RS 94/2024); https://www.aod.rs/downloads/osiguranje-depozita_eng.pdf; https://www.nbs.rs/en/ciljevi-i-funkcije/monetarna-politika/kamatne-stope/ (all opened 2026-12-01)
+Idea: Transfer of absolute rights 2.5% of the contract price (Art 30, 27), taxpayer is the seller (Art 25), not due where VAT is charged (Art 24a), first-home exemption for 40 m2 plus 15 m2 per household member (Art 31a). Inheritance and gift: first line, spouse and parent exempt (Art 21), second line 1.5%, others 2.5% (Art 19). Yearly property tax for individuals up to 0.40% to RSD 10 million, rising to 2.0% above RSD 50 million, set by the municipality (Art 11). Deposits insured to EUR 50,000 per depositor per bank, payout starting within 7 business days. NBS key policy rate 6.00%, deposit facility 4.75%, lending facility 7.25%; the managed float is from the NBS 2026 Monetary Policy Programme as shown in a search result (the PDF did not download).
+Why it beats what we have: we had nothing on Serbian property or on the dinar question.
+Proof: the law text, the Deposit Insurance Agency brochure, the NBS rates page.
+
+### W3 · europe-world · UK and US wrappers and gains tax, dated
+Source: https://www.gov.uk/individual-savings-accounts; https://www.gov.uk/capital-gains-tax/allowances; https://www.gov.uk/capital-gains-tax/rates; https://www.irs.gov/taxtopics/tc409 (9 Nov 2026); https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits (8 Apr 2026); https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-ira-contribution-limits (23 Sep 2026) (all opened 2026-12-01)
+Idea: UK: ISA limit GBP 20,000 for 2026 to 2027; capital gains allowance GBP 3,000; 18% within the basic-rate band and 24% above, from 6 April 2026. US: 401(k) employee limit USD 24,500 for 2026 (catch-up 8,000; 11,250 at ages 60 to 63); IRA USD 7,500 (8,600 from age 50); long-term gains 0%, 15%, 20% with 2025 thresholds (single: 48,350 and 533,400); net capital loss deductible to USD 3,000 a year with carry-forward.
+Why it beats what we have: the earlier B entry cited Topic 409 without figures.
+Proof: gov.uk and IRS pages.
