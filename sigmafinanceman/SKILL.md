@@ -306,63 +306,40 @@ Match horizons. If Machine A lasts 4 years and Machine B lasts 8 years, model tw
 
 #### One cash-flow sheet and hand math shortcuts
 
-Lay competing choices side by side by date and discount only the difference column (`Option A minus Option B`) at the user's hurdle rate. Shared taxes, overhead, or living costs cancel out automatically.
+Put competing choices side by side by date and discount only the difference (`Option A minus Option B`) at the user's hurdle rate; shared costs cancel automatically.
 
-Worked cash-flow sheet: buy a commercial espresso machine (`€6,000`, `€400/yr` maintenance, `€1,500` resale in year 4) versus lease (`€1,900/yr` all-in) at a `7%` after-tax hurdle:
+Worked check: buy a commercial espresso machine (`€6,000`, `€400/yr` upkeep, `€1,500` year-4 resale) vs lease (`€1,900/yr`) at `7%` after-tax hurdle:
 
-| Year | Buy (Option A) | Lease (Option B) | Diff (`A - B`) | Discount factor (`7%`) | Present value of diff |
+| Year | Buy (A) | Lease (B) | Diff (`A-B`) | Factor (`7%`) | Present value |
 |---|---|---|---|---|---|
-| 0 | `-€6,000` | `€0` | `-€6,000` | `1.000` | `-€6,000` |
-| 1 | `-€400` | `-€1,900` | `+€1,500` | `0.935` | `+€1,402` |
-| 2 | `-€400` | `-€1,900` | `+€1,500` | `0.873` | `+€1,310` |
-| 3 | `-€400` | `-€1,900` | `+€1,500` | `0.816` | `+€1,224` |
-| 4 | `-€400 + €1,500` | `-€1,900` | `+€3,000` | `0.763` | `+€2,289` |
-| **Total** | `-€6,100` | `-€7,600` | `+€1,500` | | **NPV `+€225` (buy edges lease)** |
+| 0 | -6,000 | 0 | -6,000 | 1.000 | -6,000 |
+| 1 | -400 | -1,900 | +1,500 | 0.935 | +1,402 |
+| 2 | -400 | -1,900 | +1,500 | 0.873 | +1,310 |
+| 3 | -400 | -1,900 | +1,500 | 0.816 | +1,224 |
+| 4 | +1,100 | -1,900 | +3,000 | 0.763 | +2,289 |
+| Total | -6,100 | -7,600 | +1,500 | | **NPV +€225** |
 
-Three hand-math shortcuts work on any phone without a spreadsheet:
-- **Rule of 72**: money compounding at `r%` doubles in roughly `72 / r` years (`8%` doubles in `9` years; `3%` inflation halves purchasing power in `24` years).
-- **Present value of one future payment**: `present_value = cash_flow / (1 + r)^t` (at `8%`, `1 / 1.08^5 = 0.681`, `1 / 1.08^10 = 0.463`).
-- **Growing perpetuity (only when `r > g` and cash flows are durable)**: `value = next_year_cash_flow / (r - g)`. Never plug in `g` above long-run nominal economic growth; small changes in `r - g` swing value wildly.
+Hand shortcuts without a spreadsheet:
+- **Rule of 72**: doubling years ≈ `72 / r%` (`8%` doubles in `9` years; `3%` inflation halves cash in `24` years).
+- **Single payment**: `present_value = cash_flow / (1 + r)^t` (at `8%`: year 5 = `0.681`, year 10 = `0.463`).
+- **Growing perpetuity** (only durable cash flows with `r > g`, `g` at or below long-run nominal economic growth): `next_year_cash_flow / (r - g)`.
 
 #### Money beats percent
 
-Judge options in currency (NPV at the user's hurdle rate), not IRR or percentage return alone. Percentages hide scale and fail when cash-flow signs flip more than once.
-
-Worked scale trap:
-- Option A turns €100 into €140 in 1 year: `+40%`, `+€40` profit (NPV at 8%: `+€29.63`).
-- Option B turns €1,000 into €1,250 in 1 year: `+25%`, `+€250` profit (NPV at 8%: `+€157.41`).
-With €1,000 and one pick, Option B builds five times the net wealth despite the lower percentage.
-
-Worked sign-flip IRR trap:
-- A prepaid project receives `+€1,000` upfront, spends `-€2,300` in year 1, and collects `+€1,320` in year 2.
-- Cash flows `(+1,000, -2,300, +1,320)` have two valid IRRs (`10%` and `20%`), so IRR cannot rule on a 15% hurdle. NPV at 15% gives one answer (`-€2.08`, reject).
-
-Keep IRR secondary alongside NPV and cash payback. IRR also assumes interim payouts reinvest at that same IRR; for high-IRR projects, check terminal wealth or modified IRR with interim cash reinvested at the plain alternative rate.
+Judge options in currency (NPV at the user's hurdle), not IRR or percent alone. Percentages hide scale and fail when cash-flow signs flip twice:
+- **Scale trap**: Option A turns `€100` into `€140` (`+40%`, NPV at 8% = `+€29.63`); Option B turns `€1,000` into `€1,250` (`+25%`, NPV = `+€157.41`). With `€1,000` and one pick, B creates over 5x the net wealth.
+- **Sign-flip trap**: prepaid cash flows `(+1,000, -2,300, +1,320)` have two valid IRRs (`10%` and `20%`), so IRR cannot rule on a `15%` hurdle; NPV at `15%` gives one answer (`-€2.08`, reject).
+Keep IRR secondary alongside NPV and payback; IRR also assumes interim payouts reinvest at that same IRR, so check terminal wealth reinvested at the plain alternative rate.
 
 #### Five adjustments for one yardstick
 
-Convert every option to the same basis: after costs, after tax on the event date, in real purchasing power, in spending currency. All five formulas run by hand or in `scripts/finman.py`.
+Convert every option to the same basis: after costs, after tax on the event date, real purchasing power, spending currency. All five run by hand or in `scripts/finman.py`:
 
-1. **All-in costs.** Spread one-off entry, closing, and exit fees over holding period `T` in years:
-   `annual_fee_drag ≈ recurring_fee + (entry_fee + exit_fee) / T`
-   Worked check: a 1.5% ongoing fee plus 4% upfront load held 4 years costs ~`2.5%/yr`. Over 20 years, a 1.5% annual fee gap turns 7% gross (`3.87x`) into 5.5% (`2.92x`), cutting final wealth by nearly a quarter.
-
-2. **Tax on the event date.** Annual tax drags compounding harder than the same rate paid once at exit:
-   - Taxed yearly at rate `t`: `end_value = (1 + r * (1 - t))^T`
-   - Taxed once at sale: `end_value = 1 + ((1 + r)^T - 1) * (1 - t)`
-   Worked check: €10,000 at 8% for 20 years at 27.5% tax reaches `€30,889` if taxed yearly versus `€36,542` if taxed at exit (+€5,653 from deferral alone).
-
-3. **Real return (Fisher equation).** Divide rather than subtract when rates or inflation are elevated:
-   `r_real = (1 + r_nominal) / (1 + inflation) - 1`
-   Worked check: 8% nominal at 3% inflation is `1.08 / 1.03 - 1 = 4.85%` real; 2% cash at 3% inflation is `-0.97%` real.
-
-4. **Spending currency.** Price every foreign asset in home currency (`r_fx` = foreign currency change in home terms):
-   `r_home = (1 + r_foreign) * (1 + r_fx) - 1`
-   Worked check: a US stock up `+12%` in USD while USD falls `-7%` vs EUR yields `1.12 * 0.93 - 1 = +4.16%` in EUR.
-
-5. **Leverage arithmetic.** Debt magnifies gains and losses symmetrically on the way up and brutally on the way down:
-   `r_equity = r_asset + (r_asset - r_debt) * (Debt / Equity)`
-   Worked check: a warehouse bought with 20% equity and 80% debt (`D/E = 4`) at 5% interest earns `+15%` on equity when asset yield is `7%`, `-10%` when vacancy cuts asset yield to `2%`, and `-120%` (total equity wipeout plus debt shortfall) if market value drops `20%`.
+1. **All-in costs**: `annual_fee_drag ≈ recurring_fee + (entry_fee + exit_fee) / T`. A `1.5%` ongoing fee plus `4%` upfront load over `4` years drags ~`2.5%/yr`; over `20` years, a `1.5%` annual fee gap turns `7%` (`3.87x`) into `5.5%` (`2.92x`), cutting final wealth nearly a quarter.
+2. **Tax on event date**: taxed yearly at rate `t`, `end_value = (1 + r*(1-t))^T`; taxed once at exit, `1 + ((1+r)^T - 1)*(1-t)`. At `8%` for `20` years and `27.5%` tax, `€10,000` reaches `€30,889` taxed yearly vs `€36,542` taxed at exit (`+€5,653` from deferral).
+3. **Real return (Fisher)**: `r_real = (1 + r_nominal) / (1 + inflation) - 1`. At `3%` inflation, `8%` nominal is `4.85%` real and `2%` cash is `-0.97%` real.
+4. **Spending currency**: `r_home = (1 + r_foreign) * (1 + r_fx) - 1`. A US stock up `+12%` in USD while USD falls `-7%` vs EUR yields `+4.16%` in EUR.
+5. **Leverage**: `r_equity = r_asset + (r_asset - r_debt) * (Debt / Equity)`. With `20%` equity (`D/E = 4`) at `5%` debt, a warehouse yielding `7%` earns `+15%` on equity; vacancy dropping yield to `2%` yields `-10%`; a `-20%` market drop hits `-120%` (equity wiped out plus debt shortfall).
 
 #### Growth creates value only above cost of capital
 
@@ -518,19 +495,13 @@ Keep the user's **reserve** intact in liquid insured cash first; never fund risk
 
 #### Loss-budget sizing and fractional Kelly
 
-Size from the downside up. Set a hard **loss budget**: the maximum permanent currency loss this single bet may inflict without harming life plans (often 1% to 3% of liquid net worth for a single stock or trade, or a strict fixed cap for speculative bets).
+Size from the downside up. Set a hard **loss budget** (maximum permanent currency loss this single bet may inflict without harming life plans, often 1% to 3% of liquid net worth for a single stock or a fixed cap for speculative bets):
 
 `max_position = loss_budget / bad_case_loss_fraction`
 
-Worked check: €100,000 portfolio, 2% loss budget (`€2,000`), Bear permanent loss `-40%` gives `€2,000 / 0.40 = €5,000` max position (5%). If Bear is a `-100%` wipeout (early startup or out-of-the-money option), max position is `€2,000` (2%).
+Worked check: `€100,000` portfolio, `2%` loss budget (`€2,000`): a `-40%` Bear loss caps position at `€5,000` (`5%`); a `-100%` wipeout risk (startup or option) caps it at `€2,000` (`2%`).
 
-Cross-check with the **Kelly criterion** when odds are calibrated (Thorp, *Handbook of Asset and Liability Management*, 2006):
-- Binary bet winning `b` per `1` staked with probability `p`: `f* = p - (1 - p) / b`.
-- General excess return `mu` and variance `sigma^2`: `f* = mu / sigma^2`.
-- **Never bet full Kelly.** Estimated `p` and `b` overshoot easily, and betting past `2 * f*` turns long-run growth negative. Cap stakes at **half-Kelly** (75% of full-Kelly growth at half the volatility and one-quarter the variance) or **quarter-Kelly** when inputs are noisy.
-Worked check: `p = 0.55`, `b = 1` gives `f* = 10%`; half-Kelly caps at `5%`, quarter-Kelly at `2.5%`.
-
-Run a **correlated downside check**: salary, employer stock, and same-sector holdings fall together in one industry recession. Count correlated exposures in one loss-budget bucket.
+Cross-check with the **Kelly criterion** when odds are calibrated (Thorp, *Handbook of Asset and Liability Management*, 2006): binary bet `f* = p - (1 - p) / b`; continuous excess return `f* = mu / sigma^2`. Never bet full Kelly: estimated odds overshoot easily, and passing `2 * f*` turns long-run growth negative. Cap stakes at **half-Kelly** (75% of full-Kelly growth at half the volatility and one-quarter the variance) or **quarter-Kelly** under noisy inputs (example: `p = 0.55`, `b = 1` gives `f* = 10%`, half-Kelly `5%`, quarter-Kelly `2.5%`). Count correlated exposures (salary, employer stock, same-sector holdings) inside one loss-budget bucket.
 
 #### Exit rules written before entry (Ulysses contract)
 
@@ -575,20 +546,20 @@ Review past decisions **outcome-blind** first: judge the frozen memo before chec
 
 #### Ten judgment and incentive traps
 
-| Trap | How it breaks decisions | Mechanical fix |
+| Trap | Failure mode | Mechanical fix |
 |---|---|---|
-| Resulting (outcome bias) | Judging process by luck-driven outcomes (Duke, *Thinking in Bets*, 2018) | Grade the frozen entry memo before seeing profit or loss |
+| Resulting | Judging process by luck-driven outcomes (Duke, *Thinking in Bets*, 2018) | Grade the frozen entry memo before seeing profit or loss |
 | Anchoring | Fixating on asking price, 52-week high, or purchase cost (Kahneman & Tversky, 1982) | Estimate value or comparables before reading the asking price |
-| Sunk cost | Pouring good money after lost money to avoid admitting error | Price owned items at today's net resale cash; ask "would I buy this today?" |
-| Disposition effect | Selling winners early and holding losers too long; investors sold gains at ~1.5x the rate of losses (Odean, *Journal of Finance*, 1998) | Apply identical forward-return and thesis-break rules to winners and losers |
-| Narrative fallacy | Trusting a vivid story over base rates and missing facts (Kahneman, 2011) | Enforce the 3P gate and tie every story claim to a number |
-| Overconfidence | Setting narrow ranges that reality misses repeatedly | Anchor Bear/Bull to reference-class percentiles; run "the crowd within" |
-| Scope insensitivity | Giving similar odds to 3 vs 6 months, or similar value to 2,000 vs 200,000 units (Kahneman & Frederick, 2002) | Check that probabilities and amounts scale sensibly with horizon and volume |
-| Myopic loss aversion | Frequent checking magnifies ~2x loss pain and triggers premature selling (Benartzi & Thaler, *Quarterly Journal of Economics*, 1995) | Match review frequency to holding horizon (quarterly or yearly for long holds) |
-| Survivorship bias | Studying winners while ignoring failures; hedge fund survivorship bias inflated reported returns ~3.0%/yr, 13.2% vs 10.2% (Fung & Hsieh, *Financial Analysts Journal*, 2000) | Use full-population base rates including failed and delisted entries |
-| Seller and agent incentives | Brokers earn on trades, underwriters on closings, sell-side analysts stay bullish for access, funds chase assets over return (Klarman, *Margin of Safety*, 1991) | Ask "how does the pitcher get paid?" and verify claims in primary filings or contracts |
+| Sunk cost | Pouring good money after lost money to avoid admitting error | Price owned items at today's net resale cash; ask "buy today?" |
+| Disposition effect | Selling winners early, holding losers; investors sold gains at ~1.5x the rate of losses (Odean, *Journal of Finance*, 1998) | Apply identical forward-return and thesis-break rules to winners and losers |
+| Narrative fallacy | Trusting a vivid story over base rates and missing facts (Kahneman, 2011) | Enforce the 3P gate and tie every claim to a number |
+| Overconfidence | Setting narrow intervals reality misses repeatedly | Anchor Bear/Bull to reference-class percentiles; run "the crowd within" |
+| Scope insensitivity | Giving similar odds to 3 vs 6 months, or similar value to 2,000 vs 200,000 units (Kahneman & Frederick, 2002) | Verify odds and amounts scale sensibly with horizon and volume |
+| Myopic loss aversion | Daily checking magnifies ~2x loss pain and drives premature selling (Benartzi & Thaler, *Quarterly Journal of Economics*, 1995) | Match check frequency to holding horizon (quarterly/yearly) |
+| Survivorship bias | Ignoring dead peers; hedge fund survivorship bias inflated returns ~3.0%/yr, 13.2% vs 10.2% (Fung & Hsieh, *Financial Analysts Journal*, 2000) | Pull full-population base rates including delisted and failed entries |
+| Seller incentives | Brokers earn on trades, underwriters on closings, funds chase assets over returns (Klarman, *Margin of Safety*, 1991) | Ask "how does the pitcher get paid?" and verify primary documents |
 
-Close major analyses with a 9-item **Do-Confirm checklist**: baseline named, cash flows on one yardstick, base rate cited, price-implied test run, coherent scenarios summing to 100%, Ruin/funding checked, size capped by loss budget, pre-mortem applied, kill switches written. Rules stop predictable errors; they never override clear thinking when a genuinely unusual fact breaks the template (Moltke's principle, cited in Tetlock & Gardner, *Superforecasting*, 2015).
+Close major analyses with a 9-item **Do-Confirm checklist**: baseline, one-yardstick cash flows, base rate, reverse price test, coherent scenarios summing to 100%, Ruin/funding check, loss-budget size, pre-mortem with teeth, dated kill switches. Rules stop predictable errors; they never override clear thinking when a rare fact breaks the template (Moltke's principle, cited in Tetlock & Gardner, *Superforecasting*, 2015).
 
 ### Step 8: Honest limits and turning work into action
 
@@ -632,25 +603,19 @@ End every analysis with five crisp lines a busy person can act on directly:
 - **Web-search chat (web, no shell)**: fetch live prices, yields, fees, tax rates, and sold comparables with source and date, then run Steps 2 to 8 by hand.
 - **Coding agent (shell plus `scripts/finman.py`)**: fetch primary data, run exact multi-period models (`dcf`, `reverse`, `property`, `purchase`, `venture`, `bond`, `fund`, `asset`, `budget`) via `scripts/finman.py`, sanity-check outputs against Step 2 hand math, and build charts or workbooks when stakes warrant.
 
-#### Full worked walkthrough on an unlisted decision
+#### Worked walkthrough on an unlisted decision
 
-To see how Steps 1 through 8 work on a question with no built-in template, take a freelance video producer deciding whether to buy an `€18,000` lighting and camera kit instead of renting per shoot at `€450` per day. The user holds `€45,000` in liquid savings above their reserve, pays a `35%` marginal income tax rate, faces a `6%` after-tax plain alternative hurdle over 4 years, and booked `16` shooting days last year.
+A freelance video producer considers buying an `€18,000` lighting and camera kit (`€900/yr` upkeep, `€6,000` year-4 resale) instead of renting at `€450/day`. Inputs: `€45,000` liquid savings above reserve, `35%` marginal tax rate, `6%` after-tax plain alternative hurdle over `4` years, `16` shoot days last year.
 
-- **Triage**: Medium stakes, partially reversible (used resale market exists), Goldilocks predictability. Worth a crisp full run.
-- **Step 1 (Choice and baseline)**: Buy kit (`€18,000` upfront, `€900/yr` insurance and repairs, `€6,000` estimated year-4 resale) versus keep renting at `€450/day` and invest the `€18,000` in the plain alternative at `6%` after tax. No high-rate debt exists.
-- **Step 2 (One yardstick, after tax)**: Rental cost is deductible immediately, so net after-tax rental savings per shoot day are `€450 * (1 - 0.35) = €292.50`. Annual ownership running cost after tax is `€900 * 0.65 = €585`. Straight-line depreciation (`€4,500/yr`) shelters `€1,575/yr` of tax for 4 years, while selling for `€6,000` at year 4 creates `€6,000 * 0.35 = €2,100` tax on recaptured depreciation (`€3,900` net resale cash). At `16` days/yr, annual after-tax cash saved is `16 * €292.50 - €585 + €1,575 = €5,670/yr`, plus `€3,900` in year 4. Discounted at `6%` (4-year annuity factor `3.465`, year-4 factor `0.792`): present value of inflows is `€5,670 * 3.465 + €3,900 * 0.792 = €19,647 + €3,089 = €22,736`, giving NPV `+€4,736` over renting.
-- **Step 3 (Base rate and shrinkage)**: Freelance commercial shoot volume fluctuates sharply as clients shift budgets and sensor generations age. If peer freelancers average `11` gear-heavy days/yr across a full 4-year cycle and last year's `16` days was a peak year, shrink toward the peer average (`weight = 0.4`): `11 + 0.4 * (16 - 11) = 13` expected days/yr.
-- **Step 4 (Reverse test)**: Solve for break-even shoot days per year where NPV equals zero. Required annual cash flow = `(€18,000 - €3,089) / 3.465 = €4,303`. Subtracting net tax shield minus upkeep (`€1,575 - €585 = €990`) leaves `€3,313` needed from daily savings, or `€3,313 / €292.50 = 11.3` shoot days/yr. The purchase already assumes at least `12` paid days every year for four straight years.
-- **Step 5 (Coherent worlds and expected value)**:
-  - Bear (`30%`): client slowdown cuts work to `8` days/yr and rapid camera obsolescence drops net resale to `€2,400`. Annual inflow `€3,330`; present value `€13,440`; NPV `-€4,560`.
-  - Base (`50%`): `13` days/yr, `€3,900` net resale. Annual inflow `€4,793`; present value `€19,696`; NPV `+€1,696`.
-  - Bull (`20%`): `17` days/yr, `€4,500` net resale. Annual inflow `€5,963`; present value `€24,225`; NPV `+€6,225`.
-  - Expected NPV = `0.30 * (-4,560) + 0.50 * 1,696 + 0.20 * 6,225 = -€1,368 + €848 + €1,245 = +€725` (modest edge over the plain alternative).
-- **Step 6 (Downside and size)**: Bad-case loss is `-€4,560` (`10.1%` of liquid savings above reserve; survivable, though steep for a `+€725` expected NPV). Exit liquidity is fair on used-gear markets, yet selling early takes an immediate steep resale haircut. Splitting the bet is smarter: buy the durable lighting half (`€6,000`, slow obsolescence, `7`-year life) and keep renting the fast-depreciating camera body until signed retainers lock in `14+` days/yr.
-- **Step 7 (Pre-mortem and kill switch)**: Two years out, the kit failed because two anchor clients switched to a rival format requiring a different camera mount. Evidence is medium (camera bodies obsolete far faster than standard studio lights), which directly flips the verdict from buying the full kit to buying lights only. Kill switch: if paid days fall below `10` over any rolling 12 months, sell excess gear immediately rather than storing it.
-- **Step 8 (Actionable verdict)**: **Do not buy the full €18,000 kit; buy the €6,000 lighting package and keep renting the camera body.** Full-kit expected NPV is only `+€725` against a `-€4,560` Bear loss and an `11.3`-day/yr break-even floor. Revisit buying the camera body only if signed retainers lock in `14+` days/yr or a clean used body drops the net outlay under `€7,500`.
+- **Triage & Step 1 (Baseline)**: Medium stakes, partially reversible, Goldilocks. Compare buying vs renting and investing `€18,000` in the plain alternative at `6%` after tax.
+- **Step 2 (One yardstick, after tax)**: Net rental saved = `€450 * 0.65 = €292.50/day`; upkeep = `€585/yr`; straight-line depreciation shelters `€1,575/yr`; year-4 resale nets `€6,000 * 0.65 = €3,900` after depreciation recapture. At `16` days/yr, annual inflow is `€5,670`; discounted at `6%` (4-year annuity `3.465`, year-4 factor `0.792`), present value is `€22,736` (NPV `+€4,736`).
+- **Step 3 (Base rate & shrinkage)**: Peer freelancers average `11` gear-heavy days/yr across cycles. Shrinking last year's peak `16` days (`weight = 0.4`) gives `11 + 0.4*(16 - 11) = 13` days/yr.
+- **Step 4 (Reverse test)**: Zero-NPV annual cash flow is `(€18,000 - €3,089) / 3.465 = €4,303`; less net tax shield minus upkeep (`€990`) requires `€3,313 / €292.50 = 11.3` days/yr for four straight years.
+- **Step 5 (Scenarios)**: Bear (`30%`, `8` days/yr, `€2,400` net resale): NPV `-€4,560`; Base (`50%`, `13` days, `€3,900` net): `+€1,696`; Bull (`20%`, `17` days, `€4,500` net): `+€6,225`. Expected NPV = `+€725`.
+- **Step 6 & 7 (Downside, pre-mortem, kill switch)**: Bear loss `-€4,560` (`10.1%` of surplus savings) is steep for `+€725` expected NPV, and early exit suffers a sharp resale haircut. Pre-mortem: two anchor clients switch camera mounts within two years (medium evidence because camera bodies obsolete fast while studio lights stay standard). This flips the verdict from buying the full kit to splitting the bet. Kill switch: if rolling 12-month days drop under `10`, sell excess gear.
+- **Step 8 (Verdict)**: **Pass on the full €18,000 kit; buy the durable €6,000 lighting half and keep renting the camera body** until signed retainers lock in `14+` days/yr or a used body drops net outlay under `€7,500`.
 
-When any other unlisted question arrives ("buy out a partner?", "prepay three years of servers?", "trade two months of work for 1.5% equity?"), run Steps 1 through 8 the same way without hunting for a template.
+Apply Steps 1 through 8 the same way to any other unlisted question ("buy out a partner?", "prepay three years of servers?", "trade consulting for 1.5% equity?").
 
 ## Numbers
 
