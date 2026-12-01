@@ -1930,9 +1930,11 @@ Get these three before you advise on anything else, from the user or from what t
 
 A budget is a measurement first and a plan second. Measure three months of real spending before proposing any cut: people misjudge their own spending, and a plan built on a guess fails in week three.
 
+**Start by listing every net inflow the user gave.** Count net salary, realistic bonus, freelance or side pay, child support, alimony, family allowances, net rent, and pensions. Missing a stated inflow breaks every ratio that follows. Never guess a major household bill (insurance premiums, rent, childcare, car payments) when one turn-1 question gives the real number.
+
 **From a bank export or a list:** sum each category over the last three months and divide by three. Add the yearly bills (insurance, car tax, holidays, heating top-up, presents) as one twelfth each: they are what "breaks" a budget that looks fine monthly. Sort every line into one of three kinds: **needs** (housing, energy, food, transport to work, insurance, minimum debt payments, child costs), **wants** (eating out, hobbies, subscriptions, travel), **saving** (saving, investing, extra debt payments). When a line could be either, ask; the user's answer stands.
 
-Surplus = net income - needs - wants. Saving rate = (saving + surplus left over) / net income.
+Surplus = net income - needs - wants. Saving rate = (saving + surplus left over) / net income. Always use **net take-home income** in the denominator, never gross pay; if counting pre-tax payroll pension contributions, add them to both numerator and denominator so the basis matches.
 
 Worked: net income 3,600. Needs 1,950 (54%), wants 900 (25%), saving 750 (21%). Against the common yardstick of 50 / 30 / 20 this household is on track; the yardstick is a first reference, not a law. In a dear city needs run at 60% and the plan must say where the difference comes from.
 
@@ -1942,7 +1944,7 @@ How to read the result:
 - **Find the three biggest lines first.** Housing, transport and food are most of the spending in most households; one renegotiated rent, loan or insurance beats thirty small cuts and needs no willpower afterwards.
 - **Fixed against flexible:** the share of spending that cannot be cut within a month sets how big the reserve must be and how much risk the household can carry elsewhere.
 - **Make the plan run by itself:** saving leaves the account by standing order on payday; what remains is spendable. A plan that depends on discipline every day loses to one that depends on one set-up.
-- **Irregular income** (self-employed, commission, seasonal farm income): budget on the lowest three-month average of the last two years, pay yourself a fixed monthly amount from a buffer account, and set tax aside on the day the money arrives.
+- **Irregular income** (self-employed, commission, seasonal tourism or construction income): budget on the lowest three-month average of the last two years, pay yourself a fixed monthly amount from a buffer account, and set tax aside on the day the money arrives.
 - A raise is the cheapest moment to raise the saving rate: commit half of it before the spending adjusts. Wealth builds from the gap between income and spending far more reliably than from returns (Housel, The Psychology of Money).
 
 With a shell: `finman.py budget household.json` gives the split, the left-over and the month the reserve runs out. By hand: the table above takes ten minutes with three months of statements.
@@ -1964,7 +1966,9 @@ When someone asks "what should I do with 300 a month" or "with 20,000", walk dow
 | 9 | Cheap debt (below a safe deposit rate after tax): pay as agreed, invest the rest | Paying it early earns less than a deposit |
 | 10 | Goals under 5 years (a home deposit, a car, a renovation): deposits or bonds that mature on the date | Shares can be down by half when the date comes |
 
-The thresholds move with interest rates: compare the debt's rate after tax with what a safe deposit pays after tax, and with a sober expected return on shares (4 to 5% after inflation, less costs and tax). A debt rate above the expected share return is rung 4; one below the deposit rate is rung 9. Euro-area banks paid households 2.33% on new deposits of up to one year and charged 7.82% on new consumer loans and 3.62% on new home loans (ECB, bank interest rate statistics for September 2026): by those numbers a consumer loan is rung 4 and a home loan sits near rung 8 or 9.
+The thresholds are rate gaps, not fixed rules: compare the debt's after-tax rate with a safe deposit after tax and with a sober expected nominal share return (roughly 6 to 7% before tax, or 4 to 5% after inflation). Above expected share return sits at rung 4; below safe deposit sits at rung 9; the narrow band between them is rung 8. Live anchors: euro-area banks paid 2.33% on new deposits up to one year and charged 7.82% on new consumer loans and 3.62% on new home loans (ECB, bank interest rate statistics, September 2026); US commercial-bank credit cards assessed interest averaged 22.36% (Federal Reserve G.19 via FRED `TERMCBCCINTNS`, August 2026).
+
+At rung 7, match tax wrappers strictly to the user's tax residence: never apply US 401(k) or IRS rules to a Canadian (CRA: TFSA, RRSP, FHSA), UK (HMRC: ISA, pension), or European resident (see `## Austria` and `## Europe and other countries`). Between pre-tax wrappers (deductible now, taxed on withdrawal) and after-tax wrappers (taxed now, tax-free growth), pre-tax wins when today's marginal tax rate exceeds expected retirement tax rate, and loses when retirement tax rate is higher.
 
 Two things override the order. Money with a date and a purpose is not "spare": a lump sum already earmarked for tax or a deposit skips to rung 10. And the user's sleep counts: someone who hates debt may clear a 3% loan first, and the cost of that choice is small. Show it in money and let them choose.
 
@@ -1983,7 +1987,7 @@ months needed = how long the income could stop x the share of spending that cann
 
 Worked: essential spending 1,950; one income with a child: 6 x 1,950 = 11,700. Subtract what insurance or the state would pay in the bad case only if it is certain and fast.
 
-Why bother, in numbers: 59% of US adults had at least one major unexpected expense within twelve months, most often a vehicle repair (30%), with a typical cost of 1,000 to 1,999 dollars; 37% could not cover 400 dollars from cash, and 55% held three months of expenses (Federal Reserve, Economic Well-Being of U.S. Households in 2025, May 2026). A surprise each year is the normal case.
+Why bother, in numbers: 59% of US adults had at least one major unexpected expense within twelve months, most often a vehicle repair (30%), with a typical cost of 1,000 to 1,999 dollars; 37% could not cover 400 dollars from cash, and 55% held three months of expenses (Federal Reserve, Economic Well-Being of U.S. Households in 2025, May 2026). On the income side, US unemployment spells lasted a median of 11.9 weeks (about 3 months) and a mean of 27.1 weeks (about 6 months) in October 2026 (US Bureau of Labor Statistics via FRED `UEMPMED` and `UEMPMEAN`), which anchors the 3-to-6-month range directly to job-search reality. A surprise each year is the normal case.
 
 Keep it in an insured account that pays out within days: an instant-access or short-notice savings account, not shares, not crypto, not a fixed term with a penalty. Its job is to be there, and its return is the forced sales and card interest it prevents. An unused credit line is not a reserve; lenders cut lines exactly when many people need them.
 
@@ -2010,24 +2014,25 @@ List every debt in one table: balance, interest rate (the effective yearly rate 
 
 ### Insurance
 
-Insurance is a bad bet on average, by design: premiums exceed expected claims by the insurer's costs and profit. So buy it only where the loss would wreck the household's plans, and carry everything else yourself.
+Insurance is a bad bet on average, by design: premiums exceed expected claims by the insurer's costs, commissions and profit. Regulatory data proves how steep the gap gets on small-loss policies: across the UK market in 2025, claims paid back only 18.4% of premiums on vehicle cosmetic cover (average payout £264), 21.4% on add-on personal accident, 24.6% on add-on tyre cover (£207), 25.8% on add-on motor excess (£431), 29.6% on add-on key cover (£331), and 34.0% to 36.7% on gadget and phone cover (£438 to £473), versus 59.1% on core motor (£3,858) and 47.8% on combined home buildings and contents (£7,024; buildings only £9,037) (UK FCA, General Insurance Value Measures Data 2025, July 2026). Buy insurance only where the loss would wreck household plans, and carry small losses from the reserve.
 
 The test for any policy: **could we pay this loss from the reserve or a few months of surplus?** If yes, do not insure it. If no, insure it properly, with a sum that covers the real loss.
 
 | Usually worth it | Because | Usually not worth it |
 |---|---|---|
-| Liability to others (private, car, as dog or home owner) | claims can reach millions; cover is cheap | Phone, glasses, luggage, extended warranties |
+| Liability to others (private, car, as dog or home owner) | claims can reach millions; cover is cheap | Phone/gadget, tyre, key, excess, extended warranties (18 to 37% claims return) |
 | Health cover where the state system leaves gaps | a serious illness is unaffordable | Cover for small, frequent costs you can pay |
-| Loss of the ability to work, for anyone living from their work | the largest asset of a 30-year-old is 35 years of pay | Insurance bundled with savings, unless the tax rules clearly pay for its costs |
+| Loss of the ability to work, for anyone living from their work | roughly 1 in 5 new German statutory pensioners receives a disability pension, paying below subsistence on average (Deutsche Rentenversicherung, cited by Verbraucherzentrale, 2025) | Insurance bundled with savings, unless the tax rules clearly pay for its costs |
 | Term life cover while others depend on your income or a loan | the need ends when the children earn and the loan is paid | Life cover for someone with no dependants |
-| Buildings cover for an owned home; natural hazards where they occur | the house is most of the wealth | Loan payment protection sold with the loan, before comparing its price |
+| Buildings cover for an owned home; natural hazards where they occur | the house is most of the wealth | Loan payment protection sold with the loan (39.3% claims return on mortgage payment protection, FCA 2025), before comparing its price |
 
 Rules for the details:
 
+- **Ask for actual premiums; never guess them.** Health, disability, or property premiums vary wildly by age, job, and country (identical disability cover can differ by up to 200% across insurers; Verbraucherzentrale, 2025). Ask the user what they pay before building a budget.
 - **Sum insured from the need.** Term life: the debts plus the years of income the dependants need, less existing wealth. Disability: enough to cover essential spending to pension age. Under-insured is nearly as bad as uninsured.
 - **High deductible, high limit.** Worked: a policy costs 900 a year with a 300 deductible or 700 with a 1,000 deductible. The saving is 200 a year for 700 more risk per claim: it pays unless you claim more often than once in 3.5 years.
 - **Keep risk cover and saving apart.** A product that does both is hard to compare and costly to leave. Buy term cover and invest the difference yourself, unless a tax rule or an employer contribution changes the sum; then compute it.
-- Read the exclusions and the duty to disclose before the price. Review at each life change: a child, a home, self-employment, a paid-off loan.
+- **Check portal incentives and policy terms.** "Free" online comparison sites usually operate as commission-paid brokers and omit insurers that do not pay commission (Verbraucherzentrale, 2025). Read exclusions and disclosure duties before price, and review at each life change (a child, a home, self-employment, a paid-off loan).
 - The legally required covers and what the state already provides differ by country: look them up before calling anything a gap.
 
 ### Retirement
@@ -2037,9 +2042,9 @@ The question is always the same sum, run in one direction or the other: how much
 1. **Target:** monthly spending wanted in retirement, in today's money. Start from current spending, remove what ends (loan payments, commuting, saving itself, child costs), add what grows (health, leisure).
 2. **Less guaranteed income:** state and occupational pensions, from the person's own official pension statement, not from an average. Systems differ widely: a full-career average earner starting now can expect 63% of net pay on average in the OECD, under 40% in Estonia, Ireland, Korea and Lithuania, and over 85% in Austria, Greece, Luxembourg, Portugal and Spain (OECD, Pensions at a Glance 2025). Careers with gaps, part-time years or self-employment get less: ask.
 3. **The gap x 12 / a withdrawal rate = the capital needed.** A new retiree who wants the same inflation-adjusted amount every year for 30 years, with a 90% chance of not running out, can start at 3.9% of the portfolio; over 35 years, 3.5%; 1% of yearly costs lowers 3.9% to 3.4%; spending rules that cut after bad years allow up to 5.7% at the start (Morningstar, The State of Retirement Income, December 2025; US assets and inflation). Since 1927 the worst 30-year stretch for a half-shares, half-bonds portfolio supported 3.9% and the best 10.5% (same report).
-4. **Saving needed:** capital after n years of saving p a month at a yearly real return r is p x ((1 + r/12)^(12n) - 1) / (r/12).
+4. **Check existing trajectory before telling the user to save more.** Project existing retirement assets plus current monthly saving to the target date: `projected = current_pot * (1 + r)^n + p * ((1 + r/12)^(12n) - 1) / (r/12)`. If `projected >= capital_needed`, state clearly that the target is already met, report the surplus (or earlier retirement date), and do not recommend unnecessary extra saving. Only if a shortfall remains, solve for the extra monthly saving `p` needed.
 
-Worked: wanted 2,400 a month, pensions 1,400, gap 1,000. Capital = 12,000 / 0.039 = 307,700. At a 4% real return over 30 years, each 1 a month grows to 694, so 307,700 / 694 = 443 a month. Start ten years later and 20 years must do it: 839 a month. At a 2% real return over 30 years: 624. The two levers that matter are when saving starts and what it costs; the return is not in the saver's hands.
+Worked: wanted 2,400 a month, pensions 1,400, gap 1,000. Capital = 12,000 / 0.039 = 307,700. Starting from zero at 4% real over 30 years, each 1 a month grows to 694, so 307,700 / 694 = 443 a month. Start ten years later and 20 years must do it: 839 a month. At 2% real over 30 years: 624. If the person already holds 150,000 growing at 4% real for 30 years (`150,000 * 1.04^30 = 486,500`), the 307,700 target is already cleared with a 178,800 surplus even at zero new saving. Before liquidating taxable investments to fund any goal, check cost basis, holding period, and local capital-gains rules so tax does not shrink the net cash unexpectedly.
 
 Judgment that belongs with the sum:
 
@@ -2086,13 +2091,13 @@ Life changes move the three numbers, so re-run them: moving in together or marry
 
 ### What models get wrong here
 
-- Advising on investments before asking about the reserve and the dearest debt.
-- Comparing a debt rate with a share return as if both were certain. One is; the other is an expectation with a wide range.
-- Quoting a withdrawal rate without its conditions: horizon, chance of success, costs, flexibility, and that it comes from US data.
-- Using an average state pension, or none, when the person's own statement exists.
-- Treating 50 / 30 / 20 as a verdict, or lecturing on small wants while housing takes 45% of income.
-- Recommending insurance by product name, not by the loss it covers.
-- Giving one "right" answer where temperament decides at small cost. Show the cost of the comfortable choice and let the person choose.
+- Guessing a household bill (such as an insurance premium or childcare cost) instead of asking one turn-1 question.
+- Missing a stated non-wage income stream (child support, benefits, side income) or dividing saving rate by gross pay instead of net take-home cash.
+- Applying US tax rules or US wrappers (401(k), IRA, IRS) to a non-US resident (such as a Canadian or European household).
+- Telling the user to save more to hit a target that the model's own projection already clears.
+- Advising on investments before checking the reserve and the dearest debt, or comparing a certain debt rate with an uncertain share return as if both carried the same risk.
+- Quoting a withdrawal rate without its conditions (horizon, chance of success, costs, flexibility, US data), or using an average state pension when the user's own statement exists.
+- Treating 50 / 30 / 20 as a verdict, recommending insurance by product name instead of ruinous loss, or forcing one "right" answer where temperament decides at small cost.
 
 ## Buying, selling, planning
 

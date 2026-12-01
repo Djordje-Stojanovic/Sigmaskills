@@ -2495,3 +2495,28 @@ Source: sigmafinanceman/scripts/fin_data.py and sigmafinanceman/scripts/finman.p
 Idea: `python3 scripts/finman.py fetch TICKER` dumps normalized SEC XBRL fundamentals (annual, quarterly, LTM, debt, cash_all, cover shares), Yahoo 5-year monthly price/beta, and FRED DGS10 (falling back to Yahoo ^TNX) with 24h/6h local caching (`SIGMAFIN_CACHE`). Every fetcher records its exact URL and date. Non-US quote currencies stop US company models by design; missing or blocked feeds accept explicit `--set` overrides (`cik=`, `price=`, `beta=`, `rf=`, `debt=`, `cash=`, `shares=`) which skip the blocked fetch cleanly.
 Why it beats what we have: gives exact verified commands, cache paths, header rules (`SEC_USER_AGENT`, FRED `curl/8.0`), and failure overrides without guessing flags.
 Proof: direct inspection of fin_data.py lines 1-412 and finman.py lines 1-352.
+
+
+### W2 · personal-finance · FCA 2025 general insurance value measures (claims-to-premium ratios)
+Source: https://www.fca.org.uk/data/general-insurance-value-measures-data-2025 and https://www.fca.org.uk/publication/data/gi-value-measures-data-2025.xlsx (UK Financial Conduct Authority, published 21 July 2026, data locked 5 May 2026; opened 2026-12-01)
+Idea: Across the UK retail insurance market in 2025, add-on and small-loss policies paid back only a small fraction of premiums in claims: vehicle cosmetic 18.4% (avg payout £264), add-on personal accident 21.4%, add-on home emergency 24.5% (£213), add-on tyre cover 24.6% (£207), add-on motor excess protection 25.8% (£431), add-on key cover 29.6% (£331), gadget/mobile phone 34.0% add-on / 36.7% stand-alone (£438-£473), mortgage payment protection 39.3%. Core catastrophic lines returned far more: motor 59.1% (avg payout £3,858; acceptance 98.7%) and home buildings & contents combined 47.8% (avg payout £7,024; buildings-only £9,037).
+Why it beats what we have: gives primary regulator numbers proving why households should self-insure small losses from the reserve and insure only ruinous risks.
+Proof: direct read of FCA `gi-value-measures-data-2025.xlsx` Product Table.
+
+### W2 · personal-finance · Verbraucherzentrale on disability incidence, price dispersion, and broker portals
+Source: https://www.verbraucherzentrale.de/wissen/geld-versicherungen/weitere-versicherungen/berufsunfaehigkeit-wie-sie-sich-gegen-verlust-des-einkommens-absichern-13931 (Verbraucherzentrale, updated 2 January 2025; opened 2026-12-01)
+Idea: Roughly 1 in 5 new statutory pensioners in Germany receives a disability pension (Erwerbsminderungsrente, citing Deutsche Rentenversicherung), and statutory payouts average below basic subsistence. Premiums for identical disability coverage vary by up to 200% across insurers, and "free" online comparison portals typically operate as commission-paid brokers that omit non-paying insurers.
+Why it beats what we have: fills the missing European consumer-body sourcing for disability insurance, quote shopping, and portal incentives.
+Proof: direct read of Verbraucherzentrale primary page.
+
+### W2 · personal-finance · Live US credit-card APR and unemployment duration anchoring rungs and reserve
+Source: FRED TERMCBCCINTNS (Federal Reserve G.19, August 2026) and FRED UEMPMED / UEMPMEAN (US Bureau of Labor Statistics, October 2026; fetched 2026-12-01)
+Idea: US commercial-bank credit card accounts assessed interest averaged 22.36% in August 2026 (confirming why revolving debt destroys any investment return at Rung 4). US unemployment spells in October 2026 lasted a median of 11.9 weeks (~3 months) and a mean of 27.1 weeks (~6.2 months), grounding the 3-to-6-month reserve sizing in measured job-search durations.
+Why it beats what we have: anchors Rung 4 debt rates and the 3-to-6-month reserve table in current primary statistics alongside W3's ECB euro-area rates.
+Proof: direct CSV fetch from fred.stlouisfed.org on 2026-12-01.
+
+### W2 · personal-finance · Country-matched tax wrappers and pre-tax vs after-tax choice
+Source: Canada Revenue Agency (canada.ca), UK HMRC (gov.uk), and US IRS (irs.gov); verified 2026-12-01
+Idea: Never apply US 401(k)/IRA/IRS rules to non-US residents. Match wrappers to tax residence (for example Canada TFSA/RRSP/FHSA, UK ISA/pension, US 401(k)/IRA/HSA, or European country wrappers). Pre-tax wrappers beat after-tax wrappers when today's marginal tax rate exceeds expected retirement tax rate, and lose when retirement tax rate is higher; check cost basis and holding period before selling taxable assets to fund a goal.
+Why it beats what we have: closes the blind-judge fault where a US tax rule was applied to a Canadian investor and turns "tax-favoured wrappers first" into an actionable decision rule.
+Proof: statutory wrapper rules on CRA, HMRC, and IRS portals.
