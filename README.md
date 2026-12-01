@@ -142,6 +142,9 @@ A pack is a group of skills from one or more sources, downloaded at its pinned v
 | Three.js Games | `threejs-games` | Media | 9 | Playable browser games, routed by a director skill | [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) @ `8286774` |
 | pstack | `pstack` | Engineering | 59 | Lauren Tan's poteto-mode playbooks, principles and review skills | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) @ `b7b93c3` |
 | Karpathy Guidelines | `karpathy` | Engineering | 1 | Think first, keep it simple, change only what you must | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) @ `2c60614` |
+| ComfyUI Custom Nodes | `comfyui-nodes` | Engineering | 9 | Write ComfyUI custom nodes, V1 and V3 | [jtydhr88/comfyui-custom-node-skills](https://github.com/jtydhr88/comfyui-custom-node-skills) @ `afb2d78` |
+| Claude Plugins | `claude-plugins` | Engineering | 59 | The skills of Anthropic's official Claude Code plugins | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) @ `d9e78ca` |
+| Trading Skills | `trading` | Finance | 74 | Market breadth, screeners, earnings, options, backtests, trade plans | [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) @ `7dbb808` |
 
 `local` is a folder of your own skills (`SIGMA_LOCAL_SKILLS_DIR` or `~/.sigmaskills/packs.json`). When two packs ship the same skill name, the earlier pack in this table keeps it. `npx @djordje-stojanovic/sigmaskills packs` prints every pack with its skills.
 
