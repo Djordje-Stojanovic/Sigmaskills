@@ -2412,3 +2412,47 @@ Source: NASA ASRS CALLBACK 410 (2014) and CALLBACK 403 (2013); Haynes et al., "A
 Idea: Long, branching checklists fail under interruption and time pressure, causing users to skip whole blocks. Keep the opening round to the fewest high-leverage questions that actually change the verdict, and keep the structure flat enough to answer in one quick reply.
 Why it beats what we have: explains why a 3-to-6 question cap beats a 15-question intake form in real chat sessions.
 Proof: NASA ASRS CALLBACK 410/403 incident reports on checklist omission under distraction/rushing; Haynes et al. (2009) 19-item surgical checklist adoption data.
+
+## W3: lap 2 reading for Stocks: valuation
+
+### W3 · Stocks: valuation · SPIVA 20-year figure, read in the report
+Source: https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-mid-year-2026.pdf (archived copy of 3 Nov 2026 at web.archive.org, opened 2026-12-01; the live page returns HTTP 403)
+Idea: Report 1a: 92.61% of all US large-cap funds trailed the S&P 500 over the 20 years to 30 June 2026 (90.49% over 15 years, 83.33% over 10). Report 2: of 690 large-cap funds at the start, 36.52% survived the 20 years. Report 3: the average large-cap fund returned 9.47% a year against 11.39% for the S&P 500. Returns are net of fees, loads excluded.
+Why it beats what we have: the figure was quoted from secondary reports; now it is read in the report, with the survival rate beside it.
+Proof: S&P Dow Jones Indices, SPIVA U.S. Scorecard Mid-Year 2026, Reports 1a, 2 and 3.
+
+### W3 · Stocks: valuation · Clinical success rates, read in the report
+Source: https://go.bio.org/rs/490-EHZ-999/images/ClinicalDevelopmentSuccessRates2011_2020.pdf (opened 2026-12-01)
+Idea: All indications: Phase I to II 52.0% (n=4,414), II to III 28.9% (n=4,933), III to filing 57.8% (n=1,928), filing to approval 90.6% (n=1,453); approval from Phase I 7.9%. By disease area from Phase I: haematology 23.9% (highest), urology 3.6% (lowest), all oncology 5.3%, rare diseases 17.0%.
+Why it beats what we have: the earlier entry came from web search summaries; the spread by disease area gives the reader a reason to look the area up.
+Proof: BIO, Informa Pharma Intelligence and QLS Advisors, Clinical Development Success Rates and Contributing Factors 2011-2020, Feb 2021, key takeaways and the phase table.
+
+### W3 · Stocks: valuation · The published 10-15% growth bucket replaces an interpolation
+Source: https://sorfis.com/wp-content/uploads/2021/09/The-Base-Rate-Book-Integrating-the-Past-to-Better-Anticipate-the-Future-September-2016.pdf (Exhibit 2, 10-year column, opened 2026-12-01)
+Idea: Real sales CAGR over 10 years, full universe, 41,645 observations: 10-15% 11.6%, 15-20% 4.5%, 20-25% 2.0%, 25-30% 1.1%, 30-35% 0.6%, 35-40% 0.3%, 40-45% 0.2%, above 45% 0.3%. Sum from 10% up: 20.6%; from 15% up: 9.0%. A growth need of 11-12% real sits inside a published bucket, so no odds have to be interpolated. The base rates count sales, so a need stated in FCF growth must first be split into sales growth and margin gain.
+Why it beats what we have: the worked example compared FCF growth with sales base rates and gave odds between two buckets that the source does not publish.
+Proof: Mauboussin, Callahan and Majd, The Base Rate Book, Credit Suisse, Sept 2016, Exhibit 2.
+
+### W3 · Stocks: valuation · IPO long-run figure checked
+Source: https://site.warrington.ufl.edu/ritter/files/IPO-Statistics.pdf (opened 2026-12-01)
+Idea: Table 1: 9,345 IPOs 1980-2025, mean first-day return 19.0%. The underwriter table gives 2012-2024: 1,645 IPOs, average 3-year buy-and-hold 7.6%, market-adjusted -25.5%. The topic's -20.5% is the 1980-2024 row of the long-run tables.
+Why it beats what we have: two different periods stood in the research file and the text; both are real rows, and the text keeps the longer one.
+Proof: Ritter, Initial Public Offerings: Updated Statistics.
+
+### W3 · Stocks: valuation · Every worked sum recomputed
+Source: script outside the repo, run 2026-12-01
+Idea: The P/FCF table (18 cells and the shares after year 10), the implied growth at 40x and 9% (14.07%), the five-year DCF (EV 1,932, TV share 78%, exit 15.6x), the two-stage DDM (46.98), the EVA fade (247), the convergence returns (23.0% and 15.0%), the tax switch (14.6%), the merger odds (75%), the buyout (1.95x, 14.3%), both-engines (4.05x, 6.74x, 2.02x), the bridge, the REIT NAV, the WACC and the expected value all recompute to the printed figures.
+Why it beats what we have: no sum in the topic needed a change; the faults are in wording and in missing rules.
+Proof: arithmetic.
+
+### W3 · Stocks: valuation · Size in the user's own money
+Source: course notes on concentration and trimming (account-loss table: weight x fall; Kelly table); judge's notes on lost lines in this run
+Idea: A position stated per 10,000 or as a percent of an undefined "capital" does not answer a user who gave their amount. Turn the loss budget into money: loss the user accepts in their currency / bear-case fall = position in their currency. State what the amount the user proposed would lose in the bear case.
+Why it beats what we have: the sizing part gave percentages only.
+Proof: arithmetic; the judge marked this fault in a lost answer.
+
+### W3 · Stocks: valuation · One answer, one set of numbers
+Source: judge's notes on lost and tied lines in this run (a deal in pounds priced as dollars; three different buy instructions in one answer; the bear case outside the headline range; a payout figure with no filing; a price fall mixed with a return after dividends)
+Idea: Five checks before sending: one currency per figure and a named rate and date for each conversion; one action with one price, repeated word for word; the headline range runs from bear to bull; a payout or yield names the statement, period and definition; price change and total return are kept apart.
+Why it beats what we have: the topic's error list checked the model, not the answer's own consistency.
+Proof: each fault cost a blind comparison.
