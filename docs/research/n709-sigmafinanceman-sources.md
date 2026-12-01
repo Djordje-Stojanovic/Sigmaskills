@@ -2606,6 +2606,31 @@ Source: sigmafinanceman/scripts/fin_data.py and sigmafinanceman/scripts/finman.p
 Idea: `python3 scripts/finman.py fetch TICKER` dumps normalized SEC XBRL fundamentals (annual, quarterly, LTM, debt, cash_all, cover shares), Yahoo 5-year monthly price/beta, and FRED DGS10 (falling back to Yahoo ^TNX) with 24h/6h local caching (`SIGMAFIN_CACHE`). Every fetcher records its exact URL and date. Non-US quote currencies stop US company models by design; missing or blocked feeds accept explicit `--set` overrides (`cik=`, `price=`, `beta=`, `rf=`, `debt=`, `cash=`, `shares=`) which skip the blocked fetch cleanly.
 Why it beats what we have: gives exact verified commands, cache paths, header rules (`SEC_USER_AGENT`, FRED `curl/8.0`), and failure overrides without guessing flags.
 Proof: direct inspection of fin_data.py lines 1-412 and finman.py lines 1-352.
+
+
+### W2 · personal-finance · FCA 2025 general insurance value measures (claims-to-premium ratios)
+Source: https://www.fca.org.uk/data/general-insurance-value-measures-data-2025 and https://www.fca.org.uk/publication/data/gi-value-measures-data-2025.xlsx (UK Financial Conduct Authority, published 21 July 2026, data locked 5 May 2026; opened 2026-12-01)
+Idea: Across the UK retail insurance market in 2025, add-on and small-loss policies paid back only a small fraction of premiums in claims: vehicle cosmetic 18.4% (avg payout £264), add-on personal accident 21.4%, add-on home emergency 24.5% (£213), add-on tyre cover 24.6% (£207), add-on motor excess protection 25.8% (£431), add-on key cover 29.6% (£331), gadget/mobile phone 34.0% add-on / 36.7% stand-alone (£438-£473), mortgage payment protection 39.3%. Core catastrophic lines returned far more: motor 59.1% (avg payout £3,858; acceptance 98.7%) and home buildings & contents combined 47.8% (avg payout £7,024; buildings-only £9,037).
+Why it beats what we have: gives primary regulator numbers proving why households should self-insure small losses from the reserve and insure only ruinous risks.
+Proof: direct read of FCA `gi-value-measures-data-2025.xlsx` Product Table.
+
+### W2 · personal-finance · Verbraucherzentrale on disability incidence, price dispersion, and broker portals
+Source: https://www.verbraucherzentrale.de/wissen/geld-versicherungen/weitere-versicherungen/berufsunfaehigkeit-wie-sie-sich-gegen-verlust-des-einkommens-absichern-13931 (Verbraucherzentrale, updated 2 January 2025; opened 2026-12-01)
+Idea: Roughly 1 in 5 new statutory pensioners in Germany receives a disability pension (Erwerbsminderungsrente, citing Deutsche Rentenversicherung), and statutory payouts average below basic subsistence. Premiums for identical disability coverage vary by up to 200% across insurers, and "free" online comparison portals typically operate as commission-paid brokers that omit non-paying insurers.
+Why it beats what we have: fills the missing European consumer-body sourcing for disability insurance, quote shopping, and portal incentives.
+Proof: direct read of Verbraucherzentrale primary page.
+
+### W2 · personal-finance · Live US credit-card APR and unemployment duration anchoring rungs and reserve
+Source: FRED TERMCBCCINTNS (Federal Reserve G.19, August 2026) and FRED UEMPMED / UEMPMEAN (US Bureau of Labor Statistics, October 2026; fetched 2026-12-01)
+Idea: US commercial-bank credit card accounts assessed interest averaged 22.36% in August 2026 (confirming why revolving debt destroys any investment return at Rung 4). US unemployment spells in October 2026 lasted a median of 11.9 weeks (~3 months) and a mean of 27.1 weeks (~6.2 months), grounding the 3-to-6-month reserve sizing in measured job-search durations.
+Why it beats what we have: anchors Rung 4 debt rates and the 3-to-6-month reserve table in current primary statistics alongside W3's ECB euro-area rates.
+Proof: direct CSV fetch from fred.stlouisfed.org on 2026-12-01.
+
+### W2 · personal-finance · Country-matched tax wrappers and pre-tax vs after-tax choice
+Source: Canada Revenue Agency (canada.ca), UK HMRC (gov.uk), and US IRS (irs.gov); verified 2026-12-01
+Idea: Never apply US 401(k)/IRA/IRS rules to non-US residents. Match wrappers to tax residence (for example Canada TFSA/RRSP/FHSA, UK ISA/pension, US 401(k)/IRA/HSA, or European country wrappers). Pre-tax wrappers beat after-tax wrappers when today's marginal tax rate exceeds expected retirement tax rate, and lose when retirement tax rate is higher; check cost basis and holding period before selling taxable assets to fund a goal.
+Why it beats what we have: closes the blind-judge fault where a US tax rule was applied to a Canadian investor and turns "tax-favoured wrappers first" into an actionable decision rule.
+Proof: statutory wrapper rules on CRA, HMRC, and IRS portals.
 ## W1: lap 2 reading for the Grill rework
 
 ### W1 · grill · Collect information in proportion to the product and the stake
@@ -2744,6 +2769,36 @@ Idea: The fee example (20,000 for 20 years at 4.8% against 3.2%: 51,081 and 37,5
 Why it beats what we have: the topic asks for sums that tie; its own must.
 Proof: arithmetic.
 
+
+### W2 · buy-sell-plan · European marketplace fees opened live (eBay DE, eBay UK, Kleinanzeigen)
+Source: https://www.ebay.de/help/selling/fees-credits-invoices/gebhren-fr-private-verkufer?id=4364 (eBay.de, opened 2026-12-01); https://www.ebay.co.uk/help/selling/fees-credits-invoices/fees-private-sellers?id=4822 (updated 1 Dec 2026) and https://www.ebay.co.uk/help/buying/paying-items/buyer-protection-fee?id=5594 (opened 2026-12-01); https://themen.kleinanzeigen.de/sicher-bezahlen/ (Kleinanzeigen, opened 2026-12-01)
+Idea: European private-seller fees have diverged sharply from eBay US's 13.6% + $0.40 seller fee. On eBay.de, domestic sales by EEA private sellers pay 0% selling fee up to 320 listings/month (EUR 0.50 above). On eBay.co.uk, UK private sellers pay 0% selling fee up to 300 listings/month (excluding vehicles), while buyers pay a Buyer Protection fee baked into displayed prices (£0.10 + 7% up to £20 + 4% from £20 to £300 + 2% from £300 to £4,000, capped above £4,000). On Kleinanzeigen (Germany), private listings and "Sicher bezahlen" escrow (Adyen, 14-day release) charge the seller 0% and place the escrow fee on the buyer. (Willhaben PayLivery and Ricardo help pages remained behind JS/bot walls.) Always check whether the fee sits on seller net proceeds or raises buyer all-in price, because buyer-side fees still compress what the seller clears.
+Why it beats what we have: replaces the single US-only eBay 13.6% number with live-opened European and UK fee structures.
+Proof: direct reads of official eBay.de, eBay.co.uk, and Kleinanzeigen pages on 2026-12-01.
+
+### W2 · buy-sell-plan · Automobile-club vehicle ownership costs and depreciation (AAA 2026, ADAC/DAT)
+Source: https://newsroom.aaa.com/2026/09/aaa-new-vehicle-ownership-costs-hit-12863-annually/ and https://newsroom.aaa.com/wp-content/uploads/2026/09/AAA_YDC-Fact-Sheet_2026.pdf (AAA Your Driving Costs 2026, 15 Sept 2026; opened 2026-12-01); https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/autokosten/uebersicht/ and https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwagenmarkt-dat-report/ (ADAC/DAT, opened 2026-12-01)
+Idea: Over 5 years and 75,000 miles (15,000 miles/yr), AAA Your Driving Costs 2026 finds a new car (weighted average MSRP $39,376) costs $12,863/yr ($1,072/mo, 86c/mile). Depreciation is the single largest cost at $4,422/yr ($22,110 over 5 years, ~56% of MSRP); maintenance, repair, and tires add 11.7c/mile ($1,755/yr), fuel 17.3c/mile, insurance $2,098/yr, finance $1,184/yr, and taxes/registration $802/yr. Small sedans run 61.7c/mile vs $1.10/mile for half-ton pickups. In Germany, ADAC/DAT-Report 2024 recorded average new-car prices of EUR 43,530 vs EUR 18,600 for used cars, confirming depreciation dominates early ownership costs across both markets. AAA explicitly advises negotiating vehicle price, financing rate, and trade-in separately and securing outside pre-approval first.
+Why it beats what we have: replaces pure assumed car depreciation inputs with current primary automobile-club measurements.
+Proof: direct PDF and page reads of AAA 2026 Fact Sheet and ADAC/DAT reports.
+
+### W2 · buy-sell-plan · Used-car fraud, inspection necessity, and dealer-vs-private warranty gap
+Source: https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/tacho-manipulation/, https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/gebrauchtwagen-kaufen/, and https://www.adac.de/rund-ums-fahrzeug/auto-kaufen-verkaufen/gebrauchtwagenkauf/test-wirkaufendeinauto/ (ADAC, opened 2026-12-01); https://europa.eu/youreurope/citizens/consumers/shopping/guarantees-returns/index_en.htm and https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/alles-zu-gewaehrleistung-und-garantie-5057 (updated 28 Sept 2026; opened 2026-12-01); George Akerlof, "The Market for Lemons", Quarterly Journal of Economics 84(3), 1970
+Idea: German police estimate 1 in 3 used cars sold in Germany has a manipulated odometer, inflating prices by ~EUR 3,000 on average, and clean rollbacks evade basic OBD readers (ADAC); cross-check inspection reports, repair invoices, oil stickers, and prior owners. Under EU law, dealer sales carry a minimum 2-year legal guarantee (reducible to 1 year on used goods in some countries) with a 1-year reversed burden of proof, whereas private-to-private sales carry zero statutory guarantee (Your Europe; Verbraucherzentrale, 2026). That asymmetry (Akerlof 1970) means private used purchases must price in an explicit pre-purchase inspection plus a first-year repair buffer before committing cash. ADAC tests of instant-buy portals confirm they provide a fast floor but often cut online quotes sharply on-site and pay meaningfully less than private sales.
+Why it beats what we have: grounds inspection, first-repair reserves, and private-vs-dealer discounting in live European law and club investigations.
+Proof: direct reads of ADAC, Your Europe, and Verbraucherzentrale pages on 2026-12-01.
+
+### W2 · buy-sell-plan · Fat-tailed project overruns and causal drivers (Flyvbjerg arXiv papers)
+Source: https://arxiv.org/abs/1304.4476 (Flyvbjerg, Holm & Buhl, 258 transport projects worth $90B); https://arxiv.org/abs/2009.14682 (Flyvbjerg, Budzier & Lunn, "Regression to the Tail"); https://arxiv.org/abs/2210.01573 (Flyvbjerg et al., 5,392 IT projects); https://arxiv.org/abs/2406.01714 (Budzier & Flyvbjerg, Oxford Olympics Study 2024; all opened 2026-12-01)
+Idea: Project overruns follow fat-tailed power-law distributions rather than bell curves when components are interdependent (5,392 IT projects, arXiv:2210.01573) and escalate sharply with implementation duration (258 projects, arXiv:1304.4476). Six structural drivers push projects into extreme tails (arXiv:2009.14682): irreversibility, fixed deadlines, no hard budget cap, tight coupling across trades/tasks, long planning horizons, and first-time ("eternal beginner") bespoke execution. Every Olympic Games since 1960 overran budget (172% real mean; Paris 2024 115% real overrun, arXiv:2406.01714). Private budgets should classify work by how many of these six drivers apply: standardized/modular purchases carry thin tails, while fixed-deadline bespoke events or old-building renovations with coupled trades require heavy reserves and hard scope caps.
+Why it beats what we have: replaces arbitrary 10-15% / 20-30% contingency rules with empirical causal drivers explaining when a reserve must be small vs large.
+Proof: direct reads of Flyvbjerg arXiv papers on 2026-12-01.
+
+### W2 · buy-sell-plan · Neutralizing extreme first-offer anchors in negotiation
+Source: Adam D. Galinsky & Thomas Mussweiler (2001), "First Offers as Anchors: The Role of Perspective-Taking and Negotiator Focus", Journal of Personality and Social Psychology 81(4):657-669; Roger Fisher, William Ury & Bruce Patton, Getting to Yes (BATNA/ZOPA framework)
+Idea: Whichever side names the first offer typically captures more value because the number anchors subsequent counteroffers. However, Galinsky & Mussweiler (2001) proved the opponent's first-offer advantage disappears when the receiver deliberately shifts focus away from the opponent's anchor to anchor-inconsistent facts: the opponent's true reservation price (bottom line), the opponent's BATNA, and one's own target and walk-away number.
+Why it beats what we have: turns vague "ignore an extreme anchor" advice into the exact cognitive counter-move proved in experimental negotiation research.
+Proof: Galinsky & Mussweiler (2001) experimental studies in JPSP.
 ## W1: lap 2 reading for the Numbers rework
 
 ### W1 · numbers-and-sources · Free primary sources, checked reachable on 2026-12-01

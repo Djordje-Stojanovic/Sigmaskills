@@ -2031,15 +2031,15 @@ Life changes move the three numbers, so re-run them: moving in together or marry
 
 Most money decisions are not investments. Someone wants to buy a thing, sell a thing, or pay for a project without it getting out of hand. These get the same care as a stock, scaled to the sum: a 150 purchase gets five lines, a car or a renovation gets the full sheet. The method is the same for a thing nobody listed: find what similar things really sold or cost, count every cost over the whole time, and compare with the next-best option.
 
-Ask only what changes the answer: what it is exactly (make, model, age, condition, quantity), where the person is, by when it must be done, what the money limit is, and what they would do otherwise. Prices, fees and listings you look up yourself when you have the web. Without it, tell the user which three or four numbers to fetch and from where, and compute from what they bring back. Never state a current market price from memory as if it were today's.
+Ask only what changes the answer: exact make, model, variant/generation, age, condition, quantity, location, deadline, budget, and alternative. **Never quote a price range before exact model, variant, and condition are known** (ask, or show a condition-keyed ladder). Reconcile every headline verdict figure with the sold range above it. Look up prices, fees, and listings when web works; without it, name 3 or 4 numbers to fetch and never state a current price from memory.
 
 ### Buying
 
 **First: is it needed, and what is the job?** Write the job in one line ("carry four people 12,000 km a year", "wash for a family of five"). Hard limits come next (size, compatibility, delivery date, budget including delivery and set-up): drop every option that fails one before comparing the rest. Then compare the survivors on cost per unit of use, not on features.
 
-**TCO.** Total cost of ownership = price + buying costs + running costs over the years of use + repairs + the return given up on the money tied up - resale value. Divide by years, or by units of use (km, washes, hours). The price tag is often the smaller part.
+**TCO.** Total cost of ownership = price + buying costs + running costs + repairs + return given up on tied-up cash - resale value, divided by years or uses. Sticker price is rarely the main cost: over 5 years / 75,000 miles, a new car ($39,376 MSRP) costs $12,863/yr (86c/mile), led by **depreciation at $4,422/yr** (~56% of MSRP), plus maintenance/tyres (11.7c/mile), fuel (17.3c/mile), insurance ($2,098/yr) and finance ($1,184/yr); small sedans run 61.7c/mile vs $1.10/mile for pickups (AAA, Your Driving Costs 2026, Sept 2026). In Germany, new cars averaged EUR 43,530 vs EUR 18,600 used (ADAC / DAT-Report, 2024).
 
-Worked, all inputs assumed: a new car at 30,000, worth 15,000 after five years, against the same model three years old at 18,000, worth 9,000 after five years, with 500 a year more in repairs. Loss of value: 15,000 against 9,000. Repairs: 0 against 2,500. Return given up at 3% on the average money tied up: 22,500 x 3% x 5 = 3,375 against 13,500 x 3% x 5 = 2,025. Total 18,375 against 13,525, or 306 against 225 a month before fuel, tax and insurance, which are about equal. The used car is cheaper by 81 a month; the buyer of the new one pays that for the warranty and three more years before big repairs. Say it that way and let them choose.
+Worked (anchored on steep early depreciation): new car 30,000 worth 15,000 after 5 years vs 3-year-old at 18,000 worth 9,000 with 500/yr extra repairs. Depreciation 15,000 vs 9,000; repairs 0 vs 2,500; 3% return given up on average tied-up cash 3,375 vs 2,025. Total 18,375 vs 13,525 (306 vs 225/mo before equal fuel, tax, insurance). New costs 81/mo extra for warranty and three extra years before wear; let the buyer choose.
 
 **When the cheaper thing is the better deal, and when it is not:**
 
@@ -2049,9 +2049,9 @@ Worked, all inputs assumed: a new car at 30,000, worth 15,000 after five years, 
 - A thing whose failure is dangerous or very costly (brakes, a roof, a child seat): buy on test results and standards, not price.
 - New or used: used wins where early loss of value is steep and wear is visible (cars, furniture, bikes, instruments, tools). New wins where the warranty, hygiene or hidden wear matter more than the saving (mattresses, helmets, batteries near end of life).
 
-**Buy, lease or rent.** Put the same use over the same years in each column. Break-even uses = (price - resale value + cost of owning) / rent per use. Worked: a roof box costs 400 new and resells for 200; renting costs 40 a trip. 200 / 40 = 5 trips: under five, rent. A lease is a loan plus a rental contract: add every payment, the deposit, the fees at return (excess km, wear), and compare with buying on credit at the rate in `## Personal finance`. A low monthly figure decides nothing. With a shell: `finman.py purchase item.json` gives the buy, lease and rent columns, payback and break-even use.
+**Buy, lease or rent.** Put the same use over the same years in each column. Break-even uses = (price - resale value + cost of owning) / rent per use. Worked: a roof box costs 400 new and resells for 200; renting costs 40 a trip. 200 / 40 = 5 trips: under five, rent. A lease is a loan plus a rental contract: add every payment, the deposit, the fees at return (excess km, wear), and compare with buying on credit at the rate in `## Personal finance`. A low monthly figure decides nothing. With a shell: `scripts/finman.py purchase item.json` gives the buy, lease and rent columns, payback and break-even use.
 
-**A thing that cuts a bill** (insulation, solar panels, a heat pump, an efficient car) is judged like an investment: yearly saving = units really replaced x the price you stop paying. Payback years = cost after subsidies / yearly saving. Worked, assumed: panels for 9,000 replace 2,500 kWh of bought power at 0.30 and feed in 2,000 kWh at 0.06: 750 + 120 = 870 a year, payback 10.3 years, a return of about 9.7% a year on the money while the panels last, falling if the power price falls. Count only the units you use yourself at the full price; test the bad case with a lower price.
+**A thing that cuts a bill** (insulation, solar panels, a heat pump, an efficient car) is judged like an investment: yearly saving = units really replaced x the price you stop paying. Payback years = cost after subsidies / yearly saving. Worked, assumed: panels for 9,000 replace 2,500 kWh of bought power at 0.30 and feed in 2,000 kWh at 0.06: 750 + 120 = 870 a year, payback 10.3 years, a return of about 9.7% a year on the money while the panels last, falling if the power price falls. Count only the units you use yourself at the full price; test the bear case with a lower price.
 
 **Repair or replace.** Compare cost per further year of use. Repair cost / years the repair buys, against (new price - resale of the old one) / life of the new one, plus any saving in running cost. Worked: a 180 repair that buys three more years is 60 a year; a 650 replacement that lasts ten is 65 a year and saves 30 a year in power, so 35: replace. A repair on a thing with other parts near their end buys fewer years than it seems; ask the age.
 
@@ -2059,7 +2059,11 @@ Worked, all inputs assumed: a new car at 30,000, worth 15,000 after five years, 
 
 **Finding and comparing.** With the web: independent test bodies first (consumer associations, standards labels), then a price comparison site for the exact model, then the price history, because a "sale" price is often the normal price. Check the seller: returns, warranty in the buyer's country, total with delivery and duty. Three written quotes for anything installed or built, on the same specification. Add-ons at the till (extended warranty, insurance, financing) are where the seller's margin is: decide them by the insurance rule in `## Personal finance`.
 
-**Buying used from a private seller:** the sold-price method below gives the fair price; then check identity and ownership (serial number, papers, original invoice), test the thing fully before paying, pay in a way that can be traced, and walk away from pressure, a price far under the market, a seller who cannot meet, or a request to pay outside the platform.
+**Buying used from a private seller:**
+- **Never call asking prices "fair value":** anchor on completed sales (label active listings an asking-price ceiling only).
+- **Price the warranty gap:** EU dealer sales carry a minimum 2-year legal guarantee (reducible to 1 year on used goods in some states) with a 1-year reversed burden of proof; private sales carry zero statutory guarantee (Your Europe; Verbraucherzentrale, Sept 2026). That asymmetry (Akerlof, 1970) demands a real private-sale discount.
+- **Hold back inspection and first-repair cash:** never spend 100% of the budget on sticker price for a used vehicle, machine, or home; budget upfront for an independent inspection and a first-year repair buffer.
+- **Verify identity before signing or matching any offer:** check serial/VIN, title, invoice, inspection reports, and repair records in daylight. German police estimate 1 in 3 used cars sold in Germany has a rolled-back odometer, inflating price by ~EUR 3,000 on average, and clean rollbacks evade basic readers (ADAC, 2026). Watch for dealers posing as private agents, pay traceably, and walk away from pressure or off-platform payment requests.
 
 ### Selling
 
@@ -2085,7 +2089,17 @@ marketplace with shipping,600 x (1 - 0.136) - 0.40 - 35 shipping,483,packing and
 dealer or trade-in,offer of 400,400,nothing: done today
 ```
 
-The 13.6% and 0.40 are eBay's fee in most categories in the US (eBay fee page, 2026); look up the fee of the platform and country in use, since it changes and many local classifieds charge private sellers nothing. To clear 600 after that fee and shipping the bike would have to sell for 735, which the sold prices say it will not. The dealer's 400 is the floor: any private deal must beat it by enough to pay for the hours.
+Fee structures differ sharply by country (all checked Dec 2026):
+
+```csv
+platform,private_seller_fee,buyer_fee,source_notes
+eBay US,"13.6% to $7,500 + 2.35% above + $0.40",none,most categories (eBay US 2026)
+eBay.de (EEA),0% up to 320 listings/mo (EUR 0.50 above),none,domestic sales (eBay.de 2026)
+eBay.co.uk (UK),0% up to 300 listings/mo (ex vehicles),"£0.10 + 7% to £20 + 4% £20-£300 + 2% £300-£4k",baked into displayed price (Dec 2026)
+Kleinanzeigen (DE),0% listings & Sicher bezahlen escrow,small escrow fee (Adyen; 14-day release),private sales (Kleinanzeigen 2026)
+```
+
+To clear 600 after eBay US fees (13.6% + $0.40) and 35 shipping needs 735, which sold comps rule out. Buyer-side fees still cap bids, so check both sides locally. Instant car-buy portals offer a fast floor, yet ADAC tests show they pay below private sales and often cut online quotes on-site (ADAC, 2026). The dealer's 400 is the floor: private sale must beat it enough to pay for the hours.
 
 Rules that follow:
 
@@ -2114,9 +2128,9 @@ Negotiation is preparation; the talk is short. This holds for a used bicycle, a 
 1. **Know your alternative and turn it into a number.** What happens if this deal fails: the dealer's offer, the other flat, the second quote. That number is the walk-away point, and you set it before the talk and keep it to yourself. Improving the alternative (a second offer in writing) moves the result more than any phrase.
 2. **Estimate theirs.** How long has it been listed, why are they selling, what else can they do? Ask; people tell.
 3. **Set a target with evidence:** the sold prices, the quotes, the defects with repair costs. A number with a reason is hard to brush away; "can you do better?" is not a reason.
-4. **Who names the first number?** The first number pulls the result toward it, even among experts and even when it is arbitrary (Tversky and Kahneman's anchoring experiments; Harvard Program on Negotiation, 2026). So open first when you know the market well, at the ambitious end of what the evidence supports. When the other side knows more, let them open, and if their number is extreme, say plainly that it is far from the range, do not discuss it, and counter with your own number and its reason.
-5. **Trade, do not just split.** Price is one term. Timing, pickup, payment today, included extras, a guarantee and what gets fixed first are worth different amounts to each side: give what is cheap for you and dear for them.
-6. **Concede in shrinking steps,** each for something in return, and stop at the walk-away point. Being willing to leave, politely, is the whole power of the position. Agree in writing what was agreed.
+4. **Who names the first number?** First offers anchor settlements (Tversky & Kahneman; Harvard PON, 2026). Open first when you know sold comps, at the ambitious end evidence supports. Against an extreme anchor, shift focus to anchor-inconsistent facts (their bottom line, their alternative, and your evidence-backed target; Galinsky & Mussweiler, 2001), then counter with your number and reason.
+5. **Trade terms and unbundle.** Timing, pickup, cleared cash, extras, and repairs value differently to each side. On vehicles or financed purchases, negotiate **price, finance rate (with outside pre-approval first), and trade-in separately** (AAA, 2026).
+6. **Concede in shrinking steps,** each for something in return, and stop at walk-away. Never advise matching a total at signing before verifying exact identity, spec, serial/VIN, and completeness; put final terms in writing.
 
 Worked: the buyer of the bicycle offers 450. Do not answer with 550. Say: "Five of these sold between 520 and 680 this spring; this one has new tyres. I can do 620, and I will hold it until Saturday." The floor stays 540 for a sale today and 400 otherwise.
 
@@ -2126,7 +2140,7 @@ A renovation, a move, a big celebration, a long trip. These fail the same way: t
 
 **1. Find the drivers.** Cost = fixed costs + cost per unit x units. Name the unit that drives it: guests for a celebration, square metres for a renovation, volume and distance for a move, people x nights for a trip. Then the budget has a dial. Worked: a celebration with 1,800 of fixed costs (room, music, photographer) and 65 a guest costs 5,050 for 50 guests; every ten guests add 650. With 5,000 available and a 15% reserve, 4,350 can be planned: (4,350 - 1,800) / 65 = 39 guests. The guest list is the budget. Rank the wishes into must, should and nice before asking for quotes, so that cuts are decided calmly.
 
-**2. Set the reserve from how such projects really end.** People expect their own project to finish on budget while knowing that others' do not; the cure is to forecast from finished projects of the same kind, not from the plan (Flyvbjerg, From Nobel Prize to Project Management, 2006: road projects ended 20% over on average and needed a 32% uplift for an 80% chance of holding the budget). Ask the user, or people who did the same, for the final cost against the first quote in three to five similar projects, and use that gap. Without any data, plan 10 to 15% for a well-specified purchase of services, 20 to 30% for building work in an old house or anything with unknowns behind walls, and say that this is a default. The reserve is part of the budget from day one: if plan + reserve exceeds the money, cut scope now.
+**2. Set the reserve from finished projects and fat-tail drivers.** Forecast from finished peers, not the first quote (Flyvbjerg, 2006: roads overran 20.4% on average, needing 32% uplift for 80% budget odds). Overruns follow **fat-tailed power laws** when tasks chain-react (5,392 IT projects, arXiv:2210.01573) and rise with duration (258 projects, arXiv:1304.4476). Six drivers push projects into extreme tails: **irreversibility, fixed deadlines, no hard cap, tightly coupled trades, long horizons, and first-time bespoke scope** (arXiv:2009.14682; every Olympics since 1960 overran, Paris 2024 by 115% real, arXiv:2406.01714). Ask for final-vs-quoted gaps on 3 to 5 finished peers; without data, size default reserves by how many drivers apply (10 to 15% for modular fixed-price work; 20 to 30%+ for old-building renovations or fixed-deadline bespoke events, labelled default). Prefer written fixed prices over non-binding estimates; if plan + reserve exceeds the limit, cut scope now.
 
 Worked: quotes for a garden: terrace 6,500, fence 3,100, planting 2,200, lighting 1,200, total 13,000. With a 25% reserve the real budget is 16,250. If 15,000 is the limit, the plan must come down to 12,000: the lighting goes, or the terrace shrinks.
 
@@ -2149,13 +2163,13 @@ Funding: pay such projects from saving; if a loan is needed, it goes through the
 
 ### What models get wrong here
 
-- Pricing from asking prices, or quoting a "typical price" from memory without a date.
-- Comparing sticker prices and leaving out running cost, resale and the money tied up.
-- Reporting the sale price where the seller needs the net after fees, shipping and hours.
-- Mixing bases: per head against per kilo, with tax against without, delivered against collected.
-- Adding a round 10% reserve to a plan without asking how similar projects ended.
-- Negotiation advice made of phrases, with no walk-away number and no evidence.
-- Asking the user ten questions for a 100 decision, or none for a 30,000 one.
+- Quoting a price range before the exact model, variant, and condition are established.
+- Calling asking prices "fair value" for a used item, or quoting an undated market price from memory.
+- Printing a headline verdict figure that disagrees with the sold range above it.
+- Advising a buyer to match a total at signing before verifying identity, spec, papers, and completeness.
+- Leaving zero room in a used-purchase budget for an inspection and a first repair.
+- Comparing sticker prices without depreciation, warranty gap, running cost, resale, and tied-up cash, or quoting gross sale price instead of net after fees, shipping, and hours.
+- Mixing bases (per head vs per kilo, tax in vs out, delivered vs collected), using a flat 10% reserve without checking fat-tail drivers, or giving negotiation phrases without a walk-away number.
 
 ## Austria
 
