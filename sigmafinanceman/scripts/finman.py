@@ -56,15 +56,15 @@ def parse_sets(items):
 
 
 def parse_principles(text):
-    """`--principles "Buffett P1,Munger P3"`: each tag must name a principle in SKILL.md."""
+    """`--principles "Buffett P1,Munger P3"`: each tag must name a principle in assets/masters.md."""
     tags = [t.strip() for t in (text or "").split(",") if t.strip()]
     if not tags:
         return tags
-    masters = (HERE.parent / "SKILL.md").read_text(encoding="utf-8")
+    masters = (HERE.parent / "assets" / "masters.md").read_text(encoding="utf-8")
     known = set(re.findall(r"^- (\w+ P\d+)\.", masters, re.M))
     bad = [t for t in tags if t not in known]
     if bad:
-        raise SystemExit(f"unknown principle: {', '.join(bad)} (tags are in SKILL.md, for example Buffett P1)")
+        raise SystemExit(f"unknown principle: {', '.join(bad)} (tags are in assets/masters.md, for example Buffett P1)")
     return tags
 
 
@@ -290,7 +290,7 @@ def main(argv=None):
     ap.add_argument("--out", default="finman-out")
     ap.add_argument("--formats", default="xlsx,pptx,svg,html")
     ap.add_argument("--years", type=int, default=5)
-    ap.add_argument("--principles", default="", help='principles this run applied (tags in SKILL.md), e.g. "Buffett P1,Munger P3"')
+    ap.add_argument("--principles", default="", help='principles this run applied (tags in assets/masters.md), e.g. "Buffett P1,Munger P3"')
     args = ap.parse_args(argv)
     PRINCIPLES[:] = parse_principles(args.principles)
     import fin_xlsx
