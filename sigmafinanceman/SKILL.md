@@ -457,6 +457,18 @@ year,revenue,operating margin,ROIC,FCF per share,diluted shares,net debt,event
 ```
 With a shell, `finman.py fetch TICKER --years 10` pulls the reported annual figures from the SEC's company data (it needs `SEC_USER_AGENT` set; US filers only); per-share and ROIC columns then follow from the fetched lines. Years before the company's tagged filings, and all non-US filers, come from the annual reports by hand. Mark every derived cell as derived.
 
+**Place the company in its life cycle** from the signs of its cash flows. Aggregate return on capital by stage, US listed companies outside finance (Mauboussin and Callahan, Measuring the Moat, 2024):
+
+```csv
+stage,operating cash flow,investing,financing,ROIC
+introduction,out,out,in,-2.8%
+growth,in,out,in,10.6%
+maturity,in,out,out,11.2%
+shake-out,mixed,mixed,mixed,3.8%
+decline,out,in,in or out,-12.0%
+```
+Mark the stage for each era of the history. A move from maturity toward shake-out or decline, with returns falling, is the turn to catch early.
+
 **Count the capital, then judge it.** Over ten years, the sources of cash must equal the uses. Worked: operating cash flow 12,000 plus net new debt 1,000 is 13,000 of sources; uses are maintenance capex 3,000, growth capex 2,000, acquisitions 4,000, buybacks 2,500 and dividends 1,500, also 13,000. Then judge each use. The acquired businesses now earn 200 a year after tax on the 4,000 paid, 5%, below an 8% cost of capital: those 4,000 lost value. The buybacks took the share count from 100 to 88 at an average of 14x free cash flow while your value estimate in those years was about 18x: those 2,500 added value. A report that says only "a disciplined acquirer" has skipped this count.
 
 **What the history must answer.**
@@ -529,14 +541,15 @@ subscription software,net revenue retention; gross retention; new annual recurri
 consumer brands,volume; net price; distribution; share,growth from price while volume falls
 retail and restaurants,same-store sales split into traffic and ticket; new-store returns; four-wall margin,closing weak stores flatters same-store sales
 internet platforms,active users; engagement; take rate; ad price and volume,changed user definitions
-payments,payment volume; net take rate; transactions,gross revenue that includes pass-through fees
-industrials,orders; book-to-bill; backlog quality; service share of revenue,channel restocking read as end demand
+payments,payment volume; net take rate; transactions,take rate computed on gross revenue; incentives growing faster than revenue
+industrials,orders; book-to-bill; backlog quality; service share of revenue,channel restocking read as end demand; backlog definition changed without restating
 semiconductors,inventory days at the company and its customers; utilisation; pricing,peak margins treated as normal
 banks,net interest margin; deposit costs; credit costs against the cycle average; CET1,low provisions late in the cycle
 insurers,combined ratio by accident year; reserve development; rate changes,reserve releases counted as underwriting profit
-telecoms,postpaid net adds; churn; service revenue; capex to sales,EBITDA before lease and spectrum costs
-airlines and shipping,unit revenue minus unit cost; fleet orders against existing fleet,ancillary fees hiding weak fares
+telecoms,postpaid net adds; churn; service revenue; capex to sales,EBITDA lifted by lease accounting; dividend above free cash flow
+airlines and shipping,unit revenue minus unit cost; fleet orders against existing fleet,ships or planes ordered at the peak; ancillary fees hiding weak fares
 pharma and medtech,pipeline stage; patent expiry dates; procedure volumes,secondary endpoints sold as success
+hardware,units; average price; sell-through against sell-in; channel inventory,sell-in growth while activations fall
 autos,deliveries by region; inventory at dealers; gross profit per vehicle excluding credits,regulatory credits inside gross margin
 ```
 
@@ -627,8 +640,28 @@ Then place the industry in one of three cases (Greenwald and Kahn, Competition D
 - *One firm has an advantage:* it should defend and extend it; judge whether it does, and whether the barrier is weakening.
 - *A few firms share the advantages:* profit depends on how they treat each other. Stable prices, matched capacity and no price wars mean cooperation; one firm buying share with price means the cooperation is ending, and margins for all can fall.
 
+**Industry base rates.** Compare the company's ten-year record with its industry. US data as of January 2026 (Damodaran, margins and EVA by sector, January 2026; one year, not a cycle average):
+
+```csv
+industry,firms,gross margin,pre-tax operating margin,after-tax return on capital,cost of capital
+Software (System & Application),309,71.72%,32.98%,29.32%,9.34%
+Semiconductor,66,58.97%,35.33%,27.23%,10.55%
+Drugs (Pharmaceutical),228,71.73%,29.54%,16.95%,7.85%
+Household Products,110,51.04%,18.62%,34.42%,7.03%
+Machinery,105,37.47%,15.86%,24.41%,7.70%
+Restaurant/Dining,64,32.24%,15.79%,18.36%,7.16%
+Telecom. Services,39,58.82%,20.47%,12.04%,5.39%
+Retail (Grocery and Food),15,26.31%,2.29%,6.76%,7.24%
+Air Transport,23,24.79%,5.32%,7.93%,6.72%
+Auto & Truck,33,10.41%,2.32%,2.25%,9.38%
+Total Market (without financials),4822,34.39%,13.14%,15.07%,7.72%
+```
+A company far above its industry needs a named barrier; one far below needs a reason it will close the gap. Stable shares do not prove a moat on their own: US car makers' shares moved little from 2018 to 2023 (Mauboussin and Callahan, Measuring the Moat, 2024, exhibit 13), yet the industry earns below its cost of capital in the table above. Apply both tests.
+
+Entry is common and mostly fails: in a study of over 250,000 US manufacturing firms from 1963 to 1982, about 60% of new entrants left within five years and nearly 80% within ten (same paper). A thesis built on a new entrant winning needs evidence that it differs from the base rate.
+
 What to check:
-- *Concentration and its trend.* Measure it with the Herfindahl-Hirschman index, the sum of squared market shares in percent: shares of 40, 30, 20 and 10 give 1,600 + 900 + 400 + 100 = 3,000. US competition authorities treat a market above 1,800 as highly concentrated (US Department of Justice and FTC, Merger Guidelines, 2023). Industries moving toward fewer players tend to price more rationally; industries where capacity is growing tend to compete on price. Consolidation plus capex below depreciation is the capital cycle's good phase; new entrants, IPOs and capex well above depreciation is its bad phase (see Stocks: valuation, Where the standard model breaks and The market: cycles, base rates, sizing and selling).
+- *Concentration and its trend.* Measure it with the Herfindahl-Hirschman index, the sum of squared market shares in percent: shares of 40, 30, 20 and 10 give 1,600 + 900 + 400 + 100 = 3,000. US competition authorities call a market above 1,800 highly concentrated, and a rise of more than 100 points significant (US Department of Justice and FTC, Merger Guidelines, December 2023, section 2.1). Industries moving toward fewer players tend to price more rationally; industries where capacity is growing tend to compete on price. Consolidation plus capex below depreciation is the capital cycle's good phase; new entrants, IPOs and capex well above depreciation is its bad phase (see Stocks: valuation, Where the standard model breaks and The market: cycles, base rates, sizing and selling).
 - *Entry and exit barriers together.* High entry barriers with low exit barriers is the best case; low entry barriers with high exit barriers is the worst, because capacity stacks up and losing firms hang on (Porter, ch. 1).
 - *Where the profit sits in the chain.* Profit collects at the bottleneck. A firm can invent a market and earn little if the bottleneck belongs to a customer or a supplier: Philips co-developed the compact disc, but no patent protected it and the record companies, its concentrated buyers, paid it no royalty (Greenwald and Kahn, ch. 7).
 - *Buyer and supplier power.* Concentrated buyers, standard products and low switching costs move profit to the buyer; a sole-source input moves it to the supplier.
@@ -651,7 +684,7 @@ Over a decade, a management team that retains a tenth of the company's net worth
 - What the bonus pays for. Per-share measures of cash flow or return on capital align managers with owners; revenue, adjusted EBITDA or adjusted EPS that excludes stock pay reward size and accounting. Once a number becomes the target, managers learn to produce the number (Goodhart's law; Chancellor, Capital Account, essay 8.3, 2002). Worked: net income 500 on 100 shares is EPS 5.00. The company borrows 1,000 at 5% and buys 10 shares at 100. After-tax interest at a 25% tax rate is 37.5, so EPS becomes (500 - 37.5) / 90 = 5.14, up 2.8% with no change in the business. A bonus paid on EPS growth pays for that.
 - Vesting periods of three years or more, and holding requirements.
 - Ownership: insiders' stake in money against their pay. A CEO with ten years of salary in the stock behaves differently from one with ten months.
-- Insider trades: open-market buying by several insiders is a stronger signal than selling, which has many reasons; in US data, insiders' purchases predicted returns while their sales mostly did not (Lakonishok and Lee, Review of Financial Studies, 2001). Planned sales under trading plans are weak signals; large sales while the company issues optimistic guidance are strong ones.
+- Insider trades: open-market buying by several insiders is a stronger signal than selling, which has many reasons; in NYSE, Amex and Nasdaq firms from 1975 to 1995, insiders' purchases predicted returns, their sales showed no predictive ability, and the effect came mainly from smaller firms (Lakonishok and Lee, Review of Financial Studies, 2001). Planned sales under trading plans are weak signals; large sales while the company issues optimistic guidance are strong ones.
 - Dilution: stock pay as a share of revenue and the yearly rise in diluted shares. Worked: revenue 1,000, operating profit 250 before stock pay and 170 after it; stock pay of 80 is 32% of the adjusted profit, a salary bill that owners pay in shares. Check whether buybacks only absorb it: share count flat while the company spends heavily on buybacks means the buybacks are paying staff, not returning cash.
 
 **Candour and the record of promises.** Read three to five years of shareholder letters and call transcripts side by side. List what management forecast and what happened. Managers who describe bad news plainly, early and in numbers deserve more trust; those who change the metric when it turns bad, or who blame the weather every year, deserve less. The letter shows strategy and, often by accident, blunders (O'Glove, Quality of Earnings). Integrity cannot be traded against any other strength: a serious doubt about honesty ends the analysis (Fisher, Common Stocks and Uncommon Profits, point 15). Keep the record as a short table:
@@ -684,8 +717,8 @@ Grade the numbers before you value them. Profit is an opinion; cash is closer to
 - Deferred revenue or contract liabilities slowing while revenue speeds up: a subscription business borrowing growth from the future. Billings = revenue + change in deferred revenue. Worked: revenue 1,000 with deferred revenue up 50 gives billings of 1,050; the next year revenue 1,150 (+15%) with deferred revenue up only 10 gives billings of 1,160 (+10.5%). Billings growing slower than revenue means new orders are slowing before revenue shows it.
 - Unbilled receivables growing much faster than billed ones, long-term receivables appearing, bill-and-hold sales, a quarter-end that moved: revenue booked before it was earned (Schilit, Financial Shenanigans, ch. 4).
 - Revenue that is really financing: receivables sold with recourse, partner advances, vendor rebates booked as sales (Schilit, ch. 5).
-- Gross against net: a company that books the full price as revenue when it acts only as an agent inflates sales, not profit (US GAAP ASC 606 and IFRS 15 set the test: who controls the good before the customer gets it). Compare gross margins with peers that report net.
-- Long contracts booked by stage of completion: profit depends on the estimate of total cost. Repeated "changes in estimates" at year-end are a flag.
+- Gross against net: a company that books the full price as revenue when it acts only as an agent inflates sales, not profit (US GAAP ASC 606 and IFRS 15 set the test: who controls the good before the customer gets it). Compare gross margins with peers that report net. Uber's auditor named this judgment a critical audit matter in the 2025 10-K, with $1.6 billion of discounts, promotions, credits and refunds to end-users who are not customers at stake.
+- Estimates inside revenue: long contracts booked by stage of completion depend on the estimate of total cost; rebates, incentives and returns are estimated as "variable consideration" (Graphic Packaging's revenue note, 2025, is a plain example). Repeated changes in estimates at year-end are a flag.
 
 **Expense checks.**
 - Capex above about 2x D&A for years without faster asset turns, rising capitalised software or development costs, longer depreciation lives: costs moved onto the balance sheet.
@@ -694,13 +727,13 @@ Grade the numbers before you value them. Profit is an opinion; cash is closer to
 - A new CEO's large write-off in year one ("big bath") lowers the base for later growth; read the next years' growth against it.
 - Finished-goods inventory growing faster than raw materials: products that are not selling.
 
-**The non-GAAP bridge.** List every adjustment between reported and "adjusted" profit for several years. Stock pay, restructuring that recurs and acquisition costs at a serial acquirer are real costs. EBITDA ignores the capital a business must spend; references to it should make you check capex first (Buffett, 2000 letter, in Cunningham).
+**The non-GAAP bridge.** List every adjustment between reported and "adjusted" profit for several years. Stock pay, restructuring that recurs and acquisition costs at a serial acquirer are real costs. EBITDA ignores the capital a business must spend; references to it should make you check capex first (Buffett, 2000 letter, in Cunningham). Worked from a filing: Uber's 2025 10-K bridges income from operations of $5,565 million to Adjusted EBITDA of $8,730 million. The add-backs include stock-based pay of $1,826 million (21% of the adjusted figure) and legal, tax and regulatory reserve changes of $564 million, after $1,123 million the year before: both recur. The bridge sits in MD&A under the non-GAAP heading, with the company's own list of the measure's limits.
 
 **Beneish M-score.** M = -4.84 + 0.920 DSRI + 0.528 GMI + 0.404 AQI + 0.892 SGI + 0.115 DEPI - 0.172 SGAI + 4.679 TATA - 0.327 LVGI, where each index compares this year with last: receivables to sales (DSRI), gross margin last year over this (GMI), the share of assets that are neither current nor plant (AQI), sales growth (SGI), the depreciation rate last year over this (DEPI), SG&A to sales (SGAI), accruals to assets (TATA) and leverage (LVGI). Above -1.78 puts the company on a list for manual checks (Beneish, Financial Analysts Journal, 1999). It is a screen, not a verdict, and does not apply to banks and insurers. Worked with indices DSRI 1.30, GMI 1.05, AQI 1.10, SGI 1.25, DEPI 1.00, SGAI 0.95, TATA 0.06, LVGI 1.05: the terms are 1.196 + 0.554 + 0.444 + 1.115 + 0.115 - 0.163 + 0.281 - 0.343 = 3.199, so M = -4.84 + 3.199 = -1.64, above -1.78. The largest terms (receivables and sales growth) say where to look first.
 
 **Items outside the headline numbers.**
 - *Leases, pensions and other debt-like items:* add them to debt when you compare leverage (how to treat them in value is in Stocks: valuation, A DCF that holds together).
-- *Supplier finance and factoring:* a bank pays suppliers early and the company pays the bank later, which flatters operating cash flow and hides debt. US GAAP has required disclosure of these programmes since 2023 (FASB, ASU 2022-04), and IFRS since 2024 (amendments to IAS 7 and IFRS 7).
+- *Supplier finance and sold receivables:* a bank pays suppliers early and the company pays the bank later, or the company sells its receivables; both flatter operating cash flow and working-capital days. US GAAP requires disclosure of supplier finance programmes, including the amount confirmed and unpaid, for fiscal years beginning after 15 December 2022, and a rollforward of it one year later (FASB, ASU 2022-04); IFRS requires it for annual periods beginning on or after 1 January 2024 (IASB amendments to IAS 7 and IFRS 7, May 2023). Look in the notes on accounts payable and on receivables. Worked from a filing: Graphic Packaging's 2025 10-K shows receivables of $760 million on net sales of $8,617 million, 32 days; it also had $814 million of sold receivables with continuing involvement at year-end, off the balance sheet. Added back, receivables days are (760 + 814) / 8,617 x 365 = 67. Its supplier finance obligations were only $27 million: the larger effect sat in the receivables note.
 - *Cash taxes against book taxes:* a long gap means deferred taxes, tax credits or profits booked where they are not taxed; ask whether it lasts.
 - *Goodwill against equity:* a company whose equity is mostly goodwill has bought its size; test the purchases (see Managers, capital allocation and incentives).
 - *Segment profit against group profit:* "unallocated" costs that grow, or segment definitions that change, hide where money is lost.
@@ -733,7 +766,7 @@ The legal shape of a company can matter more than its business. Check it before 
 - *Dual-class shares and controlling holders:* founders or families can keep control with a small economic stake. Read the voting rights and any sunset date in the charter. Control with a large stake usually aligns; control with a small one invites related-party deals.
 - *Family-controlled firms,* common on European exchanges: look at transactions with the family's other companies, board independence, and what minority holders can block under local company law.
 - *Holding companies and conglomerates:* value the parts and compare with the price (Stocks: valuation, Multiples, comparables and the warranted multiple); then ask who decides the use of cash from each part.
-- *Chinese companies listed abroad:* many use a variable interest entity, in which foreign holders own a shell company with contracts to the operating business, not the business itself; the US SEC warned investors about this structure in 2021 (SEC Chair statement, July 2021). US law can delist issuers whose auditors the PCAOB cannot inspect (Holding Foreign Companies Accountable Act, 2020, shortened to two years in 2022).
+- *Chinese companies listed abroad:* many use a variable interest entity: holders own an offshore shell company that has service contracts with the China-based operating company, and neither the shell nor its holders own equity in it (SEC Chair Gensler, Statement on Investor Protection Related to Recent Developments in China, 30 July 2021). US exchanges must stop trading an issuer whose auditor the PCAOB cannot inspect for two consecutive years (Holding Foreign Companies Accountable Act, 2020, which set three years; cut to two by the Consolidated Appropriations Act, 2023, signed 29 December 2022).
 - *State-owned or state-influenced firms:* the state's aims (prices, jobs, dividends for the budget) can rank above minority holders' returns. Read the articles and the shareholder agreement for special rights.
 - *Spin-offs and new listings:* the first reports come with carve-out accounts and new managers; read the separation agreement for costs that move to the new firm.
 - *Depositary receipts:* the holder owns a claim through a bank; check the ratio of receipts to shares, fees, and where the votes go.
@@ -741,7 +774,7 @@ The legal shape of a company can matter more than its business. Check it before 
 ### Reading the annual report, the 10-K and the earnings call
 
 **An order that finds problems fast.** A trained reader needs about half an hour for an annual report and 15 minutes for a quarterly one (O'Glove, Quality of Earnings, p. 188); spend the time on the notes.
-1. The auditor's report and any change of auditor; then the notes on revenue recognition, segments, debt maturities and covenants, leases, stock pay, commitments and contingencies, and related parties. The notes hold what the front of the report leaves out.
+1. The auditor's report, its critical audit matters (the areas where management's judgment is largest) and any change of auditor; then the notes on revenue recognition, segments, debt maturities and covenants, leases, stock pay, commitments and contingencies, and related parties. The notes hold what the front of the report leaves out.
 2. The cash-flow statement, then the balance sheet, then the income statement.
 3. Management's discussion (Item 7 in a 10-K): the reasons it gives for changes, and whether they match the numbers.
 4. Risk factors (Item 1A): read the changes from last year's list, not the boilerplate. A risk that moved up or appeared for the first time is news.

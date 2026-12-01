@@ -2147,3 +2147,35 @@ Source: FASB ASU 2022-04 (effective 2023); IASB amendments to IAS 7 and IFRS 7 (
 Idea: dated rules and studies behind hidden debt, concentration, foreign-structure and insider-trade checks.
 Why it beats what we have: each check now names the rule that makes the data exist.
 Proof: from memory of the primary documents, as of 2026; not re-fetched this lap.
+
+## W1: lap 1 pass 2b, primary checks and new reading for Stocks: the business
+
+### W1 · business · Correction: the six memory-cited rules, checked against primaries
+Source: FASB ASU 2022-04 (storage.fasb.org, PDF); IFRS Foundation news release "IASB increases transparency of companies' supplier finance" (May 2023); US DOJ and FTC Merger Guidelines (December 2023, PDF, section 2.1); SEC Chair Gensler, "Statement on Investor Protection Related to Recent Developments in China" (30 July 2021, sec.gov); Holding Foreign Companies Accountable Act, Public Law 116-222 (govinfo PDF) and the SEC HFCAA page (staff statement on the Consolidated Appropriations Act, 2023); Lakonishok and Lee, "Are Insider Trades Informative?", Review of Financial Studies 14(1), 79-111 (2001), abstract via EconPapers (the NBER PDF fetched was unreadable).
+Idea: ASU 2022-04 is effective for fiscal years beginning after 15 December 2022, with the rollforward of confirmed obligations one year later; it changes disclosure only, not recognition. The IAS 7 and IFRS 7 amendments apply to annual periods beginning on or after 1 January 2024. The guidelines call an HHI above 1,800 highly concentrated and a change above 100 significant. The SEC statement says neither the VIE shell nor its holders own equity in the China-based operating company. The HFCA Act's trading ban came after 3 consecutive non-inspection years; the Consolidated Appropriations Act, 2023 (signed 29 December 2022) cut that to 2. Lakonishok-Lee: NYSE, Amex and Nasdaq firms 1975-1995; predictive power comes from purchases, sales show none, and it is driven by smaller firms.
+Why it beats what we have: every dated rule in the topic now matches its primary text, with the effective dates stated precisely.
+Proof: passages read in the downloaded documents; the only memory-era claim that changed in substance is the HFCA Act wording (three years cut to two), now stated with the amending law.
+
+### W1 · business · Damodaran, margins and returns by industry (US, data as of January 2026)
+Source: Aswath Damodaran, "Operating and Net Margins by Sector (US)" and "EVA, ROE and ROC by Sector (US)", pages.stern.nyu.edu, updated January 2026.
+Idea: one-year industry base rates for gross margin, pre-tax operating margin, after-tax return on capital and cost of capital, e.g. Software (System & Application) 309 firms, gross 71.72%, operating 32.98%, ROC 29.32% against cost of capital 9.34%; Auto & Truck 33 firms, operating 2.32%, ROC 2.25% against 9.38%; Total Market without financials 4,822 firms, operating 13.14%, ROC 15.07% against 7.72%.
+Why it beats what we have: gives Industry structure dated numbers to compare a company's ten-year record with.
+Proof: rows parsed from the HTML tables by script; one year of data, not a cycle average.
+
+### W1 · business · Mauboussin and Callahan, Measuring the Moat (Consilient Observer, 15 October 2024)
+Source: Michael J. Mauboussin and Dan Callahan, "Measuring the Moat: Assessing the Magnitude and Sustainability of Value Creation", Morgan Stanley Counterpoint Global, 15 October 2024 (read from the Readwise-hosted copy; the Morgan Stanley URL returned Access Denied).
+Idea: from 1961 to mid-2024 about two-thirds of the S&P 500's price was steady-state value and one-third anticipated value creation; life-cycle stages from cash-flow signs carry median ROIC of -2.8% (introduction), 10.6% (growth), 11.2% (maturity), 3.8% (shake-out), -12.0% (decline); in the classic study of over 250,000 US manufacturing firms (1963-1982), about 60% of new entrants exit within five years and nearly 80% within ten; Greenwald's average absolute share change, with worked industry tables.
+Why it beats what we have: turns company history into a life-cycle stage from the cash-flow statement, and gives base rates for entrants.
+Proof: figures read from the paper's text and exhibit tables. The capital allocation paper could not be opened (Morgan Stanley Access Denied).
+
+### W1 · business · Filing passages for the forensic checks (FY2025 10-Ks)
+Source: Graphic Packaging Holding Co 10-K for 2025 (filed 2 March 2026), notes on receivables sold and the supplier finance program; Uber Technologies 10-K for 2025 (filed 13 February 2026), auditor's critical audit matter on gross versus net revenue, and the Adjusted EBITDA reconciliation in MD&A.
+Idea: Graphic Packaging: receivables on the balance sheet 760 million on net sales of 8,617 million (32 days), while 814 million of sold receivables with continuing involvement sat off the balance sheet (66.7 days if added back); 3,606 million sold in the year; confirmed supplier-finance obligations only 27 million. Uber: income from operations 5,565 million, Adjusted EBITDA 8,730 million, the gap including stock-based compensation 1,826 million and legal, tax and regulatory reserve changes of 564 million (1,123 million in 2024); the auditor named principal-versus-agent presentation a critical audit matter.
+Why it beats what we have: the checks now say where in a real filing the evidence sits and how big the effect can be.
+Proof: passages extracted from the EDGAR documents; the bridge was re-added by script (5,565 + 719 + 1,826 + 564 + 2 + 43 + 2 + 9 = 8,730).
+
+### W1 · business · External research repo, five industry appendices (industrials, payments, telecom, transport, hardware)
+Source: the external equity-research repo's industry files for industrials, payments and fintech, telecom, transport, hardware.
+Idea: industry red flags: backlog definitions changed without restating history; net take rate falling and gross/net revenue switches; telecom dividends above free cash flow and EBITDA lifted by IFRS 16; ships and aircraft ordered at the freight-rate peak; hardware sell-in growth while sell-through falls.
+Why it beats what we have: sharper traps for the leading-numbers table.
+Proof: practitioner checklists, no dated statistics; used only as checks, not as facts about the world.
