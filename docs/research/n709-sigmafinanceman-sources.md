@@ -2818,3 +2818,23 @@ Source: https://paygrouplimited.com/wp-content/uploads/2021/09/Research-Report-P
 Idea: Every first page carries the rating, the target price, the price with its date, market value and a thesis paragraph; two add a small table of forecasts and a price chart; one lists the upside and downside risks there. History: the 18-page report gives it in the first two sentences of page one (formed 2006, listed 2018, one acquisition) and nowhere else; the 66-page report opens its company overview with "Heritage" and a timeline (pages 8 to 11) after the thesis; the 20-page report puts "Company overview: History" last, after thesis, forecasts and valuation. The contents orders differ (thesis, overview, earnings, forecasts, valuation, risks, management in one; snapshot, thesis, overview, industry, the bull case in three named pillars, financial analysis in another). Most headings are topics; the pillar headings state claims.
 Why it beats what we have: shows there is no one order, that the thesis always precedes the history, and that a short report can carry the history in two sentences.
 Proof: the three reports.
+
+## W1: lap 2 reading for the Output rework
+
+### W1 · Output · Plain English keeps the complex information
+Source: https://www.sec.gov/pdf/handbook.pdf (SEC, A Plain English Handbook, 1998), preface and chapters 1 to 7 read 2026-12-01
+Idea: chapter 1: plain English "does not mean deleting complex information to make the document easier to understand"; it means deciding what investors need first, then presenting it in order. Chapter 4: question every repeated paragraph; a summary that copies the body is not a summary. Chapter 5: big picture before details; headings that say what follows ("general" and "background" do not). Chapter 6: active voice, verbs freed from nouns, personal pronouns, concrete examples with one investor, if-then sentences, no "respectively". Chapter 7: ragged-right text, short lines, white space, no capitals for emphasis.
+Why it beats what we have: the check of the first Output text (1 win, 4 losses, 1 tie) found shorter answers that dropped decisions; the regulator's own handbook says brevity never removes what the reader needs. The topic now lists five things every answer carries at any length.
+Proof: handbook text read; orchestrator's check result of 2026-12-01.
+
+### W1 · Output · A rendered deck from the script
+Source: `scripts/finman.py dcf` on a US consumer staples company, then `scripts/finman.py render` of the deck with LibreOffice Impress 24.2 on this box, 2026-12-01; all eleven slides looked at as images
+Idea: what the render showed that the slide-text listing did not: the input table runs off the foot of slide 9; one KPI label wraps into its number on slide 1; the scenario table fills a fifth of slide 5. Also seen: slide 1 headed with the ticker and model name, a value to the cent, "-51.2% vs the price" and no bear case; "Enterprise value" 208,594 on slide 1 and 203,948 on the waterfall (before and after a date roll); waterfall labels at 45 degrees; years labelled Y1 to Y5 with a legend; accounting tags in the source column.
+Why it beats what we have: the earlier pass could not render slides; these faults come from looking at them.
+Proof: the eleven slide images.
+
+### W1 · Output · The house humanize rules in working form
+Source: sigmawrite/SKILL.md; sigmawrite/references/human.md, patterns.md, lanes.md (read in full 2026-12-01)
+Idea: five tells act on one sighting (contrast with nothing, closers, deep-sounding sayings, staged run-ups and chat wrappers, arguing with no one); the rest count in clusters; the check is to read as the reader, search again for the strong five, and compare numbers after the rewrite, since the rewrite is where they drift.
+Why it beats what we have: the old list mixed strong and weak tells and had no check routine.
+Proof: the files named.
