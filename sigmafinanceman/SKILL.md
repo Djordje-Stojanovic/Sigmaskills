@@ -818,7 +818,82 @@ the law itself,ris.bka.gv.at (EStG; InvFG; version valid on a date)
 
 ## Europe and other countries
 
-_Not written yet._
+Money advice is local in four places: tax, the wrappers that shelter tax, what the state already provides, and the rules that protect a consumer. Everything else in this file (what an asset is worth, how a loan works, how to price a sale) travels. So for any country, change those four and keep the rest. First establish where the person is tax resident, where the asset or account sits, and which currency they earn and spend in; a person with ties to two countries needs both checked, and the tax treaty between them.
+
+### What EU law fixes in every member state
+
+```csv
+protection,what it gives,source
+deposit guarantee,"EUR 100,000 per depositor per bank; accounts at one bank are added together","Your Europe, bank accounts, 2026"
+basic payment account,any legal EU resident may open one in any member state,same
+KID for packaged products,"at most 3 pages before you sign: risk on a scale of 1 to 7, four performance scenarios, costs over time in money and in percent","Your Europe, investment products, 2026"
+consumer credit (EUR 200 to 75,000),"one comparable yearly cost figure (APR), a standard information form before signing, withdrawal within 14 calendar days without a reason, early repayment with compensation capped at the interest the lender loses","Your Europe, consumer credit, 2026"
+mortgage,"a standard information sheet (ESIS) with the yearly cost figure, at least 7 days to reflect or withdraw, a creditworthiness check, examples of exchange-rate effect for a foreign-currency loan, no forced purchase of the lender's own insurance","Your Europe, mortgages, 2026"
+```
+
+How to use them:
+
+- **Count deposits per bank licence, not per app or brand.** Two savings brands of one bank share one limit; a fintech often places the money with a partner bank, and that bank's scheme and country decide. Spread sums above the limit. The guarantee covers deposits, not funds or shares: those are held apart from the broker's own assets, and a separate investor-compensation scheme with a much lower limit covers a broker's failure to return them.
+- **UCITS** is the EU's standard retail fund form: diversification rules, assets held by a separate depositary, redemption on request, sale across borders. It makes funds comparable; it does not make one good. What a fund of that form costs and returned: `## Other investments` ("Funds").
+- **The KID is why most US-domiciled ETFs cannot be sold to EU retail clients:** they publish none. Use the UCITS version of the same index. Read the KID's cost table and its unfavourable and stress rows; its scenarios are a prescribed format, not a forecast.
+- **A firm that advises or sells investments must show all costs** before the deal and in a yearly statement, in money and in percent, including what the seller receives from the product maker. Ask for that statement: it is the fastest way to learn what a "free" adviser costs.
+- **Check the licence** of any broker, bank, insurer or crypto provider in the register of the national supervisor and in ESMA's public register before sending money. An offer from a firm in no register is not an investment question.
+- A cross-border dispute with a financial firm goes to the FIN-NET network of ombudsmen, free of charge.
+
+### What differs by country, and where to find it
+
+EU law does not set taxes, pensions or buying costs. For any country look up these eight things, in this order, on the tax authority's and the government portal's own pages (search the site in the local language; add the current year):
+
+1. Tax on dividends, interest and gains: rate, allowance, whether a holding period changes it.
+2. Who collects it: withheld by a domestic broker, or declared by the person; how a foreign broker changes that.
+3. How funds are taxed: on distribution, on sale, or yearly on deemed income; whether foreign funds need a local registration to avoid a penalty regime.
+4. Tax-sheltered wrappers and their limits (pension accounts, savings accounts with a cap, insurance wrappers).
+5. Loss rules: against what, carried forward or not.
+6. Property: transfer tax, notary and register fees, agent's commission, tax on rent and on a sale, exemptions for a main home.
+7. The state pension: how it is earned, from what age, where the person's own statement is.
+8. Consumer bodies and the supervisor's register.
+
+The pattern from `## Austria` shows what the answers look like when filled in. Without the web, say which of the eight you are answering from memory, with its date, and ask the user to confirm it from their broker's tax statement or last tax assessment, which usually settles points 1 to 3 at once.
+
+### Serbia
+
+Serbia is not in the EU: none of the protections above apply by law, the deposit limit is lower, and the currency question is real. Law text: the Personal Income Tax Law and the Property Taxes Law, consolidated at paragraf.rs; forms and procedure: the Tax Administration (purs.gov.rs).
+
+```csv
+item,rule,source
+"dividends, interest and other income from capital",15%,"Personal Income Tax Law Art 64 (consolidated to Sl. glasnik 80/2026)"
+interest on dinar savings and on bonds of the Republic or the central bank,exempt,same law Art 65
+"capital gains on property, shares, fund units and digital assets",15% on the gain; the purchase price is indexed for inflation,same law Art 72 to 77
+exempt transfers,"among others: inheritance in the first line, between spouses and close blood relatives, and assets held at least ten years",same law Art 72a
+capital losses,offset against gains; carried forward five years,same law Art 78
+gain on a home reinvested in housing,exempt if reinvested within 90 days; refunded if within 12 months,same law Art 79
+rental income (letting over 30 days),20% after a flat cost deduction of 25%: 15% of gross rent,same law Art 65v and 65g
+yearly extra income tax,"on income above three average yearly salaries: 10%, and 15% above six",same law Art 87 to 89
+transfer of property rights,"2.5% of the contract price; the law names the seller as the taxpayer and contracts often pass it to the buyer; not due where VAT applies (new build); first-home buyers exempt for 40 m2 plus 15 m2 per household member","Property Taxes Law Art 24a to 31a (consolidated to Sl. glasnik 94/2024)"
+inheritance and gifts,first line of heirs and spouse exempt; second line 1.5%; others 2.5%,same law Art 19 and 21
+yearly property tax,"up to 0.4% of the value to RSD 10 million, rising in steps to 2% above RSD 50 million; set by the municipality",same law Art 11
+deposit insurance,"EUR 50,000 per depositor per bank, payout starting within 7 business days","Deposit Insurance Agency, 2026"
+```
+
+- **Who collects.** A Serbian company or bank that pays a dividend or interest withholds the 15%. Income with no withholding payer (a foreign broker, a private buyer) is self-assessed: the person files. Deadlines in the law: within 30 days of a sale of property or shares, within 30 days after each half-year for other securities, within 120 days after the quarter for digital assets; the annual return by 15 May (Art 92, 95, 100a). A correct rate with a missed filing is still a problem: give the deadline with the number.
+- **Residency first.** A resident is taxed on worldwide income; someone living and working in Austria or Germany who owns a flat or shares in Serbia is usually resident there and needs both countries' rules and the treaty between them. Ask where they spend the year and where the family lives.
+- **Dinar or euro.** The dinar is run as a managed float against the euro, and the central bank's key rate was 6.00% in late 2026 (National Bank of Serbia), far above euro rates. That gap, plus the tax exemption on dinar savings interest, is what a dinar saver is paid for carrying the risk of a fall. Rule: match the currency to the spending. Money for life in Serbia within a few years can sit in dinars and collect the higher, untaxed interest; money for a euro purchase, or long-term savings of someone who may leave, belongs in euros or in a world fund. Property is priced in euros in practice; a loan indexed to the euro on a dinar salary is a currency bet the size of the debt.
+- **Property deals.** Check the title in the cadastre, that the seller is the registered owner with no liens, and for a new build whether the price includes VAT. Agree in the contract who bears the 2.5%. Use sold prices from the cadastre's register of transactions, not listing prices.
+- For inflation use the Statistical Office's own consumer price index, not a euro-area figure.
+
+### Two large systems outside the EU, in brief
+
+**United Kingdom.** Tax year 6 April to 5 April. The ISA shelters interest, dividends and gains: up to GBP 20,000 a year across all ISAs (gov.uk, tax year 2026 to 2027). Outside it, gains above an allowance of GBP 3,000 are taxed at 18% within the basic-rate band and 24% above it; the main home is usually exempt (gov.uk, 2026). Brokers do not withhold tax on gains: the person reports through Self Assessment. A workplace pension with employer contributions comes before both. For funds held outside a wrapper, check that an offshore fund has "reporting" status, or gains are taxed as income.
+
+**United States.** Citizens and residents are taxed on worldwide income wherever they live, which decides nearly everything for an American abroad: many non-US funds are punitive to hold, so check before buying any. Sheltered accounts: 401(k) with a 2026 employee limit of USD 24,500, and IRAs with USD 7,500 (IRS, 2026); take any employer match first. Gains on assets held more than one year are taxed at 0%, 15% or 20% by income (for 2025: 0% up to USD 48,350 of taxable income for a single filer, 20% above USD 533,400), shorter holdings as ordinary income; net losses offset up to USD 3,000 of other income a year and carry forward (IRS, Topic 409, 2026). Brokers report sales to the tax office and generally do not withhold for residents. State taxes come on top.
+
+### A country this file does not cover
+
+1. Run the eight lookups above on official sites. Prefer the tax authority, the finance ministry, the central bank and the statistics office; a bank's or broker's guide is a second source, a forum none.
+2. Translate, do not transplant: find the local version of each rung in `## Personal finance` ("The next unit of money"). Every country has a dearest debt, some insured place for a reserve, and usually one sheltered wrapper; names and limits differ.
+3. Check what a foreigner or non-resident may do: open accounts, buy land, move money out. Capital controls and reporting duties for foreign accounts change the plan more than tax rates do.
+4. Weigh currency and inflation. In a high-inflation or unstable currency, real returns and the currency of each asset come before any product choice; compare everything after local inflation.
+5. State the country, the year and the source beside every local number, and say plainly which points you could not verify. For a large decision, name the local professional the law requires (a notary, a registered tax adviser) and what to ask them.
 
 ## Output
 
