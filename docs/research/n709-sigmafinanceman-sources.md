@@ -2385,3 +2385,23 @@ Source: NASA ASRS CALLBACK 410 (2014) and CALLBACK 403 (2013); Haynes et al., "A
 Idea: Long, branching checklists fail under interruption and time pressure, causing users to skip whole blocks. Keep the opening round to the fewest high-leverage questions that actually change the verdict, and keep the structure flat enough to answer in one quick reply.
 Why it beats what we have: explains why a 3-to-6 question cap beats a 15-question intake form in real chat sessions.
 Proof: NASA ASRS CALLBACK 410/403 incident reports on checklist omission under distraction/rushing; Haynes et al. (2009) 19-item surgical checklist adoption data.
+
+## W1: lap 2 reading for the Grill rework
+
+### W1 · grill · Collect information in proportion to the product and the stake
+Source: ESMA, Guidelines on certain aspects of the MiFID II suitability requirements (ESMA35-43-3172, April 2023), general guideline 3, paragraphs 33-36, and general guideline 4, paragraphs 44-46
+Idea: the extent of "necessary information" varies with the product's complexity and risk, the service and the client; riskier or complex products justify more in-depth questions, while the standard of suitability stays the same. Client self-assessment should be balanced by objective checks.
+Why it beats what we have: gives a sourced rule for scaling the question round to the size of the question, the fault the blind judge found when an answer asked for bank statements and insurance details on a small fee question.
+Proof: ESMA guideline text, paragraphs 33-36 (read in the PDF).
+
+### W1 · grill · Ask once, allow "not sure", say why you ask
+Source: GOV.UK Design System, "Question pages" pattern (design-system.service.gov.uk/patterns/question-pages, read 2026-12-01)
+Idea: know why you ask every question and ask only for what you need; let users answer "I do not know" or "I'm not sure" when valid; ask for a piece of information only once and reuse what the user already gave; start with one question per page.
+Why it beats what we have: backs the rules that a stated fact binds the answer and that a one-line user number is asked for, not guessed.
+Proof: GOV.UK Design System guidance (read in full).
+
+### W1 · grill · Faults seen by the blind judge (internal)
+Source: orchestrator's summary of blind-judge comments on N709 answers, lap 1
+Idea: four faults: questions not scaled to the question (documents asked on a small choice); inputs guessed that the user could give in one line (an insurance premium; a savings rate taken from gross pay); a stated fact ignored (an unknown horizon treated as long); position size not tied to the amount the user named.
+Why it beats what we have: each fault now has a rule and a pre-send check line in the Grill.
+Proof: internal judge comments, not a world fact; used only to choose rules.
