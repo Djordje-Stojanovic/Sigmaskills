@@ -33,7 +33,6 @@ Short forms used in this file. Spell a form out the first time you use it with a
 
 ```csv
 form,meaning
-ADR,American depositary receipt: a US-listed certificate for a set number of a foreign company's shares
 APR,"annual percentage rate of charge, the one yearly cost figure of a loan"
 bps,basis points; 100 bps = 1 percentage point
 CAGR,compound annual growth rate
@@ -50,6 +49,7 @@ DDM,dividend discount model
 DPI / TVPI,"cash paid out / total value, each over cash paid in (private funds)"
 DSCR,debt service cover ratio = NOI / yearly loan payments
 EBIT / EBITDA,earnings before interest and tax / and before D&A
+EEA,European Economic Area
 EPS,earnings per share
 EPV,"earnings power value = normalised after-tax operating earnings / WACC, no growth"
 ERP,equity risk premium
@@ -68,15 +68,16 @@ IPO,initial public offering
 IRR,internal rate of return
 ISA,UK Individual Savings Account
 ISIN,international securities identification number
-JGB,Japanese government bond
 ke / kd,cost of equity / after-tax cost of debt
 KESt,Austrian tax on capital income (Kapitalertragsteuer)
 KID,key information document of a retail investment product (EU)
 KIM-V,"Austrian mortgage lending regulation, in force August 2022 to June 2025"
-LTM / NTM,last twelve months / next twelve months (forecast)
+LTM,last twelve months
 LTV,loan to value
 Meldefonds,a fund that reports its yearly tax figures in Austria (to OeKB)
 MiCA,the EU Markets in Crypto-Assets Regulation
+MiFID II,the EU directive on investment services (advice and suitability rules)
+MSRP,manufacturer's suggested retail price (the sticker price)
 NAV,net asset value
 NOI,net operating income of a property: rent less empty months and running costs
 NOPAT,net operating profit after tax
@@ -94,12 +95,11 @@ SAFE,simple agreement for future equity
 SOTP,sum of the parts
 TBV,tangible book value
 TCO,total cost of ownership
-TER,total expense ratio of a fund
 TV,terminal value
 UCITS,the EU's standard retail fund form
 VAT,value added tax
+VIN,vehicle identification number
 WACC,weighted average cost of capital
-XBRL,the tagged data format of company filings
 ```
 
 ## Grill

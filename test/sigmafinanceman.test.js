@@ -21,17 +21,17 @@ test('sigmafinanceman: offline selftest of every model, the reverse DCF, the sce
 // by about a tenth, so the estimate fails before the real cap does.
 const BUDGET = [
   { heading: null, cap: 3000 },
-  { heading: '## Grill', cap: 6000 },
+  { heading: '## Grill', cap: 5000 },
   { heading: '## Method', cap: 10000 },
   { heading: '## Numbers', cap: 6000 },
   { heading: '## Stocks: valuation', cap: 18000 },
-  { heading: '## Stocks: the business', cap: 17000 },
+  { heading: '## Stocks: the business', cap: 19000 },
   { heading: '## Other investments', cap: 12000 },
   { heading: '## Personal finance', cap: 6000 },
   { heading: '## Buying, selling, planning', cap: 5000 },
   { heading: '## Austria', cap: 4000 },
   { heading: '## Europe and other countries', cap: 3000 },
-  { heading: '## Output', cap: 10000 },
+  { heading: '## Output', cap: 9000 },
   // The installer's block every skill ends with (test/repo-invariants.test.js); the user's own text is not in the repo.
   { heading: '## Personal instructions', cap: 100 },
 ];
