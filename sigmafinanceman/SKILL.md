@@ -147,7 +147,7 @@ Decision rules that follow from the formula:
 - Always run that reset. A payment the household cannot carry at +2 points is a floating-rate bet with a delay. A floating loan gets the test today.
 - Lenders cap the payment as a share of net income and the loan as a share of the value (country rules: `## Austria`). The adviser's test is stricter: can they pay it on one income, or through six months without work?
 - Loans quoted with a starting repayment share instead of a term (common in Germany): years to repay = ln((r + t) / t) / ln(1 + r), with yearly rate r and first-year repayment share t. At 4% and 2% repayment: ln(3) / ln(1.04) = 28 years.
-- Keep a reserve after closing: the emergency fund (`## Personal finance`) plus the first repairs. Emptying every account for a bigger down payment trades a slightly lower rate for fragility.
+- Keep a reserve after closing: the reserve (`## Personal finance`) plus the first repairs. Emptying every account for a bigger down payment trades a slightly lower rate for fragility.
 - Borrow in the currency of the salary. A loan in a foreign currency with a lower rate (Swiss franc loans in Austria, euro-linked loans on a dinar salary) is the loan plus a currency bet the size of the whole debt: a 20% move in the exchange rate adds 20% to what is owed.
 - Building or renovating instead of buying adds a project to the purchase: a fixed-price contract, a reserve for overruns and rent paid during the works belong in the cost (`## Buying, selling, planning`).
 
@@ -427,7 +427,7 @@ When someone asks "what should I do with 300 a month" or "with 20,000", walk dow
 | 7 | Invest for goals 10 years or more away, tax-favoured wrappers first | The plain alternative in `## Other investments`; the wrapper adds return without risk |
 | 8 | Debt between about 4% and 7%: split, or follow temperament | The expected gain from investing instead is small and uncertain; paying off is certain |
 | 9 | Cheap debt (below a safe deposit rate after tax): pay as agreed, invest the rest | Paying it early earns less than a deposit |
-| 10 | Goals under 5 years (a home deposit, a car, a wedding): deposits or bonds that mature on the date | Shares can be down by half when the date comes |
+| 10 | Goals under 5 years (a home deposit, a car, a renovation): deposits or bonds that mature on the date | Shares can be down by half when the date comes |
 
 The thresholds move with interest rates: compare the debt's rate after tax with what a safe deposit pays after tax, and with a sober expected return on shares (4 to 5% after inflation, less costs and tax). A debt rate above the expected share return is rung 4; one below the deposit rate is rung 9. Euro-area banks paid households 2.33% on new deposits of up to one year and charged 7.82% on new consumer loans and 3.62% on new home loans (ECB, bank interest rate statistics for September 2026): by those numbers a consumer loan is rung 4 and a home loan sits near rung 8 or 9.
 
@@ -561,7 +561,133 @@ Life changes move the three numbers, so re-run them: moving in together or marry
 
 ## Buying, selling, planning
 
-_Not written yet._
+Most money decisions are not investments. Someone wants to buy a thing, sell a thing, or pay for a project without it getting out of hand. These get the same care as a stock, scaled to the sum: a 150 purchase gets five lines, a car or a renovation gets the full sheet. The method is the same for a thing nobody listed: find what similar things really sold or cost, count every cost over the whole time, and compare with the next-best option.
+
+Ask only what changes the answer: what it is exactly (make, model, age, condition, quantity), where the person is, by when it must be done, what the money limit is, and what they would do otherwise. Prices, fees and listings you look up yourself when you have the web. Without it, tell the user which three or four numbers to fetch and from where, and compute from what they bring back. Never state a current market price from memory as if it were today's.
+
+### Buying
+
+**First: is it needed, and what is the job?** Write the job in one line ("carry four people 12,000 km a year", "wash for a family of five"). Hard limits come next (size, compatibility, delivery date, budget including delivery and set-up): drop every option that fails one before comparing the rest. Then compare the survivors on cost per unit of use, not on features.
+
+**TCO.** Total cost of ownership = price + buying costs + running costs over the years of use + repairs + the return given up on the money tied up - resale value. Divide by years, or by units of use (km, washes, hours). The price tag is often the smaller part.
+
+Worked, all inputs assumed: a new car at 30,000, worth 15,000 after five years, against the same model three years old at 18,000, worth 9,000 after five years, with 500 a year more in repairs. Loss of value: 15,000 against 9,000. Repairs: 0 against 2,500. Return given up at 3% on the average money tied up: 22,500 x 3% x 5 = 3,375 against 13,500 x 3% x 5 = 2,025. Total 18,375 against 13,525, or 306 against 225 a month before fuel, tax and insurance, which are about equal. The used car is cheaper by 81 a month; the buyer of the new one pays that for the warranty and three more years before big repairs. Say it that way and let them choose.
+
+**When the cheaper thing is the better deal, and when it is not:**
+
+- A thing used rarely: buy cheap or rent. Quality pays per use, so it pays only with many uses.
+- A thing that runs every day (heating, fridge, mattress, work tools, shoes): running cost and lifespan dominate; the dearer one is often cheaper per year. Worked: a 450 appliance that uses 75 a year of power and water costs 1,200 over ten years; a 650 one that uses 45 costs 1,100.
+- A thing that falls in price or is replaced fast by new versions (phones, computers, graphics cards): buy one generation back or used, and never more capacity "for later" than the next two years need.
+- A thing whose failure is dangerous or very costly (brakes, a roof, a child seat): buy on test results and standards, not price.
+- New or used: used wins where early loss of value is steep and wear is visible (cars, furniture, bikes, instruments, tools). New wins where the warranty, hygiene or hidden wear matter more than the saving (mattresses, helmets, batteries near end of life).
+
+**Buy, lease or rent.** Put the same use over the same years in each column. Break-even uses = (price - resale value + cost of owning) / rent per use. Worked: a roof box costs 400 new and resells for 200; renting costs 40 a trip. 200 / 40 = 5 trips: under five, rent. A lease is a loan plus a rental contract: add every payment, the deposit, the fees at return (excess km, wear), and compare with buying on credit at the rate in `## Personal finance`. A low monthly figure decides nothing. With a shell: `finman.py purchase item.json` gives the buy, lease and rent columns, payback and break-even use.
+
+**A thing that cuts a bill** (insulation, solar panels, a heat pump, an efficient car) is judged like an investment: yearly saving = units really replaced x the price you stop paying. Payback years = cost after subsidies / yearly saving. Worked, assumed: panels for 9,000 replace 2,500 kWh of bought power at 0.30 and feed in 2,000 kWh at 0.06: 750 + 120 = 870 a year, payback 10.3 years, a return of about 9.7% a year on the money while the panels last, falling if the power price falls. Count only the units you use yourself at the full price; test the bad case with a lower price.
+
+**Repair or replace.** Compare cost per further year of use. Repair cost / years the repair buys, against (new price - resale of the old one) / life of the new one, plus any saving in running cost. Worked: a 180 repair that buys three more years is 60 a year; a 650 replacement that lasts ten is 65 a year and saves 30 a year in power, so 35: replace. A repair on a thing with other parts near their end buys fewer years than it seems; ask the age.
+
+**Contracts that renew** (phone, internet, energy, insurance, gym, software): the cost is the yearly total, including the price after the introductory period. Put the end of the notice period in the calendar; an offer from a rival is the cheapest negotiation there is, and loyalty is usually charged for, not rewarded.
+
+**Finding and comparing.** With the web: independent test bodies first (consumer associations, standards labels), then a price comparison site for the exact model, then the price history, because a "sale" price is often the normal price. Check the seller: returns, warranty in the buyer's country, total with delivery and duty. Three written quotes for anything installed or built, on the same specification. Add-ons at the till (extended warranty, insurance, financing) are where the seller's margin is: decide them by the insurance rule in `## Personal finance`.
+
+**Buying used from a private seller:** the sold-price method below gives the fair price; then check identity and ownership (serial number, papers, original invoice), test the thing fully before paying, pay in a way that can be traced, and walk away from pressure, a price far under the market, a seller who cannot meet, or a request to pay outside the platform.
+
+### Selling
+
+The seller's question has four parts: what it is worth, where to sell it, how fast, and how to deal with the buyer. Net money in hand and the time it takes are the result; the listing price is only a tool.
+
+**Price from what sold.** Asking prices are wishes. Find completed sales of the same thing: same model and version, same condition, same completeness, same region, recent. Marketplaces with a "sold" filter, auction results, dealer buy-in lists and trade price reports are the sources. Take 5 to 15; drop bundles, damaged items and the odd extreme; read the median and the spread. If nothing identical sold, widen one attribute at a time (older sales, a sister model, a wider region) and adjust for each, saying that the range is wider for it. Then set three prices:
+
+```csv
+price,how to set it,use it when
+fast,about the lowest quarter of sold prices,money or space is needed this week
+normal,the median of sold prices,default
+patient,about the highest quarter of sold prices,the item is scarce or in season and waiting costs nothing
+```
+
+Worked: five used bicycles of the same model and year sold for 520, 560, 600, 610 and 680. Median 600. List at 650 to leave room, expect about 600, and take 540 from anyone who comes today.
+
+**Net, by channel.** Net = price x (1 - fee) - shipping and packing - payment costs - the chance of a return or a no-show x its cost. Then value your hours.
+
+```csv
+channel,for the bicycle,net,what it costs you
+local classified with cash on pickup,600 with no fee,600,"messages, viewings, haggling"
+marketplace with shipping,600 x (1 - 0.136) - 0.40 - 35 shipping,483,packing and the risk of a return
+dealer or trade-in,offer of 400,400,nothing: done today
+```
+
+The 13.6% and 0.40 are eBay's fee in most categories in the US (eBay fee page, 2026); look up the fee of the platform and country in use, since it changes and many local classifieds charge private sellers nothing. To clear 600 after that fee and shipping the bike would have to sell for 735, which the sold prices say it will not. The dealer's 400 is the floor: any private deal must beat it by enough to pay for the hours.
+
+Rules that follow:
+
+- Heavy, bulky or cheap things sell locally; small, valuable, well-defined things reach more buyers online and can carry the fee.
+- Rare or specialist things go where their buyers are: a specialist dealer, a club, a trade fair, an auction with the right audience. The wider market underpays what it does not understand.
+- A good listing raises the price more than waiting does: the exact name, real photos in daylight, measurements, faults stated, the reason for sale, what is included.
+- **Timing:** sell before the season of use and before the next model arrives; sell a thing that costs money each month (a car that is insured, an animal that eats, a store room) sooner, because waiting has a price. Compute it: monthly cost of keeping x expected months.
+- Tax: occasional private sales of used goods are usually untaxed, regular selling for profit is a business, and some assets have their own rules. Check the country.
+
+**A swap or a trade-in** is two deals at once, and the dealer earns on the one you watch less. Value each side separately at its net sale price: what your thing would bring you in a private sale, and what theirs could be bought for elsewhere. Worked: a shop offers 300 for an old piano against a 2,400 instrument, "600 off" on paper. If the old one sells privately for 500 and the new one costs 2,000 at another shop, the swap costs 2,400 - 300 = 2,100 where the two separate deals cost 2,000 - 500 = 1,500. Convenience has a price of 600 here; sometimes it is worth it, and the user should see it.
+
+**Buying to sell on.** Margin per item = net sale price - purchase price - fees both ways - shipping - repairs - an allowance for returns and items that never sell. Profit a year = margin x items sold; hourly pay = profit / hours. Set a markdown date at purchase, limit the money in any one item, and do not depend on one platform account.
+
+**Fraud aimed at sellers** follows a few patterns: a buyer who "overpays" and asks for the difference back, a payment confirmation that arrives as a screenshot or an email with a link, a courier "arranged by the buyer" who needs your card details, a request to move off the platform. Money counts when it shows in your own account or your hand.
+
+**Animals, crops and other produce** are priced per unit of weight or volume for a stated class, so the first job is to quote everything on one basis. Find the official or trade market report for the region and week (chambers of agriculture, market boards and auction houses publish them), and read exactly what the quoted price refers to: live weight or carcass weight, which quality class and weight band, net of tax or not, delivered or collected, and what the buyer deducts (transport, commission, slaughter, weighing). The same lot can carry two honest prices that differ by half because the basis differs. Split a mixed lot into its classes, price each, and sum. Then compare the channels on net: a dealer or the auction now, direct sale to end users at a higher price with your own labour, processing first where rules allow. Waiting costs feed, labour and risk each week; weigh that against the seasonal price pattern in the reports.
+
+Worked, assumed: 120 round bales of hay of about 250 kg. A dealer pays 28 a bale collected now: 3,360, or 112 a tonne. Horse owners pay 45 a bale delivered in winter; delivery costs 6 a bale, 5% spoil in storage, and it takes 15 hours of selling and driving. 114 x 39 = 4,446. The gain is 1,086 for 15 hours and the risk of unsold bales in spring: 72 an hour if all sell.
+
+**A car, a machine, anything with papers:** gather the documents first (title, service record, inspection, invoices); they are worth money because they remove the buyer's doubt. Get one instant offer from a dealer as the floor. Hand over the thing only against cleared money, with a dated bill of sale that states the condition, and deregister or report the sale the same day.
+
+### Negotiating
+
+Negotiation is preparation; the talk is short. This holds for a used bicycle, a rent, a salary, a contractor's quote and a house.
+
+1. **Know your alternative and turn it into a number.** What happens if this deal fails: the dealer's offer, the other flat, the second quote. That number is the walk-away point, and you set it before the talk and keep it to yourself. Improving the alternative (a second offer in writing) moves the result more than any phrase.
+2. **Estimate theirs.** How long has it been listed, why are they selling, what else can they do? Ask; people tell.
+3. **Set a target with evidence:** the sold prices, the quotes, the defects with repair costs. A number with a reason is hard to brush away; "can you do better?" is not a reason.
+4. **Who names the first number?** The first number pulls the result toward it, even among experts and even when it is arbitrary (Tversky and Kahneman's anchoring experiments; Harvard Program on Negotiation, 2026). So open first when you know the market well, at the ambitious end of what the evidence supports. When the other side knows more, let them open, and if their number is extreme, say plainly that it is far from the range, do not discuss it, and counter with your own number and its reason.
+5. **Trade, do not just split.** Price is one term. Timing, pickup, payment today, included extras, a guarantee and what gets fixed first are worth different amounts to each side: give what is cheap for you and dear for them.
+6. **Concede in shrinking steps,** each for something in return, and stop at the walk-away point. Being willing to leave, politely, is the whole power of the position. Agree in writing what was agreed.
+
+Worked: the buyer of the bicycle offers 450. Do not answer with 550. Say: "Five of these sold between 520 and 680 this spring; this one has new tyres. I can do 620, and I will hold it until Saturday." The floor stays 540 for a sale today and 400 otherwise.
+
+### A project or an event with a budget
+
+A renovation, a move, a big celebration, a long trip. These fail the same way: the first number was a hope, the scope grew, and the bills arrived before the money. Three tools prevent it.
+
+**1. Find the drivers.** Cost = fixed costs + cost per unit x units. Name the unit that drives it: guests for a celebration, square metres for a renovation, volume and distance for a move, people x nights for a trip. Then the budget has a dial. Worked: a celebration with 1,800 of fixed costs (room, music, photographer) and 65 a guest costs 5,050 for 50 guests; every ten guests add 650. With 5,000 available and a 15% reserve, 4,350 can be planned: (4,350 - 1,800) / 65 = 39 guests. The guest list is the budget. Rank the wishes into must, should and nice before asking for quotes, so that cuts are decided calmly.
+
+**2. Set the reserve from how such projects really end.** People expect their own project to finish on budget while knowing that others' do not; the cure is to forecast from finished projects of the same kind, not from the plan (Flyvbjerg, From Nobel Prize to Project Management, 2006: road projects ended 20% over on average and needed a 32% uplift for an 80% chance of holding the budget). Ask the user, or people who did the same, for the final cost against the first quote in three to five similar projects, and use that gap. Without any data, plan 10 to 15% for a well-specified purchase of services, 20 to 30% for building work in an old house or anything with unknowns behind walls, and say that this is a default. The reserve is part of the budget from day one: if plan + reserve exceeds the money, cut scope now.
+
+Worked: quotes for a garden: terrace 6,500, fence 3,100, planting 2,200, lighting 1,200, total 13,000. With a 25% reserve the real budget is 16,250. If 15,000 is the limit, the plan must come down to 12,000: the lighting goes, or the terrace shrinks.
+
+**3. Put it on a calendar.** List every payment with its date: deposits, stage payments, final invoices. Next to each date write the cash available then. A budget that balances in total can still be short in month three. Pay by progress, never far ahead of the work; keep 5 to 10% back until defects are fixed where the contract allows it.
+
+Typical drivers, to find the dial quickly:
+
+```csv
+project,driver,what moves the cost most besides it
+renovation,square metres and the standard of finish,"what is found behind walls and floors, changes during the work"
+house move,volume in cubic metres x distance,"floors without a lift, date in peak season, packing done by whom"
+trip,people x nights,"season, booking lead time, transport to get there"
+celebration,guests,"day of the week and season, venue rules on suppliers"
+course or degree,months,"living costs and income given up, more than the fees"
+```
+
+**Order of commitments:** fix first what is scarce and sets the date (the venue, the contractor's slot, the removal van in peak season), with its cancellation terms read; then what depends on it; last what scales with the final number (catering counts, material quantities). Sign nothing non-refundable before the date and the budget stand. Get quotes on a written specification so that they compare, ask what is not included, and agree in writing how changes are priced: changes during the work are where budgets go.
+
+Funding: pay such projects from saving; if a loan is needed, it goes through the loan test in `## Personal finance` first, and a celebration financed over five years is a decision to say out loud. With a shell, a spreadsheet of lines, dates and a reserve row is enough; by hand, the three steps fit on one page.
+
+### What models get wrong here
+
+- Pricing from asking prices, or quoting a "typical price" from memory without a date.
+- Comparing sticker prices and leaving out running cost, resale and the money tied up.
+- Reporting the sale price where the seller needs the net after fees, shipping and hours.
+- Mixing bases: per head against per kilo, with tax against without, delivered against collected.
+- Adding a round 10% reserve to a plan without asking how similar projects ended.
+- Negotiation advice made of phrases, with no walk-away number and no evidence.
+- Asking the user ten questions for a 100 decision, or none for a 30,000 one.
 
 ## Austria
 

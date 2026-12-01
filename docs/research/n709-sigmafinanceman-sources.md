@@ -2171,3 +2171,29 @@ Source: Morgan Housel, The Psychology of Money, chapters 10, 13 and 20
 Idea: Wealth is the gap between income and spending; the savings rate is in the saver's control and returns are not. Plan with a return a third below history, keep cash so that no asset is sold by force, and avoid any single point of failure such as one pay cheque with no buffer.
 Why it beats what we have: the behavioural frame for the cash-flow and reserve parts.
 Proof: none: opinion of the source.
+
+## W3: third C, lap 1 (buying, selling, planning)
+
+### W3 · buy-sell-plan · Reserve from finished projects, with the uplift numbers
+Source: https://arxiv.org/pdf/1302.3642 (Flyvbjerg, From Nobel Prize to Project Management: Getting Risks Right, Project Management Journal 37(3), 2006; opened 2026-12-01)
+Idea: Cost overrun in constant prices averaged 44.7% for rail, 33.8% for bridges and tunnels, 20.4% for roads. From 172 road projects: an uplift of 15% gives a 50% chance of holding the budget, 32% an 80% chance; rail needs 40% and 57%. Method in three steps: pick a class of finished similar projects, get the spread of final cost against first estimate, place this project in it. Use lower uplifts only with evidence of being better than the class.
+Why it beats what we have: gives the "reserve" a method and a sourced size; the earlier B entry named the paper without numbers.
+Proof: Flyvbjerg, Holm and Buhl data; UK Department for Transport guidance 2004.
+
+### W3 · buy-sell-plan · Quote animals and produce on one stated basis
+Source: https://noe.lko.at/nö-lämmerpreise-woche-47-2026+2400+4076464 (Landwirtschaftskammer Niederösterreich, 25 Nov 2026; opened 2026-12-01)
+Idea: The weekly report of the Austrian sheep and goat exchange shows why the basis matters: lambs category I 3.82 EUR/kg live ex loading station against 7.97 EUR/kg carcass free slaughterhouse (organic 8.45), category II/III 2.33 live, old ewes and rams 0.92 live, all net payout prices from real sales. The same animal has two honest prices that differ by half; class and basis come before any multiplication. Kept out of the skill text as a number (the text may not carry its test cases); the method is in "Animals, crops and other produce".
+Why it beats what we have: a local official source and the live-or-carcass trap, where the earlier entry cited US reports.
+Proof: Preisbericht der Österreichischen Schaf- und Ziegenbörse.
+
+### W3 · buy-sell-plan · Who names the first number
+Source: https://www.pon.harvard.edu/daily/negotiation-skills-daily/what-is-anchoring-in-negotiation/ and https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/ (opened 2026-12-01)
+Idea: The first number pulls the outcome even when arbitrary (Tversky and Kahneman: a wheel stopping on 10 or 65 moved estimates from 25% to 45%) and even among estate agents. Open first when you know the range well; let the other side open when they know more; defuse an extreme anchor by naming it as far out of range and countering at once with a reasoned number. Turn the best alternative into a number in the terms of this deal and update it as facts arrive.
+Why it beats what we have: the old skill had no negotiation method.
+Proof: Program on Negotiation, Harvard Law School, summarising published experiments.
+
+### W3 · buy-sell-plan · Not found this pass
+Source: n/a
+Idea: The Knot's cost page, willhaben's help pages and an Arbeiterkammer insurance page could not be opened (403, blocked, cancelled). Numbers seen only in search snippets (US celebration cost per guest, willhaben buyer-protection fee) were left out of the skill text.
+Why it beats what we have: records the gap so the next writer does not repeat the attempt blind.
+Proof: none.
