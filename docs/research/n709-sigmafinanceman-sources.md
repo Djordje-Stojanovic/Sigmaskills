@@ -2320,6 +2320,33 @@ Source: https://www.pv.at/web/pension/pensionshoehe (31 Aug 2026); https://www.o
 Idea: Each year credits 1.78% of the contribution base; the revalued sum is the yearly gross pension, divided by 14; corridor pension costs 5.1% a year; standard age 65 for men and for women born after 30 June 1968; monthly maximum contribution base 6,930 in 2026. Bausparprämie 1.5% for 2026 on up to 1,200 a year per person, reclaimed on withdrawal within six years. Zukunftsvorsorge bonus 4.25% to 6.75%, contributions up to 1.53% of 36 times the maximum contribution base, capital guarantee on annuitisation, exit after ten years (the BMF page is from 2021: the yearly rate is in its table). Abfertigung neu rate and payout tax were seen only in a search result (USP), so the skill text names the scheme without numbers.
 Why it beats what we have: we had nothing on Austrian pensions or state bonuses.
 Proof: the pages named.
+
+## W3: third C, lap 1 (Europe and other countries)
+
+### W3 · europe-world · EU consumer protections, from the Commission's citizen pages
+Source: https://europa.eu/youreurope/citizens/consumers/financial-products-and-services/ (sub-pages bank-accounts-eu, consumer-credits-and-loans, investment-products, mortgages; last checked dates in 2026; opened 2026-12-01); https://finance.ec.europa.eu/banking/banking-regulation/deposit-guarantee-schemes_en (17 Jul 2026)
+Idea: Deposits protected to EUR 100,000 per depositor per institution, accounts at one bank combined; right to a basic payment account. Consumer credit of EUR 200 to 75,000: APR, standard information form, 14 calendar days to withdraw, early repayment with compensation no higher than the interest forgone. Mortgages: ESIS, APRC, at least 7 days to reflect, creditworthiness check, exchange-rate examples for foreign-currency loans, insurance may not be tied. KID: at most 3 A4 pages, risk 1 to 7, four scenarios, costs over time in money and percent. Authorised firms are in ESMA's register; FIN-NET for cross-border disputes.
+Why it beats what we have: one sourced table of what holds in all 27 states; the earlier B entries named two of these without the terms.
+Proof: Your Europe pages (European Commission).
+
+### W3 · europe-world · Serbia: income tax on capital, gains, rent; filing deadlines
+Source: https://www.paragraf.rs/propisi/zakon-o-porezu-na-dohodak-gradjana.html (consolidated text listing Sl. glasnik RS 80/2026; opened 2026-12-01)
+Idea: Income from capital 15% (Art 64); interest on dinar savings and on bonds of the Republic, province, municipalities or NBS exempt (Art 65). Capital gains on real estate, shares, securities, fund units and digital assets 15% (Art 72, 77), purchase price indexed by consumer prices (Art 74); exemptions include first-line inheritance, transfers between spouses and direct relatives and a ten-year holding (Art 72a: check which assets it covers before relying on it); losses offset and carried forward five years (Art 78); housing reinvestment within 90 days exempt, within 12 months refunded (Art 79). Rent over 30 days: 20% after 25% flat costs (Art 65v, 65g). Annual tax above three average yearly salaries: 10%, then 15% above six (Art 87-89). Payer withholds on capital income (Art 99, 101); otherwise self-assessment (Art 100a); returns within 30 days of a property or share transfer, 30 days after each half-year for securities, 120 days after the quarter for digital assets, annual return by 15 May (Art 92, 95).
+Why it beats what we have: replaces the earlier B entry's headline rate with the rules, exemptions and deadlines.
+Proof: the consolidated law at Paragraf; purs.gov.rs was not opened for forms this pass.
+
+### W3 · europe-world · Serbia: property transfer, inheritance, yearly property tax, deposits, dinar
+Source: https://www.paragraf.rs/propisi/zakon_o_porezima_na_imovinu.html (consolidated to Sl. glasnik RS 94/2024); https://www.aod.rs/downloads/osiguranje-depozita_eng.pdf; https://www.nbs.rs/en/ciljevi-i-funkcije/monetarna-politika/kamatne-stope/ (all opened 2026-12-01)
+Idea: Transfer of absolute rights 2.5% of the contract price (Art 30, 27), taxpayer is the seller (Art 25), not due where VAT is charged (Art 24a), first-home exemption for 40 m2 plus 15 m2 per household member (Art 31a). Inheritance and gift: first line, spouse and parent exempt (Art 21), second line 1.5%, others 2.5% (Art 19). Yearly property tax for individuals up to 0.40% to RSD 10 million, rising to 2.0% above RSD 50 million, set by the municipality (Art 11). Deposits insured to EUR 50,000 per depositor per bank, payout starting within 7 business days. NBS key policy rate 6.00%, deposit facility 4.75%, lending facility 7.25%; the managed float is from the NBS 2026 Monetary Policy Programme as shown in a search result (the PDF did not download).
+Why it beats what we have: we had nothing on Serbian property or on the dinar question.
+Proof: the law text, the Deposit Insurance Agency brochure, the NBS rates page.
+
+### W3 · europe-world · UK and US wrappers and gains tax, dated
+Source: https://www.gov.uk/individual-savings-accounts; https://www.gov.uk/capital-gains-tax/allowances; https://www.gov.uk/capital-gains-tax/rates; https://www.irs.gov/taxtopics/tc409 (9 Nov 2026); https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits (8 Apr 2026); https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-ira-contribution-limits (23 Sep 2026) (all opened 2026-12-01)
+Idea: UK: ISA limit GBP 20,000 for 2026 to 2027; capital gains allowance GBP 3,000; 18% within the basic-rate band and 24% above, from 6 April 2026. US: 401(k) employee limit USD 24,500 for 2026 (catch-up 8,000; 11,250 at ages 60 to 63); IRA USD 7,500 (8,600 from age 50); long-term gains 0%, 15%, 20% with 2025 thresholds (single: 48,350 and 533,400); net capital loss deductible to USD 3,000 a year with carry-forward.
+Why it beats what we have: the earlier B entry cited Topic 409 without figures.
+Proof: gov.uk and IRS pages.
+## W1: lap 1 reading for Stocks: valuation
 ### W1 · numbers-and-sources · Correction to "Clinical success rates for rNPV" (W1, above): primary checked
 Source: https://go.bio.org/rs/490-EHZ-999/images/ClinicalDevelopmentSuccessRates2011_2020.pdf
 Idea: The report itself gives, for all indications: Phase I 52.0% (n=4,414), Phase II 28.9% (n=4,933), Phase III 57.8% (n=1,928), NDA/BLA to approval 90.6% (n=1,453), likelihood of approval from Phase I 7.9%.
@@ -2428,20 +2455,49 @@ Idea: Long, branching checklists fail under interruption and time pressure, caus
 Why it beats what we have: explains why a 3-to-6 question cap beats a 15-question intake form in real chat sessions.
 Proof: NASA ASRS CALLBACK 410/403 incident reports on checklist omission under distraction/rushing; Haynes et al. (2009) 19-item surgical checklist adoption data.
 
-## W1: lap 2 reading for the Grill rework
+## W3: lap 2 reading for Stocks: valuation
 
-### W1 · grill · Collect information in proportion to the product and the stake
-Source: ESMA, Guidelines on certain aspects of the MiFID II suitability requirements (ESMA35-43-3172, April 2023), general guideline 3, paragraphs 33-36, and general guideline 4, paragraphs 44-46
-Idea: the extent of "necessary information" varies with the product's complexity and risk, the service and the client; riskier or complex products justify more in-depth questions, while the standard of suitability stays the same. Client self-assessment should be balanced by objective checks.
-Why it beats what we have: gives a sourced rule for scaling the question round to the size of the question, the fault the blind judge found when an answer asked for bank statements and insurance details on a small fee question.
-Proof: ESMA guideline text, paragraphs 33-36 (read in the PDF).
+### W3 · Stocks: valuation · SPIVA 20-year figure, read in the report
+Source: https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-mid-year-2026.pdf (archived copy of 3 Nov 2026 at web.archive.org, opened 2026-12-01; the live page returns HTTP 403)
+Idea: Report 1a: 92.61% of all US large-cap funds trailed the S&P 500 over the 20 years to 30 June 2026 (90.49% over 15 years, 83.33% over 10). Report 2: of 690 large-cap funds at the start, 36.52% survived the 20 years. Report 3: the average large-cap fund returned 9.47% a year against 11.39% for the S&P 500. Returns are net of fees, loads excluded.
+Why it beats what we have: the figure was quoted from secondary reports; now it is read in the report, with the survival rate beside it.
+Proof: S&P Dow Jones Indices, SPIVA U.S. Scorecard Mid-Year 2026, Reports 1a, 2 and 3.
 
-### W1 · grill · Ask once, allow "not sure", say why you ask
-Source: GOV.UK Design System, "Question pages" pattern (design-system.service.gov.uk/patterns/question-pages, read 2026-12-01)
-Idea: know why you ask every question and ask only for what you need; let users answer "I do not know" or "I'm not sure" when valid; ask for a piece of information only once and reuse what the user already gave; start with one question per page.
-Why it beats what we have: backs the rules that a stated fact binds the answer and that a one-line user number is asked for, not guessed.
-Proof: GOV.UK Design System guidance (read in full).
+### W3 · Stocks: valuation · Clinical success rates, read in the report
+Source: https://go.bio.org/rs/490-EHZ-999/images/ClinicalDevelopmentSuccessRates2011_2020.pdf (opened 2026-12-01)
+Idea: All indications: Phase I to II 52.0% (n=4,414), II to III 28.9% (n=4,933), III to filing 57.8% (n=1,928), filing to approval 90.6% (n=1,453); approval from Phase I 7.9%. By disease area from Phase I: haematology 23.9% (highest), urology 3.6% (lowest), all oncology 5.3%, rare diseases 17.0%.
+Why it beats what we have: the earlier entry came from web search summaries; the spread by disease area gives the reader a reason to look the area up.
+Proof: BIO, Informa Pharma Intelligence and QLS Advisors, Clinical Development Success Rates and Contributing Factors 2011-2020, Feb 2021, key takeaways and the phase table.
 
+### W3 · Stocks: valuation · The published 10-15% growth bucket replaces an interpolation
+Source: https://sorfis.com/wp-content/uploads/2021/09/The-Base-Rate-Book-Integrating-the-Past-to-Better-Anticipate-the-Future-September-2016.pdf (Exhibit 2, 10-year column, opened 2026-12-01)
+Idea: Real sales CAGR over 10 years, full universe, 41,645 observations: 10-15% 11.6%, 15-20% 4.5%, 20-25% 2.0%, 25-30% 1.1%, 30-35% 0.6%, 35-40% 0.3%, 40-45% 0.2%, above 45% 0.3%. Sum from 10% up: 20.6%; from 15% up: 9.0%. A growth need of 11-12% real sits inside a published bucket, so no odds have to be interpolated. The base rates count sales, so a need stated in FCF growth must first be split into sales growth and margin gain.
+Why it beats what we have: the worked example compared FCF growth with sales base rates and gave odds between two buckets that the source does not publish.
+Proof: Mauboussin, Callahan and Majd, The Base Rate Book, Credit Suisse, Sept 2016, Exhibit 2.
+
+### W3 · Stocks: valuation · IPO long-run figure checked
+Source: https://site.warrington.ufl.edu/ritter/files/IPO-Statistics.pdf (opened 2026-12-01)
+Idea: Table 1: 9,345 IPOs 1980-2025, mean first-day return 19.0%. The underwriter table gives 2012-2024: 1,645 IPOs, average 3-year buy-and-hold 7.6%, market-adjusted -25.5%. The topic's -20.5% is the 1980-2024 row of the long-run tables.
+Why it beats what we have: two different periods stood in the research file and the text; both are real rows, and the text keeps the longer one.
+Proof: Ritter, Initial Public Offerings: Updated Statistics.
+
+### W3 · Stocks: valuation · Every worked sum recomputed
+Source: script outside the repo, run 2026-12-01
+Idea: The P/FCF table (18 cells and the shares after year 10), the implied growth at 40x and 9% (14.07%), the five-year DCF (EV 1,932, TV share 78%, exit 15.6x), the two-stage DDM (46.98), the EVA fade (247), the convergence returns (23.0% and 15.0%), the tax switch (14.6%), the merger odds (75%), the buyout (1.95x, 14.3%), both-engines (4.05x, 6.74x, 2.02x), the bridge, the REIT NAV, the WACC and the expected value all recompute to the printed figures.
+Why it beats what we have: no sum in the topic needed a change; the faults are in wording and in missing rules.
+Proof: arithmetic.
+
+### W3 · Stocks: valuation · Size in the user's own money
+Source: course notes on concentration and trimming (account-loss table: weight x fall; Kelly table); judge's notes on lost lines in this run
+Idea: A position stated per 10,000 or as a percent of an undefined "capital" does not answer a user who gave their amount. Turn the loss budget into money: loss the user accepts in their currency / bear-case fall = position in their currency. State what the amount the user proposed would lose in the bear case.
+Why it beats what we have: the sizing part gave percentages only.
+Proof: arithmetic; the judge marked this fault in a lost answer.
+
+### W3 · Stocks: valuation · One answer, one set of numbers
+Source: judge's notes on lost and tied lines in this run (a deal in pounds priced as dollars; three different buy instructions in one answer; the bear case outside the headline range; a payout figure with no filing; a price fall mixed with a return after dividends)
+Idea: Five checks before sending: one currency per figure and a named rate and date for each conversion; one action with one price, repeated word for word; the headline range runs from bear to bull; a payout or yield names the statement, period and definition; price change and total return are kept apart.
+Why it beats what we have: the topic's error list checked the model, not the answer's own consistency.
+Proof: each fault cost a blind comparison.
 ### W1 · grill · Faults seen by the blind judge (internal)
 Source: orchestrator's summary of blind-judge comments on N709 answers, lap 1
 Idea: four faults: questions not scaled to the question (documents asked on a small choice); inputs guessed that the user could give in one line (an insurance premium; a savings rate taken from gross pay); a stated fact ignored (an unknown horizon treated as long); position size not tied to the amount the user named.
@@ -2550,6 +2606,143 @@ Source: sigmafinanceman/scripts/fin_data.py and sigmafinanceman/scripts/finman.p
 Idea: `python3 scripts/finman.py fetch TICKER` dumps normalized SEC XBRL fundamentals (annual, quarterly, LTM, debt, cash_all, cover shares), Yahoo 5-year monthly price/beta, and FRED DGS10 (falling back to Yahoo ^TNX) with 24h/6h local caching (`SIGMAFIN_CACHE`). Every fetcher records its exact URL and date. Non-US quote currencies stop US company models by design; missing or blocked feeds accept explicit `--set` overrides (`cik=`, `price=`, `beta=`, `rf=`, `debt=`, `cash=`, `shares=`) which skip the blocked fetch cleanly.
 Why it beats what we have: gives exact verified commands, cache paths, header rules (`SEC_USER_AGENT`, FRED `curl/8.0`), and failure overrides without guessing flags.
 Proof: direct inspection of fin_data.py lines 1-412 and finman.py lines 1-352.
+## W1: lap 2 reading for the Grill rework
+
+### W1 · grill · Collect information in proportion to the product and the stake
+Source: ESMA, Guidelines on certain aspects of the MiFID II suitability requirements (ESMA35-43-3172, April 2023), general guideline 3, paragraphs 33-36, and general guideline 4, paragraphs 44-46
+Idea: the extent of "necessary information" varies with the product's complexity and risk, the service and the client; riskier or complex products justify more in-depth questions, while the standard of suitability stays the same. Client self-assessment should be balanced by objective checks.
+Why it beats what we have: gives a sourced rule for scaling the question round to the size of the question, the fault the blind judge found when an answer asked for bank statements and insurance details on a small fee question.
+Proof: ESMA guideline text, paragraphs 33-36 (read in the PDF).
+
+### W1 · grill · Ask once, allow "not sure", say why you ask
+Source: GOV.UK Design System, "Question pages" pattern (design-system.service.gov.uk/patterns/question-pages, read 2026-12-01)
+Idea: know why you ask every question and ask only for what you need; let users answer "I do not know" or "I'm not sure" when valid; ask for a piece of information only once and reuse what the user already gave; start with one question per page.
+Why it beats what we have: backs the rules that a stated fact binds the answer and that a one-line user number is asked for, not guessed.
+Proof: GOV.UK Design System guidance (read in full).
+
+### W1 · grill · Faults seen by the blind judge (internal)
+Source: orchestrator's summary of blind-judge comments on N709 answers, lap 1
+Idea: four faults: questions not scaled to the question (documents asked on a small choice); inputs guessed that the user could give in one line (an insurance premium; a savings rate taken from gross pay); a stated fact ignored (an unknown horizon treated as long); position size not tied to the amount the user named.
+Why it beats what we have: each fault now has a rule and a pre-send check line in the Grill.
+Proof: internal judge comments, not a world fact; used only to choose rules.
+## W3: lap 2 reading for Stocks: the business
+
+### W3 · Stocks: the business · Acquirer returns, from the studies
+Source: https://mebfaber.com/wp-content/uploads/2019/08/article_capitalallocation.pdf (mirror of the 2022 edition, pp. 15-17, opened 2026-12-01); https://www.nber.org/system/files/working_papers/w10200/w10200.pdf (opened 2026-12-01); https://econpapers.repec.org/article/blajfinan/v_3a52_3ay_3a1997_3ai_3a5_3ap_3a1765-90.htm (abstract, opened 2026-12-01)
+Idea: In 1,267 deals from 1995 to 2018 the buyer's share price fell on the announcement 60% of the time, average -1.6% (study cited in Mauboussin and Callahan, Capital Allocation, 2022). The average deal premium 1985-2021 was 45%, near 30% for larger deals (same paper, Exhibit 17). In a McKinsey survey 36% of companies reached or exceeded their planned cost synergies and 17% exceeded their revenue synergies (Christofferson, McNish and Sias, McKinsey on Finance, 2004, as shown in the same paper, Exhibit 16). Acquirers lost 12 cents per dollar spent on acquisitions in 1998-2001, $240 billion in total, against 1.6 cents in the 1980s; a small number of deals by firms with very high valuations made the loss (Moeller, Schlingemann and Stulz, NBER Working Paper 10200, 2003). Over five years after 947 acquisitions in 1970-89, stock mergers earned -25.0% excess return and cash tender offers +61.7% (Loughran and Vijh, Journal of Finance, 1997). Reference classes that do better: cash deals, deals in the buyer's own line of business, lower premiums; management's EPS accretion says nothing (45 of 95 deals in 2015-2016 had positive EPS effect and a negative abnormal return).
+Why it beats what we have: the managers part rested on books; these are study-based rates a reader can hold a deal against.
+Proof: the papers named.
+
+### W3 · Stocks: the business · Buyback timing, from the studies
+Source: https://gattonweb.uky.edu/faculty/hankins/papers/JCF_16.pdf (opened 2026-12-01); https://econpapers.repec.org/RePEc:nbr:nberwo:4965 (abstract, opened 2026-12-01); the capital allocation paper above, p. 40-41
+Idea: 5,498 US firms that bought back stock, 1984-2010: the stock they actually bought returned 7.66% a year; the same money spent evenly over time would have returned 9.64%, a cost of about 2 points a year, larger where managers are entrenched or manage earnings (Bonaimé, Hankins and Jordan, Journal of Corporate Finance, 2016). After open-market buyback announcements in 1980-1990 the four-year abnormal return was 12.1%, and 45.3% for value stocks; glamour stocks showed no drift (Ikenberry, Lakonishok and Vermaelen, Journal of Financial Economics, 1995). Buybacks rose from 1.5% of sales in 1985 to 5.4% in 2021 and were nearly four times as volatile as dividends (Mauboussin and Callahan, 2022). So the announcement of a cheap firm's buyback is good news on average, while the timing of the actual purchases is worse than a fixed schedule: companies buy most when cash is plentiful and prices are high.
+Why it beats what we have: the text had the golden rule and no evidence on how companies time in practice.
+Proof: the papers named.
+
+### W3 · Stocks: the business · A filing defines a metric; it does not vouch for it
+Source: https://www.sec.gov/files/rules/interp/2020/33-10751.pdf (opened 2026-12-01); judge's notes on a lost line in this run
+Idea: SEC guidance on key performance indicators in MD&A (Release 33-10751, 2020) expects a metric to come with a clear definition and how it is calculated, why it is useful, how management uses it, and a note when the method changes. Operating metrics (users, retention, bookings, same-store sales) and non-GAAP figures sit outside the financial statements the audit opinion covers; quarterly statements are unaudited. An answer may say "as the company defines and reports it", never "accurate".
+Why it beats what we have: the topic told the reader to check definitions but not what a definition proves.
+Proof: SEC release; the judge marked "accurate" as a fault.
+
+### W3 · Stocks: the business · Where things sit in a 10-Q
+Source: https://www.sec.gov/files/form10-q.pdf (opened 2026-12-01)
+Idea: Part I: Item 1 financial statements, Item 2 MD&A, Item 3 market risk, Item 4 controls. Part II: Item 1 legal proceedings (new or materially changed), Item 1A material changes in risk factors since the 10-K, Item 2 sales of unregistered shares and the monthly table of share repurchases, Item 5 other information, Item 6 exhibits. A reader new to filings needs this map and three places to look first; a shell command answers a different question.
+Why it beats what we have: the topic mapped the 10-K only, and its quarterly paragraph led with a script.
+Proof: SEC Form 10-Q, general instructions and items.
+
+### W3 · Stocks: the business · History in ten minutes, or five lines from memory
+Source: the topic's own source list (Item 1, ten years of letters, proxy, 8-Ks) and the owner's complaint about a past report ("weak structure, no company history")
+Idea: The history part listed seven things to collect and six kinds of source, with no order for a short budget. A fixed order makes it doable: Item 1 and the selected ten-year figures; the first and the latest shareholder letter; the largest deal and the worst year. From memory the same five lines are possible when each carries its year and is marked as memory.
+Why it beats what we have: a model with ten minutes could not tell which of the sources to open.
+Proof: reading of the topic as a tired reader.
+## W3: third C, lap 1 (Europe and other countries)
+
+### W3 · europe-world · EU consumer protections, from the Commission's citizen pages
+Source: https://europa.eu/youreurope/citizens/consumers/financial-products-and-services/ (sub-pages bank-accounts-eu, consumer-credits-and-loans, investment-products, mortgages; last checked dates in 2026; opened 2026-12-01); https://finance.ec.europa.eu/banking/banking-regulation/deposit-guarantee-schemes_en (17 Jul 2026)
+Idea: Deposits protected to EUR 100,000 per depositor per institution, accounts at one bank combined; right to a basic payment account. Consumer credit of EUR 200 to 75,000: APR, standard information form, 14 calendar days to withdraw, early repayment with compensation no higher than the interest forgone. Mortgages: ESIS, APRC, at least 7 days to reflect, creditworthiness check, exchange-rate examples for foreign-currency loans, insurance may not be tied. KID: at most 3 A4 pages, risk 1 to 7, four scenarios, costs over time in money and percent. Authorised firms are in ESMA's register; FIN-NET for cross-border disputes.
+Why it beats what we have: one sourced table of what holds in all 27 states; the earlier B entries named two of these without the terms.
+Proof: Your Europe pages (European Commission).
+
+### W3 · europe-world · Serbia: income tax on capital, gains, rent; filing deadlines
+Source: https://www.paragraf.rs/propisi/zakon-o-porezu-na-dohodak-gradjana.html (consolidated text listing Sl. glasnik RS 80/2026; opened 2026-12-01)
+Idea: Income from capital 15% (Art 64); interest on dinar savings and on bonds of the Republic, province, municipalities or NBS exempt (Art 65). Capital gains on real estate, shares, securities, fund units and digital assets 15% (Art 72, 77), purchase price indexed by consumer prices (Art 74); exemptions include first-line inheritance, transfers between spouses and direct relatives and a ten-year holding (Art 72a: check which assets it covers before relying on it); losses offset and carried forward five years (Art 78); housing reinvestment within 90 days exempt, within 12 months refunded (Art 79). Rent over 30 days: 20% after 25% flat costs (Art 65v, 65g). Annual tax above three average yearly salaries: 10%, then 15% above six (Art 87-89). Payer withholds on capital income (Art 99, 101); otherwise self-assessment (Art 100a); returns within 30 days of a property or share transfer, 30 days after each half-year for securities, 120 days after the quarter for digital assets, annual return by 15 May (Art 92, 95).
+Why it beats what we have: replaces the earlier B entry's headline rate with the rules, exemptions and deadlines.
+Proof: the consolidated law at Paragraf; purs.gov.rs was not opened for forms this pass.
+
+### W3 · europe-world · Serbia: property transfer, inheritance, yearly property tax, deposits, dinar
+Source: https://www.paragraf.rs/propisi/zakon_o_porezima_na_imovinu.html (consolidated to Sl. glasnik RS 94/2024); https://www.aod.rs/downloads/osiguranje-depozita_eng.pdf; https://www.nbs.rs/en/ciljevi-i-funkcije/monetarna-politika/kamatne-stope/ (all opened 2026-12-01)
+Idea: Transfer of absolute rights 2.5% of the contract price (Art 30, 27), taxpayer is the seller (Art 25), not due where VAT is charged (Art 24a), first-home exemption for 40 m2 plus 15 m2 per household member (Art 31a). Inheritance and gift: first line, spouse and parent exempt (Art 21), second line 1.5%, others 2.5% (Art 19). Yearly property tax for individuals up to 0.40% to RSD 10 million, rising to 2.0% above RSD 50 million, set by the municipality (Art 11). Deposits insured to EUR 50,000 per depositor per bank, payout starting within 7 business days. NBS key policy rate 6.00%, deposit facility 4.75%, lending facility 7.25%; the managed float is from the NBS 2026 Monetary Policy Programme as shown in a search result (the PDF did not download).
+Why it beats what we have: we had nothing on Serbian property or on the dinar question.
+Proof: the law text, the Deposit Insurance Agency brochure, the NBS rates page.
+
+### W3 · europe-world · UK and US wrappers and gains tax, dated
+Source: https://www.gov.uk/individual-savings-accounts; https://www.gov.uk/capital-gains-tax/allowances; https://www.gov.uk/capital-gains-tax/rates; https://www.irs.gov/taxtopics/tc409 (9 Nov 2026); https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits (8 Apr 2026); https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-ira-contribution-limits (23 Sep 2026) (all opened 2026-12-01)
+Idea: UK: ISA limit GBP 20,000 for 2026 to 2027; capital gains allowance GBP 3,000; 18% within the basic-rate band and 24% above, from 6 April 2026. US: 401(k) employee limit USD 24,500 for 2026 (catch-up 8,000; 11,250 at ages 60 to 63); IRA USD 7,500 (8,600 from age 50); long-term gains 0%, 15%, 20% with 2025 thresholds (single: 48,350 and 533,400); net capital loss deductible to USD 3,000 a year with carry-forward.
+Why it beats what we have: the earlier B entry cited Topic 409 without figures.
+Proof: gov.uk and IRS pages.
+
+## W3: third B, lap 1 (Output)
+
+### W3 · Output · Write to one named reader
+Source: https://www.sec.gov/pdf/handbook.pdf (SEC, A Plain English Handbook, 1998; preface by Warren Buffett; chapters 3, 5 and 6; opened 2026-12-01)
+Idea: Buffett writes the annual report to his sisters: "highly intelligent" but "not experts in accounting or finance"; he gives them "the information I would wish them to supply me if our positions were reversed". The handbook: the least sophisticated investor has the greatest need; present the big picture before the details; headings that say what the section holds ("general" and "background" do not); group related information; active voice with strong verbs; find the verb hidden in a noun ("made an application" becomes "applied"); personal pronouns; concrete words for abstractions; "guidelines, not hard and fast rules".
+Why it beats what we have: one picture of the reader replaces a list of tone rules, and it comes from the regulator of the documents this skill reads.
+Proof: SEC Office of Investor Education and Assistance, 1998.
+
+### W3 · Output · The house writing rules a single file must carry
+Source: sigmawrite/SKILL.md; sigmawrite/references/human.md, patterns.md, lanes.md (read in full, 2026-12-01)
+Idea: Facts come from the source only. Lead with the answer; keep only the reasoning that would change whether the reader agrees. Every kept sentence adds something the reader did not have. The strongest tells act on one sighting: a contrast with something nobody claimed, a one-line closer that repeats, a saying that sounds deep, a staged run-up, arguing with no one. Then: ideas forced into threes, dashes as the universal joint, stacked qualifiers, stock words, inflated significance, unnamed experts, bold labels on every list item, chat wrappers, writing about the document, re-explaining what the reader knows, a new name for one thing in each sentence. A two-line question gets a two-line answer.
+Why it beats what we have: the Output topic must work for a user who has only this file.
+Proof: blader/humanizer v4.0.0 (MIT), from Wikipedia's "Signs of AI writing".
+
+### W3 · Output · Taste: one thing leads, colour has a job, the chart's title is its answer
+Source: sigmataste/SKILL.md and references/lenses (charts, type, colour, first-glance, rhythm, one-bold-place, spent-defaults, everyone, prose); DESIGN.md (read 2026-12-01)
+Idea: Look for one second and name the one thing seen; squint: two or three masses of clearly different size. A type scale with few decisive steps; body lines of 45 to 80 characters; tabular figures. Colour roles: surface, support, one accent with one meaning; meaning never by colour alone. A chart is titled with its finding, labels sit on the lines, the frame is muted, bars start at zero, the source and date are printed. A speaker deck holds one idea per slide; a reading deck holds self-contained detail; when content overflows, split, do not shrink. Judge only what was seen rendered.
+Why it beats what we have: gives the visual part tests a model can run, not adjectives.
+Proof: the lens files and their sources.
+
+### W3 · Output · What the scripts write
+Source: sigmafinanceman/scripts/finman.py, fin_report.py, fin_svg.py, fin_pptx.py, fin_xlsx.py; git show origin/main:sigmafinanceman/references/outputs.md (read 2026-12-01)
+Idea: One report structure (hero line, KPI row, tables, charts) feeds the page, the charts and the deck, so the three cannot disagree. `--formats xlsx,pptx,svg,html`, `--out DIR`; `audit FILE.xlsx` recalculates and compares the headline cells; `render FILE` makes PDF and PNG pages to look at. Charts: waterfall, bars, horizontal bars, football field, each drawn wide and narrow for a phone. Workbook: inputs blue with a source comment, links green, formulas black, a Checks sheet. Deck: title slide with the hero number, one slide per chart, 14 table rows a slide, a notes-and-sources slide. Negatives in brackets; green and red only for gain and loss.
+Why it beats what we have: the topic can name what exists and what to check.
+Proof: the code.
+
+### W3 · Output · What an equity research report holds
+Source: https://www.cfainstitute.org/sites/default/files/-/media/documents/support/research-challenge/challenge/rc-equity-research-report-essentials.pdf (CFA Institute, Equity Research Report Essentials, Sept 2020; opened 2026-12-01)
+Idea: "There is no industry standard when it comes to format", but thorough reports share elements: basic information (ticker, exchange, sector, recommendation, price, market value, target), business description, industry and competitive position, investment summary (why the security is mispriced and what will make the market re-price it), valuation with more than one model, financial analysis with a forecast, investment risks, governance.
+Why it beats what we have: a named professional body says the parts are common and the format is free: guidelines, no template.
+Proof: CFA Institute Research Challenge guide.
+
+### W3 · Output · Choose the chart from the message
+Source: https://www.perceptualedge.com/articles/misc/Graph_Selection_Matrix.pdf; https://www.perceptualedge.com/articles/ie/the_right_graph.pdf (Stephen Few, 2004; opened 2026-12-01)
+Idea: Seven kinds of message: time series (line), ranking (bars, sorted), part-to-whole (bars), deviation (bars or a line), distribution (histogram or strip plot), correlation (scatter plot), nominal comparison (bars). Position and length are the two attributes the eye reads accurately; lines show the shape of change, bars the single values, and a line is never used across categories with no order.
+Why it beats what we have: a rule from the message to the form, short enough to carry.
+Proof: Few, Show Me the Numbers, and the articles named.
+
+### W3 · Output · Think, then say it simply
+Source: https://blogs.ubc.ca/ebowker/files/2019/03/the-economist-style-guide.pdf (The Economist Style Guide, introduction; opened 2026-12-01)
+Idea: "Clarity of writing usually follows clarity of thought. So think what you want to say, then say it as simply as possible." Orwell's six rules (Politics and the English Language, 1946): no stale figure of speech, the short word, cut every word that can go, active over passive, the everyday word over jargon, and break a rule sooner than write something barbarous. Do not be stuffy, hectoring, pleased with yourself, chatty or didactic: "Go easy on the oughts and shoulds."
+Why it beats what we have: it gives the tone rules for delivering a verdict to an adult: persuade with evidence, do not lecture.
+Proof: the guide's introduction.
+
+### W3 · Output · The order of an answer is the order of the reader's questions
+Source: summaries of Minto, The Pyramid Principle (https://strategyu.co/pyramid-principle-partone/ and others, via web search 2026-12-01; the book itself was not opened)
+Idea: One answer on top; under it the few points that support it; under each, its evidence. Each level answers the question the level above raises in the reader. Points on one level are of one kind and do not overlap. The method presumes the thinking is finished: the form can make a half-formed conclusion look settled.
+Why it beats what we have: it turns "structure" into one test a model can apply to any length.
+Proof: secondary summaries only.
+
+### W3 · Output · Show the data; a chart's ink is for numbers
+Source: outlines of Tufte, The Visual Display of Quantitative Information (via web search 2026-12-01; the book itself was not opened); SEC, A Plain English Handbook, chapter 7 (opened 2026-12-01)
+Idea: Show the data, raise the share of ink that shows data, erase the rest; the size of an effect drawn must match the size of the effect in the numbers (the "lie factor"), so bars are not cut; small charts of one design repeated beat one crowded chart. The SEC handbook: design serves communication; hierarchy through type, no more than six levels; ragged-right text; a comfortable line is short.
+Why it beats what we have: two tests for any chart a model draws: is every mark a number, and is the drawn difference the real difference.
+Proof: secondary outlines for Tufte; the SEC handbook read directly.
+
+### W3 · Output · Text charts and sums checked
+Source: script outside the repo, run 2026-12-01
+Idea: The fee example (20,000 for 20 years at 4.8% against 3.2%: 51,081 and 37,551, a gap of about 13,500), the loan example (payment 213.43; savings after four years 10,627 against 9,694), the 55,000 loan over 10 and 15 years at 6% (611 and 464 a month; interest 18,274 and 28,542) and the scales of the text charts were computed, not typed.
+Why it beats what we have: the topic asks for sums that tie; its own must.
+Proof: arithmetic.
 
 ## W1: lap 2 reading for the Numbers rework
 
@@ -2594,3 +2787,34 @@ Source: Justice Ministry GGG §25a guideline (2025); bmf.gv.at, "Old properties"
 Idea: register fees are waived for a home bought as main residence when the filing reaches the court before 1 July 2026, on a base up to 500,000, and not at all above 2 million per buyer; proof of main residence follows. Old property: 4.2% of price, 18% if rezoned to building land after 1987; land rezoned after 31 Dec 2024 and sold after 30 June 2025 carries a 30% surcharge on the gain. KIM-V ran from 1 Aug 2022 to 30 June 2025; the FMSG named 90% loan-to-value, 40% debt service and 35 years as criteria on 26 Feb 2025, and the FMA set them out in a circular.
 Why it beats what we have: dates and limits instead of "check whether it applies".
 Proof: page text saved and quoted. Not found: the exception quota after 2025, the Bauspar contribution ceiling and lock-in for 2026; both left out of the text.
+## W3: third B, lap 1, pass 1b (Output, looked at)
+
+### W3 · Output · What a reader faults on the generated pages and decks
+Source: two runs on this box, 2026-12-01: `scripts/finman.py dcf` on a listed software company and `scripts/finman.py property` on the example flat; pages rendered in headless Chrome at 1280 and 390 pixels wide and looked at; decks read slide by slide through python-pptx (no LibreOffice on the box, so the decks were not rendered to images)
+Idea: Faults seen, in the order a reader meets them. (1) The headline of the rent-or-buy page is "(116,273)" over the label "USD: owner's wealth minus renter's after 10 years": a bracketed negative the reader must decode and a formula for a label, and it is printed in the green used for gains although it is a shortfall. (2) The DCF page's headline is a value to the cent with the range five tiles away under the label "Range (inner 3x3)", 263.70 to 328.17, while the scenario table further down runs from 238.55 to 354.07: two ranges for one thing, the wider one hidden. (3) On the phone the scenario table shows "growth, year 1" and "EBIT margin" first and cuts off "value per share" and "vs price" at the screen edge: the answer column is the one the reader must scroll for. (4) On the phone four screens of method steps come before the first chart and the bear case. (5) Chart titles are topics ("Wealth: owner against renter"), and that chart prints no value, so the gap, which is the finding, cannot be read. (6) On the desktop waterfall the axis labels overlap, and two bars of zero take a fifth of the width. (7) Money is printed as six-digit millions ("$2,174,410m") where the reader thinks in trillions. (8) Internal labels reach the page: "inner 3x3", an accounting tag wrapped in the middle of a word in the sources column, "price implies WACC". (9) The decks have ten and eleven slides, every title a topic, seven of them tables, one with fifteen rows. (10) The same section label is set in two styles (small capitals over tables, bold over charts).
+Why it beats what we have: Visual taste had tests and no evidence; these are faults on real output, and each maps to a check.
+Proof: the screenshots and the slide listing from the two runs.
+
+### W3 · Output · Tufte, from quotations
+Source: https://guypursey.com/blog/202001041530-tufte-principles-visual-display-quantitative-information (long extract with page-referenced quotations from The Visual Display of Quantitative Information; opened 2026-12-01; the book itself was not available)
+Idea: Integrity: "Show data variation, not design variation"; numbers drawn in proportion to the quantities; label on the graphic itself; money over time in deflated units; "Graphics must not quote data out of context". Data-ink: "Above all else, show the data", maximise the data-ink ratio, erase non-data-ink and redundant data-ink, "revise and edit". Small multiples are comparative, "drawn almost entirely with data-ink": "For non-data-ink, less is more. For data-ink, less is a bore." Graphics are "paragraphs about data". Shape: wider than tall, about 50% wider. His own limit: the principles "should not be applied rigidly or in a peevish spirit".
+Why it beats what we have: replaces the earlier entry built on search snippets.
+Proof: quotations as given on the page.
+
+### W3 · Output · Few, the rest of the article
+Source: https://www.perceptualedge.com/articles/ie/the_right_graph.pdf (read to the end, 2026-12-01)
+Idea: Only position and length encode quantities well; size and colour make "a visual puzzle" (so no bubbles or shaded areas for amounts). Time always on the horizontal axis; a ranking is sorted, descending to stress the high values; parts of a whole as bars, stacked only when the whole must show too; a deviation chart always carries its reference line.
+Why it beats what we have: three rules the first pass left out.
+Proof: Few, 2004.
+
+### W3 · Output · Minto, from a long summary with quotations
+Source: https://strategyu.co/pyramid-principle-partone/ (opened 2026-12-01; the book itself was not available)
+Idea: Three rules: ideas in a group are of one kind; an idea summarises those under it; a group is ordered (by time, by structure, by degree of importance). The top statement "invokes a question because it is something new", which the next level answers. The opening reminds the reader of what they know (situation, complication, question) and gives the answer; it should "remind, rather than inform". "You never want to have a section labeled 'Background' or 'Introduction'". An inductive grouping survives the loss of one point; a deductive chain fails at one broken link.
+Why it beats what we have: the rule for ordering points inside a group, and the reason an answer with independent reasons is sturdier than a chain.
+Proof: quotations as given on the page.
+
+### W3 · Output · Three real initiation reports: first page and where history sits
+Source: https://paygrouplimited.com/wp-content/uploads/2021/09/Research-Report-PYG-initiation.pdf (Canaccord Genuity, 30 June 2020, 18 pages); https://www.elcorp.com/documents/169/2026-05-18_09_00_Wendel_Initiation_VF_Anglais.pdf (18 May 2026, 66 pages); https://mitasec.com/mita_cms/wp-content/uploads/2022/02/3994_MoneyForward_20220207_Initiation_eng.pdf (Mita Securities, 7 Feb 2022, 20 pages); first pages and contents read 2026-12-01
+Idea: Every first page carries the rating, the target price, the price with its date, market value and a thesis paragraph; two add a small table of forecasts and a price chart; one lists the upside and downside risks there. History: the 18-page report gives it in the first two sentences of page one (formed 2006, listed 2018, one acquisition) and nowhere else; the 66-page report opens its company overview with "Heritage" and a timeline (pages 8 to 11) after the thesis; the 20-page report puts "Company overview: History" last, after thesis, forecasts and valuation. The contents orders differ (thesis, overview, earnings, forecasts, valuation, risks, management in one; snapshot, thesis, overview, industry, the bull case in three named pillars, financial analysis in another). Most headings are topics; the pillar headings state claims.
+Why it beats what we have: shows there is no one order, that the thesis always precedes the history, and that a short report can carry the history in two sentences.
+Proof: the three reports.
