@@ -2082,11 +2082,9 @@ Ask only what changes the answer: what it is exactly (make, model, variant/gener
 
 **First: is it needed, and what is the job?** Write the job in one line ("carry four people 12,000 km a year", "wash for a family of five"). Hard limits come next (size, compatibility, delivery date, budget including delivery and set-up): drop every option that fails one before comparing the rest. Then compare the survivors on cost per unit of use, not on features.
 
-**TCO.** Total cost of ownership = price + buying costs + running costs over the years of use + repairs + the return given up on the money tied up - resale value. Divide by years, or by units of use (km, washes, hours). The sticker price is rarely the whole story.
+**TCO.** Total cost of ownership = price + buying costs + running costs + repairs + return given up on tied-up cash - resale value, divided by years or uses (km, washes, hours). Sticker price is rarely the main cost: over 5 years / 75,000 miles, a new car averaging $39,376 MSRP costs $12,863/yr (86c/mile), led by **depreciation at $4,422/yr** (~56% of MSRP over 5 years), plus maintenance/repair/tyres (11.7c/mile, $1,755/yr), fuel (17.3c/mile), insurance ($2,098/yr) and finance ($1,184/yr); small sedans run 61.7c/mile vs $1.10/mile for pickups (AAA, Your Driving Costs 2026, Sept 2026). In Germany, average new cars cost EUR 43,530 vs EUR 18,600 used (ADAC / DAT-Report, 2024).
 
-Automobile-club benchmarks prove why: over 5 years and 75,000 miles (15,000 miles/yr), a new car averaging $39,376 MSRP costs $12,863 a year ($1,072/month, or 86 cents/mile), led by **depreciation at $4,422 a year** ($22,110 over 5 years, ~56% of MSRP), plus insurance ($2,098/yr), fuel (17.3 cents/mile), maintenance, repair and tyres (11.7 cents/mile, $1,755/yr), finance ($1,184/yr) and taxes/registration ($802/yr); small sedans run 61.7 cents/mile against $1.10/mile for half-ton pickups (AAA, Your Driving Costs 2026, September 2026). In Germany, average new-car prices reached EUR 43,530 against EUR 18,600 for used cars (ADAC / DAT-Report, 2024).
-
-Worked comparison (illustrative inputs anchored on steep early depreciation): a new car at 30,000 worth 15,000 after five years, against the same model three years old at 18,000 worth 9,000 after five years with 500 a year more in repairs. Depreciation: 15,000 vs 9,000; repairs: 0 vs 2,500; return given up at 3% on average money tied up: 3,375 vs 2,025. Total 18,375 vs 13,525 (306 vs 225 a month before equal fuel, tax and insurance). The used car saves 81 a month; the new-car buyer pays that for warranty and three extra years before major wear. State the tradeoff and let them choose.
+Worked (anchored on steep early depreciation): new car 30,000 worth 15,000 after 5 years vs 3-year-old at 18,000 worth 9,000 with 500/yr extra repairs. Depreciation 15,000 vs 9,000; repairs 0 vs 2,500; 3% return given up on average tied-up cash 3,375 vs 2,025. Total 18,375 vs 13,525 (306 vs 225/mo before equal fuel, tax, insurance). New costs 81/mo extra for warranty and three extra years before wear; let the buyer choose.
 
 **When the cheaper thing is the better deal, and when it is not:**
 
@@ -2107,10 +2105,10 @@ Worked comparison (illustrative inputs anchored on steep early depreciation): a 
 **Finding and comparing.** With the web: independent test bodies first (consumer associations, standards labels), then a price comparison site for the exact model, then the price history, because a "sale" price is often the normal price. Check the seller: returns, warranty in the buyer's country, total with delivery and duty. Three written quotes for anything installed or built, on the same specification. Add-ons at the till (extended warranty, insurance, financing) are where the seller's margin is: decide them by the insurance rule in `## Personal finance`.
 
 **Buying used from a private seller:**
-- **Fair value comes from completed sales, never asking prices.** If only active listings exist, label them an asking-price ceiling, never fair value.
-- **Price the legal-warranty gap.** Under EU law, goods bought from a professional dealer carry a minimum 2-year legal guarantee (reducible by agreement to at least 1 year on used goods in some states) with a 1-year reversed burden of proof, while private-to-private sales carry zero statutory guarantee (Your Europe; Verbraucherzentrale, September 2026). That information gap (Akerlof, *Quarterly Journal of Economics*, 1970) means a private sale must sit meaningfully below dealer pricing.
-- **Leave room for inspection and a first repair.** Never spend 100% of the budget on the sticker price of a used vehicle, machine, or home: carve out cash upfront for an independent pre-purchase inspection plus a first-year repair buffer.
-- **Verify exact identity before signing or matching any offer.** Check serial/VIN, title, original invoice, inspection reports, and repair records in daylight before paying; German police estimate 1 in 3 used cars sold in Germany has a rolled-back odometer, inflating price by ~EUR 3,000 on average, and clean rollbacks evade basic readers (ADAC, 2026). Watch for dealers selling "on behalf of a private owner" to dodge warranty law, pay traceably, and walk away from pressure or off-platform payment requests.
+- **Never call asking prices "fair value":** anchor on completed sales (label active listings an asking-price ceiling only).
+- **Price the warranty gap:** EU dealer sales carry a minimum 2-year legal guarantee (reducible to 1 year on used goods in some states) with a 1-year reversed burden of proof; private sales carry zero statutory guarantee (Your Europe; Verbraucherzentrale, Sept 2026). That asymmetry (Akerlof, 1970) demands a real private-sale discount.
+- **Hold back inspection and first-repair cash:** never spend 100% of the budget on sticker price for a used vehicle, machine, or home; budget upfront for an independent inspection and a first-year repair buffer.
+- **Verify identity before signing or matching any offer:** check serial/VIN, title, invoice, inspection reports, and repair records in daylight. German police estimate 1 in 3 used cars sold in Germany has a rolled-back odometer, inflating price by ~EUR 3,000 on average, and clean rollbacks evade basic readers (ADAC, 2026). Watch for dealers posing as private agents, pay traceably, and walk away from pressure or off-platform payment requests.
 
 ### Selling
 
@@ -2136,12 +2134,17 @@ marketplace with shipping,600 x (1 - 0.136) - 0.40 - 35 shipping,483,packing and
 dealer or trade-in,offer of 400,400,nothing: done today
 ```
 
-Platform fees differ sharply by country and who pays them (all checked December 2026):
-- **eBay US**: `13.6%` up to `$7,500` + `2.35%` above + `$0.40` per order in most categories (eBay US fee page, 2026). To clear 600 after that fee and 35 shipping, the bicycle would need to sell for 735, which sold comps rule out.
-- **eBay Germany (`eBay.de`)**: **0% selling fee** for domestic sales by EEA private sellers up to 320 listings/month (`EUR 0.50` beyond; eBay.de private seller fees, 2026).
-- **eBay UK (`eBay.co.uk`)**: **0% selling fee** for UK private sellers up to 300 listings/month (excluding vehicles), while buyers pay a **Buyer Protection fee** baked into displayed prices (`£0.10 + 7%` up to `£20 + 4%` from `£20` to `£300 + 2%` from `£300` to `£4,000`, capped above; eBay.co.uk, December 2026).
-- **Kleinanzeigen (Germany)**: **0% seller fee** for private listings and optional "Sicher bezahlen" escrow (Adyen, 14-day release), with the escrow fee paid by the buyer (Kleinanzeigen, 2026).
-Even when a platform puts the protection fee on the buyer, buyers budget on total checkout price, so factor buyer-side fees into realistic demand. Always look up the live fee of the user's local site. On vehicles, instant-buy portals offer a fast floor but ADAC tests show they typically pay meaningfully below private sale and often cut initial online quotes sharply at the in-person inspection (ADAC, 2026). The dealer's 400 is the floor: any private sale must beat it by enough to pay for the hours.
+Fee structures differ sharply by country (all checked Dec 2026):
+
+```csv
+platform,private_seller_fee,buyer_fee,source_notes
+eBay US,"13.6% to $7,500 + 2.35% above + $0.40",none,most categories (eBay US 2026)
+eBay.de (EEA),0% up to 320 listings/mo (EUR 0.50 above),none,domestic sales (eBay.de 2026)
+eBay.co.uk (UK),0% up to 300 listings/mo (ex vehicles),"£0.10 + 7% to £20 + 4% £20-£300 + 2% £300-£4k",baked into displayed price (Dec 2026)
+Kleinanzeigen (DE),0% listings & Sicher bezahlen escrow,small escrow fee (Adyen; 14-day release),private sales (Kleinanzeigen 2026)
+```
+
+To clear 600 after eBay US's 13.6% + 0.40 fee and 35 shipping, the bicycle would need 735, which sold comps rule out. Buyer-side fees still cap what buyers bid, so check both sides on the user's local site. On vehicles, instant-buy portals give a fast floor but ADAC tests show they pay below private sales and often cut online quotes on-site (ADAC, 2026). The dealer's 400 is the floor: any private sale must beat it enough to pay for the hours.
 
 Rules that follow:
 
@@ -2170,9 +2173,9 @@ Negotiation is preparation; the talk is short. This holds for a used bicycle, a 
 1. **Know your alternative and turn it into a number.** What happens if this deal fails: the dealer's offer, the other flat, the second quote. That number is the walk-away point, and you set it before the talk and keep it to yourself. Improving the alternative (a second offer in writing) moves the result more than any phrase.
 2. **Estimate theirs.** How long has it been listed, why are they selling, what else can they do? Ask; people tell.
 3. **Set a target with evidence:** the sold prices, the quotes, the defects with repair costs. A number with a reason is hard to brush away; "can you do better?" is not a reason.
-4. **Who names the first number?** The first number pulls final settlements toward it, even among experts (Tversky and Kahneman; Harvard Program on Negotiation, 2026). Open first when you know the sold market well, at the ambitious end evidence supports. When the other side opens extreme, neutralize the anchor by shifting attention strictly to anchor-inconsistent facts: their bottom line, their alternative, and your own evidence-backed target (Galinsky & Mussweiler, *Journal of Personality and Social Psychology*, 2001), then counter with your number and reason.
-5. **Trade terms and unbundle.** Price is one term: timing, pickup, immediate cleared payment, extras, and repairs value differently to each side. On financed purchases like vehicles, negotiate **item price, finance rate (with outside pre-approval first), and trade-in value separately** so the seller cannot hide margin across columns (AAA, 2026).
-6. **Concede in shrinking steps,** each for something in return, and stop at the walk-away point. Never advise matching a counter-offer or signing a total before verifying the item's exact identity, spec, serial/VIN, and completeness. Being willing to leave politely is the real power; put the final terms in writing.
+4. **Who names the first number?** First offers anchor settlements (Tversky & Kahneman; Harvard PON, 2026). Open first when you know sold comps, at the ambitious end evidence supports. Against an extreme anchor, shift focus to anchor-inconsistent facts (their bottom line, their alternative, and your evidence-backed target; Galinsky & Mussweiler, 2001), then counter with your number and reason.
+5. **Trade terms and unbundle.** Timing, pickup, cleared cash, extras, and repairs value differently to each side. On vehicles or financed purchases, negotiate **price, finance rate (with outside pre-approval first), and trade-in separately** (AAA, 2026).
+6. **Concede in shrinking steps,** each for something in return, and stop at walk-away. Never advise matching a total at signing before verifying exact identity, spec, serial/VIN, and completeness; put final terms in writing.
 
 Worked: the buyer of the bicycle offers 450. Do not answer with 550. Say: "Five of these sold between 520 and 680 this spring; this one has new tyres. I can do 620, and I will hold it until Saturday." The floor stays 540 for a sale today and 400 otherwise.
 
@@ -2182,7 +2185,7 @@ A renovation, a move, a big celebration, a long trip. These fail the same way: t
 
 **1. Find the drivers.** Cost = fixed costs + cost per unit x units. Name the unit that drives it: guests for a celebration, square metres for a renovation, volume and distance for a move, people x nights for a trip. Then the budget has a dial. Worked: a celebration with 1,800 of fixed costs (room, music, photographer) and 65 a guest costs 5,050 for 50 guests; every ten guests add 650. With 5,000 available and a 15% reserve, 4,350 can be planned: (4,350 - 1,800) / 65 = 39 guests. The guest list is the budget. Rank the wishes into must, should and nice before asking for quotes, so that cuts are decided calmly.
 
-**2. Set the reserve from how similar projects end and from fat-tail risk drivers.** People expect their own project to finish on budget while knowing others overrun; forecast from finished projects of the same class, not the initial quote (Flyvbjerg, *Project Management Journal*, 2006: road projects overran 20.4% on average and needed a 32% uplift for an 80% chance of holding budget). Across 5,392 IT projects and 258 transport projects, overruns follow **fat-tailed power laws** rather than bell curves when interdependent tasks chain-react (Flyvbjerg et al., arXiv:2210.01573) and escalate strongly with project duration (Flyvbjerg et al., arXiv:1304.4476). Six structural drivers push projects into extreme tails: **irreversibility, fixed deadlines, no hard budget cap, tightly coupled trades, long horizons, and first-time bespoke execution** (Flyvbjerg, Budzier & Lunn, arXiv:2009.14682; every Olympic Games since 1960 overran budget, Paris 2024 by 115% in real terms, arXiv:2406.01714). Ask for final-vs-initial costs on 3 to 5 finished similar projects; without local data, size the reserve by how many of those six drivers apply: 10 to 15% for modular, fixed-price services with few dependencies; 20 to 30%+ for old-building renovations or fixed-deadline bespoke events with unknowns behind walls (label defaults plainly). The reserve is part of the budget from day one: if plan + reserve exceeds the limit, cut scope now.
+**2. Set the reserve from finished projects and fat-tail drivers.** Forecast from finished peers, not the first quote (Flyvbjerg, 2006: roads overran 20.4% on average, needing 32% uplift for 80% budget odds). Overruns follow **fat-tailed power laws** when tasks chain-react (5,392 IT projects, arXiv:2210.01573) and rise with duration (258 projects, arXiv:1304.4476). Six drivers push projects into extreme tails: **irreversibility, fixed deadlines, no hard cap, tightly coupled trades, long horizons, and first-time bespoke scope** (arXiv:2009.14682; every Olympics since 1960 overran, Paris 2024 by 115% real, arXiv:2406.01714). Ask for final-vs-quoted gaps on 3 to 5 finished peers; without data, size default reserves by how many drivers apply (10 to 15% for modular fixed-price work; 20 to 30%+ for old-building renovations or fixed-deadline bespoke events, labelled default). Prefer written fixed prices over non-binding estimates; if plan + reserve exceeds the limit, cut scope now.
 
 Worked: quotes for a garden: terrace 6,500, fence 3,100, planting 2,200, lighting 1,200, total 13,000. With a 25% reserve the real budget is 16,250. If 15,000 is the limit, the plan must come down to 12,000: the lighting goes, or the terrace shrinks.
 
@@ -2205,13 +2208,13 @@ Funding: pay such projects from saving; if a loan is needed, it goes through the
 
 ### What models get wrong here
 
-- Quoting a price range before the item's exact model, variant, and condition are established.
-- Stating a "fair value" for a used item from asking prices, or quoting a current market price from memory without a date.
-- Printing a headline verdict figure that does not reconcile with the sold range printed above it.
-- Advising a buyer to match a total at signing without verifying exact item identity, spec, papers, and completeness.
-- Spending 100% of a used-purchase budget on sticker price with zero room left for inspection or a first repair.
-- Comparing sticker prices without running cost, depreciation, warranty gap, resale, and money tied up, or reporting gross sale price instead of net after fees, shipping, and hours.
-- Mixing bases (per head vs per kilo, tax included vs excluded, delivered vs collected), adding a flat 10% reserve without checking fat-tail project drivers, or giving negotiation phrases with no walk-away number.
+- Quoting a price range before the exact model, variant, and condition are established.
+- Calling asking prices "fair value" for a used item, or quoting an undated market price from memory.
+- Printing a headline verdict figure that disagrees with the sold range above it.
+- Advising a buyer to match a total at signing before verifying identity, spec, papers, and completeness.
+- Leaving zero room in a used-purchase budget for an inspection and a first repair.
+- Comparing sticker prices without depreciation, warranty gap, running cost, resale, and tied-up cash, or quoting gross sale price instead of net after fees, shipping, and hours.
+- Mixing bases (per head vs per kilo, tax in vs out, delivered vs collected), using a flat 10% reserve without checking fat-tail drivers, or giving negotiation phrases without a walk-away number.
 
 ## Austria
 
