@@ -2320,6 +2320,33 @@ Source: https://www.pv.at/web/pension/pensionshoehe (31 Aug 2026); https://www.o
 Idea: Each year credits 1.78% of the contribution base; the revalued sum is the yearly gross pension, divided by 14; corridor pension costs 5.1% a year; standard age 65 for men and for women born after 30 June 1968; monthly maximum contribution base 6,930 in 2026. Bausparprämie 1.5% for 2026 on up to 1,200 a year per person, reclaimed on withdrawal within six years. Zukunftsvorsorge bonus 4.25% to 6.75%, contributions up to 1.53% of 36 times the maximum contribution base, capital guarantee on annuitisation, exit after ten years (the BMF page is from 2021: the yearly rate is in its table). Abfertigung neu rate and payout tax were seen only in a search result (USP), so the skill text names the scheme without numbers.
 Why it beats what we have: we had nothing on Austrian pensions or state bonuses.
 Proof: the pages named.
+
+## W3: third C, lap 1 (Europe and other countries)
+
+### W3 · europe-world · EU consumer protections, from the Commission's citizen pages
+Source: https://europa.eu/youreurope/citizens/consumers/financial-products-and-services/ (sub-pages bank-accounts-eu, consumer-credits-and-loans, investment-products, mortgages; last checked dates in 2026; opened 2026-12-01); https://finance.ec.europa.eu/banking/banking-regulation/deposit-guarantee-schemes_en (17 Jul 2026)
+Idea: Deposits protected to EUR 100,000 per depositor per institution, accounts at one bank combined; right to a basic payment account. Consumer credit of EUR 200 to 75,000: APR, standard information form, 14 calendar days to withdraw, early repayment with compensation no higher than the interest forgone. Mortgages: ESIS, APRC, at least 7 days to reflect, creditworthiness check, exchange-rate examples for foreign-currency loans, insurance may not be tied. KID: at most 3 A4 pages, risk 1 to 7, four scenarios, costs over time in money and percent. Authorised firms are in ESMA's register; FIN-NET for cross-border disputes.
+Why it beats what we have: one sourced table of what holds in all 27 states; the earlier B entries named two of these without the terms.
+Proof: Your Europe pages (European Commission).
+
+### W3 · europe-world · Serbia: income tax on capital, gains, rent; filing deadlines
+Source: https://www.paragraf.rs/propisi/zakon-o-porezu-na-dohodak-gradjana.html (consolidated text listing Sl. glasnik RS 80/2026; opened 2026-12-01)
+Idea: Income from capital 15% (Art 64); interest on dinar savings and on bonds of the Republic, province, municipalities or NBS exempt (Art 65). Capital gains on real estate, shares, securities, fund units and digital assets 15% (Art 72, 77), purchase price indexed by consumer prices (Art 74); exemptions include first-line inheritance, transfers between spouses and direct relatives and a ten-year holding (Art 72a: check which assets it covers before relying on it); losses offset and carried forward five years (Art 78); housing reinvestment within 90 days exempt, within 12 months refunded (Art 79). Rent over 30 days: 20% after 25% flat costs (Art 65v, 65g). Annual tax above three average yearly salaries: 10%, then 15% above six (Art 87-89). Payer withholds on capital income (Art 99, 101); otherwise self-assessment (Art 100a); returns within 30 days of a property or share transfer, 30 days after each half-year for securities, 120 days after the quarter for digital assets, annual return by 15 May (Art 92, 95).
+Why it beats what we have: replaces the earlier B entry's headline rate with the rules, exemptions and deadlines.
+Proof: the consolidated law at Paragraf; purs.gov.rs was not opened for forms this pass.
+
+### W3 · europe-world · Serbia: property transfer, inheritance, yearly property tax, deposits, dinar
+Source: https://www.paragraf.rs/propisi/zakon_o_porezima_na_imovinu.html (consolidated to Sl. glasnik RS 94/2024); https://www.aod.rs/downloads/osiguranje-depozita_eng.pdf; https://www.nbs.rs/en/ciljevi-i-funkcije/monetarna-politika/kamatne-stope/ (all opened 2026-12-01)
+Idea: Transfer of absolute rights 2.5% of the contract price (Art 30, 27), taxpayer is the seller (Art 25), not due where VAT is charged (Art 24a), first-home exemption for 40 m2 plus 15 m2 per household member (Art 31a). Inheritance and gift: first line, spouse and parent exempt (Art 21), second line 1.5%, others 2.5% (Art 19). Yearly property tax for individuals up to 0.40% to RSD 10 million, rising to 2.0% above RSD 50 million, set by the municipality (Art 11). Deposits insured to EUR 50,000 per depositor per bank, payout starting within 7 business days. NBS key policy rate 6.00%, deposit facility 4.75%, lending facility 7.25%; the managed float is from the NBS 2026 Monetary Policy Programme as shown in a search result (the PDF did not download).
+Why it beats what we have: we had nothing on Serbian property or on the dinar question.
+Proof: the law text, the Deposit Insurance Agency brochure, the NBS rates page.
+
+### W3 · europe-world · UK and US wrappers and gains tax, dated
+Source: https://www.gov.uk/individual-savings-accounts; https://www.gov.uk/capital-gains-tax/allowances; https://www.gov.uk/capital-gains-tax/rates; https://www.irs.gov/taxtopics/tc409 (9 Nov 2026); https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits (8 Apr 2026); https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-ira-contribution-limits (23 Sep 2026) (all opened 2026-12-01)
+Idea: UK: ISA limit GBP 20,000 for 2026 to 2027; capital gains allowance GBP 3,000; 18% within the basic-rate band and 24% above, from 6 April 2026. US: 401(k) employee limit USD 24,500 for 2026 (catch-up 8,000; 11,250 at ages 60 to 63); IRA USD 7,500 (8,600 from age 50); long-term gains 0%, 15%, 20% with 2025 thresholds (single: 48,350 and 533,400); net capital loss deductible to USD 3,000 a year with carry-forward.
+Why it beats what we have: the earlier B entry cited Topic 409 without figures.
+Proof: gov.uk and IRS pages.
+## W1: lap 1 reading for Stocks: valuation
 ### W1 · numbers-and-sources · Correction to "Clinical success rates for rNPV" (W1, above): primary checked
 Source: https://go.bio.org/rs/490-EHZ-999/images/ClinicalDevelopmentSuccessRates2011_2020.pdf
 Idea: The report itself gives, for all indications: Phase I 52.0% (n=4,414), Phase II 28.9% (n=4,933), Phase III 57.8% (n=1,928), NDA/BLA to approval 90.6% (n=1,453), likelihood of approval from Phase I 7.9%.
@@ -2428,6 +2455,54 @@ Idea: Long, branching checklists fail under interruption and time pressure, caus
 Why it beats what we have: explains why a 3-to-6 question cap beats a 15-question intake form in real chat sessions.
 Proof: NASA ASRS CALLBACK 410/403 incident reports on checklist omission under distraction/rushing; Haynes et al. (2009) 19-item surgical checklist adoption data.
 
+## W3: lap 2 reading for Stocks: valuation
+
+### W3 · Stocks: valuation · SPIVA 20-year figure, read in the report
+Source: https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-mid-year-2026.pdf (archived copy of 3 Nov 2026 at web.archive.org, opened 2026-12-01; the live page returns HTTP 403)
+Idea: Report 1a: 92.61% of all US large-cap funds trailed the S&P 500 over the 20 years to 30 June 2026 (90.49% over 15 years, 83.33% over 10). Report 2: of 690 large-cap funds at the start, 36.52% survived the 20 years. Report 3: the average large-cap fund returned 9.47% a year against 11.39% for the S&P 500. Returns are net of fees, loads excluded.
+Why it beats what we have: the figure was quoted from secondary reports; now it is read in the report, with the survival rate beside it.
+Proof: S&P Dow Jones Indices, SPIVA U.S. Scorecard Mid-Year 2026, Reports 1a, 2 and 3.
+
+### W3 · Stocks: valuation · Clinical success rates, read in the report
+Source: https://go.bio.org/rs/490-EHZ-999/images/ClinicalDevelopmentSuccessRates2011_2020.pdf (opened 2026-12-01)
+Idea: All indications: Phase I to II 52.0% (n=4,414), II to III 28.9% (n=4,933), III to filing 57.8% (n=1,928), filing to approval 90.6% (n=1,453); approval from Phase I 7.9%. By disease area from Phase I: haematology 23.9% (highest), urology 3.6% (lowest), all oncology 5.3%, rare diseases 17.0%.
+Why it beats what we have: the earlier entry came from web search summaries; the spread by disease area gives the reader a reason to look the area up.
+Proof: BIO, Informa Pharma Intelligence and QLS Advisors, Clinical Development Success Rates and Contributing Factors 2011-2020, Feb 2021, key takeaways and the phase table.
+
+### W3 · Stocks: valuation · The published 10-15% growth bucket replaces an interpolation
+Source: https://sorfis.com/wp-content/uploads/2021/09/The-Base-Rate-Book-Integrating-the-Past-to-Better-Anticipate-the-Future-September-2016.pdf (Exhibit 2, 10-year column, opened 2026-12-01)
+Idea: Real sales CAGR over 10 years, full universe, 41,645 observations: 10-15% 11.6%, 15-20% 4.5%, 20-25% 2.0%, 25-30% 1.1%, 30-35% 0.6%, 35-40% 0.3%, 40-45% 0.2%, above 45% 0.3%. Sum from 10% up: 20.6%; from 15% up: 9.0%. A growth need of 11-12% real sits inside a published bucket, so no odds have to be interpolated. The base rates count sales, so a need stated in FCF growth must first be split into sales growth and margin gain.
+Why it beats what we have: the worked example compared FCF growth with sales base rates and gave odds between two buckets that the source does not publish.
+Proof: Mauboussin, Callahan and Majd, The Base Rate Book, Credit Suisse, Sept 2016, Exhibit 2.
+
+### W3 · Stocks: valuation · IPO long-run figure checked
+Source: https://site.warrington.ufl.edu/ritter/files/IPO-Statistics.pdf (opened 2026-12-01)
+Idea: Table 1: 9,345 IPOs 1980-2025, mean first-day return 19.0%. The underwriter table gives 2012-2024: 1,645 IPOs, average 3-year buy-and-hold 7.6%, market-adjusted -25.5%. The topic's -20.5% is the 1980-2024 row of the long-run tables.
+Why it beats what we have: two different periods stood in the research file and the text; both are real rows, and the text keeps the longer one.
+Proof: Ritter, Initial Public Offerings: Updated Statistics.
+
+### W3 · Stocks: valuation · Every worked sum recomputed
+Source: script outside the repo, run 2026-12-01
+Idea: The P/FCF table (18 cells and the shares after year 10), the implied growth at 40x and 9% (14.07%), the five-year DCF (EV 1,932, TV share 78%, exit 15.6x), the two-stage DDM (46.98), the EVA fade (247), the convergence returns (23.0% and 15.0%), the tax switch (14.6%), the merger odds (75%), the buyout (1.95x, 14.3%), both-engines (4.05x, 6.74x, 2.02x), the bridge, the REIT NAV, the WACC and the expected value all recompute to the printed figures.
+Why it beats what we have: no sum in the topic needed a change; the faults are in wording and in missing rules.
+Proof: arithmetic.
+
+### W3 · Stocks: valuation · Size in the user's own money
+Source: course notes on concentration and trimming (account-loss table: weight x fall; Kelly table); judge's notes on lost lines in this run
+Idea: A position stated per 10,000 or as a percent of an undefined "capital" does not answer a user who gave their amount. Turn the loss budget into money: loss the user accepts in their currency / bear-case fall = position in their currency. State what the amount the user proposed would lose in the bear case.
+Why it beats what we have: the sizing part gave percentages only.
+Proof: arithmetic; the judge marked this fault in a lost answer.
+
+### W3 · Stocks: valuation · One answer, one set of numbers
+Source: judge's notes on lost and tied lines in this run (a deal in pounds priced as dollars; three different buy instructions in one answer; the bear case outside the headline range; a payout figure with no filing; a price fall mixed with a return after dividends)
+Idea: Five checks before sending: one currency per figure and a named rate and date for each conversion; one action with one price, repeated word for word; the headline range runs from bear to bull; a payout or yield names the statement, period and definition; price change and total return are kept apart.
+Why it beats what we have: the topic's error list checked the model, not the answer's own consistency.
+Proof: each fault cost a blind comparison.
+### W2 · core-method · Mechanical rules vs clinical intuition and valid intuition conditions
+Source: Grove, Zald, Lebow, Snitz & Nelson (2000), "Clinical Versus Mechanical Prediction: A Meta-Analysis", Psychological Assessment 12(1):19-30 (extending Meehl 1954); Dawes (1979), "The Robust Beauty of Improper Linear Models in Decision Making", American Psychologist; Kahneman & Klein (2009), "Conditions for Intuitive Expertise: A Failure to Disagree", American Psychologist 64(6):515-526
+Idea: Across 136 studies, mechanical scoring rules beat human clinical judgment by roughly 10% on average, and human experts beat the mechanical rule in fewer than 5% of studies. Dawes showed humans are good at selecting variables and poor at combining them; even equal-weighted checklists outperform holistic intuition. Kahneman and Klein established that valid intuition requires two conditions: a stable, regular environment and fast, unambiguous feedback. Financial markets fail both, so repeatable steps (base rates, hurdles, sizing, kill switches) belong in mechanical rules while judgment handles unique facts.
+Why it beats what we have: gives empirical justification for enforcing checklists, base rates, and pre-committed sizing rules instead of letting the analyst weigh factors by feel.
+Proof: 136-study meta-analysis (Grove et al. 2000), Dawes (1979) unit-weight comparisons, and Kahneman & Klein (2009) consensus paper.
 
 ### W2 · numbers-and-sources · Verified free official filings, yield, FX, and tax portals by country
 Source: SEC EDGAR (sec.gov/files/company_tickers.json, data.sec.gov/api/xbrl/companyfacts/CIK##########.json, 10 req/s + contact User-Agent), SEDAR+ (sedarplus.ca), UK Companies House (find-and-update.company-information.service.gov.uk) & FCA National Storage Mechanism (data.fca.org.uk/#/nsm/nationalstoragemechanism), Japan EDINET (disclosure2.edinet-fsa.go.jp), Germany Unternehmensregister (unternehmensregister.de), ECB yield curves & daily euro FX XML (ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), Eurostat HICP (ec.europa.eu/eurostat/web/hicp), Bank of Canada (bankofcanada.ca/rates/interest-rates/canadian-bonds/), Bank of England (bankofengland.co.uk/statistics/yield-curves), RBA Table F2 (rba.gov.au/statistics/tables/), SNB Data Portal (data.snb.ch), US Treasury daily par curve (home.treasury.gov), FRED (fred.stlouisfed.org/graph/fredgraph.csv), CRA (canada.ca), HMRC (gov.uk/capital-gains-tax), ATO (ato.gov.au), Damodaran NYU Stern (pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html); verified 2026-12-01
@@ -2514,3 +2589,34 @@ Source: orchestrator's summary of blind-judge comments on N709 answers, lap 1
 Idea: four faults: questions not scaled to the question (documents asked on a small choice); inputs guessed that the user could give in one line (an insurance premium; a savings rate taken from gross pay); a stated fact ignored (an unknown horizon treated as long); position size not tied to the amount the user named.
 Why it beats what we have: each fault now has a rule and a pre-send check line in the Grill.
 Proof: internal judge comments, not a world fact; used only to choose rules.
+## W3: lap 2 reading for Stocks: the business
+
+### W3 · Stocks: the business · Acquirer returns, from the studies
+Source: https://mebfaber.com/wp-content/uploads/2019/08/article_capitalallocation.pdf (mirror of the 2022 edition, pp. 15-17, opened 2026-12-01); https://www.nber.org/system/files/working_papers/w10200/w10200.pdf (opened 2026-12-01); https://econpapers.repec.org/article/blajfinan/v_3a52_3ay_3a1997_3ai_3a5_3ap_3a1765-90.htm (abstract, opened 2026-12-01)
+Idea: In 1,267 deals from 1995 to 2018 the buyer's share price fell on the announcement 60% of the time, average -1.6% (study cited in Mauboussin and Callahan, Capital Allocation, 2022). The average deal premium 1985-2021 was 45%, near 30% for larger deals (same paper, Exhibit 17). In a McKinsey survey 36% of companies reached or exceeded their planned cost synergies and 17% exceeded their revenue synergies (Christofferson, McNish and Sias, McKinsey on Finance, 2004, as shown in the same paper, Exhibit 16). Acquirers lost 12 cents per dollar spent on acquisitions in 1998-2001, $240 billion in total, against 1.6 cents in the 1980s; a small number of deals by firms with very high valuations made the loss (Moeller, Schlingemann and Stulz, NBER Working Paper 10200, 2003). Over five years after 947 acquisitions in 1970-89, stock mergers earned -25.0% excess return and cash tender offers +61.7% (Loughran and Vijh, Journal of Finance, 1997). Reference classes that do better: cash deals, deals in the buyer's own line of business, lower premiums; management's EPS accretion says nothing (45 of 95 deals in 2015-2016 had positive EPS effect and a negative abnormal return).
+Why it beats what we have: the managers part rested on books; these are study-based rates a reader can hold a deal against.
+Proof: the papers named.
+
+### W3 · Stocks: the business · Buyback timing, from the studies
+Source: https://gattonweb.uky.edu/faculty/hankins/papers/JCF_16.pdf (opened 2026-12-01); https://econpapers.repec.org/RePEc:nbr:nberwo:4965 (abstract, opened 2026-12-01); the capital allocation paper above, p. 40-41
+Idea: 5,498 US firms that bought back stock, 1984-2010: the stock they actually bought returned 7.66% a year; the same money spent evenly over time would have returned 9.64%, a cost of about 2 points a year, larger where managers are entrenched or manage earnings (Bonaimé, Hankins and Jordan, Journal of Corporate Finance, 2016). After open-market buyback announcements in 1980-1990 the four-year abnormal return was 12.1%, and 45.3% for value stocks; glamour stocks showed no drift (Ikenberry, Lakonishok and Vermaelen, Journal of Financial Economics, 1995). Buybacks rose from 1.5% of sales in 1985 to 5.4% in 2021 and were nearly four times as volatile as dividends (Mauboussin and Callahan, 2022). So the announcement of a cheap firm's buyback is good news on average, while the timing of the actual purchases is worse than a fixed schedule: companies buy most when cash is plentiful and prices are high.
+Why it beats what we have: the text had the golden rule and no evidence on how companies time in practice.
+Proof: the papers named.
+
+### W3 · Stocks: the business · A filing defines a metric; it does not vouch for it
+Source: https://www.sec.gov/files/rules/interp/2020/33-10751.pdf (opened 2026-12-01); judge's notes on a lost line in this run
+Idea: SEC guidance on key performance indicators in MD&A (Release 33-10751, 2020) expects a metric to come with a clear definition and how it is calculated, why it is useful, how management uses it, and a note when the method changes. Operating metrics (users, retention, bookings, same-store sales) and non-GAAP figures sit outside the financial statements the audit opinion covers; quarterly statements are unaudited. An answer may say "as the company defines and reports it", never "accurate".
+Why it beats what we have: the topic told the reader to check definitions but not what a definition proves.
+Proof: SEC release; the judge marked "accurate" as a fault.
+
+### W3 · Stocks: the business · Where things sit in a 10-Q
+Source: https://www.sec.gov/files/form10-q.pdf (opened 2026-12-01)
+Idea: Part I: Item 1 financial statements, Item 2 MD&A, Item 3 market risk, Item 4 controls. Part II: Item 1 legal proceedings (new or materially changed), Item 1A material changes in risk factors since the 10-K, Item 2 sales of unregistered shares and the monthly table of share repurchases, Item 5 other information, Item 6 exhibits. A reader new to filings needs this map and three places to look first; a shell command answers a different question.
+Why it beats what we have: the topic mapped the 10-K only, and its quarterly paragraph led with a script.
+Proof: SEC Form 10-Q, general instructions and items.
+
+### W3 · Stocks: the business · History in ten minutes, or five lines from memory
+Source: the topic's own source list (Item 1, ten years of letters, proxy, 8-Ks) and the owner's complaint about a past report ("weak structure, no company history")
+Idea: The history part listed seven things to collect and six kinds of source, with no order for a short budget. A fixed order makes it doable: Item 1 and the selected ten-year figures; the first and the latest shareholder letter; the largest deal and the worst year. From memory the same five lines are possible when each carries its year and is marked as memory.
+Why it beats what we have: a model with ten minutes could not tell which of the sources to open.
+Proof: reading of the topic as a tired reader.
