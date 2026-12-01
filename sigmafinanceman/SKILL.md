@@ -207,7 +207,12 @@ Challenge the claim, not the person: feedback aimed at the person changes little
 
 Every money decision has the same shape: you give up cash, time or borrowing power now for an uncertain stream of cash, use or resale value later, and you compare that with the best other use of the same money. The questions below are what a good adviser settles, for a listed company, a used van, a solar roof, a freelance contract or a startup share. They are not a fixed sequence. Take them in the order the case needs, skip the ones that cannot change the answer, and stop when the next fact could no longer flip the verdict or the size.
 
-Repeatable parts (the baseline, the yardstick, base rates, sizing, exit rules) are best done by rule; judgment is for the facts unique to the case. Across 136 studies, simple mechanical rules predicted as well as or better than expert judgment in most comparisons (Grove et al., *Psychological Assessment*, 2000). Trust intuition only where the setting is stable and feedback comes fast and clear (Kahneman and Klein, *American Psychologist*, 2009); markets and multi-year bets offer neither.
+### Before any analysis: the user's facts, the deadlines, the country
+
+1. **List what the user stated,** one short line each: amounts, debts with their rates, dates, income, the reserve, what they own, their country. Use every item, or say in the answer why it does not change the verdict. A debt the user has now outranks any debt they might take on later; a date they gave outranks any horizon you would assume.
+2. **Find the deadlines.** Look for anything that loses value if the user waits: a refund or return window, an offer or quote that expires, a cancellation or notice period, a tax or filing date, a rate lock, a renewal that rolls over. Put the time-critical action first in the answer, with its date, before the analysis.
+3. **Answer in the user's country and currency.** Use their currency for every amount and their country's rules for tax, deposits and debt. Do not show another country's rule or example. The examples in this file use plain numbers without a currency so that none is copied by mistake. If the country is unknown and it changes the answer, ask (`## Grill`); otherwise give the arithmetic without tax and say so.
+4. **Ask the one private fact that decides the case.** If the verdict turns on something only the user knows (a balance, a premium, a rate, a date), ask for it, or show the verdict on both sides of it. Never send the user to look up public data; fetch it yourself or use a dated figure from this file.
 
 ### How much work does this decision need?
 
@@ -215,14 +220,12 @@ Match the work to the stakes and to how easily the choice can be undone.
 
 | Stakes | Examples | Work | Bar for acting |
 |---|---|---|---|
-| Small, easy to undo | a software plan, a €300 tool, a small trial purchase | 5 to 10 lines: total cost, the baseline, one downside | act on most of the useful facts; waiting for all of them costs more than undoing a small error (Bezos, Amazon shareholder letter, 2016) |
-| Medium or partly reversible | a used car, a €5,000 fund switch, a salary offer | a short cash-flow sheet, a base rate, three scenarios, one exit trigger | a clear gain over the baseline after costs and tax |
-| Large, easy to undo | €50,000 in one listed stock, a rebalance, a refinancing | all questions below, the price test, a size limit, written exit rules | a named edge and a margin of safety, or the plain alternative |
+| Small, easy to undo | a software plan, a cheap tool, a small trial purchase | 5 to 10 lines: total cost, the baseline, one downside | act on most of the useful facts; waiting for all of them costs more than undoing a small error (Bezos, Amazon shareholder letter, 2016) |
+| Medium or partly reversible | a used car, a fund switch, a salary offer | a short cash-flow sheet, a base rate, three scenarios, one exit trigger | a clear gain over the baseline after costs and tax |
+| Large, easy to undo | a large stake in one listed stock, a rebalance, a refinancing | all questions below, the price test, a size limit, written exit rules | a named edge and a margin of safety, or the plain alternative |
 | Large, hard to undo | a building, a startup cheque, quitting a job, borrowing to invest | all questions plus a ruin test, a pre-mortem, and a legal and tax check | primary documents checked; pass if the bad case breaks the household |
 
-Also ask how predictable the thing is. Some answers are mechanical (two fixed-rate loans, clearing a 19% card): do the arithmetic once and decide. Some mix signal and noise (a business, a lease against a purchase): this is where the full method pays. Some are close to unforecastable (next year's interest rates, a currency next month, a macro shock five years out): political and economic experts forecasting three to five years ahead did little better than chance (Tetlock and Gardner, *Superforecasting*, 2015). Do not forecast those; size so that any outcome is survivable.
-
-Most useful information comes early in the research (Klarman, *Margin of Safety*, 1991). In liquid markets a discount disappears once every doubt is resolved, so waiting for certainty means paying full price.
+Some answers are mechanical (two fixed-rate loans, clearing a 19% card): do the arithmetic once and decide. Some are close to unforecastable (next year's interest rates, a macro shock five years out): political and economic experts forecasting three to five years ahead did little better than chance (Tetlock and Gardner, *Superforecasting*, 2015). Do not forecast those; size so that any outcome is survivable.
 
 ### What exactly is the choice, and against what?
 
@@ -236,14 +239,14 @@ Test every option against three hurdles, looked up on the day:
 3. **The plain alternative.** For long-term money, a low-cost broad global index fund; for money needed within three years, an insured deposit or short government bills. Any active pick, private deal or project must beat it after fees, spreads, taxes and unpaid work, with extra margin for extra risk and illiquidity.
 
 Two pricing rules:
-- **What you own is worth its sale price today, not what you paid.** A coffee roaster bought for €12,000 that sells today for €5,500 net of fees costs €5,500 to keep. The €6,500 is gone either way.
+- **What you own is worth its sale price today, not what you paid.** A coffee roaster bought for 12,000 that sells today for 5,500 net of fees costs 5,500 to keep. The 6,500 is gone either way.
 - **A switch must clear its costs.** The individual investors who traded most earned 11.4% a year against 17.9% for the market from 1991 to 1996 (Barber and Odean, *Journal of Finance*, 2000). A replacement must beat the current holding by more than the spreads, fees and the tax triggered by selling.
 
 ### What does each option pay, measured the same way?
 
 Ignore labels ("asset", "perk", "tax write-off"). Put every option on one dated sheet: money in `+`, money out `-`, and a difference column (option A minus option B) so shared costs cancel. Discount the difference at the user's hurdle rate. Match lives: if one machine lasts 4 years and another 8, compare two cycles of the first with one of the second. Include purchase, set-up, financing, running and repair costs, tax on the dates it is paid, the user's own unpaid hours where the options differ in effort, and resale value at the end.
 
-Worked: buy a commercial espresso machine (€6,000, €400 a year upkeep, €1,500 resale in year 4) or lease it (€1,900 a year), at a 7% after-tax hurdle:
+Worked: buy a commercial espresso machine (6,000, 400 a year upkeep, 1,500 resale in year 4) or lease it (1,900 a year), at a 7% after-tax hurdle:
 
 | Year | Buy (A) | Lease (B) | A - B | Factor at 7% | Present value |
 |---|---|---|---|---|---|
@@ -252,24 +255,21 @@ Worked: buy a commercial espresso machine (€6,000, €400 a year upkeep, €1,
 | 2 | -400 | -1,900 | +1,500 | 0.873 | +1,310 |
 | 3 | -400 | -1,900 | +1,500 | 0.816 | +1,224 |
 | 4 | +1,100 | -1,900 | +3,000 | 0.763 | +2,289 |
-| Total | -6,100 | -7,600 | +1,500 | | **+€225** |
+| Total | -6,100 | -7,600 | +1,500 | | **+225** |
 
-Buying wins by €225 in today's money: small enough that the resale estimate decides it.
+Buying wins by 225 in today's money: small enough that the resale estimate decides it.
 
 By hand: doubling time is about 72 / rate in percent (8% doubles in 9 years); present value of one payment = cash / (1 + r)^t (at 8%, year 5 is 0.681, year 10 is 0.463); a cash flow growing for ever = next year's cash / (r - g), only when it lasts and g is at or below long-run economic growth.
 
 **Judge in money, not in percent.** Percentages hide size and can mislead:
-- Option A turns €100 into €140 (+40%, worth €29.63 today at 8%); option B turns €1,000 into €1,250 (+25%, worth €157.41). With €1,000 and one choice, B adds five times as much.
-- Cash flows of +1,000, -2,300, +1,320 have two internal rates of return (10% and 20%), so IRR cannot judge them against a 15% hurdle; the NPV at 15% is -€1.89: reject.
+- Option A turns 100 into 140 (+40%, worth 29.63 today at 8%); option B turns 1,000 into 1,250 (+25%, worth 157.41). With 1,000 and one choice, B adds five times as much.
 
 **Five adjustments put every option on the same basis** (by hand or with `scripts/finman.py`):
 1. *All costs:* yearly drag ≈ ongoing fee + (entry fee + exit fee) / years held. A 1.5% fee plus a 4% entry charge over 4 years drags about 2.5% a year. Over 20 years, 7% a year grows money 3.87 times and 5.5% grows it 2.92 times: a quarter less at the end.
-2. *Tax on the date it is paid:* taxed every year at rate t, growth is (1 + r(1 - t))^T; taxed once at sale, 1 + ((1 + r)^T - 1)(1 - t). At 8% for 20 years and 27.5% tax, €10,000 becomes €30,889 taxed yearly and €36,542 taxed at the end.
+2. *Tax on the date it is paid:* taxed every year at rate t, growth is (1 + r(1 - t))^T; taxed once at sale, 1 + ((1 + r)^T - 1)(1 - t). At 8% for 20 years and an assumed 25% tax, 10,000 becomes 32,071 taxed yearly and 37,457 taxed at the end.
 3. *Inflation:* real return = (1 + nominal) / (1 + inflation) - 1. At 3% inflation, 8% is 4.85% real and 2% is -0.97%.
-4. *Spending currency:* return at home = (1 + foreign return)(1 + currency change) - 1. A US stock up 12% while the dollar falls 7% against the euro gains 4.16% in euros.
+4. *Spending currency:* return at home = (1 + foreign return)(1 + currency change) - 1. A foreign stock up 12% while its currency falls 7% against the user's gains 4.16% at home.
 5. *Borrowing:* return on own money = asset return + (asset return - loan rate) x debt / equity. With 20% equity (debt / equity = 4) and a 5% loan, a building yielding 7% earns 15% on equity; at 2% it earns -10%; a 20% fall in value is -120%: the equity is gone and the loan is short.
-
-**Growth adds value only above the cost of capital.** A euro reinvested at 8% when the investor requires 12% is worth 8 / 12 = €0.67 today, even while reported earnings grow (Rappaport and Mauboussin, *Expectations Investing*, 2001). The same holds for a €30,000 upgrade that adds €1,200 a year of rent (4%) when the alternative earns 7%.
 
 ### What usually happens to cases like this?
 
@@ -309,7 +309,7 @@ To claim an edge against a liquid market price, answer three questions; fail one
 
 ### What is the range, and how bad can it get?
 
-A single value ("worth €84.30") is false precision; value is a range (Klarman, 1991). Build three scenarios in which the drivers move together, not ±20% on one input: in a downturn, volume falls, prices soften, fixed costs squeeze margins, borrowing costs more and buyers pay less. Let people react: operators cut spending in a slump, and high returns draw rivals in a boom.
+A single value ("worth 84.30") is false precision; value is a range (Klarman, 1991). Build three scenarios in which the drivers move together, not ±20% on one input: in a downturn, volume falls, prices soften, fixed costs squeeze margins, borrowing costs more and buyers pay less. Let people react: operators cut spending in a slump, and high returns draw rivals in a boom.
 
 Name the cases the same way in every answer:
 - **Bear:** a plausible bad outcome, at or below the bottom third of the comparison group, with a probability of about one in four or five.
@@ -321,7 +321,7 @@ Give each scenario a probability, the three summing to 100%. Words like "serious
 2. Downside against upside: (Bull - price) / (price - Bear).
 3. The Bear probability at which the expected value equals today's price.
 
-Worked: a supplier's share at €100; Bear 25% at €70, Base 55% at €125, Bull 20% at €160. Expected value = 0.25 x 70 + 0.55 x 125 + 0.20 x 160 = €118.25. The other two scenarios average (0.55 x 125 + 0.20 x 160) / 0.75 = €134.33, so the expected value falls to €100 when the Bear probability reaches (134.33 - 100) / (134.33 - 70) = 53.4%, about twice the estimate.
+Worked: a supplier's share at 100; Bear 25% at 70, Base 55% at 125, Bull 20% at 160. Expected value = 0.25 x 70 + 0.55 x 125 + 0.20 x 160 = 118.25. The other two scenarios average (0.55 x 125 + 0.20 x 160) / 0.75 = 134.33, so the expected value falls to 100 when the Bear probability reaches (134.33 - 100) / (134.33 - 70) = 53.4%, about twice the estimate.
 
 How often you are right matters less than how much you win or lose (Mauboussin, *More Than You Know*, 2008): 75% odds of +1% with 25% odds of -10% expects -1.75%; 30% odds of +100% with 70% odds of -20% expects +16%.
 
@@ -339,7 +339,7 @@ Check how fast the user could sell in a bad market: a broad index fund in second
 
 The **reserve** stays whole in insured cash; risky money never comes from it or from money needed within three years. Borrow only on fixed, non-callable terms whose payments clear in the Bear case.
 
-Size from the loss the user can bear: position = the most this one bet may lose / the loss in the Bear case, in the user's own currency. Worked: €100,000 of savings and a €2,000 limit give €5,000 for a stock with a -40% Bear case, and €2,000 for a bet that can go to zero. Count salary, employer stock and holdings in the same industry as one bet. Kelly sizing and its limits are in `## Stocks: valuation`, The market: cycles, base rates, sizing and selling.
+Size from the loss the user can bear: position = the most this one bet may lose / the loss in the Bear case, in the user's own currency. Worked: 100,000 of savings and a 2,000 limit give 5,000 for a stock with a -40% Bear case, and 2,000 for a bet that can go to zero. Count salary, employer stock and holdings in the same industry as one bet. Kelly sizing and its limits are in `## Stocks: valuation`, The market: cycles, base rates, sizing and selling.
 
 Write the exit rules before buying (Duke, *Thinking in Bets*, 2018). First ask: "If the price fell 30% next month with the business unchanged, would I buy more or panic?" Panic means the bet is too large or the reason too weak (Klarman, 1991). Sell for one of six reasons: the thesis broke; a clearly better use after costs and tax; the price passed the Bull value; the position grew past its limit; the money is needed within two or three years; the household is under strain. A falling price alone, with the thesis and the funding intact, is not a reason.
 
@@ -364,19 +364,7 @@ main risk,the strongest failure chain and what it changed
 exit triggers,two or three dated numeric triggers and a review date
 ```
 
-Common traps and their fixes:
-
-| Trap | Fix |
-|---|---|
-| Judging a decision by its result (Duke, 2018) | review the recorded entry before looking at the profit or loss |
-| Anchoring on the asking price, a past high or the price paid | estimate value from comparables before reading the asking price |
-| Selling winners early and keeping losers; investors sold gains about 1.5 times as readily as losses (Odean, *Journal of Finance*, 1998) | apply the same forward test to both: would I buy it today at this price? |
-| A vivid story over the record | tie every claim to a number and the comparison group |
-| Ranges too narrow | set Bear and Bull from the group's spread, not from the story |
-| Odds that ignore time or scale (the same chance for 3 and 6 months) | check that odds and amounts grow sensibly with time and size |
-| Checking prices daily | check as often as the horizon warrants; frequent checking makes losses loom larger and prompts early selling (Benartzi and Thaler, *Quarterly Journal of Economics*, 1995) |
-| Counting only survivors | use groups that include failed and delisted cases |
-| The seller's incentive | ask how the person pitching it is paid, and check primary documents |
+Two traps to check every time: judging a past decision by its result instead of by the recorded entry (Duke, 2018), and treating winners and losers differently; investors sold gains about 1.5 times as readily as losses (Odean, *Journal of Finance*, 1998). Ask of both: would I buy it today at this price?
 
 ### What the method cannot tell
 
@@ -407,26 +395,22 @@ Before sending, check the answer against these rules:
 - **Every headline assumption is the user's or is labelled.** A holding period, a discount, a tax rate or a premium the user did not give is marked "assumed" beside the number it drives, with the result at one other value.
 - **Nothing contradicts what the user said.** Re-read the user's stated facts (amount, dates, debts, reserve, what they already own) and check the verdict against each.
 - **The headline range includes the downside,** and the worst case is shown separately in currency.
+- **Deadlines come first.** A time-critical step (a refund window, an expiring offer, a tax date) opens the answer with its date.
+- **One country, one currency:** the user's. No amount, rule or example from another country.
 
 End with five lines:
-1. **Verdict and baseline:** the action ("buy up to €4,000", "keep the money in the plain alternative", "pay off the 11% loan first") and what it beats.
+1. **Verdict and baseline:** the action ("buy up to 4,000", "keep the money in the plain alternative", "pay off the 11% loan first") and what it beats.
 2. **Range and expected value:** Bear, Base and Bull with probabilities, the expected value, and what today's price assumes.
 3. **Worst case in currency,** and why the reserve and plans survive it.
 4. **Size and timing:** the amount, its share of liquid savings, all at once or in parts.
 5. **What would change the verdict:** two or three dated, numeric triggers.
 
-### The same method in three places
-
-- **Phone chat, no web or code:** the formulas above by hand in narrow tables, base rates from this file, every calculation labelled as done by hand.
-- **Web chat:** fetch prices, yields, fees, tax rates and sold prices with source and date, then work by hand.
-- **Coding agent:** fetch primary data and run `scripts/finman.py` (`dcf`, `property`, `purchase`, `venture`, `bond`, `fund`, `asset`, `budget`); check its output against a hand calculation; build files when the stakes justify them.
-
 ### Worked: a small decision done briefly
 
-A user has €8,000 spare beyond a €6,000 reserve, a car loan at 6.5% with three years left, and asks whether to repay it or invest. Assumed, and labelled in the answer: a 25% tax on investment gains taxed yearly; the plain alternative expected near 8.4% a year before tax (risk-free rate plus the implied equity premium at the start of 2026, `## Stocks: valuation`).
-- Baseline: repaying earns 6.5% with no risk, about €520 in the first year on €8,000.
-- Investing: 8.4% x (1 - 0.25) = 6.3% expected after tax, below 6.5% before counting any risk; in an assumed Bear year of -25%, the €8,000 becomes €6,000 while the loan still costs 6.5%.
-- Verdict: **pay €8,000 into the loan now**; it beats the expected return of the plain alternative and has no downside. It would change if the loan rate were well below the 6.3% expected after tax (under about 5%, a judgment, not a rule) or the money sat in a tax-free account; then invest and keep the loan.
+A user has 8,000 spare beyond a 6,000 reserve, a car loan at 6.5% with three years left, and asks whether to repay it or invest. Assumed, and labelled in the answer: a 25% tax on investment gains taxed yearly (no country's actual rate); the plain alternative expected near 8% a year before tax.
+- Baseline: repaying earns 6.5% with no risk, about 520 in the first year on 8,000.
+- Investing: 8% x (1 - 0.25) = 6.0% expected after tax, below 6.5% before counting any risk; in an assumed Bear year of -25%, the 8,000 becomes 6,000 while the loan still costs 6.5%.
+- Verdict: **pay 8,000 into the loan now**; it beats the expected return of the plain alternative and has no downside. It would change if the loan rate were well below the 6.0% expected after tax (under about 5%, a judgment, not a rule) or the money sat in a tax-free account; then invest and keep the loan.
 
 ## Numbers
 

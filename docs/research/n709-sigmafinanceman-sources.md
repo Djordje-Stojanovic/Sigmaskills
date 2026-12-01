@@ -2472,3 +2472,9 @@ Source: blind-judge comments on N709 answers, lap 1 (internal, via the orchestra
 Idea: a headline must not rest on an assumption the user never gave (a holding period, a discount); one instruction, not three; no advice that the user's stated facts contradict; a verdict must carry a number the person can act on.
 Why it beats what we have: each becomes one pre-send check in Method's last part.
 Proof: internal; not a world fact.
+
+### W1 · core-method · Stated facts, deadlines and the user's country before any analysis
+Source: blind-judge comments on Method answers, lap 2 (internal, via the orchestrator); GOV.UK Design System, "Question pages" (ask once, reuse what the user gave); ESMA MiFID II suitability guidelines (2023), guideline 4 (information must be consistent and used)
+Idea: list the user's stated facts and use each; put time-critical actions (refund windows, expiring offers, tax dates) first; answer only in the user's currency and country, with examples in the skill written without a currency so none is copied; ask the one private fact that decides instead of sending the user to research public data.
+Why it beats what we have: the judge found answers that missed an expiring refund, reasoned about a future debt while ignoring a stated one, asked the user to research public data, and showed a US homeowner euros and another country's tax rule.
+Proof: internal judge comments; not a world fact.
