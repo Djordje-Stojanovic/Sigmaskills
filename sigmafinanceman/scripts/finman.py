@@ -3,7 +3,7 @@
 
   python finman.py dcf MSFT [--set growth_y1=0.12 --set terminal_g=0.02] [--out DIR] [--formats xlsx,pptx,svg,html]
   python finman.py lbo CROX | comps MSFT --peers AAPL,GOOGL,META | three MSFT | ratios MSFT | analyze MSFT | score MSFT | earnings MSFT
-  python finman.py budget household.json           a personal monthly budget (format: references/budget.md)
+  python finman.py budget household.json           a personal monthly budget (format: SKILL.md)
   python finman.py dividend KO                     dividend discount model, dividend safety, owner earnings, buybacks, quality
   python finman.py venture deal.json               cap table with SAFEs, notes and pool; rounds; exit waterfall; VC method; power law
   python finman.py purchase gpu.json               buy vs lease vs rent, total cost, payback, NPV/IRR, depreciation (vast.ai rent live)
@@ -56,15 +56,15 @@ def parse_sets(items):
 
 
 def parse_principles(text):
-    """`--principles "Buffett P1,Munger P3"`: each tag must name a principle in references/masters.md."""
+    """`--principles "Buffett P1,Munger P3"`: each tag must name a principle in SKILL.md."""
     tags = [t.strip() for t in (text or "").split(",") if t.strip()]
     if not tags:
         return tags
-    masters = (HERE.parent / "references" / "masters.md").read_text(encoding="utf-8")
+    masters = (HERE.parent / "SKILL.md").read_text(encoding="utf-8")
     known = set(re.findall(r"^- (\w+ P\d+)\.", masters, re.M))
     bad = [t for t in tags if t not in known]
     if bad:
-        raise SystemExit(f"unknown principle: {', '.join(bad)} (tags are in references/masters.md, for example Buffett P1)")
+        raise SystemExit(f"unknown principle: {', '.join(bad)} (tags are in SKILL.md, for example Buffett P1)")
     return tags
 
 
@@ -290,7 +290,7 @@ def main(argv=None):
     ap.add_argument("--out", default="finman-out")
     ap.add_argument("--formats", default="xlsx,pptx,svg,html")
     ap.add_argument("--years", type=int, default=5)
-    ap.add_argument("--principles", default="", help='principles this run applied (tags in references/masters.md), e.g. "Buffett P1,Munger P3"')
+    ap.add_argument("--principles", default="", help='principles this run applied (tags in SKILL.md), e.g. "Buffett P1,Munger P3"')
     args = ap.parse_args(argv)
     PRINCIPLES[:] = parse_principles(args.principles)
     import fin_xlsx
