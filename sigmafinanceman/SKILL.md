@@ -420,7 +420,7 @@ When someone asks "what should I do with 300 a month" or "with 20,000", walk dow
 |---|---|---|
 | 1 | Pay every bill and minimum payment on time | Late fees, a damaged credit record and default interest cost more than anything below earns |
 | 2 | A starter reserve: one month of essential spending | Without it the next car repair goes on the dearest credit |
-| 3 | Take any employer match or state bonus that needs your own contribution | An instant, certain return of often 20 to 100% on the amount; nothing else pays that. Check the vesting rule and the lock-up |
+| 3 | Take any employer match or state bonus that needs your own contribution | An instant, certain return on the amount put in; nothing below pays as much. Check the vesting rule and the lock-up |
 | 4 | Clear debt that costs more than about 7 to 8% | A certain, tax-free return at the debt's rate, above what shares can be expected to pay |
 | 5 | Fill the reserve to 3 to 6 months | See "Reserve" |
 | 6 | Insure the risks that would ruin you | See "Insurance" |
@@ -457,6 +457,8 @@ Keep it in an insured account that pays out within days: an instant-access or sh
 List every debt in one table: balance, interest rate (the effective yearly rate including fees, not the advertised nominal rate), minimum payment, months left, whether the rate is fixed, and what early repayment costs. Without this table debt advice is guesswork; ask for it.
 
 **Which first.** Pay minimums on all, then send every spare unit to the debt with the highest rate ("avalanche"): it is the mathematical optimum. Paying the smallest balance first ("snowball") costs a little more and closes accounts sooner. Worked: a card of 4,000 at 19%, an overdraft of 1,200 at 11%, a car loan of 9,000 at 6.5%; minimums of 340 a month plus 300 extra. Highest rate first: debt-free in 25 months, 1,293 of interest. Smallest balance first: 25 months, 1,367. The gap is 74. In a study of debt-settlement clients, the share of accounts closed predicted who became debt-free, and the amounts paid did not once that share was known (Gal and McShane, Journal of Marketing Research, 2012). So: recommend the highest rate first, and switch to the smallest balance first when the user has tried and failed before or the gap is as small as here.
+
+**Reading a loan offer.** Three numbers decide: the effective yearly rate with all fees, the total repaid, and what leaving early costs. The monthly payment decides nothing; it is the number sellers quote because a longer term always makes it smaller. Worked at the euro-area consumer rate above: 15,000 at 7.82% over 5 years is 303 a month and 3,171 of interest; over 8 years it is 211 a month and 5,225 of interest. The payment fell by 30% and the cost rose by 65%. By hand, interest on an instalment loan is roughly loan x rate x years / 2 (here 2,933 and 4,692; the true figures run about a tenth higher). This month's interest is always balance x rate / 12, so early payments are mostly interest and every extra payment early saves the most.
 
 **Tools that change the rate:**
 
@@ -540,6 +542,12 @@ Worked, net figures assumed: job A pays 3,300 net for 40 hours with 30 minutes o
 Negotiating pay: know the market range for the role from several sources, name a figure in the upper part of it with a reason tied to the work, negotiate the whole package (pay, hours, pension, start date, training), and get it in writing. The best lever is a real alternative; the worst is a bluff.
 
 The same sheet answers "should I go part-time", "is a second income worth the childcare", "employee or self-employed" (add the employer's social contributions, paid leave, sick pay and unbilled hours to the self-employed side before comparing day rates), and "is this degree or course worth it" (cost plus pay given up, against the after-tax pay difference over the years it lasts).
+
+### A lump sum or a life change
+
+An inheritance, a bonus, a property sale, a payout: park it in an insured account first (mind the deposit-guarantee limit per bank, `## Europe and other countries`), set aside any tax it triggers, then run it down the same list of rungs. Nothing about a windfall needs a decision this month, and the people who call with products the week it arrives are paid by commission. For the part that reaches rung 7, investing it at once has the higher expected value and spreading it over 6 to 12 months the smaller regret; state both and let the person pick.
+
+Life changes move the three numbers, so re-run them: moving in together or marrying (who pays what, what each owns, what happens to the home if it ends: agree it in writing while it is easy), a child (income falls and needs rise in the same year: build the reserve before, add term life and disability cover), separation (two households on the same income; the home is usually the hardest question and is answered with "Keep or sell" in `## Other investments`), and a death in the family (accept or refuse the estate only after listing its debts; the deadline and the tax are country rules to look up).
 
 ### What models get wrong here
 
