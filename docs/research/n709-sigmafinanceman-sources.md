@@ -2427,3 +2427,22 @@ Source: NASA ASRS CALLBACK 410 (2014) and CALLBACK 403 (2013); Haynes et al., "A
 Idea: Long, branching checklists fail under interruption and time pressure, causing users to skip whole blocks. Keep the opening round to the fewest high-leverage questions that actually change the verdict, and keep the structure flat enough to answer in one quick reply.
 Why it beats what we have: explains why a 3-to-6 question cap beats a 15-question intake form in real chat sessions.
 Proof: NASA ASRS CALLBACK 410/403 incident reports on checklist omission under distraction/rushing; Haynes et al. (2009) 19-item surgical checklist adoption data.
+
+
+### W2 · numbers-and-sources · Verified free official filings, yield, FX, and tax portals by country
+Source: SEC EDGAR (sec.gov/files/company_tickers.json, data.sec.gov/api/xbrl/companyfacts/CIK##########.json, 10 req/s + contact User-Agent), SEDAR+ (sedarplus.ca), UK Companies House (find-and-update.company-information.service.gov.uk) & FCA National Storage Mechanism (data.fca.org.uk/#/nsm/nationalstoragemechanism), Japan EDINET (disclosure2.edinet-fsa.go.jp), Germany Unternehmensregister (unternehmensregister.de), ECB yield curves & daily euro FX XML (ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), Eurostat HICP (ec.europa.eu/eurostat/web/hicp), Bank of Canada (bankofcanada.ca/rates/interest-rates/canadian-bonds/), Bank of England (bankofengland.co.uk/statistics/yield-curves), RBA Table F2 (rba.gov.au/statistics/tables/), SNB Data Portal (data.snb.ch), US Treasury daily par curve (home.treasury.gov), FRED (fred.stlouisfed.org/graph/fredgraph.csv), CRA (canada.ca), HMRC (gov.uk/capital-gains-tax), ATO (ato.gov.au), Damodaran NYU Stern (pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html); verified 2026-12-01
+Idea: Every major developed market publishes primary filings, risk-free curves, inflation series, reference FX rates, and statutory tax guides for free with zero paywall. Matching the jurisdiction of both the asset (filing registry, currency) and the investor (tax authority, spending-currency inflation and risk-free yield) stops US-default contamination on non-US questions.
+Why it beats what we have: extends the US-only SEC/FRED table in legacy references/sources.md to a verified multi-country free-data directory.
+Proof: live official URLs verified 2026-12-01.
+
+### W2 · numbers-and-sources · Input register and weakest-link precision hygiene
+Source: Howard Schilit, Financial Shenanigans (Revised Edition, McGraw-Hill, 2002); Thomas Ittelson, Financial Statements (Career Press, 2020/2022); Aswath Damodaran, Investment Valuation (Wiley, 3rd ed., 2012, ch. 3, 7, 9)
+Idea: Financial statements mix audited annual numbers (10-K) with unaudited interim estimates (10-Q) and management-curated "pro forma" figures that often strip recurring costs; book values sit at historical cost and currency translation moves foreign assets. Before computing any ratio or hurdle, lock one single Input Register (item, value, unit, currency, period/date, primary source) and pull every prose and table figure strictly from it. Never inherit false precision into a composite rate (such as an after-tax hurdle or WACC) when any ingredient is unverified or assumed; flag the weakest ingredient and bound the result.
+Why it beats what we have: directly eliminates currency slips, prose-vs-table contradictions, unnamed filings, and fake-exact hurdles resting on guessed tax rates.
+Proof: filing reconciliation rules and pro forma vs GAAP divergence cases in Schilit (2002) and Damodaran (2012, ch. 7 & 9).
+
+### W2 · numbers-and-sources · Exact finman.py / fin_data.py data commands and fallback overrides
+Source: sigmafinanceman/scripts/fin_data.py and sigmafinanceman/scripts/finman.py (inspected 2026-12-01)
+Idea: `python3 scripts/finman.py fetch TICKER` dumps normalized SEC XBRL fundamentals (annual, quarterly, LTM, debt, cash_all, cover shares), Yahoo 5-year monthly price/beta, and FRED DGS10 (falling back to Yahoo ^TNX) with 24h/6h local caching (`SIGMAFIN_CACHE`). Every fetcher records its exact URL and date. Non-US quote currencies stop US company models by design; missing or blocked feeds accept explicit `--set` overrides (`cik=`, `price=`, `beta=`, `rf=`, `debt=`, `cash=`, `shares=`) which skip the blocked fetch cleanly.
+Why it beats what we have: gives exact verified commands, cache paths, header rules (`SEC_USER_AGENT`, FRED `curl/8.0`), and failure overrides without guessing flags.
+Proof: direct inspection of fin_data.py lines 1-412 and finman.py lines 1-352.
