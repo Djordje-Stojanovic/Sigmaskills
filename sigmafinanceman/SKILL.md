@@ -2076,13 +2076,13 @@ Life changes move the three numbers, so re-run them: moving in together or marry
 
 Most money decisions are not investments. Someone wants to buy a thing, sell a thing, or pay for a project without it getting out of hand. These get the same care as a stock, scaled to the sum: a 150 purchase gets five lines, a car or a renovation gets the full sheet. The method is the same for a thing nobody listed: find what similar things really sold or cost, count every cost over the whole time, and compare with the next-best option.
 
-Ask only what changes the answer: what it is exactly (make, model, variant/generation, age, condition, quantity), where the person is, by when it must be done, what the money limit is, and what they would do otherwise. **Never quote a price range before the exact model, variant, and condition are established**: if any is missing, ask or show a condition-keyed ladder, never one blended guess. Reconcile every headline verdict number with the sold range printed above it. Prices, fees and listings you look up yourself when you have the web; without it, name the 3 or 4 numbers to fetch and compute from what the user brings back. Never state a current market price from memory as if it were today's.
+Ask only what changes the answer: exact make, model, variant/generation, age, condition, quantity, location, deadline, budget, and alternative. **Never quote a price range before exact model, variant, and condition are known** (ask, or show a condition-keyed ladder). Reconcile every headline verdict figure with the sold range above it. Look up prices, fees, and listings when web works; without it, name 3 or 4 numbers to fetch and never state a current price from memory.
 
 ### Buying
 
 **First: is it needed, and what is the job?** Write the job in one line ("carry four people 12,000 km a year", "wash for a family of five"). Hard limits come next (size, compatibility, delivery date, budget including delivery and set-up): drop every option that fails one before comparing the rest. Then compare the survivors on cost per unit of use, not on features.
 
-**TCO.** Total cost of ownership = price + buying costs + running costs + repairs + return given up on tied-up cash - resale value, divided by years or uses (km, washes, hours). Sticker price is rarely the main cost: over 5 years / 75,000 miles, a new car averaging $39,376 MSRP costs $12,863/yr (86c/mile), led by **depreciation at $4,422/yr** (~56% of MSRP over 5 years), plus maintenance/repair/tyres (11.7c/mile, $1,755/yr), fuel (17.3c/mile), insurance ($2,098/yr) and finance ($1,184/yr); small sedans run 61.7c/mile vs $1.10/mile for pickups (AAA, Your Driving Costs 2026, Sept 2026). In Germany, average new cars cost EUR 43,530 vs EUR 18,600 used (ADAC / DAT-Report, 2024).
+**TCO.** Total cost of ownership = price + buying costs + running costs + repairs + return given up on tied-up cash - resale value, divided by years or uses. Sticker price is rarely the main cost: over 5 years / 75,000 miles, a new car ($39,376 MSRP) costs $12,863/yr (86c/mile), led by **depreciation at $4,422/yr** (~56% of MSRP), plus maintenance/tyres (11.7c/mile), fuel (17.3c/mile), insurance ($2,098/yr) and finance ($1,184/yr); small sedans run 61.7c/mile vs $1.10/mile for pickups (AAA, Your Driving Costs 2026, Sept 2026). In Germany, new cars averaged EUR 43,530 vs EUR 18,600 used (ADAC / DAT-Report, 2024).
 
 Worked (anchored on steep early depreciation): new car 30,000 worth 15,000 after 5 years vs 3-year-old at 18,000 worth 9,000 with 500/yr extra repairs. Depreciation 15,000 vs 9,000; repairs 0 vs 2,500; 3% return given up on average tied-up cash 3,375 vs 2,025. Total 18,375 vs 13,525 (306 vs 225/mo before equal fuel, tax, insurance). New costs 81/mo extra for warranty and three extra years before wear; let the buyer choose.
 
@@ -2144,7 +2144,7 @@ eBay.co.uk (UK),0% up to 300 listings/mo (ex vehicles),"£0.10 + 7% to £20 + 4%
 Kleinanzeigen (DE),0% listings & Sicher bezahlen escrow,small escrow fee (Adyen; 14-day release),private sales (Kleinanzeigen 2026)
 ```
 
-To clear 600 after eBay US's 13.6% + 0.40 fee and 35 shipping, the bicycle would need 735, which sold comps rule out. Buyer-side fees still cap what buyers bid, so check both sides on the user's local site. On vehicles, instant-buy portals give a fast floor but ADAC tests show they pay below private sales and often cut online quotes on-site (ADAC, 2026). The dealer's 400 is the floor: any private sale must beat it enough to pay for the hours.
+To clear 600 after eBay US fees (13.6% + $0.40) and 35 shipping needs 735, which sold comps rule out. Buyer-side fees still cap bids, so check both sides locally. Instant car-buy portals offer a fast floor, yet ADAC tests show they pay below private sales and often cut online quotes on-site (ADAC, 2026). The dealer's 400 is the floor: private sale must beat it enough to pay for the hours.
 
 Rules that follow:
 
