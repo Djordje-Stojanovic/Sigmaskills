@@ -2065,3 +2065,36 @@ Proof: CFA Institute Standard V(B) calls for including factors important to the 
 23. Use the actual share count after the IPO
 24. Build a used-item comparable set from closes
 25. Name the single input with the largest decision impact
+
+
+## W2: lap 1 additions (grill, intake, cognitive checks)
+
+### W2 · grill · Identify which game the user is playing before pricing anything
+Source: Morgan Housel, The Psychology of Money (Harriman House, 2020), ch. 16 ("You & Me") and ch. 19 ("All Together Now")
+Idea: Ask horizon and game before judging any price. The same asset at the same price can make sense for a short-term momentum trader and ruin a 10-year holder; harm happens when a long-term buyer takes cues from short-term players. Never answer a person's buy/sell question without naming which game they are playing.
+Why it beats what we have: gives a clear behavioral reason for asking exact timeline and exit style in turn 1, beyond generic "horizon".
+Proof: Housel, The Psychology of Money (2020), ch. 16 (Cisco 1999 and 2000-2004 Florida housing flip examples; author synthesis).
+
+### W2 · grill · Separate personal circumstances from goals and handle missing intake explicitly
+Source: https://www.cfp.net/ethics/code-of-ethics-and-standards-of-conduct (Practice Standards, Step 1: Understanding the Client's Personal and Financial Circumstances)
+Idea: Collect both quantitative constraints (income, expenses, debts, obligations, tax home) and qualitative constraints (attitudes, risk willingness, priorities) before picking goals or products. Confirm inconsistencies openly; when decisive facts remain missing, narrow the scope or state conditional answers instead of filling gaps silently.
+Why it beats what we have: separates "who this person is financially" from "what they say they want", catching goal-vs-capacity mismatches before modeling.
+Proof: CFP Board Code of Ethics and Standards of Conduct, Practice Standards Step 1.
+
+### W2 · grill · Allow "not sure" and embed lookup hints without burying vital rules
+Source: https://design-system.service.gov.uk/patterns/question-pages/
+Idea: Offer an explicit "I am not sure / use default" choice whenever a user may lack exact numbers, and add a short lookup hint right inside the prompt showing where the figure sits. Keep vital constraints out of hint text and avoid duplicate asks across turns.
+Why it beats what we have: stops non-experts from inventing fake precision or abandoning a financial intake on a phone.
+Proof: GOV.UK Design System question pages and hint text user-research guidance.
+
+### W2 · grill · Test understanding on specifics and put pressure on the claim, never the person
+Source: John Hattie and Helen Timperley, "The Power of Feedback", Review of Educational Research 77(1), 2007, pp. 81-112; Barak Rosenshine, "Principles of Instruction", American Educator, Spring 2012, pp. 12-19
+Idea: Asking "do you understand the risks?" or "any questions?" checks nothing; ask the user to react to a concrete loss figure or name what would change their mind. Keep every challenge aimed at the claim or assumption with low personal threat so the user updates instead of getting defensive.
+Why it beats what we have: makes premise-challenging and risk-check questions work without sounding preachy or adversarial toward the user.
+Proof: Hattie & Timperley (2007) review of 131 studies (mean effect 0.38; praise/self-level 0.09-0.12; low threat raises uptake); Rosenshine (2012) classroom questioning research.
+
+### W2 · grill · Keep intake short so rushing and interruptions do not break it
+Source: NASA ASRS CALLBACK 410 (2014) and CALLBACK 403 (2013); Haynes et al., "A Surgical Safety Checklist to Reduce Morbidity and Mortality in a Global Population", NEJM, 2009
+Idea: Long, branching checklists fail under interruption and time pressure, causing users to skip whole blocks. Keep the opening round to the fewest high-leverage questions that actually change the verdict, and keep the structure flat enough to answer in one quick reply.
+Why it beats what we have: explains why a 3-to-6 question cap beats a 15-question intake form in real chat sessions.
+Proof: NASA ASRS CALLBACK 410/403 incident reports on checklist omission under distraction/rushing; Haynes et al. (2009) 19-item surgical checklist adoption data.
