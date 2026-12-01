@@ -2794,3 +2794,27 @@ Source: https://paygrouplimited.com/wp-content/uploads/2021/09/Research-Report-P
 Idea: Every first page carries the rating, the target price, the price with its date, market value and a thesis paragraph; two add a small table of forecasts and a price chart; one lists the upside and downside risks there. History: the 18-page report gives it in the first two sentences of page one (formed 2006, listed 2018, one acquisition) and nowhere else; the 66-page report opens its company overview with "Heritage" and a timeline (pages 8 to 11) after the thesis; the 20-page report puts "Company overview: History" last, after thesis, forecasts and valuation. The contents orders differ (thesis, overview, earnings, forecasts, valuation, risks, management in one; snapshot, thesis, overview, industry, the bull case in three named pillars, financial analysis in another). Most headings are topics; the pillar headings state claims.
 Why it beats what we have: shows there is no one order, that the thesis always precedes the history, and that a short report can carry the history in two sentences.
 Proof: the three reports.
+
+### W1 · austria · Who files what, in which form, by when
+Source: bmf.gv.at, Besteuerung von Kapitalerträgen and Arten von Kapitalerträgen (2026); Formular E 1kv 2025 notes; bmf.gv.at, Fristen für Steuererklärungen (2026); all opened 2026-12-01
+Idea: capital income without KESt deduction goes into the E 1kv supplement to the E 1 return; returns are due 30 April of the next year on paper, 30 June through FinanzOnline (§134 BAO). A withholding bank credits foreign withholding tax on dividends up to 15% of the income, whatever the treaty says; otherwise the treaty rate is credited in the return. E 1kv: "Ein Verlustvortrag ist nicht zulässig"; capital income under 22 euros need not be entered.
+Why it beats what we have: the old text named "the capital income supplement" with no form name, no deadline and no credit rule.
+Proof: page text saved and quoted.
+
+### W1 · austria · Old stock, moving a depot, missing purchase prices
+Source: bmf.gv.at, Substanzgewinne bzw. Einkünfte aus realisierten Wertsteigerungen (2026), opened 2026-12-01
+Idea: shares and fund units bought by 31 December 2010 are old stock (exception: holdings of 1% or more); without proof of date, 1 January 2011 is assumed. Taking securities out of a depot counts as a sale at market value unless: same owner and bank; the old bank is told to send the data to the new bank or the tax office; foreign to foreign, the owner notifies the tax office within one month; from 1 July 2026 foreign to Austrian needs the owner's own notice too. Without purchase prices the new bank uses market value less 0.5% per month since purchase, never below half; tax withheld on that basis is not final. Gifts and inheritances: show the bank the deed so no KESt is withheld.
+Why it beats what we have: the old text said only "ask the bank".
+Proof: page text saved and quoted.
+
+### W1 · austria · Pensions, severance fund, Zukunftsvorsorge 2026
+Source: pv.at, Pension und Frauen (Stand 15 Oct 2026); pv.at, Korridorpension; pv.at, Pensionskonto (2026: 1.78%, ceiling 6,930/month); oesterreich.gv.at, Abfertigung neu (1.53%, choice within six months); BMF Steuerbuch 2026 p. 68-69 (6% on payout, tax-free when moved to a pension fund) and Rz 1365 table (2026 expected: 4.25% on up to 3,817.04 = 162.22); all opened 2026-12-01
+Idea: women born 1 Jan 1964 to 30 Jun 1968 have a standard age from 60.5 to 64.5 in half-year steps; 65 from 1 Jul 1968. Each month before standard age costs 0.425% (5.1% a year).
+Why it beats what we have: fills the transition ages, the severance numbers and the 2026 Zukunftsvorsorge figures the old text left open.
+Proof: page text saved and quoted.
+
+### W1 · austria · Property: register-fee exemption, rezoning surcharge, lending after KIM-V
+Source: Justice Ministry GGG §25a guideline (2025); bmf.gv.at, "Old properties" (2026); oenb.at, KIM-V page and blog (2025-2026); all opened 2026-12-01
+Idea: register fees are waived for a home bought as main residence when the filing reaches the court before 1 July 2026, on a base up to 500,000, and not at all above 2 million per buyer; proof of main residence follows. Old property: 4.2% of price, 18% if rezoned to building land after 1987; land rezoned after 31 Dec 2024 and sold after 30 June 2025 carries a 30% surcharge on the gain. KIM-V ran from 1 Aug 2022 to 30 June 2025; the FMSG named 90% loan-to-value, 40% debt service and 35 years as criteria on 26 Feb 2025, and the FMA set them out in a circular.
+Why it beats what we have: dates and limits instead of "check whether it applies".
+Proof: page text saved and quoted. Not found: the exception quota after 2025, the Bauspar contribution ceiling and lock-in for 2026; both left out of the text.

@@ -2170,29 +2170,33 @@ interest on bank accounts and savings books,25%,"BMF, Besteuerung Kapitalerträg
 "crypto bought after 28 February 2021: gains and current income",27.5%,"BMF, Kryptowährungen, 2026"
 ```
 
-There is no allowance and no holding period: the first euro of gain is taxed, whether held a day or twenty years. Tax falls on realised gains and on income; an unrealised gain is not taxed, except inside funds (below).
+There is no allowance and no holding period: the first euro of gain is taxed, whether held a day or twenty years. Tax falls on realised gains and on income; an unrealised gain is not taxed, except inside funds (below). **Old stock:** shares and fund units bought by 31 December 2010 are outside this tax when sold (holdings of 1% or more of a company excepted). Without proof of the purchase date, 1 January 2011 is assumed, so keep the old contract notes (BMF, Substanzgewinne, 2026).
 
 **Who collects it** is the practical question, and the answer is the broker, not the product:
 
 | Depot | What happens | What the person must do |
 |---|---|---|
-| With an Austrian bank or branch that withholds ("steuereinfach") | The bank deducts KESt on each dividend, interest payment and sale and pays it over. The tax is final: this income does not go into the tax return (BMF, 2026) | Nothing. Optional: file to offset losses across banks or to use the tariff option |
-| With a foreign broker that does not withhold | No Austrian tax is deducted | Declare all capital income in the yearly income tax return (the capital income supplement to form E1) and pay the 27.5% or 25% on assessment. "Capital income not subject to KESt deduction must always be assessed" (BMF, 2026) |
+| With an Austrian bank or branch that withholds ("steuereinfach") | The bank deducts KESt on each dividend, interest payment and sale and pays it over. The tax is final: this income does not go into the tax return. Foreign withholding tax on dividends is credited by the bank up to 15% of the dividend, whatever the treaty says (BMF, 2026) | Nothing. Optional: file to offset losses across banks, to use the tariff option, or to credit foreign tax the bank did not |
+| With a foreign broker that does not withhold | No Austrian tax is deducted | Every year, declare all capital income on form E 1kv, the supplement to the income tax return E 1, and pay the 27.5% or 25% on assessment. Foreign withholding tax is credited there up to the treaty rate. Deadline: 30 April of the next year on paper, 30 June through FinanzOnline (BMF, Fristen, 2026) |
 
 Before you answer any question about a broker, find out which row it is in: ask the user what their yearly tax statement says, or check the broker's Austrian page. A foreign broker costs nothing extra in tax, but it moves work and risk to the person: records of every purchase price, fund reports, a return each year. For someone who will not do that reliably, a withholding broker is worth a somewhat higher fee.
 
-Worked: 1,000 of gain on a share sale: tax 275, net 725. A dividend of 200 from an Austrian company: 55 withheld, 145 paid out. A foreign dividend arrives after the source country's own withholding; How much of that Austria credits depends on the tax treaty with that country; any excess must be reclaimed there or is lost. Look the treaty rate up; do not assume it.
+Worked: 1,000 of gain on a share sale: tax 275, net 725. A foreign dividend of 100 with 30 withheld abroad, treaty rate 15%: Austria credits 15 and charges 12.50 more; the other 15 is reclaimed from the source country with its form, or lost. Look the treaty rate up; do not assume it.
 
 **Tariff option.** A person whose income is so low that the income tax bands (below) give less than 27.5% can ask for assessment at the tariff, but only for all capital income together (BMF, 2026). It pays for students, pensioners with small pensions, or a year without earnings. Compute both.
 
-**Leaving the depot** counts as a sale: moving securities to another owner or abroad can trigger the tax. A transfer between the person's own depots can be exempt under conditions. Ask the bank before moving anything.
+**Moving a depot** counts as a sale at market value unless the tax claim stays traceable (BMF, Substanzgewinne, 2026):
+- Same owner, same bank: no tax. Same owner, another bank: tell the old bank to send the purchase data to the new bank or to the tax office.
+- Foreign depot to foreign depot: the owner notifies the tax office within one month. From 1 July 2026 the same holds for foreign to Austrian.
+- If the new bank gets no purchase prices, it takes market value less 0.5% for each month since purchase, never below half. Tax withheld on that guess is not final: the person files with the real prices.
+- A gift or inheritance is not a sale: show the bank the deed or the inheritance decision so it withholds nothing.
 
 ### Losses
 
 - A loss on shares, funds, bonds, derivatives or crypto can be set against gains and dividends taxed at the special rate in the same calendar year (BMF, Verluste aus Kapitalvermögen, 2026).
 - Not against interest on bank deposits, not against payouts from private foundations, and not against wages or any other kind of income.
-- There is no carry-forward: a loss not used by 31 December is gone. This makes the year-end check worth doing: a person sitting on a realised gain of 3,000 and an unrealised loss of 2,000 on a holding they no longer want saves 550 by selling the loser before the year ends. Selling only for the tax and buying straight back is a cost and a risk; it is right when the holding should go anyway.
-- An Austrian depot bank offsets automatically within the person's own depots at that bank. Joint depots are excluded. Across two banks, with a foreign depot, and between crypto and other capital income, nothing is automatic: the person files a return and uses the loss-offset option. Since income year 2025 the bank issues a standard tax report on request for this purpose; it replaces the old loss certificate (BMF, 2026).
+- There is no carry-forward (E 1kv notes: "Ein Verlustvortrag ist nicht zulässig"): a loss not used by 31 December is gone. This makes the year-end check worth doing: a person sitting on a realised gain of 3,000 and an unrealised loss of 2,000 on a holding they no longer want saves 550 by selling the loser before the year ends. Selling only for the tax and buying straight back is a cost and a risk; it is right when the holding should go anyway.
+- An Austrian depot bank offsets automatically within the person's own depots at that bank; joint, business and trust depots are excluded. Across two banks, with a foreign depot, and between crypto and other capital income, nothing is automatic: the person files E 1kv and uses the loss-offset option. Since income year 2025 the bank issues a standard tax report on request for this (BMF, 2026).
 
 ### Funds and ETFs
 
@@ -2205,11 +2209,9 @@ The fund must report these figures to the Austrian reporting office through a ta
 
 So: before recommending any fund to an Austrian resident, check that this exact share class is a reporting fund in Austria. Large UCITS ETFs marketed in Austria usually are; funds found on a foreign platform, US-domiciled ETFs and small specialist funds often are not. A cheaper fund that is not registered is the dearer one. Tell the user to check the fund's status on the OeKB list, or check it yourself with the web.
 
-Worked: 10,000 in a non-reporting fund that ends the year at 10,000: deemed income 1,000, tax 275. In a reporting accumulating fund with 150 of income kept inside, the tax is about 41.
-
 ### Crypto
 
-Coins bought after 28 February 2021 fall under the 27.5% regime; older holdings are old stock under the earlier rules (BMF, Kryptowährungen, 2026). Swapping one cryptocurrency for another is not a sale: the purchase cost moves to the new coin. Selling for euros or paying for goods is the taxable event. Mining income and lending rewards are taxed when received; staking rewards, airdrops and hard-fork coins are not taxed on receipt but get a purchase cost of zero, so the whole sale price is taxed later. Austrian providers must withhold KESt on income arising after 31 December 2023; with a foreign exchange or a private wallet the person declares it. Crypto losses offset other capital income only through the tax return.
+Coins bought after 28 February 2021 fall under the 27.5% regime; older holdings are old stock under the earlier rules (BMF, Kryptowährungen, 2026). Swapping one cryptocurrency for another is not a sale: the purchase cost moves to the new coin. Selling for euros or paying for goods is the taxable event. Mining income and lending rewards are taxed when received; staking rewards, airdrops and hard-fork coins are not taxed on receipt but get a purchase cost of zero, so the whole sale price is taxed later. Austrian providers must withhold KESt on income arising after 31 December 2023; with a foreign exchange or a private wallet the person declares it on E 1kv. Crypto losses offset other capital income only through the return.
 
 ### Income tax bands
 
@@ -2239,24 +2241,24 @@ agent's commission,"3% plus 20% VAT above a value of 48,448.51 euros; negotiable
 contract by notary or lawyer,about 1 to 3% by chamber tariff; flat fees are possible,same
 ```
 
-With an agent and a loan of 80% this comes to roughly 10 to 12% of the price (3.5 + 1.1 + 3.6 + 1 to 3 + 0.96); with no agent, about 6.5 to 8.5%. The loan adds the bank's own fees. A temporary exemption from both register fees for a first home (applications filed from 1 July 2024, for two years) was in force; check whether it applies to the filing date (Justice Ministry, GGG guideline, 2025). Within the family and for gifts and inheritances the transfer tax is charged in steps on the property value: 0.5% on the first 250,000, 2% on the next 150,000, 3.5% above (BMF, 2026).
+With an agent and a loan of 80% this comes to roughly 10 to 12% of the price (3.5 + 1.1 + 3.6 + 1 to 3 + 0.96); with no agent, about 6.5 to 8.5%. The loan adds the bank's own fees. **Register-fee exemption for a home:** both register fees are waived on a base of up to 500,000 when the property becomes the buyer's main residence and the filing reaches the land-register court before 1 July 2026; above a base of 2 million per buyer there is no exemption at all (Justice Ministry, GGG §25a guideline, 2025). For a later filing, check whether it was extended. Within the family and for gifts and inheritances the transfer tax is charged in steps on the property value: 0.5% on the first 250,000, 2% on the next 150,000, 3.5% above (BMF, 2026).
 
 **Selling (ImmoESt).** The gain on a sale is taxed at 30% (USP, Immobilienertragsteuer, 2026). The notary or lawyer who handles the sale computes and pays it. Three cases change the bill:
 
-- **Main residence:** exempt if the seller lived there continuously for at least two years from purchase to sale, or for five of the last ten years; land up to 1,000 m2 is included (oesterreich.gv.at, 2026). Ask for dates of registration, not impressions.
-- **Old property** bought before 31 March 2002: a flat 4.2% of the sale price (14% deemed gain x 30%), or 18% if the land was rezoned to building land after 1987; the real gain can be used on request if lower (oesterreich.gv.at, 2026). A rezoning after 2024 adds a surcharge.
+- **Main residence:** exempt if the seller lived there continuously for at least two years from purchase to sale, or for five of the last ten years; land up to 1,000 m2 is included (BMF, 2026). Ask for dates of registration, not impressions.
+- **Old property** bought before 31 March 2002: a flat 4.2% of the sale price (14% deemed gain x 30%), or 18% if the land was rezoned from grassland to building land after 1987. Land rezoned after 31 December 2024 and sold after 30 June 2025 carries a 30% surcharge on the gain. The real gain can be used on request if lower (BMF, Altgrundstücke, 2026).
 - **Self-built house:** the building part is exempt if it earned no income in the last ten years; the land part is taxed.
 
 **Letting.** Net rent is added to other income and taxed at the bands above, after interest, running costs and depreciation of the building part. For a buy-to-let sum, use the person's top band on the taxable rent and the 30% on the gain at the end. Rents in older buildings can be capped by tenancy law: check which regime the flat falls under before trusting a rent figure.
 
-**Mortgage rules.** The binding lending regulation (KIM-V) applied from 1 August 2022 and expired at the end of June 2025. Since then the same three figures stand as supervisory guidance: loan at most 90% of the property value, yearly debt service at most 40% of net income, term at most 35 years, with loans outside these limits kept to 20% of a bank's new lending per quarter (OeNB, borrower-based measures, 2026). A bank may now deviate, so a refusal on one of these numbers is negotiable at another bank; an adviser still treats them as the outer limit, and the tests in `## Other investments` are stricter.
+**Mortgage rules.** The binding lending regulation (KIM-V) ran from 1 August 2022 to the end of June 2025. Since then the same three figures stand as supervisory criteria (FMSG, 26 February 2025) set out in an FMA circular: loan at most 90% of the property value, yearly debt service at most 40% of net income, term at most 35 years (OeNB, 2026). They are not law: a bank may deviate, so a refusal on one number is worth asking about at another bank. An adviser still treats them as the outer limit, and the tests in `## Other investments` are stricter.
 
 ### Pension and saving with state support
 
-- **State pension.** Each year adds 1.78% of that year's contribution base to the pension account; the total, revalued yearly, is the yearly gross pension, paid in 14 parts (Pensionsversicherung, 2026). Worked: a year with a base of 50,000 adds 890 a year, or 63.57 in each of 14 payments. The monthly base is capped at 6,930 (oesterreich.gv.at, 2026), so pay above it earns no pension: high earners have a larger gap than the national replacement rate suggests. Standard age is 65 for men and for women born after 30 June 1968; older women have earlier transition ages. Retiring early through the corridor pension costs 5.1% of the pension per year, for life. Always start from the person's own account statement, which the state shows online with ID Austria, and from its projection calculator.
-- **Severance fund (Abfertigung neu).** The employer pays into a provision fund for each employee; on leaving, the balance can be taken out or carried on. Count it as part of pay when comparing jobs, and look up the current rate and the payout tax.
-- **Bausparen.** State bonus of 1.5% in 2026 on contributions up to 1,200 a year per person: at most 18 a year. The bonus is reclaimed if the money is taken out within six years (EStG §108; oesterreich.gv.at, 2026). Judge the contract on its interest rate and fees; the bonus hardly matters.
-- **State-supported retirement saving (Zukunftsvorsorge).** A bonus of 4.25% to 6.75% on contributions up to a yearly ceiling, with a capital guarantee if taken as an annuity and an exit only after ten years (BMF, Altersvorsorge; rate and ceiling for the year in the ministry's table). The guarantee has a cost: compare the product's full costs and its past result with the plain alternative after 27.5% tax before recommending it.
+- **State pension.** Each year adds 1.78% of that year's contribution base to the pension account; the total, revalued yearly, is the yearly gross pension, paid in 14 parts (PV, Pensionskonto, 2026). Worked: a year with a base of 50,000 adds 890 a year, or 63.57 in each of 14 payments. The monthly base is capped at 6,930 in 2026, so pay above it earns no pension: high earners have a larger gap than the national replacement rate suggests. Standard age is 65. For women it rises in half-year steps: born in the first half of 1964, 60.5; each later half-year of birth adds half a year; born from 1 July 1968, 65 (PV, Pension und Frauen, 2026). Each month of retirement before standard age (corridor pension from 62, with a rising age) costs 0.425% of the pension for life, 5.1% a year; each month after it adds the same. Always start from the person's own account statement, online with ID Austria, and its projection calculator.
+- **Severance fund (Abfertigung neu).** The employer pays 1.53% of gross pay, including the 13th and 14th salary, into a provision fund for each employee (oesterreich.gv.at, 2026). On leaving, the employee states in writing within six months what happens to the balance. Taken as a lump sum it is taxed at 6%; moved into a pension fund or insurer it stays tax-free, and so does the later pension (BMF, Steuerbuch, 2026). Count the 1.53% as part of pay when comparing jobs.
+- **Bausparen.** State bonus of 1.5% on contributions in 2026 (oesterreich.gv.at, 2026), up to a yearly ceiling and kept only if the money stays for the contract's minimum term; read both in the contract. Judge the contract on its interest rate and fees; the bonus hardly matters.
+- **State-supported retirement saving (Zukunftsvorsorge).** For 2026 a bonus of 4.25% on contributions of up to 3,817.04, so at most 162.22 (expected values in BMF, Steuerbuch, 2026), with a capital guarantee if taken as an annuity and an exit only after ten years. The guarantee has a cost: compare the product's full costs and its past result with the plain alternative after 27.5% tax before recommending it.
 - **Deposits** are covered to 100,000 per person and bank (`## Europe and other countries`).
 
 ### Where the official numbers live
@@ -2264,23 +2266,23 @@ With an agent and a loan of 80% this comes to roughly 10 to 12% of the price (3.
 ```csv
 question,where
 "tax rates, capital income, crypto, property tax pages",bmf.gv.at (topic pages state their last update)
+"forms (E 1, E 1kv) and deadlines",bmf.gv.at; filing through FinanzOnline
 the law itself,ris.bka.gv.at (EStG; InvFG; version valid on a date)
-"citizen guides: buying costs, pension, family",oesterreich.gv.at
+"citizen guides: buying costs, severance fund, family",oesterreich.gv.at
 "business and self-employment: tax bands, social insurance",usp.gv.at
 "fund tax status and yearly figures per ISIN",OeKB reporting office (my.oekb.at)
-"own pension account and projection",neuespensionskonto.at
+"pension ages, own pension account and projection",pv.at; neuespensionskonto.at
 "lending rules, licensed providers, warnings",fma.gv.at; oenb.at
 "prices and rents by district, inflation",statistik.at
-"net pay from gross",the ministry's gross-net calculator on bmf.gv.at
 "fees and product tests",arbeiterkammer.at and konsument.at
 ```
 
 ### What models get wrong for Austria
 
-- Assuming a holding period makes gains tax-free, or that there is a yearly allowance. Neither exists for securities bought under the current rules.
-- Recommending a US-domiciled or unregistered fund, or a foreign broker, without saying what it does to the tax and the paperwork.
-- Forgetting that an accumulating fund is taxed every year.
-- Treating losses as something that can be saved for next year.
+- Assuming a holding period makes gains tax-free, or that there is a yearly allowance. Neither exists for securities bought after 2010.
+- Recommending a US-domiciled or unregistered fund, or a foreign broker, without saying what it does to the tax and the paperwork (E 1kv every year).
+- Forgetting that an accumulating fund is taxed every year, and that losses cannot be saved for next year.
+- Moving a depot abroad, or out of the person's name, without checking whether it counts as a sale.
 - Quoting the mortgage limits as law after June 2025, or quoting buying costs without the lien fee and the agent's VAT.
 - Using German rules (allowance, flat tax with solidarity surcharge, speculation period on property) for an Austrian. They are different systems.
 
