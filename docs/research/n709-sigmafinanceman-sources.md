@@ -2864,3 +2864,23 @@ Source: Bank of England, PS19/26 High loan-to-income lending (Oct 2026); CFPB, 1
 Idea: UK: at most 15% of new owner-occupier mortgages, in aggregate, at 4.5 times income or more; the firm-level cap was removed from 28 Oct 2026. US: a lender must make "a reasonable and good faith determination" of ability to repay. Deposits: FDIC 250,000 USD per depositor, per bank, per ownership category; FSCS 120,000 GBP per person per bank since 1 Dec 2025. US equity mutual funds: asset-weighted expense ratio 0.40% in 2025, simple average 1.09%.
 Why it beats what we have: the topic sent every non-Austrian reader to the Austria section for lending limits and gave only EU fund costs.
 Proof: page text quoted.
+
+## W1: lap 3 reading for the Personal finance rework
+
+### W1 · Personal finance · Claims paid per premium, by cover (W2's entry checked at the source)
+Source: FCA, General insurance value measures data 2025, gi-value-measures-data-2025.xlsx, Product Table (published July 2026), opened and read 2026-12-01
+Idea: share of premiums paid out in claims, 2025: motor 59.1% (average claim 3,858 GBP), home buildings and contents 47.8% (7,024 GBP), pet covered for life 62.8%, mortgage payment protection 39.3%, gadget and phone 34.0% add-on and 36.7% stand-alone (average claim 438-473 GBP), home emergency add-on 24.5% (213 GBP), tyre add-on 24.6% (207 GBP), motor excess protection add-on 25.8%, personal accident add-on 21.4%, vehicle cosmetic 18.4% (264 GBP), wedding and party 17.0%. W2's figures hold.
+Why it beats what we have: gives the "carry small losses, insure ruinous ones" rule a regulator's number per cover.
+Proof: workbook cells read.
+
+### W1 · Personal finance · Disability risk and price spread (W2's entry checked)
+Source: Verbraucherzentrale, "Berufsunfähigkeit: Wie Sie sich gegen den Verlust des Einkommens absichern" (page dated 14 April 2025), opened 2026-12-01
+Idea: one new state pensioner in five in Germany draws a pension for reduced earning capacity; premiums for the same cover can differ by 200% between insurers; about 80% of current net pay is a common guide for the sum; a fixed benefit loses purchasing power (1,000 is worth 672.97 after 20 years at 2% inflation).
+Why it beats what we have: a sourced reason to put income cover high and to compare quotes.
+Proof: page text quoted. W2's "updated 2 January 2025" did not match the date seen; the 14 April 2025 date is used.
+
+### W1 · Personal finance · Rates and durations that set the rungs and the reserve
+Source: FRED series TERMCBCCINTNS (Federal Reserve G.19), UEMPMED and UEMPMEAN (US Bureau of Labor Statistics), opened through the FRED series pages 2026-12-01; gov.uk "Individual Savings Accounts"; irs.gov "Individual retirement arrangements"; canada.ca TFSA page (opened; it states the age 18 and residence conditions only in definitions)
+Idea: US card accounts assessed interest paid 22.36% in August 2026; US unemployment lasted a median 11.9 weeks and a mean 27.1 weeks in October 2026. UK ISA allowance 20,000 GBP for the 2026 to 2027 tax year.
+Why it beats what we have: the rung thresholds become rates the model looks up or asks for, and the reserve length gets a measured job-search time.
+Proof: page values quoted.
