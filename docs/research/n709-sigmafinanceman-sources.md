@@ -2446,3 +2446,29 @@ Source: Philip E. Tetlock & Dan Gardner, Superforecasting (Crown, 2015); Herzog 
 Idea: Triage questions into clocklike (tight rules, precise answers), Goldilocks (mixed skill and noise, worth real analysis), and cloud-like (pure noise beyond ~3-5 years, where EPJ's 284 experts over 28,000 forecasts performed near chance). Replace vague words ("serious possibility", interpreted from 20% to 80%) with explicit numeric odds scored over time by Brier score. Check scope sensitivity (does a 6-month probability exceed a 3-month probability by a sensible margin?), use Fermi decomposition for unknown inside-view variables, and apply "the crowd within" (assume your first estimate is wrong, explain why, and re-estimate; Herzog & Hertwig 2009 showed averaging both rivals consulting a second person).
 Why it beats what we have: provides exact mechanical tools for triaging research depth, catching horizon-blind probabilities, and debiasing single-analyst estimates.
 Proof: Tetlock EPJ (284 experts, ~28,000 forecasts) and Good Judgment Project (~500 questions, >1M forecasts), Herzog & Hertwig (2009), Kahneman & Frederick (2002).
+
+## W1: lap 2 reading for the Method rework
+
+### W1 · core-method · Name the downside the same way everywhere, and keep it in the headline
+Source: Howard Marks, The Most Important Thing (2011), ch. 5 ("worst cases are often not negative enough", "Risk shows up lumpily"); Seth Klarman, Margin of Safety (1991), ch. 5 and ch. 8 (value is a range; compounding after one large loss); blind-judge comments on N709 answers (internal)
+Idea: Bear is a plausible bad outcome with stated odds; the worst case is the outcome that does lasting damage and is checked separately; the headline range always runs from Bear to Bull. Judges faulted answers whose headline range left out the downside and that called one scenario "worst case".
+Why it beats what we have: one fixed vocabulary for the downside, so the headline cannot hide it.
+Proof: book notes with chapter locators; judge comments are internal and used only to choose the rule.
+
+### W1 · core-method · Shrink a short record toward the group average
+Source: Michael Mauboussin, The Success Equation (2012), ch. 3, "Reversion to the Mean and the James-Stein Estimator"
+Idea: estimate = group average + factor x (observed - group average); factor 1.0 for pure skill, 0 for pure luck, about 0.2 for batting averages in Efron and Morris's example; the "lose on purpose" test places an activity on the skill-luck line.
+Why it beats what we have: the same formula as before, now without persistence correlations that the course notes do not show in the book.
+Proof: course book note, ch. 3 locators.
+
+### W1 · core-method · Seller questions and price before quality
+Source: Howard Marks, The Most Important Thing (2011), ch. 2 (five questions: why a bargain exists, hidden risk, why the seller sells, whether you know more than the seller, why no one else bought) and ch. 4 ("no asset is so good that it can't become a bad investment if bought at too high a price")
+Idea: test any purchase from the seller's side before trusting the cheapness.
+Why it beats what we have: chapter locators for a rule Method already used.
+Proof: course book note with copy-line locators.
+
+### W1 · core-method · Answer checks the judge asked for
+Source: blind-judge comments on N709 answers, lap 1 (internal, via the orchestrator)
+Idea: a headline must not rest on an assumption the user never gave (a holding period, a discount); one instruction, not three; no advice that the user's stated facts contradict; a verdict must carry a number the person can act on.
+Why it beats what we have: each becomes one pre-send check in Method's last part.
+Proof: internal; not a world fact.
