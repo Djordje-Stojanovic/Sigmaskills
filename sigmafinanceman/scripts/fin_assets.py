@@ -347,7 +347,7 @@ def priced_round(S0, pool_free, rnd, converting=()):
 
 
 def venture(data):
-    """data: see references/venture.md. Returns the cap table after each round, the waterfall at each exit, the VC method and
+    """data: see SKILL.md. Returns the cap table after each round, the waterfall at each exit, the VC method and
     the portfolio maths."""
     holders = {fd["name"]: {"shares": float(fd["shares"]), "class": "common", "invested": 0.0, "pref": 0.0, "participating": False}
                for fd in data["founders"]}
@@ -607,7 +607,7 @@ def venture_report(data, r):
 # ---------- 3. purchases and hardware: buy vs lease vs rent, TCO, payback, NPV/IRR, depreciation, resale ----------
 
 def purchase(p, uses=None, rent=None, resale=None):
-    """p: see references/purchase.md. Monthly model over the life; all three options deliver the same use.
+    """p: see SKILL.md. Monthly model over the life; all three options deliver the same use.
     uses, rent and resale override the base case (the scenarios and the grid use them)."""
     life = int(p["life_years"] * 12)
     r_m = (1 + val(p, "discount_rate")) ** (1 / 12) - 1
@@ -945,7 +945,7 @@ def no_yield_report(ticker, h, cpi_src, r, ratio_ticker=None, o=None):
 # ---------- 6. collectibles: sold comparables, grading premium, fees, liquidity, population ----------
 
 def collectible(data, live=None):
-    """data: see references/collectibles.md. live: optional [(label, price)] reference prices fetched from an API."""
+    """data: see SKILL.md. live: optional [(label, price)] reference prices fetched from an API."""
     fees = data.get("fees", {})
     sell_pct = fees.get("sell_pct", 0.13)
     ship = fees.get("shipping", 0)
