@@ -136,7 +136,7 @@ Worked, all inputs assumed: price 400,000; 80% borrowed at 3.8%; the 20% own cas
 
 Decision rules that follow from the formula:
 
-- **Short stay, rent.** Buying and selling costs (about a tenth of the price in Austria: `## Austria`) are lost on every move and are rarely earned back in a few years. Compute the break-even year; do not quote a rule.
+- **Short stay, rent.** Buying costs (in Austria roughly 10 to 12% of the price with an agent and a loan: `## Austria`) and selling costs are lost on every move and are rarely earned back in a few years. Compute the break-even year; do not quote a rule.
 - **The answer swings on three inputs:** price growth, the loan rate, and the return on the cash. Show a small grid of the first two. A verdict that flips with half a point of price growth is "close: decide on how you want to live", and you say that.
 - **Use real growth with care.** A default of prices growing with inflation (real growth near zero to 1%) is defensible from the table above. Local history of 5% a year is a description of the past decade, and the price already contains it.
 - **Count the forced saving honestly.** A loan makes people save; a renter who would spend the difference ends poorer than the model says. Ask which they are.
@@ -691,7 +691,130 @@ Funding: pay such projects from saving; if a loan is needed, it goes through the
 
 ## Austria
 
-_Not written yet._
+Use this part when the person is tax resident in Austria. Every number below was read on an official page in December 2026 and carries its source and year. Tax numbers change each January: with the web, re-open the page named before you rely on a figure; without it, give the figure as "2026 rule, check the current year". First ask where the account or the property is and where the person lives: both decide who collects the tax.
+
+### Tax on investment income (KESt)
+
+```csv
+income,rate,source
+interest on bank accounts and savings books,25%,"BMF, Besteuerung Kapitalerträge, 2026"
+"dividends, bond interest, gains on shares, funds and listed derivatives",27.5%,same
+"crypto bought after 28 February 2021: gains and current income",27.5%,"BMF, Kryptowährungen, 2026"
+```
+
+There is no allowance and no holding period: the first euro of gain is taxed, whether held a day or twenty years. Tax falls on realised gains and on income; an unrealised gain is not taxed, except inside funds (below).
+
+**Who collects it** is the practical question, and the answer is the broker, not the product:
+
+| Depot | What happens | What the person must do |
+|---|---|---|
+| With an Austrian bank or branch that withholds ("steuereinfach") | The bank deducts KESt on each dividend, interest payment and sale and pays it over. The tax is final: this income does not go into the tax return (BMF, 2026) | Nothing. Optional: file to offset losses across banks or to use the tariff option |
+| With a foreign broker that does not withhold | No Austrian tax is deducted | Declare all capital income in the yearly income tax return (the capital income supplement to form E1) and pay the 27.5% or 25% on assessment. "Capital income not subject to KESt deduction must always be assessed" (BMF, 2026) |
+
+Before you answer any question about a broker, find out which row it is in: ask the user what their yearly tax statement says, or check the broker's Austrian page. A foreign broker costs nothing extra in tax, but it moves work and risk to the person: records of every purchase price, fund reports, a return each year. For someone who will not do that reliably, a withholding broker is worth a somewhat higher fee.
+
+Worked: 1,000 of gain on a share sale: tax 275, net 725. A dividend of 200 from an Austrian company: 55 withheld, 145 paid out. A foreign dividend arrives after the source country's own withholding; How much of that Austria credits depends on the tax treaty with that country; any excess must be reclaimed there or is lost. Look the treaty rate up; do not assume it.
+
+**Tariff option.** A person whose income is so low that the income tax bands (below) give less than 27.5% can ask for assessment at the tariff, but only for all capital income together (BMF, 2026). It pays for students, pensioners with small pensions, or a year without earnings. Compute both.
+
+**Leaving the depot** counts as a sale: moving securities to another owner or abroad can trigger the tax. A transfer between the person's own depots can be exempt under conditions. Ask the bank before moving anything.
+
+### Losses
+
+- A loss on shares, funds, bonds, derivatives or crypto can be set against gains and dividends taxed at the special rate in the same calendar year (BMF, Verluste aus Kapitalvermögen, 2026).
+- Not against interest on bank deposits, not against payouts from private foundations, and not against wages or any other kind of income.
+- There is no carry-forward: a loss not used by 31 December is gone. This makes the year-end check worth doing: a person sitting on a realised gain of 3,000 and an unrealised loss of 2,000 on a holding they no longer want saves 550 by selling the loser before the year ends. Selling only for the tax and buying straight back is a cost and a risk; it is right when the holding should go anyway.
+- An Austrian depot bank offsets automatically within the person's own depots at that bank. Joint depots are excluded. Across two banks, with a foreign depot, and between crypto and other capital income, nothing is automatic: the person files a return and uses the loss-offset option. Since income year 2025 the bank issues a standard tax report on request for this purpose; it replaces the old loss certificate (BMF, 2026).
+
+### Funds and ETFs
+
+Austria taxes a fund's income every year even when the fund pays nothing out. For an accumulating fund, the income kept inside (the "deemed distribution": interest and dividends in full, 60% of realised gains inside the fund) is taxed at 27.5% each year, and the amounts already taxed raise the purchase price so that they are not taxed again at the sale (InvFG §186, version of 2024).
+
+The fund must report these figures to the Austrian reporting office through a tax representative. This splits the world in two:
+
+- **Reporting fund (Meldefonds):** taxed on the real reported figures. With a withholding depot the bank does all of it. With a foreign depot the person looks up the yearly figures per fund at the reporting office (OeKB) and declares them.
+- **Non-reporting fund:** taxed on an estimate: 90% of the rise in the redemption price over the calendar year, and at least 10% of the price at year end, deemed received on 31 December, in addition to any real distribution (InvFG §186 Abs 2 Z 3). In a flat or falling year tax is still due on 10% of the value: 2.75% of the holding each year.
+
+So: before recommending any fund to an Austrian resident, check that this exact share class is a reporting fund in Austria. Large UCITS ETFs marketed in Austria usually are; funds found on a foreign platform, US-domiciled ETFs and small specialist funds often are not. A cheaper fund that is not registered is the dearer one. Tell the user to check the fund's status on the OeKB list, or check it yourself with the web.
+
+Worked: 10,000 in a non-reporting fund that ends the year at 10,000: deemed income 1,000, tax 275. In a reporting accumulating fund with 150 of income kept inside, the tax is about 41.
+
+### Crypto
+
+Coins bought after 28 February 2021 fall under the 27.5% regime; older holdings are old stock under the earlier rules (BMF, Kryptowährungen, 2026). Swapping one cryptocurrency for another is not a sale: the purchase cost moves to the new coin. Selling for euros or paying for goods is the taxable event. Mining income and lending rewards are taxed when received; staking rewards, airdrops and hard-fork coins are not taxed on receipt but get a purchase cost of zero, so the whole sale price is taxed later. Austrian providers must withhold KESt on income arising after 31 December 2023; with a foreign exchange or a private wallet the person declares it. Crypto losses offset other capital income only through the tax return.
+
+### Income tax bands
+
+```csv
+taxable income in euros (2026),rate on that slice
+"up to 13,539",0%
+"13,539 to 21,992",20%
+"21,992 to 36,458",30%
+"36,458 to 70,365",40%
+"70,365 to 104,859",48%
+"104,859 to 1,000,000",50%
+"above 1,000,000",55% (until 2029)
+```
+
+(USP, Tarifstufen, 2026.) These apply to taxable income after social insurance and allowances; the thresholds are raised each year. Worked: taxable income of 40,000: 8,453 x 20% + 14,466 x 30% + 3,542 x 40% = 1,691 + 4,340 + 1,417 = 7,447 before tax credits. The band the last euro falls in is what a deduction saves and what extra income costs: rental income, a side business and the tariff option are computed at it. Employees are paid 14 salaries, and the 13th and 14th are taxed more lightly: for net pay from gross use the ministry's calculator, do not multiply by hand.
+
+### Property
+
+**Costs of buying,** as a share of the price unless stated:
+
+```csv
+item,rate,source
+land transfer tax (GrESt),3.5%,"BMF, Grunderwerbsteuer Steuersatz, 2026"
+land register entry of ownership,1.1% plus a filing fee of 85 euros,"oesterreich.gv.at, Nebenkosten, Aug 2026"
+land register entry of the mortgage lien,1.2% of the lien,same
+agent's commission,"3% plus 20% VAT above a value of 48,448.51 euros; negotiable",same
+contract by notary or lawyer,about 1 to 3% by chamber tariff; flat fees are possible,same
+```
+
+With an agent and a loan of 80% this comes to roughly 10 to 12% of the price (3.5 + 1.1 + 3.6 + 1 to 3 + 0.96); with no agent, about 6.5 to 8.5%. The loan adds the bank's own fees. A temporary exemption from both register fees for a first home (applications filed from 1 July 2024, for two years) was in force; check whether it applies to the filing date (Justice Ministry, GGG guideline, 2025). Within the family and for gifts and inheritances the transfer tax is charged in steps on the property value: 0.5% on the first 250,000, 2% on the next 150,000, 3.5% above (BMF, 2026).
+
+**Selling (ImmoESt).** The gain on a sale is taxed at 30% (USP, Immobilienertragsteuer, 2026). The notary or lawyer who handles the sale computes and pays it. Three cases change the bill:
+
+- **Main residence:** exempt if the seller lived there continuously for at least two years from purchase to sale, or for five of the last ten years; land up to 1,000 m2 is included (oesterreich.gv.at, 2026). Ask for dates of registration, not impressions.
+- **Old property** bought before 31 March 2002: a flat 4.2% of the sale price (14% deemed gain x 30%), or 18% if the land was rezoned to building land after 1987; the real gain can be used on request if lower (oesterreich.gv.at, 2026). A rezoning after 2024 adds a surcharge.
+- **Self-built house:** the building part is exempt if it earned no income in the last ten years; the land part is taxed.
+
+**Letting.** Net rent is added to other income and taxed at the bands above, after interest, running costs and depreciation of the building part. For a buy-to-let sum, use the person's top band on the taxable rent and the 30% on the gain at the end. Rents in older buildings can be capped by tenancy law: check which regime the flat falls under before trusting a rent figure.
+
+**Mortgage rules.** The binding lending regulation (KIM-V) applied from 1 August 2022 and expired at the end of June 2025. Since then the same three figures stand as supervisory guidance: loan at most 90% of the property value, yearly debt service at most 40% of net income, term at most 35 years, with loans outside these limits kept to 20% of a bank's new lending per quarter (OeNB, borrower-based measures, 2026). A bank may now deviate, so a refusal on one of these numbers is negotiable at another bank; an adviser still treats them as the outer limit, and the tests in `## Other investments` are stricter.
+
+### Pension and saving with state support
+
+- **State pension.** Each year adds 1.78% of that year's contribution base to the pension account; the total, revalued yearly, is the yearly gross pension, paid in 14 parts (Pensionsversicherung, 2026). Worked: a year with a base of 50,000 adds 890 a year, or 63.57 in each of 14 payments. The monthly base is capped at 6,930 (oesterreich.gv.at, 2026), so pay above it earns no pension: high earners have a larger gap than the national replacement rate suggests. Standard age is 65 for men and for women born after 30 June 1968; older women have earlier transition ages. Retiring early through the corridor pension costs 5.1% of the pension per year, for life. Always start from the person's own account statement, which the state shows online with ID Austria, and from its projection calculator.
+- **Severance fund (Abfertigung neu).** The employer pays into a provision fund for each employee; on leaving, the balance can be taken out or carried on. Count it as part of pay when comparing jobs, and look up the current rate and the payout tax.
+- **Bausparen.** State bonus of 1.5% in 2026 on contributions up to 1,200 a year per person: at most 18 a year. The bonus is reclaimed if the money is taken out within six years (EStG §108; oesterreich.gv.at, 2026). Judge the contract on its interest rate and fees; the bonus hardly matters.
+- **State-supported retirement saving (Zukunftsvorsorge).** A bonus of 4.25% to 6.75% on contributions up to a yearly ceiling, with a capital guarantee if taken as an annuity and an exit only after ten years (BMF, Altersvorsorge; rate and ceiling for the year in the ministry's table). The guarantee has a cost: compare the product's full costs and its past result with the plain alternative after 27.5% tax before recommending it.
+- **Deposits** are covered to 100,000 per person and bank (`## Europe and other countries`).
+
+### Where the official numbers live
+
+```csv
+question,where
+"tax rates, capital income, crypto, property tax pages",bmf.gv.at (topic pages state their last update)
+the law itself,ris.bka.gv.at (EStG; InvFG; version valid on a date)
+"citizen guides: buying costs, pension, family",oesterreich.gv.at
+"business and self-employment: tax bands, social insurance",usp.gv.at
+"fund tax status and yearly figures per ISIN",OeKB reporting office (my.oekb.at)
+"own pension account and projection",neuespensionskonto.at
+"lending rules, licensed providers, warnings",fma.gv.at; oenb.at
+"prices and rents by district, inflation",statistik.at
+"net pay from gross",the ministry's gross-net calculator on bmf.gv.at
+"fees and product tests",arbeiterkammer.at and konsument.at
+```
+
+### What models get wrong for Austria
+
+- Assuming a holding period makes gains tax-free, or that there is a yearly allowance. Neither exists for securities bought under the current rules.
+- Recommending a US-domiciled or unregistered fund, or a foreign broker, without saying what it does to the tax and the paperwork.
+- Forgetting that an accumulating fund is taxed every year.
+- Treating losses as something that can be saved for next year.
+- Quoting the mortgage limits as law after June 2025, or quoting buying costs without the lien fee and the agent's VAT.
+- Using German rules (allowance, flat tax with solidarity surcharge, speculation period on property) for an Austrian. They are different systems.
 
 ## Europe and other countries
 

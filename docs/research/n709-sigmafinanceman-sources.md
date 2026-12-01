@@ -2197,3 +2197,47 @@ Source: n/a
 Idea: The Knot's cost page, willhaben's help pages and an Arbeiterkammer insurance page could not be opened (403, blocked, cancelled). Numbers seen only in search snippets (US celebration cost per guest, willhaben buyer-protection fee) were left out of the skill text.
 Why it beats what we have: records the gap so the next writer does not repeat the attempt blind.
 Proof: none.
+
+## W3: third C, lap 1 (Austria)
+
+### W3 · austria · KESt: rates, who withholds, what must be declared
+Source: https://www.bmf.gv.at/themen/steuern/sparen-veranlagen/besteuerung-kapitalertraege-inland.html (last update 1 Jan 2026; opened 2026-12-01)
+Idea: 25% on interest from savings books and current accounts, 27.5% on bond interest, dividends and gains on shares and securitised derivatives. A domestic depot or paying agent withholds and the tax is final (not in the return). Gains in a foreign depot have no KESt deduction and must be assessed: "Eine Pflicht zur Veranlagung besteht grundsätzlich immer dann, wenn Kapitalerträge nicht dem KESt-Abzug unterliegen." The tariff option exists only for all capital income together.
+Why it beats what we have: adds the declare-or-withheld split a model needs before it names a broker.
+Proof: BMF page; EStG §27a.
+
+### W3 · austria · Loss offset: same year, same rate class, not automatic across banks
+Source: https://www.bmf.gv.at/themen/steuern/sparen-veranlagen/verluste-aus-veraeusserung-von-kapitalvermoegen-und-derivaten.html (last update 1 Jan 2026; opened 2026-12-01)
+Idea: Losses from capital assets, derivatives and crypto offset only gains from private capital assets at the special rate in the same year; not bank deposit interest, not foundation payouts, not other income; no general carry-forward. Depot banks offset automatically for the depots they keep (joint, business and trust depots excluded); across banks, with foreign income, or crypto against other capital income only in the assessment through the loss-offset option (§97 Abs 2). From income year 2025 a standard Steuerreporting on request replaces the automatic Verlustausgleichsbescheinigung (BGBl II 213/2024).
+Why it beats what we have: the course note had the rules but not the 2025 reporting change.
+Proof: BMF page; EStG §27 Abs 8.
+
+### W3 · austria · Funds: deemed distributions and the non-reporting estimate
+Source: https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007389&Paragraf=186 (InvFG 2011 §186, version in force since 20 Jul 2024; opened 2026-12-01)
+Idea: Undistributed income counts as distributed each year: income from capital and crypto in full plus 60% of the positive balance of realised gains. Without a report by a tax representative the income is estimated at 90% of the difference between the first and last redemption price of the calendar year, at least 10% of the year-end price, deemed received on 31 December; a real distribution without a report is fully taxable; the holder may prove the real figures.
+Why it beats what we have: the old skill did not know Meldefonds at all; this is the main Austrian trap for an ETF buyer.
+Proof: RIS, InvFG §186 Abs 2.
+
+### W3 · austria · Crypto
+Source: https://www.bmf.gv.at/themen/steuern/sparen-veranlagen/steuerliche-behandlung-von-kryptowaehrungen.html (last update 1 Jan 2026; opened 2026-12-01)
+Idea: 27.5% for coins acquired after 28 February 2021; crypto-to-crypto swap is no sale and carries the cost over; mining and lending rewards taxed on receipt; staking, airdrops, bounties and hard forks not taxed on receipt but with zero acquisition cost; domestic providers withhold on income arising after 31 December 2023; losses offset other capital income under the general rules (in the assessment).
+Why it beats what we have: we had nothing on Austrian crypto tax.
+Proof: BMF page.
+
+### W3 · austria · Income tax bands 2026
+Source: https://www.usp.gv.at/themen/steuern-finanzen/einkommensteuer-ueberblick/weitere-informationen-est/tarifstufen.html (last update 1 Jan 2026; opened 2026-12-01)
+Idea: 0% to 13,539; 20% to 21,992; 30% to 36,458; 40% to 70,365; 48% to 104,859; 50% to 1,000,000; 55% above, limited to 2029. The page's own example: 40,000 of income gives 7,447.20.
+Why it beats what we have: dated bands for the marginal-rate sums (letting, tariff option).
+Proof: USP; EStG §33.
+
+### W3 · austria · Property: buying costs, family tariff, ImmoESt, lending guidance
+Source: https://www.bmf.gv.at/themen/steuern/immobilien-grundstuecke/grunderwerbsteuer/steuersatz.html (1 Jan 2026); https://www.usp.gv.at/themen/steuern-finanzen/weitere-steuern-und-abgaben/immobilienertragsteuer.html (1 Jan 2026); https://www.oesterreich.gv.at/en/themen/steuern_und_finanzen/immobilienertragsteuer/1/Seite.2420006 and Seite.2420007 (1 Jan 2026); https://www.justiz.gv.at/service/gebuehren-und-einbringungsrecht/ggg-richtlinie-25a-temporaere-befreiung.e12.de.html; https://www.oenb.at/themen/stabiler-finanzmarkt/systemische-risiken/puffer-und-massnahmen/Kreditnehmer-innen-bezogene-Massnahmen.html (all opened 2026-12-01)
+Idea: GrESt 3.5% of the consideration (at least the property value); family and gratuitous transfers 0.5% to 250,000, 2% on the next 150,000, 3.5% above, on the property value. With register fees 1.1% and 1.2% of the lien, agent 3% plus VAT and contract 1 to 3% (oesterreich.gv.at entry above), buying costs run 10 to 12% with an agent and an 80% loan, 6.5 to 8.5% without an agent: the "about a tenth" of pass 1 holds and is now stated as a range. Register-fee exemption for a home: two years from applications filed on 1 July 2024. ImmoESt 30% since 2016; property acquired before 31 March 2002: 4.2% of proceeds (86% deemed cost) or 18% after a rezoning since 1988, 23.4% on land rezoned after 2024; main residence exempt after 2 years from purchase or 5 of the last 10, land to 1,000 m2; self-built building exempt if no income from it in 10 years. KIM-V in force 1 Aug 2022 to end of June 2025; since then FMSG guidance: 90% loan-to-collateral, 40% debt service, 35 years, exceptions at most 20% of new lending per quarter. fma.gv.at itself returned 403 to every fetch; the OeNB page carries the same figures.
+Why it beats what we have: the old realestate file had US defaults only.
+Proof: the pages named.
+
+### W3 · austria · Pension account, Bausparen, Zukunftsvorsorge
+Source: https://www.pv.at/web/pension/pensionshoehe (31 Aug 2026); https://www.oesterreich.gv.at/de/lebenslagen/Ich-gehe-oder-bin-in-Pension (16 Feb 2026); https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=108; https://www.oesterreich.gv.at/de/themen/bauen_und_wohnen/bauen/Seite.2260502 (1 Jan 2026); https://www.bmf.gv.at/themen/finanzmarkt/altersvorsorge.html (last update 24 Sep 2021) (all opened 2026-12-01)
+Idea: Each year credits 1.78% of the contribution base; the revalued sum is the yearly gross pension, divided by 14; corridor pension costs 5.1% a year; standard age 65 for men and for women born after 30 June 1968; monthly maximum contribution base 6,930 in 2026. Bausparprämie 1.5% for 2026 on up to 1,200 a year per person, reclaimed on withdrawal within six years. Zukunftsvorsorge bonus 4.25% to 6.75%, contributions up to 1.53% of 36 times the maximum contribution base, capital guarantee on annuitisation, exit after ten years (the BMF page is from 2021: the yearly rate is in its table). Abfertigung neu rate and payout tax were seen only in a search result (USP), so the skill text names the scheme without numbers.
+Why it beats what we have: we had nothing on Austrian pensions or state bonuses.
+Proof: the pages named.
