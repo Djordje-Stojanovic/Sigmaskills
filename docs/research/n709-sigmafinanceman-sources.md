@@ -2498,6 +2498,11 @@ Source: judge's notes on lost and tied lines in this run (a deal in pounds price
 Idea: Five checks before sending: one currency per figure and a named rate and date for each conversion; one action with one price, repeated word for word; the headline range runs from bear to bull; a payout or yield names the statement, period and definition; price change and total return are kept apart.
 Why it beats what we have: the topic's error list checked the model, not the answer's own consistency.
 Proof: each fault cost a blind comparison.
+### W1 · grill · Faults seen by the blind judge (internal)
+Source: orchestrator's summary of blind-judge comments on N709 answers, lap 1
+Idea: four faults: questions not scaled to the question (documents asked on a small choice); inputs guessed that the user could give in one line (an insurance premium; a savings rate taken from gross pay); a stated fact ignored (an unknown horizon treated as long); position size not tied to the amount the user named.
+Why it beats what we have: each fault now has a rule and a pre-send check line in the Grill.
+Proof: internal judge comments, not a world fact; used only to choose rules.
 ### W2 · core-method · Mechanical rules vs clinical intuition and valid intuition conditions
 Source: Grove, Zald, Lebow, Snitz & Nelson (2000), "Clinical Versus Mechanical Prediction: A Meta-Analysis", Psychological Assessment 12(1):19-30 (extending Meehl 1954); Dawes (1979), "The Robust Beauty of Improper Linear Models in Decision Making", American Psychologist; Kahneman & Klein (2009), "Conditions for Intuitive Expertise: A Failure to Disagree", American Psychologist 64(6):515-526
 Idea: Across 136 studies, mechanical scoring rules beat human clinical judgment by roughly 10% on average, and human experts beat the mechanical rule in fewer than 5% of studies. Dawes showed humans are good at selecting variables and poor at combining them; even equal-weighted checklists outperform holistic intuition. Kahneman and Klein established that valid intuition requires two conditions: a stable, regular environment and fast, unambiguous feedback. Financial markets fail both, so repeatable steps (base rates, hurdles, sizing, kill switches) belong in mechanical rules while judgment handles unique facts.
@@ -2540,6 +2545,37 @@ Idea: Triage questions into clocklike (tight rules, precise answers), Goldilocks
 Why it beats what we have: provides exact mechanical tools for triaging research depth, catching horizon-blind probabilities, and debiasing single-analyst estimates.
 Proof: Tetlock EPJ (284 experts, ~28,000 forecasts) and Good Judgment Project (~500 questions, >1M forecasts), Herzog & Hertwig (2009), Kahneman & Frederick (2002).
 
+## W1: lap 2 reading for the Method rework
+
+### W1 · core-method · Name the downside the same way everywhere, and keep it in the headline
+Source: Howard Marks, The Most Important Thing (2011), ch. 5 ("worst cases are often not negative enough", "Risk shows up lumpily"); Seth Klarman, Margin of Safety (1991), ch. 5 and ch. 8 (value is a range; compounding after one large loss); blind-judge comments on N709 answers (internal)
+Idea: Bear is a plausible bad outcome with stated odds; the worst case is the outcome that does lasting damage and is checked separately; the headline range always runs from Bear to Bull. Judges faulted answers whose headline range left out the downside and that called one scenario "worst case".
+Why it beats what we have: one fixed vocabulary for the downside, so the headline cannot hide it.
+Proof: book notes with chapter locators; judge comments are internal and used only to choose the rule.
+
+### W1 · core-method · Shrink a short record toward the group average
+Source: Michael Mauboussin, The Success Equation (2012), ch. 3, "Reversion to the Mean and the James-Stein Estimator"
+Idea: estimate = group average + factor x (observed - group average); factor 1.0 for pure skill, 0 for pure luck, about 0.2 for batting averages in Efron and Morris's example; the "lose on purpose" test places an activity on the skill-luck line.
+Why it beats what we have: the same formula as before, now without persistence correlations that the course notes do not show in the book.
+Proof: course book note, ch. 3 locators.
+
+### W1 · core-method · Seller questions and price before quality
+Source: Howard Marks, The Most Important Thing (2011), ch. 2 (five questions: why a bargain exists, hidden risk, why the seller sells, whether you know more than the seller, why no one else bought) and ch. 4 ("no asset is so good that it can't become a bad investment if bought at too high a price")
+Idea: test any purchase from the seller's side before trusting the cheapness.
+Why it beats what we have: chapter locators for a rule Method already used.
+Proof: course book note with copy-line locators.
+
+### W1 · core-method · Answer checks the judge asked for
+Source: blind-judge comments on N709 answers, lap 1 (internal, via the orchestrator)
+Idea: a headline must not rest on an assumption the user never gave (a holding period, a discount); one instruction, not three; no advice that the user's stated facts contradict; a verdict must carry a number the person can act on.
+Why it beats what we have: each becomes one pre-send check in Method's last part.
+Proof: internal; not a world fact.
+
+### W1 · core-method · Stated facts, deadlines and the user's country before any analysis
+Source: blind-judge comments on Method answers, lap 2 (internal, via the orchestrator); GOV.UK Design System, "Question pages" (ask once, reuse what the user gave); ESMA MiFID II suitability guidelines (2023), guideline 4 (information must be consistent and used)
+Idea: list the user's stated facts and use each; put time-critical actions (refund windows, expiring offers, tax dates) first; answer only in the user's currency and country, with examples in the skill written without a currency so none is copied; ask the one private fact that decides instead of sending the user to research public data.
+Why it beats what we have: the judge found answers that missed an expiring refund, reasoned about a future debt while ignoring a stated one, asked the user to research public data, and showed a US homeowner euros and another country's tax rule.
+Proof: internal judge comments; not a world fact.
 ## W3: third C, lap 1 (Europe and other countries)
 
 ### W3 · europe-world · EU consumer protections, from the Commission's citizen pages
@@ -2763,3 +2799,77 @@ Source: Adam D. Galinsky & Thomas Mussweiler (2001), "First Offers as Anchors: T
 Idea: Whichever side names the first offer typically captures more value because the number anchors subsequent counteroffers. However, Galinsky & Mussweiler (2001) proved the opponent's first-offer advantage disappears when the receiver deliberately shifts focus away from the opponent's anchor to anchor-inconsistent facts: the opponent's true reservation price (bottom line), the opponent's BATNA, and one's own target and walk-away number.
 Why it beats what we have: turns vague "ignore an extreme anchor" advice into the exact cognitive counter-move proved in experimental negotiation research.
 Proof: Galinsky & Mussweiler (2001) experimental studies in JPSP.
+## W1: lap 2 reading for the Numbers rework
+
+### W1 · numbers-and-sources · Free primary sources, checked reachable on 2026-12-01
+Source: one request each to SEC EDGAR and sec.gov/files/company_tickers.json, the Yahoo chart API, Companies House, FCA data portal, Unternehmensregister, EDINET, ASX announcements, US Treasury yield curve, FRED CSV (DGS10), ECB daily FX XML and data portal, Eurostat HICP, Bank of England yield curves, Bank of Canada bond yields, SNB data portal, RBA statistical tables, Japan MOF JGB rates, Damodaran data page, filings.xbrl.org, ESMA, CFTC Commitments of Traders, OeKB (all HTTP 200); SEDAR+ and eBay's research tool returned 403 to scripts (SEDAR+ opens in a browser; eBay research needs a seller login)
+Idea: list sources by kind with the national rule ("use the user's own central bank, statistics office and tax authority"); add EU routes: filings.xbrl.org indexes ESEF annual reports by country (27,839 filings listed), and ESMA's "Access to regulated information" page links every member state's officially appointed mechanism; used goods priced from sold or completed listings, not asking prices.
+Why it beats what we have: the old list named a paid-login eBay tool and had no EU route outside Germany.
+Proof: HTTP status codes from curl on 2026-12-01; filings.xbrl.org page text.
+
+### W1 · numbers-and-sources · finman data commands, checked against the code
+Source: python3 sigmafinanceman/scripts/finman.py --help; scripts/finman.py lines 155-200; scripts/fin_data.py (cache, FRED, Yahoo); scripts/fin_models.py lines 169-171 and 431-432
+Idea: all listed commands exist. Company models stop on a non-USD quote and ask for --set price; --set rf skips the FRED fetch for company models; purchase, property and bond fill a missing discount_rate, mortgage_rate or treasury from US series; asset always deflates by US CPI; cache 24 hours, prices 6 hours.
+Why it beats what we have: the text now tells a non-US user which US defaults to replace.
+Proof: code lines read.
+
+### W1 · numbers-and-sources · The safe rate matches the currency of the cash flows
+Source: Aswath Damodaran, Investment Valuation (3rd ed., 2012), risk-free rate chapter conclusion (course book note, copy l. 4651)
+Idea: the government rate must match the currency of the cash flows being discounted.
+Why it beats what we have: a sourced form of the "two places, two sets of sources" rule.
+Proof: course book note with locator.
+## W3: third B, lap 1, pass 1b (Output, looked at)
+
+### W3 · Output · What a reader faults on the generated pages and decks
+Source: two runs on this box, 2026-12-01: `scripts/finman.py dcf` on a listed software company and `scripts/finman.py property` on the example flat; pages rendered in headless Chrome at 1280 and 390 pixels wide and looked at; decks read slide by slide through python-pptx (no LibreOffice on the box, so the decks were not rendered to images)
+Idea: Faults seen, in the order a reader meets them. (1) The headline of the rent-or-buy page is "(116,273)" over the label "USD: owner's wealth minus renter's after 10 years": a bracketed negative the reader must decode and a formula for a label, and it is printed in the green used for gains although it is a shortfall. (2) The DCF page's headline is a value to the cent with the range five tiles away under the label "Range (inner 3x3)", 263.70 to 328.17, while the scenario table further down runs from 238.55 to 354.07: two ranges for one thing, the wider one hidden. (3) On the phone the scenario table shows "growth, year 1" and "EBIT margin" first and cuts off "value per share" and "vs price" at the screen edge: the answer column is the one the reader must scroll for. (4) On the phone four screens of method steps come before the first chart and the bear case. (5) Chart titles are topics ("Wealth: owner against renter"), and that chart prints no value, so the gap, which is the finding, cannot be read. (6) On the desktop waterfall the axis labels overlap, and two bars of zero take a fifth of the width. (7) Money is printed as six-digit millions ("$2,174,410m") where the reader thinks in trillions. (8) Internal labels reach the page: "inner 3x3", an accounting tag wrapped in the middle of a word in the sources column, "price implies WACC". (9) The decks have ten and eleven slides, every title a topic, seven of them tables, one with fifteen rows. (10) The same section label is set in two styles (small capitals over tables, bold over charts).
+Why it beats what we have: Visual taste had tests and no evidence; these are faults on real output, and each maps to a check.
+Proof: the screenshots and the slide listing from the two runs.
+
+### W3 · Output · Tufte, from quotations
+Source: https://guypursey.com/blog/202001041530-tufte-principles-visual-display-quantitative-information (long extract with page-referenced quotations from The Visual Display of Quantitative Information; opened 2026-12-01; the book itself was not available)
+Idea: Integrity: "Show data variation, not design variation"; numbers drawn in proportion to the quantities; label on the graphic itself; money over time in deflated units; "Graphics must not quote data out of context". Data-ink: "Above all else, show the data", maximise the data-ink ratio, erase non-data-ink and redundant data-ink, "revise and edit". Small multiples are comparative, "drawn almost entirely with data-ink": "For non-data-ink, less is more. For data-ink, less is a bore." Graphics are "paragraphs about data". Shape: wider than tall, about 50% wider. His own limit: the principles "should not be applied rigidly or in a peevish spirit".
+Why it beats what we have: replaces the earlier entry built on search snippets.
+Proof: quotations as given on the page.
+
+### W3 · Output · Few, the rest of the article
+Source: https://www.perceptualedge.com/articles/ie/the_right_graph.pdf (read to the end, 2026-12-01)
+Idea: Only position and length encode quantities well; size and colour make "a visual puzzle" (so no bubbles or shaded areas for amounts). Time always on the horizontal axis; a ranking is sorted, descending to stress the high values; parts of a whole as bars, stacked only when the whole must show too; a deviation chart always carries its reference line.
+Why it beats what we have: three rules the first pass left out.
+Proof: Few, 2004.
+
+### W3 · Output · Minto, from a long summary with quotations
+Source: https://strategyu.co/pyramid-principle-partone/ (opened 2026-12-01; the book itself was not available)
+Idea: Three rules: ideas in a group are of one kind; an idea summarises those under it; a group is ordered (by time, by structure, by degree of importance). The top statement "invokes a question because it is something new", which the next level answers. The opening reminds the reader of what they know (situation, complication, question) and gives the answer; it should "remind, rather than inform". "You never want to have a section labeled 'Background' or 'Introduction'". An inductive grouping survives the loss of one point; a deductive chain fails at one broken link.
+Why it beats what we have: the rule for ordering points inside a group, and the reason an answer with independent reasons is sturdier than a chain.
+Proof: quotations as given on the page.
+
+### W3 · Output · Three real initiation reports: first page and where history sits
+Source: https://paygrouplimited.com/wp-content/uploads/2021/09/Research-Report-PYG-initiation.pdf (Canaccord Genuity, 30 June 2020, 18 pages); https://www.elcorp.com/documents/169/2026-05-18_09_00_Wendel_Initiation_VF_Anglais.pdf (18 May 2026, 66 pages); https://mitasec.com/mita_cms/wp-content/uploads/2022/02/3994_MoneyForward_20220207_Initiation_eng.pdf (Mita Securities, 7 Feb 2022, 20 pages); first pages and contents read 2026-12-01
+Idea: Every first page carries the rating, the target price, the price with its date, market value and a thesis paragraph; two add a small table of forecasts and a price chart; one lists the upside and downside risks there. History: the 18-page report gives it in the first two sentences of page one (formed 2006, listed 2018, one acquisition) and nowhere else; the 66-page report opens its company overview with "Heritage" and a timeline (pages 8 to 11) after the thesis; the 20-page report puts "Company overview: History" last, after thesis, forecasts and valuation. The contents orders differ (thesis, overview, earnings, forecasts, valuation, risks, management in one; snapshot, thesis, overview, industry, the bull case in three named pillars, financial analysis in another). Most headings are topics; the pillar headings state claims.
+Why it beats what we have: shows there is no one order, that the thesis always precedes the history, and that a short report can carry the history in two sentences.
+Proof: the three reports.
+
+### W1 · austria · Who files what, in which form, by when
+Source: bmf.gv.at, Besteuerung von Kapitalerträgen and Arten von Kapitalerträgen (2026); Formular E 1kv 2025 notes; bmf.gv.at, Fristen für Steuererklärungen (2026); all opened 2026-12-01
+Idea: capital income without KESt deduction goes into the E 1kv supplement to the E 1 return; returns are due 30 April of the next year on paper, 30 June through FinanzOnline (§134 BAO). A withholding bank credits foreign withholding tax on dividends up to 15% of the income, whatever the treaty says; otherwise the treaty rate is credited in the return. E 1kv: "Ein Verlustvortrag ist nicht zulässig"; capital income under 22 euros need not be entered.
+Why it beats what we have: the old text named "the capital income supplement" with no form name, no deadline and no credit rule.
+Proof: page text saved and quoted.
+
+### W1 · austria · Old stock, moving a depot, missing purchase prices
+Source: bmf.gv.at, Substanzgewinne bzw. Einkünfte aus realisierten Wertsteigerungen (2026), opened 2026-12-01
+Idea: shares and fund units bought by 31 December 2010 are old stock (exception: holdings of 1% or more); without proof of date, 1 January 2011 is assumed. Taking securities out of a depot counts as a sale at market value unless: same owner and bank; the old bank is told to send the data to the new bank or the tax office; foreign to foreign, the owner notifies the tax office within one month; from 1 July 2026 foreign to Austrian needs the owner's own notice too. Without purchase prices the new bank uses market value less 0.5% per month since purchase, never below half; tax withheld on that basis is not final. Gifts and inheritances: show the bank the deed so no KESt is withheld.
+Why it beats what we have: the old text said only "ask the bank".
+Proof: page text saved and quoted.
+
+### W1 · austria · Pensions, severance fund, Zukunftsvorsorge 2026
+Source: pv.at, Pension und Frauen (Stand 15 Oct 2026); pv.at, Korridorpension; pv.at, Pensionskonto (2026: 1.78%, ceiling 6,930/month); oesterreich.gv.at, Abfertigung neu (1.53%, choice within six months); BMF Steuerbuch 2026 p. 68-69 (6% on payout, tax-free when moved to a pension fund) and Rz 1365 table (2026 expected: 4.25% on up to 3,817.04 = 162.22); all opened 2026-12-01
+Idea: women born 1 Jan 1964 to 30 Jun 1968 have a standard age from 60.5 to 64.5 in half-year steps; 65 from 1 Jul 1968. Each month before standard age costs 0.425% (5.1% a year).
+Why it beats what we have: fills the transition ages, the severance numbers and the 2026 Zukunftsvorsorge figures the old text left open.
+Proof: page text saved and quoted.
+
+### W1 · austria · Property: register-fee exemption, rezoning surcharge, lending after KIM-V
+Source: Justice Ministry GGG §25a guideline (2025); bmf.gv.at, "Old properties" (2026); oenb.at, KIM-V page and blog (2025-2026); all opened 2026-12-01
+Idea: register fees are waived for a home bought as main residence when the filing reaches the court before 1 July 2026, on a base up to 500,000, and not at all above 2 million per buyer; proof of main residence follows. Old property: 4.2% of price, 18% if rezoned to building land after 1987; land rezoned after 31 Dec 2024 and sold after 30 June 2025 carries a 30% surcharge on the gain. KIM-V ran from 1 Aug 2022 to 30 June 2025; the FMSG named 90% loan-to-value, 40% debt service and 35 years as criteria on 26 Feb 2025, and the FMA set them out in a circular.
+Why it beats what we have: dates and limits instead of "check whether it applies".
+Proof: page text saved and quoted. Not found: the exception quota after 2025, the Bauspar contribution ceiling and lock-in for 2026; both left out of the text.

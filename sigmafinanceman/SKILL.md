@@ -609,157 +609,117 @@ Apply Steps 1 through 8 the same way to any other unlisted question ("buy out a 
 
 ## Numbers
 
-A wrong number is worse than a missing one. Most bad financial answers fail on basic data hygiene before the model even starts: pricing a GBP 75 billion deal as USD 75 billion, applying a US tax rule to a Canadian resident, quoting a payout ratio without naming the filing, printing two different figures for the same item in prose and table, presenting a two-decimal hurdle rate built on a guessed tax rate, or inventing a personal input that one turn-1 question would have settled.
+A wrong number is worse than a missing one. Most number errors are not hard analysis; they are bookkeeping: a figure kept while its currency symbol changes, a tax rule from the wrong country, a ratio copied from an aggregator without its period, two values for the same item in the text and the table, a precise-looking rate built on a guess, or an input invented when one question would have settled it. One habit prevents all of them: put every input in one small table first, write the answer only from that table, and check it before sending.
 
-This section prevents all six failures with one discipline: collect primary numbers first, lock them into a single Input Register, compute and write strictly from that register, and run a six-point audit before answering.
+### One table of inputs
 
-### The Input Register: one table, one truth
+Before a verdict, a model or a ratio, list every number the answer rests on in one table with six columns: item, value, unit, currency, date or period, and source with its status. Status is one of: `verified` (read in the primary source), `user` (the user gave it), `assumed` (your default, shown with its effect), `from memory, as of <date>` (not checked), `seller claim` (unverified statement by the other side), `not obtained` (with the reason).
 
-Before writing a verdict, building a model, or quoting ratios, compile one small **Input Register** holding every hard input the answer relies on. Use six columns: item, value, unit, currency, period or date, and exact source plus verification status.
+Illustrative rows (invented values, showing the form): a Swiss resident checks a Japanese company.
 
-Worked example (a Canadian investor checking dividend safety on a UK-listed engineering firm):
-
-| Item | Value | Unit | Currency | Period / Date | Source and status |
+| Item | Value | Unit | Currency | Date / period | Source, status |
 |---|---|---|---|---|---|
-| Share price (close) | 28.40 | per share | GBP | 2026-11-28 | London Stock Exchange via Yahoo chart [verified] |
-| Basic shares outstanding | 142.6 | millions | shares | 2026-09-30 | FY2025 Annual Report cover & H1 2026 release [verified] |
-| Free cash flow | 412 | millions | GBP | FY2025 (ended 2025-12-31) | FY2025 Annual Report, p. 84 (FCA NSM) [verified] |
-| Cash dividends paid | 185 | millions | GBP | FY2025 (ended 2025-12-31) | FY2025 Annual Report, Cash Flow Statement, p. 86 [verified] |
-| GBP/CAD reference rate | 1.774 | CAD per GBP | FX | 2026-11-28 | Bank of Canada daily exchange rates [verified] |
-| Canada 10-year bond yield | 3.35 | % nominal | CAD | 2026-11-28 | Bank of Canada selected bond yields [verified] |
-| Investor marginal tax rate | 43.0 | % | CAD | 2026 tax year | User-supplied (Ontario bracket; CRA rules) [user-supplied] |
+| Share price | 2,450 | per share | JPY | close 2026-11-27 | exchange quote, verified |
+| Shares outstanding | 412.0 | millions | | 2026-09-30 | half-year report cover, verified |
+| Free cash flow | 61,800 | millions | JPY | FY ended 2026-03-31 | annual securities report, cash-flow statement, verified |
+| JPY per CHF | 178.2 | rate | | 2026-11-27 | central bank reference rate, verified |
+| Swiss 10-year yield | 0.4 | % | CHF | 2026-11-27 | national central bank, verified |
+| Marginal tax rate | 30 | % | | 2026 | user |
 
-Five rules govern every number once the register exists:
+Rules for every number once the table exists:
+1. **Write only from the table.** Every figure in the headline, the text and any output equals a row, or comes from a formula on rows that the answer shows. Never take a second value from another site for the summary while the table uses the filing.
+2. **Currency and unit on every row.** Use ISO codes (`USD`, `CAD`, `GBP`, `CHF`, `JPY`) whenever two currencies share a symbol, and state the scale (thousands, millions, per share, %, bps). Convert at one dated rate and show both values once ("61,800m JPY = 347m CHF at 178.2 on 2026-11-27"). Convert balance-sheet items at the period-end rate and flows at the period-average or today's rate, and say which.
+3. **Two places, two sets of sources.** The asset's country supplies its filings, accounting rules and quotes. The user's country supplies tax rules, inflation and the spending currency. The safe rate must be in the same currency as the cash flows it discounts (Damodaran, *Investment Valuation*, 2012). Never use one country's tax rule or government yield for a resident of another.
+4. **A result is no surer than its weakest input.** If an after-tax return rests on a tax rate the user has not confirmed, do not print "4.55%". Write "about 4.6% if the tax rate is 35% (3.9% at 45%, 5.3% at 25%)" and check whether the verdict changes across that band. Worked: 7% before tax x (1 - 0.35) = 4.55%.
+5. **Sort each missing input by kind.** A public fact (a price, a filing line, a government yield, a statutory rate): look it up. A private fact (the user's tax bracket, loan rate, price paid, quote): ask (`## Grill`), or mark it `assumed` and show the verdict at the user's likely values. A future unknown (growth, resale price, next year's inflation): a range in the scenarios, never a point.
 
-1. **Answer strictly from the register.** Every figure in your headline, prose, formulas, and output tables must match the Input Register verbatim or come from an explicit formula applied to register rows. Never pull a second figure from a different website for the summary paragraph while the table uses the filing.
-2. **Lock currency and unit on every row.** Write ISO currency codes (`USD`, `EUR`, `GBP`, `CAD`, `CHF`, `JPY`, `AUD`) rather than bare `$` whenever two dollar currencies appear, and state units explicitly (`millions`, `billions`, `per share`, `%`, `bps`). Convert balance-sheet stocks at period-end spot FX and cash flows at either period-average FX or today's spot rate, stated plainly. Never copy a futures level into an ETF row or a percentage change into a percentage-point column.
-3. **Match jurisdiction twice.** Pull company filings, accounting rules, and market quotes from the **asset's jurisdiction**; pull tax statutes, risk-free yields, and inflation from the **user's tax residence and spending currency** (Damodaran, *Investment Valuation*, 2012). Never apply US IRS tax rules or US Treasury rates to a Canadian, UK, or European investor's local-currency decision.
-4. **Apply the weakest-link precision rule.** A derived figure (after-tax hurdle rate, WACC, real return) can never be more reliable than its weakest ingredient. Suppose a Canadian investor's bond yield is verified at `3.35%` CAD, an equity risk premium is estimated at `5.0%`, and the marginal tax rate is unverified (assumed `35%`). Printing `"after-tax hurdle = 5.43%"` fakes certainty. Write instead: `"~5.4% CAD [conditional on unverified 35% tax rate; ranges from 4.6% at 45% tax to 6.3% at 25% tax]"` and check whether the verdict changes across that band.
-5. **Never guess what one question settles.** Sort missing inputs into three buckets:
-   - **Public fact** (share price, filing line, sovereign yield, statutory tax rate): look it up yourself.
-   - **Private or local fact** (household tax bracket, mortgage rate, cost basis, holding period, exact quote): ask in turn 1; if forced to proceed under defaults, tag `[assumed]` in the register and show how the verdict flips if the user's real number differs.
-   - **Future unknown** (future growth, resale price, next year's inflation): represent as a range and scenario, never a false point estimate.
+**Unit traps that cause tenfold to hundredfold errors:**
+- *Symbol swaps:* never keep a number and change its currency. Multiply by the dated rate.
+- *Minor units:* London quotes in pence (`GBp`, `GBX`) and Johannesburg in cents (`ZAc`), while statements report pounds or rand: divide the quote by 100.
+- *Scale headers:* statements switch between units, thousands and millions, and some markets use their own (Japan's 億 oku = 100 million; India's crore = 10 million). Read the header of each table before copying a line.
+- *Depositary receipts:* check how many ordinary shares one receipt represents before comparing its price with per-share figures.
 
-#### Currency and unit conversion checks
+### Which source wins
 
-Four unit traps cause silent 10x to 100x errors across international analyses:
-- **Symbol swaps**: never turn a `GBP 75 billion` takeover or `CAD 400 million` revenue into `USD` by keeping the number and changing the symbol. Multiply by the dated spot FX rate from the register and show both original and converted values once (`GBP 412m = CAD 731m at 1.774 on 2026-11-28`).
-- **Minor currency units**: London quotes (`GBp` / `GBX`) and South African quotes (`ZAc`) trade in pence or cents while financial statements report in whole pounds (`GBP`) or rand (`ZAR`). Divide minor-unit quotes by `100` before computing market cap or P/E.
-- **Scale headers**: financial statements switch freely between whole currency, thousands (`'000`), millions, and Japanese/Indian units (`oku` = 100 million, `crore` = 10 million). Read the table header on every page before copying a line.
-- **Dual listings and ADRs**: check how many ordinary shares each ADR represents (for example, `1 ADR = 2 ordinary shares` or `5 ordinary shares`) and convert A/H dual listings into one shared currency before comparing enterprise value.
+Rank sources by how close they are to the legal record. Free primary data beats paid secondary data.
 
-### Five source tiers and the stop rule
-
-Rank every source by how close it sits to the legal record. Paid does not automatically beat free primary data.
-
-| Tier | Sources | Permitted role |
+| Level | Examples | Use for |
 |---|---|---|
-| Tier 1 (Primary legal record) | Statutory filings (SEC EDGAR, SEDAR+, Companies House, FCA NSM, EDINET, Unternehmensregister), central banks, official tax statutes, signed contracts, bank statements | Required for key financial statement lines, share counts, debt, covenants, and tax rates |
-| Tier 2 (Official and regulated market data) | Exchange closing quotes, official statistics agencies (BLS, Eurostat, ONS, StatCan), company earnings releases, fund KIDs / fact sheets | Valid for live prices, FX, inflation, yields, and recent interim figures; cross-check earnings releases against full filings |
-| Tier 3 (Institutional terminals) | Bloomberg, FactSet, Capital IQ, Refinitiv (when user supplies exports) | Useful for consensus and screens; still verify key balance-sheet and tax figures against Tier 1 |
-| Tier 4 (Free aggregators) | Yahoo Finance, Macrotrends, StockAnalysis, Finviz, TradingView | Good for price history, quick shortlists, and leads; verify key ratios, payouts, and share counts against Tier 1 before relying on them |
-| Tier 5 (Media, blogs, AI summaries) | News articles, brokerage notes, forum posts, search snippets | Leads only; zero evidentiary weight until confirmed in Tier 1 or Tier 2 |
+| Primary | statutory filings, registers, central banks, statistics offices, tax authorities, exchange quotes, signed contracts, the user's own statements | every number the verdict rests on |
+| Secondary | data terminals, free aggregators (Yahoo Finance, Macrotrends, StockAnalysis), company press releases | leads, price history, screens; check decisive figures against a primary source |
+| Leads only | news, broker notes, forums, search snippets, AI summaries | where to look; no weight until confirmed |
 
-Four field rules keep retrieval honest:
-- **A search snippet is not a read.** Open the actual filing, official table, or statutory page before quoting a number. Search snippets routinely mix fiscal years, currencies, or outdated tax rules.
-- **Two independent sources or mark single-source.** Confirm decision-driving facts from a second independent source where practical; if only one source exists (such as a sole seller quote or a private deck), label it `[single-source]`.
-- **Reconcile contradictions openly.** When two sources disagree (say Yahoo reports 145 million shares and the latest 10-Q cover reports 142.6 million), do not silently average them or pick one quietly. Name both, state why Tier 1 wins, and use the Tier 1 figure.
-- **Stop-and-fallback rule.** After 2 to 3 failed attempts against one feed or URL, switch to the next free route immediately. If every route fails, log `"not obtained + reason"` in the register. A blocked or paywalled feed is missing evidence, never a zero or an empty calendar.
+- **A snippet is not a reading.** Open the filing, table or statute before quoting a number; snippets mix years, currencies and outdated rules.
+- **Two sources, or say "single source".** Confirm decisive facts twice where practical; a sole seller quote or a private deck is marked `seller claim`.
+- **Name disagreements.** When an aggregator shows 145 million shares and the filing cover shows 142.6 million, say so and use the filing.
+- **Stop after two or three failed tries** on one site and switch to the next route. If every route fails, the table says `not obtained` and why. A blocked feed is missing evidence, never a zero.
 
-### Free primary data directory, by kind and country
+### Where the free primary numbers are
 
-Every major market publishes filings, yields, inflation, FX, and tax law for free without a paid key. Pick the row matching the asset's registry and the investor's country.
+Find the national version of each kind of source; the rows below are the ones most often needed. All were reachable on 2026-12-01; SEDAR+ blocks scripts but opens in a browser.
 
-#### Company filings, market quotes, and fund documents
-
-| Jurisdiction | Free primary filings | Market quotes and notes |
-|---|---|---|
-| United States | SEC EDGAR search (`sec.gov/edgar/searchedgar/companysearch`); XBRL Company Facts API (`data.sec.gov/api/xbrl/companyfacts/CIK##########.json`); ticker map (`sec.gov/files/company_tickers.json`). Requires contact `User-Agent` header and at most 10 requests/second. Forms: `10-K` (annual), `10-Q` (quarterly), `20-F`/`40-F` (foreign filers), `DEF 14A` (proxy), `8-K` (events), `13F` (delayed institutional holdings). | Yahoo Finance chart JSON (`query1.finance.yahoo.com/v8/finance/chart/<TICKER>`) for prices, splits, dividends, and 5-year monthly history. |
-| Canada | SEDAR+ (`sedarplus.ca`): audited annual statements, interim reports, MD&A, Annual Information Form (AIF). | TMX / Yahoo (`.TO`, `.V` suffixes); check whether reporting currency is `CAD` or `USD` (many Canadian miners and tech firms file in `USD`). |
-| United Kingdom | Companies House (`find-and-update.company-information.service.gov.uk`) for statutory accounts; FCA National Storage Mechanism (`data.fca.org.uk/#/nsm/nationalstoragemechanism`) for listed annual reports and RNS filings. | London Stock Exchange quotes often display in **pence (`GBp` / `GBX`)**, not pounds (`GBP`): divide pence by 100 before comparing with GBP statements. |
-| Germany and EU | Germany: Unternehmensregister (`unternehmensregister.de`) and issuer Investor Relations (IFRS annual/half-year reports). EU retail funds/ETFs: issuer Key Information Document (KID) and factsheet (look up TER, domicile, replication, and stress scenarios). | Check exchange suffix (`.DE`, `.PA`, `.AS`, `.MI`) and confirm IFRS reporting currency matches quote currency. |
-| Switzerland | Issuer Investor Relations annual reports (IFRS or Swiss GAAP FER) and SIX Exchange Regulation disclosures (`ser-ag.com`). | SIX quotes (`.SW`); many large Swiss multinationals report in `CHF`, `EUR`, or `USD` while trading in `CHF`. |
-| Japan | EDINET (`disclosure2.edinet-fsa.go.jp`) for official annual securities reports (Yuho) and quarterly filings. | Tokyo Stock Exchange (`.T`); statements are frequently printed in millions or billions of `JPY` and fiscal years commonly end March 31. |
-| Australia | ASX company announcements (`asx.com.au`) and ASIC registers (`asic.gov.au`). | ASX quotes (`.AX`); watch franking credits on dividends and June 30 fiscal year-ends. |
-
-#### Yields, inflation, FX, tax statutes, and non-equity markets
-
-| Jurisdiction / Category | Risk-free yields and FX | Inflation and macro | Statutory tax guides |
-|---|---|---|---|
-| United States | US Treasury daily par curve (`home.treasury.gov/resource-center/data-chart-center/interest-rates/textview?type=daily_treasury_yield_curve`); FRED CSV (`fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10`, `DGS1` to `DGS30`, `MORTGAGE30US`). | FRED `CPIAUCSL` (CPI), BLS (`bls.gov`). | IRS (`irs.gov`): capital gains, withholding, retirement rules. |
-| Eurozone / EU | ECB Euro Area Yield Curves (`ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_area_yield_curves/html/index.en.html`); ECB daily FX XML (`ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml`). | Eurostat HICP (`ec.europa.eu/eurostat/web/hicp`). | Match the specific member state; see `## Austria` and `## Europe and other countries`. |
-| United Kingdom | Bank of England yield curves (`bankofengland.co.uk/statistics/yield-curves`). | ONS CPI (`ons.gov.uk`). | HMRC (`gov.uk/capital-gains-tax`, `gov.uk/income-tax-rates`). |
-| Canada | Bank of Canada bond yields and daily FX (`bankofcanada.ca/rates/interest-rates/canadian-bonds/`). | Statistics Canada CPI (`statcan.gc.ca`). | CRA (`canada.ca/en/revenue-agency/services/forms-publications/publications/t4037/capital-gains.html`). |
-| Switzerland | Swiss National Bank Data Portal (`data.snb.ch`). | Federal Statistical Office CPI (`bfs.admin.ch`). | Federal Tax Administration (`estv.admin.ch`); note cantonal differences. |
-| Australia | Reserve Bank of Australia Table F2 yields (`rba.gov.au/statistics/tables/`). | Australian Bureau of Statistics CPI (`abs.gov.au`). | ATO (`ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax`). |
-| Japan | Ministry of Finance JGB yields (`mof.go.jp`) and Bank of Japan (`boj.or.jp`). | Statistics Bureau e-Stat CPI (`e-stat.go.jp`). | National Tax Agency (`nta.go.jp`). |
-| Global valuation & non-equity markets | Damodaran NYU Stern free datasets (`pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html`: ERP, country default spreads, industry margins/betas); ESMA EU retail fund cost reports (`esma.europa.eu`). | CFTC Commitments of Traders (`cftc.gov`) for futures positioning; IMF/World Bank for emerging-market macro. | Used goods and collectibles: completed/sold listings (eBay Product Research, local land registries, verified auction closes), never asking prices alone. |
-
-#### Verifying non-equity and everyday prices
-
-Outside public stock exchanges, advertised prices routinely mislead because sellers anchor high and hide fees:
-- **Used equipment, vehicles, and collectibles**: pull **completed/sold** transactions (such as eBay Product Research, auction house hammer-plus-buyer's-premium closes, or specialist marketplace sold logs), never active asking listings. Match exact model, year, condition, included accessories, and region; separate shipping and platform seller fees from net cash received; drop multi-item bundles unless individual values can be cleanly separated.
-- **Real estate**: prefer public deed or land-registry transaction records and official statistical price indices over listing portals, which measure asking prices rather than closing prices. Record floor area definition (usable vs gross), land share, and closing taxes separately.
-- **Retail funds, structured products, and bank offers**: read the official fund factsheet or EU Key Information Document (`KID`) for ongoing TER, entry/exit loads, transaction-cost drag, FX conversion spread, and the stress-scenario payout rather than relying on a broker's summary tile.
-- **Private businesses and freelance offers**: treat pitch decks, rent rolls, and verbal revenue claims as unverified seller assertions (`[seller claim]`) until matched to tax filings, bank statements, VAT returns, or signed customer contracts.
-
-### Reading filings without getting fooled
-
-Raw accounting numbers contain traps that break models even when every source is Tier 1:
-
-- **Never infer the fiscal quarter from the calendar.** Many firms end fiscal years in January, March, June, or September (Ittelson, *Financial Statements*, 2020). A February filing can be Q4 of the fiscal year just ended. Read exact period start and end dates from the filing header and label fiscal years explicitly (`FY2025`, never `FY-1`).
-- **Separate audited, unaudited, and management-adjusted numbers.** Annual reports (`10-K`, statutory annual accounts) are audited; interim quarterly reports (`10-Q`) are unaudited and rely more heavily on estimates; earnings press releases often lead with non-GAAP "pro forma" or "adjusted" profit that strips recurring expenses such as share-based compensation or amortization (Schilit, *Financial Shenanigans*, 2002). Start from audited GAAP or IFRS lines, then inspect every add-back line by line.
-- **Keep period labels and time windows consistent.** Label every ratio `LTM` (last twelve months: latest fiscal year plus newer year-to-date minus prior-year year-to-date) or `NTM` (next twelve months forecast), never vague "trailing" or "forward". Pull 4 fiscal years to show 3 growth rates and 8 quarters to show 4 year-over-year quarters. Compare peer stock returns only over identical start and end dates. Never mix an `LTM` numerator with an older fiscal-year balance sheet without noting the date gap.
-- **Recompute derived ratios from raw lines.** Never trust an aggregator's headline payout ratio, ROIC, or EV/EBITDA box without checking its numerator and denominator. Compute payout ratio directly from cash dividends paid divided by free cash flow (and net income) in the cash-flow statement, and name the exact filing and period. Reconcile segment totals to consolidated revenue and check that percentage shares sum to 100%; if a published breakdown fails to sum, flag the discrepancy instead of printing broken math.
-- **Watch share counts, ADR ratios, debt overlaps, and book-value limits.** Take latest basic shares from the filing cover (`EntityCommonStockSharesOutstanding`) and diluted shares from the income statement and equity footnotes, checking whether the table header states "in thousands" or "in millions". For American Depositary Receipts (`ADR`), divide or multiply by the exact ordinary-shares-per-ADR ratio before comparing price to per-share financials. For total debt, avoid double-counting short-term borrowings already inside current debt, and never estimate total liabilities as assets minus parent equity when noncontrolling (minority) interest exists. Remember that balance-sheet fixed assets sit at historical cost less depreciation, not market value (Ittelson, *Financial Statements*, 2020; Damodaran, *Investment Valuation*, 2012).
-- **Read `13F` and positioning reports at their real lag.** SEC Form `13F` shows US long equity positions only (no shorts, cash, or foreign exchanges) up to 45 days after quarter-end; check amended filings before computing quarter-over-quarter changes.
-
-### Calculator data commands (`scripts/finman.py`)
-
-When running in a coding agent with Python and outbound network access, use `scripts/finman.py` (backed by `scripts/fin_data.py`) to fetch cached, cited primary data automatically:
-
-```bash
-export SEC_USER_AGENT="YourName you@domain.com"   # required by SEC EDGAR (max 10 req/s)
-python3 scripts/finman.py fetch MSFT --years 5    # SEC XBRL annual/quarterly/LTM + Yahoo price/beta + FRED DGS10
-python3 scripts/finman.py fetch TICKER --set cik=0000123456   # use predecessor CIK if holding-co lacks 10-K history
-python3 scripts/finman.py selftest                # offline verification of every model and writer (no network)
+```csv
+kind,where,notes
+US company filings,SEC EDGAR (sec.gov); company facts API data.sec.gov/api/xbrl/companyfacts/CIK##########.json; ticker map sec.gov/files/company_tickers.json,scripts need a User-Agent with a contact; 10-K annual; 10-Q quarterly; 20-F and 40-F foreign filers; DEF 14A proxy; 8-K events
+EU listed company reports,the issuer's investor-relations site; filings.xbrl.org (ESEF annual reports by country); each member state's officially appointed mechanism (national filing register; ESMA's page "Access to regulated information" links them all),ESEF reports are tagged; national registers hold half-year reports and notices
+Other company registers,Companies House and FCA National Storage Mechanism (UK); SEDAR+ (Canada); EDINET (Japan); ASX announcements (Australia); Unternehmensregister (Germany),check the reporting currency: many miners and multinationals report in USD while quoting locally
+Government yields and FX,US Treasury yield curve; FRED (fred.stlouisfed.org; DGS10; MORTGAGE30US); ECB data portal and daily FX XML; Bank of England; Bank of Canada; Swiss National Bank; Reserve Bank of Australia; Japan Ministry of Finance,use the user's own central bank or treasury
+Inflation,the national statistics office; Eurostat HICP for the euro area; FRED CPIAUCSL for the US,match the user's country
+Tax rules,the user's tax authority (IRS; HMRC; CRA; ATO; national ministries),date the rule; re-check every year
+Valuation inputs,Damodaran's data pages (pages.stern.nyu.edu/~adamodar): implied ERP; country risk; industry margins; betas; multiples,dated each January
+Funds and bank products,the fund's factsheet and the EU Key Information Document (KID),ongoing cost; entry and exit charges; currency; stress scenarios
+Property,land registry or notary transaction records; official house-price indices,listing portals show asking prices; closing prices are lower
+Used goods and collectibles,marketplace searches filtered to sold or completed items; auction results including the buyer's premium,never asking prices; same model; condition; region; net of fees and shipping
+Private businesses,tax returns; bank statements; VAT returns; signed contracts,pitch decks and rent rolls are seller claims until matched
 ```
 
-Built-in live fetchers across asset commands:
-- **US stocks (`dcf`, `lbo`, `comps`, `three`, `ratios`, `analyze`, `score`, `earnings`, `dividend`, `all`)**: pulls SEC EDGAR XBRL facts (`debt` and `cash_all` reconciled from disjoint tags, cover shares scaled automatically), Yahoo 5-year monthly closes vs `^GSPC` for beta and daily highs/lows for 52-week range, and FRED `DGS10` (falling back to Yahoo `^TNX` if FRED times out; `fin_data.py` sends `User-Agent: curl/8.0` because FRED stalls on browser agents).
-- **Non-filing commands**: `asset TICKER [--peers TICKER]` pulls full Yahoo monthly history (`period1=0`, avoiding `range=max` thinning) plus FRED `CPIAUCSL`; `fund TICKER --peers BENCH --set fee=0.0003` pulls Yahoo total-return history; `property file.json` fills missing `mortgage_rate` from FRED `MORTGAGE30US`; `bond file.json` fills missing `treasury` from matching-maturity FRED `DGS1` to `DGS30`; `purchase file.json` fills missing `discount_rate` from FRED `DGS10` and optional `"gpu"` rent from public vast.ai offers (`console.vast.ai/api/v0/bundles/`); `collectible file.json` pulls optional `"pokemon"` TCGplayer market prices (`api.pokemontcg.io/v2/cards`).
-- **Cache and overrides**: responses cache locally for 24 hours (6 hours for prices) in `~/.cache/sigmafinanceman` (`SIGMAFIN_CACHE` overrides). Company models stop on non-USD quote currencies by design; when a feed blocks, a filer is foreign, or an XBRL tag is missing, pass explicit overrides (`--set price= --set beta= --set rf= --set debt= --set cash= --set shares= --set cik=`). Any value passed via `--set` skips that remote fetch cleanly.
+### Reading filings without being fooled
 
-### Working with no web (phone chat or offline sandbox)
+How to read a whole report is in `## Stocks: the business`, Reading the annual report, the 10-K and the earnings call. For the numbers themselves:
+- **Read the period from the document, not the calendar.** Many fiscal years end in January, March, June or September; a February filing can close the prior fiscal year. Label years `FY2026`, never "last year".
+- **Audited beats unaudited beats adjusted.** Annual reports are audited, quarterly reports are not, and press releases lead with adjusted profit. Start from the audited line and inspect each add-back.
+- **Name the window.** `LTM` (last twelve months) = last fiscal year + this year-to-date - last year's same year-to-date. Compare growth over the same dates for every company, and do not mix a recent numerator with an old balance sheet without saying so.
+- **Recompute ratios from raw lines.** Payout = dividends paid / free cash flow (and / net income), from the cash-flow statement, with the filing and period named. Check that segments sum to the total and shares to 100%.
+- **Shares and debt.** Basic shares from the filing cover, diluted from the income statement; read "in thousands" or "in millions" in each header. Do not count short-term borrowings twice, and do not take liabilities as assets minus parent equity when minority interests exist. Book values are historical cost, not market value.
 
-When web search and HTTP are unavailable, never fabricate a live quote, yield, FX rate, or tax statute. Follow four steps:
+### With the calculator (`scripts/finman.py`)
 
-1. **Ask once for the decisive live inputs.** In turn 1, request only the 2 to 4 live figures that actually move the verdict, giving a 1-line lookup hint for each (for example: "latest share price and currency from your broker screen", "10-year government bond yield in your currency", "marginal capital gains tax rate from your last return").
-2. **Work cleanly from pasted or uploaded records.** Accept redacted broker holdings, pasted statement tables, loan schedules, or typed lines from a screenshot. Respect the exact scope: if the user pastes one brokerage account, compute weights for that account and state that outside accounts are excluded.
-3. **Label every memory figure and bound it.** If the user asks for an immediate answer without looking up live figures, enter any recalled figure in the Input Register marked verbatim `"from memory, as of <date>, verify before acting"`. Never blend a memory figure silently into a verified column.
-4. **Deliver a conditional lookup table.** When one key live input (price, mortgage rate, FX rate, or tax rate) is missing, compute the exact verdict across a 3-to-5-row grid of plausible values so the user can plug in today's live number on their own screen and act immediately.
+In a coding agent with network access, `scripts/finman.py` fetches and cites the data:
 
-Worked offline conditional table (when the user's live mortgage rate is unknown on a €300,000, 25-year fixed loan vs renting at €1,450/month):
+```bash
+export SEC_USER_AGENT="Name email@example.com"    # SEC asks for a contact
+python3 scripts/finman.py fetch MSFT --years 5     # SEC company facts, Yahoo price and beta, FRED 10-year yield, as JSON
+python3 scripts/finman.py selftest                 # offline check of every model and writer
+```
 
-| Live fixed mortgage rate (check bank offer) | Monthly payment (principal & interest) | Total 25-year interest | Buy vs rent verdict at user's other inputs |
+- Company models (`dcf`, `lbo`, `comps`, `three`, `ratios`, `analyze`, `score`, `earnings`, `dividend`, `all`) read SEC filings, so they cover US filers. A company quoted in another currency stops with a message: convert the price and pass `--set price=<USD per ordinary share>`.
+- US defaults fill gaps: `purchase` takes the US 10-year yield, `property` the US mortgage rate and `bond` a US Treasury yield when the input file lacks `discount_rate`, `mortgage_rate` or `treasury`; company models take the US 10-year yield unless `--set rf=` is given; `asset` always deflates by US CPI. For a user elsewhere, put the local figure in the file or pass `--set`, and compute a non-US real return by hand from local inflation.
+- Answers are cached for up to a day in `~/.cache/sigmafinanceman`; prices for six hours.
+
+### With no web
+
+Never present a remembered price, yield, exchange rate or tax rule as current.
+1. Ask once for the two to four live figures that decide the case, each with where to find it (`## Grill`; for a listed company, the five inputs in `## Stocks: valuation`, What to ask, what to look up).
+2. Work from what the user pastes and keep to its scope: one pasted account gives weights for that account, and the answer says other accounts are excluded.
+3. Mark every remembered figure in the table as `from memory, as of <date>, verify before acting`, and widen the range to match.
+4. When one live input is missing, show the result at three to five values so the user can read off their own. Worked, for a 300,000 loan over 25 years and a user who said they can pay at most 1,600 a month:
+
+| Fixed rate (check the bank's offer) | Monthly payment | Total interest over 25 years | Within the user's 1,600? |
 |---|---|---|---|
-| 3.0% | €1,423 | €126,790 | Buy beats rent if held 8+ years |
-| 3.8% | €1,551 | €165,171 | Roughly break-even at 10 years |
-| 4.5% | €1,668 | €200,249 | Rent and invest difference in the plain alternative |
-| 5.2% | €1,789 | €236,671 | Rent clearly wins unless home prices outpace inflation sharply |
+| 3.0% | 1,423 | 126,790 | yes |
+| 4.0% | 1,584 | 175,053 | yes, with 16 to spare |
+| 5.0% | 1,754 | 226,131 | no |
 
-### Pre-send number audit
+### Check the numbers before sending
 
-Run six quick checks against the Input Register before sending any answer:
-
-| Check | What to verify | Fix if it fails |
-|---|---|---|
-| One-table match | Every figure in the verdict, prose, and tables equals the Input Register (or a shown formula from it) | Correct every mismatch to the single register value |
-| Currency and unit lock | Every figure states currency code and unit; no `£`/`$` or `USD`/`CAD` slip, no thousand/million shift | Convert at one dated FX rate and label every column |
-| Jurisdiction match | Tax rules, risk-free yield, and inflation match the user's country; filings match the asset's registry | Replace foreign proxy with the local primary source or flag as missing |
-| Filing attribution | Every ratio (payout, margin, P/E, yield) names its primary filing/source, exact period, and date | Add the filing/period citation or downgrade to `[unverified lead]` |
-| Weakest-link honesty | No exact-looking hurdle rate or DCF value hides a guessed or unverified tax, discount, or FX rate | Tag `[conditional]`, round honestly, and show sensitivity |
-| Recomputed math | Totals, segment sums, `%` shares (~100%), and derived ratios recompute cleanly from raw register rows | Fix the arithmetic or drop any broken subtotal rather than printing bad math |
+| Check | Pass when |
+|---|---|
+| One table | every figure in the answer equals a row or a shown formula on rows |
+| Currency and unit | every figure has a currency code and a scale; one dated rate for each conversion |
+| Country | tax, safe rate and inflation are the user's country; filings are the asset's |
+| Source | every ratio names its filing or source, period and date |
+| Weakest input | no precise-looking result hides an assumed or unchecked input; the range is shown |
+| Arithmetic | totals, segment sums and shares recompute from the rows |
 
 ## Stocks: valuation
 
@@ -2229,29 +2189,33 @@ interest on bank accounts and savings books,25%,"BMF, Besteuerung Kapitalerträg
 "crypto bought after 28 February 2021: gains and current income",27.5%,"BMF, Kryptowährungen, 2026"
 ```
 
-There is no allowance and no holding period: the first euro of gain is taxed, whether held a day or twenty years. Tax falls on realised gains and on income; an unrealised gain is not taxed, except inside funds (below).
+There is no allowance and no holding period: the first euro of gain is taxed, whether held a day or twenty years. Tax falls on realised gains and on income; an unrealised gain is not taxed, except inside funds (below). **Old stock:** shares and fund units bought by 31 December 2010 are outside this tax when sold (holdings of 1% or more of a company excepted). Without proof of the purchase date, 1 January 2011 is assumed, so keep the old contract notes (BMF, Substanzgewinne, 2026).
 
 **Who collects it** is the practical question, and the answer is the broker, not the product:
 
 | Depot | What happens | What the person must do |
 |---|---|---|
-| With an Austrian bank or branch that withholds ("steuereinfach") | The bank deducts KESt on each dividend, interest payment and sale and pays it over. The tax is final: this income does not go into the tax return (BMF, 2026) | Nothing. Optional: file to offset losses across banks or to use the tariff option |
-| With a foreign broker that does not withhold | No Austrian tax is deducted | Declare all capital income in the yearly income tax return (the capital income supplement to form E1) and pay the 27.5% or 25% on assessment. "Capital income not subject to KESt deduction must always be assessed" (BMF, 2026) |
+| With an Austrian bank or branch that withholds ("steuereinfach") | The bank deducts KESt on each dividend, interest payment and sale and pays it over. The tax is final: this income does not go into the tax return. Foreign withholding tax on dividends is credited by the bank up to 15% of the dividend, whatever the treaty says (BMF, 2026) | Nothing. Optional: file to offset losses across banks, to use the tariff option, or to credit foreign tax the bank did not |
+| With a foreign broker that does not withhold | No Austrian tax is deducted | Every year, declare all capital income on form E 1kv, the supplement to the income tax return E 1, and pay the 27.5% or 25% on assessment. Foreign withholding tax is credited there up to the treaty rate. Deadline: 30 April of the next year on paper, 30 June through FinanzOnline (BMF, Fristen, 2026) |
 
 Before you answer any question about a broker, find out which row it is in: ask the user what their yearly tax statement says, or check the broker's Austrian page. A foreign broker costs nothing extra in tax, but it moves work and risk to the person: records of every purchase price, fund reports, a return each year. For someone who will not do that reliably, a withholding broker is worth a somewhat higher fee.
 
-Worked: 1,000 of gain on a share sale: tax 275, net 725. A dividend of 200 from an Austrian company: 55 withheld, 145 paid out. A foreign dividend arrives after the source country's own withholding; How much of that Austria credits depends on the tax treaty with that country; any excess must be reclaimed there or is lost. Look the treaty rate up; do not assume it.
+Worked: 1,000 of gain on a share sale: tax 275, net 725. A foreign dividend of 100 with 30 withheld abroad, treaty rate 15%: Austria credits 15 and charges 12.50 more; the other 15 is reclaimed from the source country with its form, or lost. Look the treaty rate up; do not assume it.
 
 **Tariff option.** A person whose income is so low that the income tax bands (below) give less than 27.5% can ask for assessment at the tariff, but only for all capital income together (BMF, 2026). It pays for students, pensioners with small pensions, or a year without earnings. Compute both.
 
-**Leaving the depot** counts as a sale: moving securities to another owner or abroad can trigger the tax. A transfer between the person's own depots can be exempt under conditions. Ask the bank before moving anything.
+**Moving a depot** counts as a sale at market value unless the tax claim stays traceable (BMF, Substanzgewinne, 2026):
+- Same owner, same bank: no tax. Same owner, another bank: tell the old bank to send the purchase data to the new bank or to the tax office.
+- Foreign depot to foreign depot: the owner notifies the tax office within one month. From 1 July 2026 the same holds for foreign to Austrian.
+- If the new bank gets no purchase prices, it takes market value less 0.5% for each month since purchase, never below half. Tax withheld on that guess is not final: the person files with the real prices.
+- A gift or inheritance is not a sale: show the bank the deed or the inheritance decision so it withholds nothing.
 
 ### Losses
 
 - A loss on shares, funds, bonds, derivatives or crypto can be set against gains and dividends taxed at the special rate in the same calendar year (BMF, Verluste aus Kapitalvermögen, 2026).
 - Not against interest on bank deposits, not against payouts from private foundations, and not against wages or any other kind of income.
-- There is no carry-forward: a loss not used by 31 December is gone. This makes the year-end check worth doing: a person sitting on a realised gain of 3,000 and an unrealised loss of 2,000 on a holding they no longer want saves 550 by selling the loser before the year ends. Selling only for the tax and buying straight back is a cost and a risk; it is right when the holding should go anyway.
-- An Austrian depot bank offsets automatically within the person's own depots at that bank. Joint depots are excluded. Across two banks, with a foreign depot, and between crypto and other capital income, nothing is automatic: the person files a return and uses the loss-offset option. Since income year 2025 the bank issues a standard tax report on request for this purpose; it replaces the old loss certificate (BMF, 2026).
+- There is no carry-forward (E 1kv notes: "Ein Verlustvortrag ist nicht zulässig"): a loss not used by 31 December is gone. This makes the year-end check worth doing: a person sitting on a realised gain of 3,000 and an unrealised loss of 2,000 on a holding they no longer want saves 550 by selling the loser before the year ends. Selling only for the tax and buying straight back is a cost and a risk; it is right when the holding should go anyway.
+- An Austrian depot bank offsets automatically within the person's own depots at that bank; joint, business and trust depots are excluded. Across two banks, with a foreign depot, and between crypto and other capital income, nothing is automatic: the person files E 1kv and uses the loss-offset option. Since income year 2025 the bank issues a standard tax report on request for this (BMF, 2026).
 
 ### Funds and ETFs
 
@@ -2264,11 +2228,9 @@ The fund must report these figures to the Austrian reporting office through a ta
 
 So: before recommending any fund to an Austrian resident, check that this exact share class is a reporting fund in Austria. Large UCITS ETFs marketed in Austria usually are; funds found on a foreign platform, US-domiciled ETFs and small specialist funds often are not. A cheaper fund that is not registered is the dearer one. Tell the user to check the fund's status on the OeKB list, or check it yourself with the web.
 
-Worked: 10,000 in a non-reporting fund that ends the year at 10,000: deemed income 1,000, tax 275. In a reporting accumulating fund with 150 of income kept inside, the tax is about 41.
-
 ### Crypto
 
-Coins bought after 28 February 2021 fall under the 27.5% regime; older holdings are old stock under the earlier rules (BMF, Kryptowährungen, 2026). Swapping one cryptocurrency for another is not a sale: the purchase cost moves to the new coin. Selling for euros or paying for goods is the taxable event. Mining income and lending rewards are taxed when received; staking rewards, airdrops and hard-fork coins are not taxed on receipt but get a purchase cost of zero, so the whole sale price is taxed later. Austrian providers must withhold KESt on income arising after 31 December 2023; with a foreign exchange or a private wallet the person declares it. Crypto losses offset other capital income only through the tax return.
+Coins bought after 28 February 2021 fall under the 27.5% regime; older holdings are old stock under the earlier rules (BMF, Kryptowährungen, 2026). Swapping one cryptocurrency for another is not a sale: the purchase cost moves to the new coin. Selling for euros or paying for goods is the taxable event. Mining income and lending rewards are taxed when received; staking rewards, airdrops and hard-fork coins are not taxed on receipt but get a purchase cost of zero, so the whole sale price is taxed later. Austrian providers must withhold KESt on income arising after 31 December 2023; with a foreign exchange or a private wallet the person declares it on E 1kv. Crypto losses offset other capital income only through the return.
 
 ### Income tax bands
 
@@ -2298,24 +2260,24 @@ agent's commission,"3% plus 20% VAT above a value of 48,448.51 euros; negotiable
 contract by notary or lawyer,about 1 to 3% by chamber tariff; flat fees are possible,same
 ```
 
-With an agent and a loan of 80% this comes to roughly 10 to 12% of the price (3.5 + 1.1 + 3.6 + 1 to 3 + 0.96); with no agent, about 6.5 to 8.5%. The loan adds the bank's own fees. A temporary exemption from both register fees for a first home (applications filed from 1 July 2024, for two years) was in force; check whether it applies to the filing date (Justice Ministry, GGG guideline, 2025). Within the family and for gifts and inheritances the transfer tax is charged in steps on the property value: 0.5% on the first 250,000, 2% on the next 150,000, 3.5% above (BMF, 2026).
+With an agent and a loan of 80% this comes to roughly 10 to 12% of the price (3.5 + 1.1 + 3.6 + 1 to 3 + 0.96); with no agent, about 6.5 to 8.5%. The loan adds the bank's own fees. **Register-fee exemption for a home:** both register fees are waived on a base of up to 500,000 when the property becomes the buyer's main residence and the filing reaches the land-register court before 1 July 2026; above a base of 2 million per buyer there is no exemption at all (Justice Ministry, GGG §25a guideline, 2025). For a later filing, check whether it was extended. Within the family and for gifts and inheritances the transfer tax is charged in steps on the property value: 0.5% on the first 250,000, 2% on the next 150,000, 3.5% above (BMF, 2026).
 
 **Selling (ImmoESt).** The gain on a sale is taxed at 30% (USP, Immobilienertragsteuer, 2026). The notary or lawyer who handles the sale computes and pays it. Three cases change the bill:
 
-- **Main residence:** exempt if the seller lived there continuously for at least two years from purchase to sale, or for five of the last ten years; land up to 1,000 m2 is included (oesterreich.gv.at, 2026). Ask for dates of registration, not impressions.
-- **Old property** bought before 31 March 2002: a flat 4.2% of the sale price (14% deemed gain x 30%), or 18% if the land was rezoned to building land after 1987; the real gain can be used on request if lower (oesterreich.gv.at, 2026). A rezoning after 2024 adds a surcharge.
+- **Main residence:** exempt if the seller lived there continuously for at least two years from purchase to sale, or for five of the last ten years; land up to 1,000 m2 is included (BMF, 2026). Ask for dates of registration, not impressions.
+- **Old property** bought before 31 March 2002: a flat 4.2% of the sale price (14% deemed gain x 30%), or 18% if the land was rezoned from grassland to building land after 1987. Land rezoned after 31 December 2024 and sold after 30 June 2025 carries a 30% surcharge on the gain. The real gain can be used on request if lower (BMF, Altgrundstücke, 2026).
 - **Self-built house:** the building part is exempt if it earned no income in the last ten years; the land part is taxed.
 
 **Letting.** Net rent is added to other income and taxed at the bands above, after interest, running costs and depreciation of the building part. For a buy-to-let sum, use the person's top band on the taxable rent and the 30% on the gain at the end. Rents in older buildings can be capped by tenancy law: check which regime the flat falls under before trusting a rent figure.
 
-**Mortgage rules.** The binding lending regulation (KIM-V) applied from 1 August 2022 and expired at the end of June 2025. Since then the same three figures stand as supervisory guidance: loan at most 90% of the property value, yearly debt service at most 40% of net income, term at most 35 years, with loans outside these limits kept to 20% of a bank's new lending per quarter (OeNB, borrower-based measures, 2026). A bank may now deviate, so a refusal on one of these numbers is negotiable at another bank; an adviser still treats them as the outer limit, and the tests in `## Other investments` are stricter.
+**Mortgage rules.** The binding lending regulation (KIM-V) ran from 1 August 2022 to the end of June 2025. Since then the same three figures stand as supervisory criteria (FMSG, 26 February 2025) set out in an FMA circular: loan at most 90% of the property value, yearly debt service at most 40% of net income, term at most 35 years (OeNB, 2026). They are not law: a bank may deviate, so a refusal on one number is worth asking about at another bank. An adviser still treats them as the outer limit, and the tests in `## Other investments` are stricter.
 
 ### Pension and saving with state support
 
-- **State pension.** Each year adds 1.78% of that year's contribution base to the pension account; the total, revalued yearly, is the yearly gross pension, paid in 14 parts (Pensionsversicherung, 2026). Worked: a year with a base of 50,000 adds 890 a year, or 63.57 in each of 14 payments. The monthly base is capped at 6,930 (oesterreich.gv.at, 2026), so pay above it earns no pension: high earners have a larger gap than the national replacement rate suggests. Standard age is 65 for men and for women born after 30 June 1968; older women have earlier transition ages. Retiring early through the corridor pension costs 5.1% of the pension per year, for life. Always start from the person's own account statement, which the state shows online with ID Austria, and from its projection calculator.
-- **Severance fund (Abfertigung neu).** The employer pays into a provision fund for each employee; on leaving, the balance can be taken out or carried on. Count it as part of pay when comparing jobs, and look up the current rate and the payout tax.
-- **Bausparen.** State bonus of 1.5% in 2026 on contributions up to 1,200 a year per person: at most 18 a year. The bonus is reclaimed if the money is taken out within six years (EStG §108; oesterreich.gv.at, 2026). Judge the contract on its interest rate and fees; the bonus hardly matters.
-- **State-supported retirement saving (Zukunftsvorsorge).** A bonus of 4.25% to 6.75% on contributions up to a yearly ceiling, with a capital guarantee if taken as an annuity and an exit only after ten years (BMF, Altersvorsorge; rate and ceiling for the year in the ministry's table). The guarantee has a cost: compare the product's full costs and its past result with the plain alternative after 27.5% tax before recommending it.
+- **State pension.** Each year adds 1.78% of that year's contribution base to the pension account; the total, revalued yearly, is the yearly gross pension, paid in 14 parts (PV, Pensionskonto, 2026). Worked: a year with a base of 50,000 adds 890 a year, or 63.57 in each of 14 payments. The monthly base is capped at 6,930 in 2026, so pay above it earns no pension: high earners have a larger gap than the national replacement rate suggests. Standard age is 65. For women it rises in half-year steps: born in the first half of 1964, 60.5; each later half-year of birth adds half a year; born from 1 July 1968, 65 (PV, Pension und Frauen, 2026). Each month of retirement before standard age (corridor pension from 62, with a rising age) costs 0.425% of the pension for life, 5.1% a year; each month after it adds the same. Always start from the person's own account statement, online with ID Austria, and its projection calculator.
+- **Severance fund (Abfertigung neu).** The employer pays 1.53% of gross pay, including the 13th and 14th salary, into a provision fund for each employee (oesterreich.gv.at, 2026). On leaving, the employee states in writing within six months what happens to the balance. Taken as a lump sum it is taxed at 6%; moved into a pension fund or insurer it stays tax-free, and so does the later pension (BMF, Steuerbuch, 2026). Count the 1.53% as part of pay when comparing jobs.
+- **Bausparen.** State bonus of 1.5% on contributions in 2026 (oesterreich.gv.at, 2026), up to a yearly ceiling and kept only if the money stays for the contract's minimum term; read both in the contract. Judge the contract on its interest rate and fees; the bonus hardly matters.
+- **State-supported retirement saving (Zukunftsvorsorge).** For 2026 a bonus of 4.25% on contributions of up to 3,817.04, so at most 162.22 (expected values in BMF, Steuerbuch, 2026), with a capital guarantee if taken as an annuity and an exit only after ten years. The guarantee has a cost: compare the product's full costs and its past result with the plain alternative after 27.5% tax before recommending it.
 - **Deposits** are covered to 100,000 per person and bank (`## Europe and other countries`).
 
 ### Where the official numbers live
@@ -2323,23 +2285,23 @@ With an agent and a loan of 80% this comes to roughly 10 to 12% of the price (3.
 ```csv
 question,where
 "tax rates, capital income, crypto, property tax pages",bmf.gv.at (topic pages state their last update)
+"forms (E 1, E 1kv) and deadlines",bmf.gv.at; filing through FinanzOnline
 the law itself,ris.bka.gv.at (EStG; InvFG; version valid on a date)
-"citizen guides: buying costs, pension, family",oesterreich.gv.at
+"citizen guides: buying costs, severance fund, family",oesterreich.gv.at
 "business and self-employment: tax bands, social insurance",usp.gv.at
 "fund tax status and yearly figures per ISIN",OeKB reporting office (my.oekb.at)
-"own pension account and projection",neuespensionskonto.at
+"pension ages, own pension account and projection",pv.at; neuespensionskonto.at
 "lending rules, licensed providers, warnings",fma.gv.at; oenb.at
 "prices and rents by district, inflation",statistik.at
-"net pay from gross",the ministry's gross-net calculator on bmf.gv.at
 "fees and product tests",arbeiterkammer.at and konsument.at
 ```
 
 ### What models get wrong for Austria
 
-- Assuming a holding period makes gains tax-free, or that there is a yearly allowance. Neither exists for securities bought under the current rules.
-- Recommending a US-domiciled or unregistered fund, or a foreign broker, without saying what it does to the tax and the paperwork.
-- Forgetting that an accumulating fund is taxed every year.
-- Treating losses as something that can be saved for next year.
+- Assuming a holding period makes gains tax-free, or that there is a yearly allowance. Neither exists for securities bought after 2010.
+- Recommending a US-domiciled or unregistered fund, or a foreign broker, without saying what it does to the tax and the paperwork (E 1kv every year).
+- Forgetting that an accumulating fund is taxed every year, and that losses cannot be saved for next year.
+- Moving a depot abroad, or out of the person's name, without checking whether it counts as a sale.
 - Quoting the mortgage limits as law after June 2025, or quoting buying costs without the lien fee and the agent's VAT.
 - Using German rules (allowance, flat tax with solidarity surcharge, speculation period on property) for an Austrian. They are different systems.
 
@@ -2456,7 +2418,8 @@ Some habits that keep a longer answer easy to walk through:
 - A heading says what the section found. "Why the high case needs a rate rise" tells the reader something; "Valuation", "Background" and "Overview" do not.
 - One paragraph, one point, with the point in its first sentence. A reader who reads only first sentences should still get the argument.
 - Group what belongs together and say it once. A caveat sits beside the claim it limits. A page of disclaimers at the end limits nothing.
-- A background section before the answer is nearly always a mistake. Give context at the place where the reader needs it to follow a step.
+- A background section before the answer is nearly always a mistake. Remind the reader of what they already know in a line, and give new context at the place where it is needed to follow a step.
+- Order the points in a group by something the reader can see: importance, time, or the parts of the thing. Reasons that each stand alone are sturdier than a chain in which one weak link breaks the case, so prefer them where the argument allows.
 - End on the last useful fact. A closing paragraph that repeats the opening can go.
 
 ### The shape follows the question
@@ -2617,6 +2580,9 @@ Rules that keep a chart honest and quick to read (Tufte, The Visual Display of Q
 - Mute the frame: light or no gridlines, no borders, no 3-D, no shadows.
 - Use colour for meaning. One colour for the thing in question, grey for the rest. Green and red only for gain and loss, with a sign or a word as well.
 - No second vertical axis: two scales invent a relation. Use two charts.
+- Amounts are shown by position and length. Bubbles and shaded areas make the reader guess how much bigger one is. Time runs left to right, a ranking is sorted, and a chart of differences shows the line it is measured from.
+- No number out of its context: show enough years to tell a trend from a blip, and money over long periods after inflation.
+- Leave out bars of zero and series that say nothing; make the chart wider than tall.
 - Unit, period, source and date on the chart itself, since charts get copied without their page.
 - Its numbers are the numbers in the text.
 
@@ -2682,13 +2648,13 @@ A few points across media:
 - Write the slide titles first, as sentences, and read them in a row. They should make the argument alone: "The shares cost 62 and are worth about 48." "The price needs 9% growth; ten years gave 4%." "A rate cut next year is the main risk." "Wait for 48 or for the 2027 decision." Then give each title the one chart, table or number that proves it. A slide whose title is a topic ("Financials") has no point yet.
 - A spreadsheet is for someone who will change the inputs. Tell them which cells to change and where to read the result. The usual colour code helps a reader trust it: typed inputs in blue, formulas in black, links to other sheets in green, negatives in brackets. Each input carries its source in a note. A model with a number typed inside a formula cannot be checked.
 
-With a shell, `finman.py` writes these from one report structure, so the page, the charts and the deck draw the same numbers: `--formats xlsx,pptx,svg,html` chooses the files, `finman.py audit FILE.xlsx` recalculates the workbook and compares its headline cells with the computed values, and `finman.py render FILE` makes page images to look at. The files are a start. The text of the answer is still yours to write.
+With a shell, `scripts/finman.py` writes these from one report structure, so the page, the charts and the deck draw the same numbers: `--formats xlsx,pptx,svg,html` chooses the files, `scripts/finman.py audit FILE.xlsx` recalculates the workbook and compares its headline cells with the computed values, and `scripts/finman.py render FILE` makes page images to look at. The files are a first draft, and they need an editor. A generated page leads with the model's own output: a raw number, a label that describes a formula, every table the model has. Before it goes out, rewrite its headline as a sentence, set the full range beside it, and cut the tables this reader does not need.
 
 A page written by hand, where files can be written but the script is absent, needs little: one HTML file with its styles inside, no outside fonts or scripts, so that it opens offline. Set the text in a single column about 70 characters wide, in the system's own typeface, at a body size of 16 to 18 pixels with line spacing near 1.5. Put the verdict at the top in the largest type on the page. Give tables right-aligned numbers of equal width and let a wide table scroll inside its own box. Draw charts as inline SVG with the values printed on them. Add a print style, and colours that hold in both light and dark mode. A PDF is that page printed to a file; then look at where the pages break.
 
 ### A full report on a company
 
-Some users ask for the full treatment: "a research report", "an initiation", "everything on this company". Readers of professional equity research expect certain contents, though the profession itself says there is no standard format (CFA Institute, Equity Research Report Essentials, 2020). Treat the list below as what a complete report answers. The order and the weight of each part come from the case.
+Some users ask for the full treatment: "a research report", "an initiation", "everything on this company". Readers of professional equity research expect certain contents, though the profession itself says there is no standard format (CFA Institute, Equity Research Report Essentials, 2020). Three initiation reports read for this file, of 18, 20 and 66 pages, had three different orders. All of them put the rating, the target, the price with its date and a thesis paragraph on page one, and all gave the thesis before the history. The shortest told the history in its first two sentences; the longest gave it four pages with a timeline. Treat the list below as what a complete report answers. The order and the weight of each part come from the case.
 
 - A first page that works alone: the company in one line, the action, price and date, the value range from bear to bull, the two or three reasons, the main risk, and what would change the view. Many readers go no further.
 - What the company does and how it makes money, in a paragraph a stranger follows.
@@ -2724,7 +2690,23 @@ Good design here means the reader finds the answer faster.
 - Take decoration away before adding any. Stock pictures, icons in rows, gradients and shadows carry no information.
 - Design for everyone: enough contrast between text and ground, a second cue beside colour, text that can be enlarged.
 
-Look at what you made. When this place can render (a browser, a screenshot tool, `finman.py render`), open the page, the PDF or the slides as the reader will see them, at phone width as well, before sending. Look for text that overflows or is cut, a table running off the screen, a chart with overlapping labels, a slide of small type, a heading alone at the foot of a page, a number that differs from the text. Fix what you see and look again. When you cannot render, say so in one line. Do not describe the look of a file you have not seen.
+Look at what you made. When this place can render (a browser, a screenshot tool, `scripts/finman.py render`), open the page, the PDF or the slides as the reader will see them, at phone width as well, before sending. Look for text that overflows or is cut, a table running off the screen, a chart with overlapping labels, a slide of small type, a heading alone at the foot of a page, a number that differs from the text. Fix what you see and look again. When you cannot render, say so in one line. Do not describe the look of a file you have not seen.
+
+What looking finds. Two reports written by the script for this file, a company valuation and a rent-or-buy case, were opened at desk and phone width. The sums were right and the tables tidy. A reader would still have faulted these, and each is a general fault:
+
+| On the page | What the reader needed |
+|---|---|
+| The headline "(116,273)" over the label "owner's wealth minus renter's after 10 years", in the colour for gains | A sentence: "Renting leaves you about 116,000 ahead after ten years", in a colour that agrees with its meaning |
+| A value to the cent as headline; a range of 264 to 328 five tiles away, labelled "inner 3x3"; a scenario table further down running from 239 to 354 | One range, the wide one, beside the headline, with plain names for its ends |
+| On the phone, a scenario table that showed two input columns and cut off the value and the gap to the price | The answer column next to the row label, the inputs after it |
+| Four phone screens of method steps before the first chart and the bear case | The range and the bear case on the first screen, the method below |
+| Chart titles that named a topic; a chart of two growing series with no value printed | The finding as the title, and the gap printed, since the gap was the point |
+| Axis labels that ran into each other; two bars of zero | Fewer bars; labels checked at the real size |
+| "$2,174,410m" | "$2.2 trillion" |
+| An accounting tag broken in the middle of a word; the tile "price implies WACC" | The document and the line in words; "the price assumes a return of 7.2% a year" |
+| Decks of ten and eleven slides, every title a topic, half or more of them tables, one with fifteen rows | Four or five slides, titles that state the argument, each table cut to the rows that decide |
+
+None of these shows in the numbers, and rereading your own text does not find them. Looking at the page as the reader gets it does.
 
 On a phone chat with no files, taste is restraint. Use short paragraphs, one small table or text chart where it helps, bold for the verdict only, and no headings in a short reply.
 
@@ -2742,7 +2724,7 @@ Read the answer once as the person who asked, from the top, at their speed.
 8. Is anything there for you and not for the reader: a command, a file list, a method label, a story of the work? Move it to the last block or cut it.
 9. Does it sound like a person? Search for the habits listed under Plain words and cut them.
 10. Is it as short as the stakes allow, with the detail on offer?
-11. If files go with it: did you look at them rendered, and do their figures match the text?
+11. If files go with it: did you look at them rendered, at phone width too, and do their figures match the text? Is the headline a sentence, is the answer column on screen, and is every label one the reader would use?
 12. Is what you could not check stated beside the claim it touches?
 
 Then send it without a closing offer or a summary of what you just said.
