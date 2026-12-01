@@ -33,7 +33,306 @@ _Not written yet._
 
 ## Other investments
 
-_Not written yet._
+Everything that is not a listed share lands here: a flat, a stake in a friend's company, a bond, a fund, a gold coin, a token, a watch. The method changes with one question: **what pays the holder?**
+
+| The asset pays | Examples | Value it by | The answer you can give |
+|---|---|---|---|
+| Cash you can count (rent, coupons, profit) | property, bonds, a small business, farmland, a fund of such things | the cash it pays, discounted, and cross-checked with sold comparables | a value range, a yield, a verdict against the price |
+| Nothing until someone buys it | gold, commodities, most crypto, art, watches, cards, bare land | sold comparables and price history only | what the range was, what it costs to hold and sell, how much to hold. No fair value: say so |
+| Nothing unless one event happens | a startup stake, options on a job offer, a token with a roadmap, an unknown artist | the payoff if it happens x the odds x your share then | the exit you need to believe in, and the base rate against it |
+
+Pick the row before you pick a formula. Many assets are two rows at once: a home is rent you stop paying (row 1) plus a bet on one local price (row 2). Split them and value each part.
+
+Three questions come before any model, for every asset here. If the user's message does not answer them, ask:
+
+1. **What is the money for and when is it needed?** Money needed within 5 years does not belong in anything that can fall by half or cannot be sold in a week.
+2. **How much of their wealth is this, and what else do they own?** A flat that is 300% of net worth with a loan is a different risk from a bond that is 3%.
+3. **Country of tax residence.** It sets the tax, the buying costs and often what can be bought at all. Then read `## Austria` or `## Europe and other countries`.
+
+### The plain alternative
+
+Judge every asset against the thing the user could buy instead in five minutes: for money not needed for ten years or more, a low-cost fund on a world share index; for shorter money, an insured deposit or a government bond that matures when the money is needed. Call this the plain alternative, and put it in the same table as the asset: same currency, same years, after costs and after tax. An asset that is harder to sell, harder to understand or more concentrated must beat it by a margin, or the answer is the plain alternative.
+
+What the classes returned, as a first reference. Re-check when you have the web; say "from memory, as of <date>" when you do not.
+
+```csv
+asset,real return a year,worst real fall,sample,source
+US shares (S&P 500 with dividends),6.8%,-55% (end 1928 to end 1931),"US 1928-2025 compounded, year-end data","Damodaran, Historical Returns, Jan 2026"
+US 10-year government bond,1.5%,,same,same
+US Baa corporate bond,3.5%,,same,same
+US 3-month Treasury bill,0.3%,,same,same
+US home prices (no rent and no costs counted),1.1%,-35% (end 2005 to end 2011),same,same
+Gold,2.5%,-77% (end 1980 to end 2001; back at the 1980 level in 2011),same,same
+Shares in 16 rich countries,6.9% mean (4.6% compounded),yearly swing 22%,1870-2015,"Jorda et al., The Rate of Return on Everything, 2017"
+Housing in 16 rich countries with rent,7.1% mean (6.6% compounded),yearly swing 10%,1870-2015,same
+Government bonds in 16 rich countries,2.5% mean,yearly swing 11%,1870-2015,same
+Bitcoin,not a base rate: 12 years of data,-76%; volatility 67% a year,Sep 2014 to Nov 2026 monthly closes,"Yahoo and FRED CPI, computed Dec 2026"
+```
+
+Read the table with three cautions. The housing row is a national index with net rent and no loan: about half of the return was rent (5.5 of 11.2 nominal points), and one house swings far more than an index of all houses. The US home-price row shows what is left when rent is not counted: little. Past returns are a reference, never the forecast: build the expected return from today's yield, growth and price (see "Funds").
+
+**One sheet for any comparison.** Write the cash out and the cash in for each option by year, in today's currency, after tax: purchase and costs out, income in, running costs out, sale less costs in. Then one number each: the wealth at the end of the horizon, or the IRR (the yearly return that makes the cash flows sum to zero in present value). With a shell, any of the `finman.py` models below does this. By hand, use end wealth: it needs only multiplication.
+
+### A home to live in
+
+The answer is rarely "buying is always better" or "rent is wasted money". Rent buys housing; interest, upkeep, taxes and the return given up on the down payment buy the same housing. Compare those two.
+
+**Ask:** the price and the rent of an equivalent home (same area, size, condition), their own cash, the loan offer (rate, years the rate is fixed, total term), net household income, how many years they expect to stay, and the country. If they give a listing, the rent of an equivalent home is something you look up, not something you ask.
+
+**The one-line check.** Yearly cost of owning, as a share of the price:
+
+cost = loan rate x share borrowed + return given up on own cash x share paid in cash + upkeep + running taxes and insurance - expected price growth + (buying costs + selling costs) / years of stay
+
+Set it against rent / price.
+
+Worked, all inputs assumed: price 400,000; 80% borrowed at 3.8%; the 20% own cash would earn 5% in the plain alternative; upkeep 1.0% of the price a year; taxes and insurance 0.3%; price growth 2.0%; buying costs 9% and selling costs 3%, a stay of 10 years. Cost = 0.8 x 3.8 + 0.2 x 5.0 + 1.0 + 0.3 - 2.0 + 12 / 10 = 4.54% of 400,000 = 18,160 a year, or 1,513 a month. The same home rents for 1,300 a month: 15,600, or 3.9%. Renting is cheaper by 2,560 a year. Buying breaks even only if prices grow 2.64% a year, not 2.0%, or if the stay is long: without the buying and selling costs owning runs 3.34% against 3.9% rent, a gain of 2,240 a year, which repays the 48,000 of costs in about 21 years. Rent that rises faster than the owner's costs shortens that; show it as a second case.
+
+Decision rules that follow from the formula:
+
+- **Short stay, rent.** Buying and selling costs (about a tenth of the price in Austria: `## Austria`) are lost on every move and are rarely earned back in a few years. Compute the break-even year; do not quote a rule.
+- **The answer swings on three inputs:** price growth, the loan rate, and the return on the cash. Show a small grid of the first two. A verdict that flips with half a point of price growth is "close: decide on how you want to live", and you say that.
+- **Use real growth with care.** A default of prices growing with inflation (real growth near zero to 1%) is defensible from the table above. Local history of 5% a year is a description of the past decade, and the price already contains it.
+- **Count the forced saving honestly.** A loan makes people save; a renter who would spend the difference ends poorer than the model says. Ask which they are.
+- **Not in the numbers:** security of tenure, freedom to rebuild, the cost of being tied to one town and one employer. Name them; let the user weigh them.
+
+**The loan.** Monthly payment = L x r / (1 - (1 + r)^-n), with L the loan, r the yearly rate / 12, n the months. Worked: 320,000 at 3.8% over 25 years: r = 0.0031667, n = 300, payment 1,654 a month; total interest 176,182. After 10 years the balance is still 226,659. If the rate was fixed for those 10 years and resets to 5.8%, the payment for the last 15 years is 1,888: plus 234 a month.
+
+- Always run that reset. A payment the household cannot carry at +2 points is a floating-rate bet with a delay. A floating loan gets the test today.
+- Lenders cap the payment as a share of net income and the loan as a share of the value (country rules: `## Austria`). The adviser's test is stricter: can they pay it on one income, or through six months without work?
+- Loans quoted with a starting repayment share instead of a term (common in Germany): years to repay = ln((r + t) / t) / ln(1 + r), with yearly rate r and first-year repayment share t. At 4% and 2% repayment: ln(3) / ln(1.04) = 28 years.
+- Keep a reserve after closing: the emergency fund (`## Personal finance`) plus the first repairs. Emptying every account for a bigger down payment trades a slightly lower rate for fragility.
+- Borrow in the currency of the salary. A loan in a foreign currency with a lower rate (Swiss franc loans in Austria, euro-linked loans on a dinar salary) is the loan plus a currency bet the size of the whole debt: a 20% move in the exchange rate adds 20% to what is owed.
+- Building or renovating instead of buying adds a project to the purchase: a fixed-price contract, a reserve for overruns and rent paid during the works belong in the cost (`## Buying, selling, planning`).
+
+By hand: the one-line check and one payment. With web: today's loan rates from the central bank or two bank offers, sold prices and asking rents for the street. With a shell: `finman.py property home.json` gives the year-by-year rent-or-buy table, the loan schedule and the grid; set the user's own rate with `--set mortgage_rate=0.038`.
+
+### Property to let
+
+A let property is a small business with one customer and a big loan. Value it on what it earns after every cost, then see what the loan does to that.
+
+| Measure | Formula | Read it as |
+|---|---|---|
+| Gross yield | yearly rent / price | a listing number. It ignores every cost |
+| NOI | rent - empty months - management - upkeep reserve - insurance - costs the tenant does not repay | what the building earns before the loan and before income tax |
+| Net yield | NOI / (price + buying costs) | the return with no loan. Compare with the loan rate and the bond yield |
+| Return on own cash | (NOI - loan payments) / (own cash + buying costs) | what is left for you each year; often negative at first |
+| DSCR | NOI / yearly loan payments | under 1: you pay in every month |
+| IRR | all cash out and in, with the sale at the end | the full return; it needs a price-growth guess, so show it with 0% growth too |
+
+Worked, assumed: price 300,000, buying costs 9% (27,000), rent 1,100 a month. Gross yield 13,200 / 300,000 = 4.4%. Less 5% empty (660), an upkeep reserve of 1% of the price (3,000), insurance and unrecovered costs (600): NOI 8,940. Net yield 8,940 / 327,000 = 2.7%. Loan 210,000 at 3.8% over 25 years: 1,085 a month, 13,025 a year. DSCR = 8,940 / 13,025 = 0.69: the owner adds 340 a month from salary, before income tax on the rent. The building yields 2.7% and the debt costs 3.8%, so the loan lowers the return: this purchase pays only if the price rises. Each point of yearly price growth adds 3,000, or 2.6% on the 117,000 of own money. Say exactly that: "this is a bet on price growth with 2.6 times leverage, and you pay 340 a month to hold it."
+
+The loan's effect in one line: return on own money = y + (y - i) x loan / own money, with y the net yield and i the loan rate. Here, before repayment: 2.73 + (2.73 - 3.8) x 1.79 = 0.8%. Add expected price growth to y and the same formula gives the full return; it also shows the loss: prices down 20% at this leverage is half of the own money gone.
+
+**Keep or sell a property already owned.** The purchase price is history. The money at stake is what a sale would put in the bank today: value less the loan, selling costs and tax. The return on it is (NOI - interest + expected price growth) / that sum. Worked, assumed: value 300,000, loan 150,000, costs and tax of a sale 15,000: 135,000 would be freed. NOI 8,940 less interest 5,700 leaves 3,240, or 2.4%; with 2% price growth (6,000) it is 6.8%. Set that against the plain alternative after tax, and say which part of the 6.8% is rent and which is hope. An inherited flat gets the same test: "would you buy it today with 135,000 of your own money?"
+
+- **Net yield below the loan rate means the loan hurts.** It is the first thing to compute and the most often skipped.
+- **Build NOI from this building,** not from rules of thumb: last three years of the owners' association statements, the reserve fund balance, planned works (roof, facade, heating, lift), the energy certificate. In an apartment building, a thin reserve fund is a bill that has not been sent yet.
+- **Rent is what the law lets you charge and the tenant can pay.** Check rent control, the index clause, the tenant's remaining term and deposit. A flat let below market under a protected lease is worth less than an empty one.
+- **Tax:** rent is usually taxed as income after interest and depreciation; the sale may be taxed too. Country sections; compute after tax for the user's bracket.
+- **Concentration:** one property, one town, one tenant. Twelve months empty with a repair must be survivable.
+- Listed property companies and property funds give the same asset class without the loan in your name and with daily exit; their price swings like shares. They are the fair comparison for someone who wants "property" but not a tenant.
+
+### Valuing one exact property
+
+Use this when the question is "what is this flat worth" or "is the asking price fair". The verdict is a range and where the asking price sits in it.
+
+1. **Name the value wanted:** the likely sale price in a normal sale, a quick-sale price, or what it is worth to this buyer (the neighbour who wants to join two flats pays more).
+2. **Collect sold prices,** 5 to 10, same micro-location and type, similar size, the last 12 to 24 months. Sold, from the land register, a notary or agent database, or the statistics office. Asking prices are a ceiling: use them only less the usual gap between asking and sold, and say that you did.
+3. **Convert each to a price per square metre and adjust it toward the subject,** one line per difference, with direction and basis: time (roll an old sale forward with the local price index), floor and lift, outdoor space, condition, energy class, parking, lease or tenant in place, building reserve and planned works.
+4. **Reconcile.** Give more weight to the sales needing the fewest adjustments. For a let property, cross-check with the income value: sustainable NOI / the net yield buyers accept locally. For a house on valuable land, check land value plus the building's replacement cost less wear. Explain the gap between methods; never average blindly.
+5. **Report** low, likely, high per square metre and in total, the asking price against it, and what would move it: an inspection finding, the association's minutes, an unpaid special levy.
+
+Worked, adjustments assumed: a comparable sold 14 months ago at 5,000 per m2. Index +3% since: 5,150. It has no lift on the third floor, the subject has one: +4%, 5,356. It needed a new bathroom, the subject is renovated: +300, 5,656. Three such adjusted sales give 5,400, 5,656 and 5,800. For a 72 m2 flat: 389,000 to 418,000, likely near 405,000. Asked 449,000: 11% over the likely value, so open with the evidence, not with a round discount.
+
+By hand, with no web: ask the user for three to five recent sales they know of (the agent must show comparables on request; neighbours and the building's manager know them) and do steps 3 to 5. Never produce a per-m2 value for a street from memory.
+
+Before signing, the facts a model cannot see: the land register extract (owner, liens, easements), the building permit against what was built, the association's last three minutes and accounts, the energy certificate, and for a house a survey by a builder. A seller slow to produce any of these is information.
+
+### Startups and private stakes
+
+A young company pays nothing for years and usually ends at zero, so its value to you is: (what it sells for) x (the share you still own then) x (the odds), less what the preferred shares take first. Four different people ask about this, and they need different answers:
+
+| Who asks | What decides it |
+|---|---|
+| An investor writing a cheque | the exit needed for the return, the base rate, how many such cheques they will write |
+| A founder raising money | how much is really sold once SAFEs, notes and the option pool convert |
+| An employee offered options | what common shares get after the preferences, less the strike, tax and the salary given up |
+| A buyer of a profitable small firm or a partner's stake | the owner's real cash flow, what leaves with the seller, and the exit |
+
+**Ask for the documents, not the story:** the cap table (every holder, share class, SAFE and note with cap and discount, the pool granted and free), the term sheet, the last 24 months of revenue and cash by month, cash in the bank and monthly burn. Without a cap table an ownership question has no answer: say so and ask.
+
+**Round maths.** Post-money = pre-money + new money. New investor's share = new money / post-money. Price per share = pre-money / all shares before the new money, with the pool top-up and every converting SAFE and note counted in those shares. So the headline pre-money is shared by founders, the pool and the converting paper.
+
+**Post-money SAFE** (the Y Combinator standard form): the holder owns investment / cap of the company just before the priced round, with all SAFEs counted in and the existing pool counted in; the new round's money and the pool increase then dilute everyone (Y Combinator, SAFE user guide, 2026). Each SAFE takes its share from the founders, not from the other SAFEs: add them up before signing the next.
+
+Worked: founders hold 8,000,000 shares. SAFE 1: 500,000 at a 5m post-money cap = 10%. SAFE 2: 300,000 at a 6m cap = 5%. Founders are at 85% before the round. Series A: 3m at 12m pre-money (15m post, the investor gets 20%), with the pool raised to 10% of the post-money. Everyone else shares the remaining 70%: founders 85% x 0.70 = 59.5%, SAFE 1 7.0%, SAFE 2 3.5%. Check: 59.5 + 7.0 + 3.5 + 10 + 20 = 100. Shares after = 8,000,000 / 0.595 = 13,445,378; price 15m / 13,445,378 = 1.116. The founders "raised at 12m pre" and hold 8.9m of it; the SAFEs took 1.6m and the pool 1.5m.
+
+**Notes and old SAFEs.** A convertible note converts principal plus interest at the lower of the cap price and the discounted round price; a pre-money SAFE or note sets its cap price as cap / shares before it. Worked: a 200,000 note at 6% simple interest for 18 months converts 218,000. Round price 1.116, 20% discount gives 0.893; a 4m cap over 8,000,000 shares gives 0.50. It converts at 0.50: 436,000 shares. An uncapped SAFE has an unknown share until the round: value it with a range of round prices.
+
+**Later dilution.** Share kept = (1 - d1) x (1 - d2) x ... over the rounds to come. Rounds that sell 20%, 20% and 15% leave 0.8 x 0.8 x 0.85 = 54% of today's stake. Look up current medians per stage (Carta publishes them quarterly) with the web; without it, ask the founder for the planned rounds and use the plan.
+
+**The exit you need to believe in.** Required exit value = cheque x target multiple / share owned at exit. Worked: 25,000 buys 0.5%; after the dilution above it is 0.272%. To get 10 times the money: 250,000 / 0.00272 = 92m for the equity, after preferences. Then ask whether a company of this kind sells for that: revenue it would need at the multiples listed peers trade at (`## Stocks: valuation`), and how many firms in the field ever reached it. An investor cannot diversify away one startup, so the target multiple carries the failures: a cheque that can at best triple is a bad cheque even if the company does well.
+
+**The waterfall.** At a sale, each preferred holder takes the larger of its preference (usually 1x the money in, non-participating) and its share as common. Worked (Kupor, Secrets of Sand Hill Road): 10m bought 20%. Sale at 40m: the preference pays 10m, converting would pay 8m, so the investor takes 10m and common shares 30m. Above a 50m sale the investor converts. If the preferred were participating: 10m plus 20% of the other 30m = 16m, common gets 24m. Read the lowest plausible exit first; that is where the terms bite. Senior series are paid before junior ones; escrow of 10 to 15% of the price is commonly held back for 12 to 18 months (Kupor, 2019), and earn-outs pay only if targets are met: put each on its own date.
+
+**An option grant.** Value = options x max(0, common's price per share at the exit - strike), weighted over exits, less tax, against the salary given up. Worked on the sale above: 10,000,000 shares fully diluted, the investor holds 2,000,000, a grant of 20,000 options at a strike of 1.00. At 40m, common gets 30m / 8,000,000 = 3.75 a share: the grant pays 20,000 x 2.75 = 55,000 before tax. At 15m the investor takes 10m, common gets 0.625 a share, below the strike: zero. Ask for: the number of options and the fully diluted share count (a number of options alone cannot be valued), the strike, the last preferred price and the preference stack, vesting, the exercise window after leaving (often 90 days: Kupor, 2019), and the tax at exercise in their country. Treat the grant as a lottery ticket with a known price: the pay cut over the vesting years.
+
+**Terms that move money** (the normal column follows Kupor's sample term sheet). Check these before the valuation:
+
+| Term | Normal | Costly variant, and to whom |
+|---|---|---|
+| Liquidation preference | 1x, non-participating | above 1x or participating: founders and staff, in every modest exit |
+| Anti-dilution | broad-based weighted average: new price = old x (A + B) / (A + C); A shares before, B shares the money would buy at the old price, C shares it buys | full ratchet resets to the new low price: founders, in a down round |
+| Option pool | sized for 12 to 18 months of hires, counted in the pre-money | an oversized pool lowers the real pre-money: founders |
+| Pro rata right | for larger investors | none: the small investor is diluted in the winners |
+| Vesting | 4 years, 1-year cliff; double-trigger acceleration | none on founders: co-founders and investors if one leaves |
+| Drag-along, board seats, protective votes | one vote for all preferred | a veto per series: everyone, at the next hard round |
+
+**For a founder, the question behind the valuation** is how much to sell. Raise what the next milestone needs, usually 12 to 24 months of spending (Kupor), because each euro raised early is sold at the lowest price the company will ever have. Compare two offers on what the founders hold after the round and in a modest exit, not on the headline: Kupor's example sets 2m at an 8m pre-money with a 20% pool and a participating preference (founders 60%) against 4m at the same pre-money with a 15% pool, non-participating, full ratchet (founders 51.7%); a later down round leaves the founders 44% under the first and 19% under the second.
+
+**For a small investor,** four things decide more than the pitch: the right to invest in later rounds (without it the stake in a winner shrinks with every round), the fees and carry of a syndicate or platform between the company and you, any tax relief or loss rule for such stakes in your country (look it up; do not assume), and whether shares can be sold before an exit at all. A crowd-investing "share" is often a subordinated loan: read it under "Bonds and deposits".
+
+**Base rates.** Quote them next to any plan.
+
+```csv
+fact,number,source
+venture financings that returned less than the money put in,65%,"Correlation Ventures, 21,640 US financings 2004-2013 (via S. Levine, 2014)"
+financings that returned 10x or more,4%,same
+deals returning 10x or more and their share of all returns,6% of deals made 60%,"Horsley Bridge data (B. Evans, 2016)"
+year in which the average venture fund's IRR turns positive,year 9,"Ljungqvist and Richardson, NBER w9454, 2003"
+venture funds of 2017-2018 that had paid back 1x in cash by March 2026,fewer than 1 in 5,"Carta, VC Fund Performance Q1 2026"
+average US IPO three-year return against the market,-20.5%,"Ritter, IPO statistics 1980-2024, Oct 2026"
+```
+
+With a 4% chance of 10x per cheque, the chance of at least one in n cheques is 1 - 0.96^n: 34% with 10, 64% with 25, 87% with 50. So: many small cheques or none, money that can be lost in full and is not needed for ten years, and a reserve to follow the few that work. A plan of three startup cheques is a plan to lose most of the money, most of the time.
+
+A fund's own numbers: DPI = cash paid back / cash paid in; TVPI adds the marked value of what is left. Late in a fund's life, a high TVPI with a low DPI is a mark, not a return. Fees and carry sit between gross and net: with 85% of the fund invested and 20% carry, 3.0x gross on investments is 1 + (3.0 x 0.85 - 1) x 0.8 = 2.24x net.
+
+**A deck's numbers.** Recompute them from the raw monthly table: runway = cash / monthly burn; burn multiple = net burn / net new yearly recurring revenue; payback of the cost to win a customer = that cost / (monthly revenue per customer x gross margin). Bookings, signed letters and turnover that passes through a marketplace are not revenue. Show gross retention beside net retention: expansion at big customers can hide that small ones leave.
+
+**A profitable small firm or a partner's stake** is row 1 of the first table, with private-company corrections:
+
+- Start from the owner's real cash flow: profit plus the owner's pay and private costs run through the firm, minus a market salary for the work the buyer must now do or pay for, minus the investment needed to keep the equipment going.
+- Value = that cash flow x the multiple firms of this size and trade sold for. Look up sold multiples for the country and sector (broker reports, chamber of commerce); small firms sell for far lower multiples than listed ones because the buyer cannot diversify, cannot sell quickly, and the customers may follow the seller.
+- Subtract debt, unpaid taxes and holiday pay, and a normal level of working capital; ask what leaves with the seller: key customers, the lease, licences, the one employee who knows everything.
+- A minority stake with no say and no exit is worth less than its share of the whole: ask for a shareholder agreement with dividend rules, tag-along and a buy-out formula before the price.
+- Prefer terms that test the seller's claims: part of the price paid later from the profits, a handover period, a non-compete.
+
+By hand: every calculation above is a few multiplications; do them and show them. With a shell: `finman.py venture deal.json` builds the cap table with SAFEs, notes and pool, the rounds, the waterfall per exit, the required exit and the outlier odds.
+
+### Bonds and deposits
+
+A bond is a loan with fixed payments, so the maths is exact; the questions are who owes it, when it pays, and what can go wrong: rates, default, inflation, currency.
+
+- **Price and yield.** Price = sum of each payment / (1 + y)^t. The yield to maturity y is the one rate that makes this equal the price paid. Worked: 5 years, 3% coupon paid yearly, market yield 4%: price = 3 / 1.04 + 3 / 1.04^2 + ... + 103 / 1.04^5 = 95.55 per 100. Bought under 100, it pays 3 a year plus 4.45 at the end.
+- **What you pay.** The quote is the clean price; you pay it plus the interest accrued since the last coupon, plus the dealer's spread. Use a dated offer for your size.
+- **Callable bonds:** compute the yield to every call date and quote the lowest, the yield to worst. Pay 105 for a 6% bond that is called at 100 in a year: 106 / 105 - 1 = 0.95%, not the 5.7% that coupon / price suggests.
+- **Rate risk.** Modified duration D gives the price change for a small move: about -D x the change in yield. The bond above: D = 4.53, so +1 point costs about 4.5%; repricing at 5% gives 91.34, exactly -4.4%. Give the loss in the user's money, and for big moves reprice instead of using D. Held to maturity the bond still pays 100; the loss is real only for a seller, but the holder is earning 3% while new buyers earn more.
+- **A bond fund never matures.** Its duration is a price sensitivity that never runs down. For money needed on a date, a bond or deposit that matures on that date removes the rate risk; a fund does not.
+- **Credit.** Spread = yield - the government yield of the same currency and maturity. Expected loss a year = default rate x (1 - recovery). Five-year cumulative default rates, 1981-2024: BBB 1.4%, BB 5.8%, B 15.6%, CCC and below 46.5% (S&P Global, 2024 Annual Global Corporate Default Study, 2025). Senior unsecured bonds recovered a mean 44.9 per 100 (Moody's, 1982-2004). Worked for B: 15.6% over five years is 3.3% a year; x (1 - 0.449) = 1.8 points of yield lost a year on average, and far more in a recession. A spread below that pays nothing for the risk. An unrated bond sold to the public by a small firm (a "retail bond", a subordinated note, a loan through a crowd platform) belongs with B or lower until its accounts prove otherwise: compute interest cover (operating profit / interest) and ask what is senior to you.
+- **Inflation.** Real yield = (1 + yield) / (1 + expected inflation) - 1: 3.0% with 2.2% inflation is 1.030 / 1.022 - 1 = 0.8%, before tax on the full 3.0%. An inflation-linked government bond locks in a real yield if held to maturity; sold early it has price risk like any bond.
+- **Money with dates:** split it over deposits or bonds that mature when each sum is needed (a ladder). Each rung pays its known amount whatever rates do in between, and nothing has to be sold in a bad month.
+- **Currency.** A higher yield in another currency is the market's pay for that currency's expected fall and its swings. For spending in euros, the safe asset is in euros.
+- **Deposits and government savings products:** compare net of tax at the same term, check what early withdrawal costs, and check whose deposit insurance covers it and up to what sum per bank (`## Europe and other countries`).
+
+By hand: price, yield of a one- or two-payment bond, D x move, expected loss. With web: the government curve, the bond's prospectus and a dated quote, the newest default study. With a shell: `finman.py bond bond.json` (yield, duration, convexity, rate shocks, spread).
+
+### Funds
+
+A fund is a wrapper. Judge what is inside with the method for that asset, then judge the wrapper: cost, how closely it delivers what is inside, tax, and whether the user can exit.
+
+**Cost is the one sure number.** EU retail funds, 2020-2024 (ESMA, Costs and Performance of EU Retail Investment Products, March 2026):
+
+```csv
+fund type,total cost a year,of which ongoing,return after costs a year
+"equity funds, not ETFs",1.9%,1.38%,7.5%
+equity ETFs,0.5%,0.22%,10.1%
+"bond funds, not ETFs",1.3%,0.87%,0.0%
+"mixed funds, not ETFs",2.0%,1.47%,2.7%
+```
+
+End value = start x (1 + gross return - cost)^years. Worked: 10,000 for 30 years at 6% gross. At 0.2% cost: 10,000 x 1.058^30 = 54,271. At 1.9%: 10,000 x 1.041^30 = 33,383. The dearer fund takes 38% of the end wealth. So a fund with a higher cost must show why it will earn more before costs, and most do not: that is the base rate to state when someone asks about an active fund, a bank's house fund, or a fund inside a life insurance policy (add the policy's own costs on top).
+
+Checks, in the order they matter:
+
+1. **The index.** What it holds decides the return: a world index, one country, one theme. Two funds on the same index are one holding; a thematic fund is a concentrated bet sold as a diversified one. Open the fact sheet: top ten holdings and country weights.
+2. **Total cost of ownership:** ongoing cost, plus the tracking difference (fund return - index return a year, over three years or more; it shows the real cost, including tax drag and trading), plus the spread when buying and selling, plus broker and currency fees, plus entry and exit fees.
+3. **Structure:** physical or swap-based; fund size and age (small funds get closed, which forces a taxable sale); the legal form (a UCITS fund's assets are held apart from the manager's; an exchange-traded note is the issuer's debt).
+4. **Tax form:** accumulating or distributing, the fund's domicile and the user's country. The US taxes dividends paid to foreign holders at 30% unless a treaty lowers it (IRS, NRA withholding, 2026); the fund's domicile decides what is lost inside the fund. Some countries tax funds they do not recognise punitively: check before buying a fund from another market (`## Austria`: Meldefonds).
+5. **Currency:** the index's currencies are the exposure, whatever currency the fund trades in. A hedged share class removes the swings and costs the interest-rate gap.
+6. **The document.** In the EU a packaged product needs a KID; read its cost table and holding period, and treat its performance scenarios as a prescribed format, not a forecast.
+
+Three wrappers need a second look. A fund of things that do not trade daily (open property funds, private-equity or private-credit funds sold to savers) quotes an appraised price and can suspend withdrawals exactly when many holders want out: treat its notice period as a lock-up. A fund inside an insurance policy or pension product may win on tax and lose more on cost: put both in the sheet over the real holding period, including what leaving early costs. A managed portfolio or robo-adviser is the funds inside plus its own fee: ask what it does that one world fund and a deposit do not.
+
+**What a share index can return from here.** Return a year = dividend yield + net buyback yield + growth of earnings per share + the change in the price paid per unit of earnings. Take the first two from the index fact sheet, tie growth to the growth of the economy in money terms unless there is a reason, and take zero change in valuation as the base case. In the bear case the multiple falls back: from 30 to 20 times earnings over ten years costs (20 / 30)^(1/10) - 1 = -4.0% a year. State the result as a range.
+
+**How to hold it:** a monthly savings plan removes the timing question; a lump sum invested at once has the higher expected value and the worse regret if the market falls next month: let the user choose with both stated. Sell to rebalance, to fund the goal, or because the fund changed; a fall in price is none of these.
+
+With a shell: `finman.py fund TICKER --peers BENCHMARK --set fee=0.002` (tracking difference, tracking error, fee drag). Use a total-return benchmark, never a price index.
+
+### Things that pay nothing
+
+Gold, silver, oil, bitcoin, a watch, a painting, a rare card, bare land. No cash comes out, so there is nothing to discount. The whole return is the next buyer's price. The first sentence of the answer says this, and the rest stays useful by sticking to what can be known.
+
+**What you can say, with evidence:**
+
+- The range it moved in, after inflation, and how long the bad stretches lasted. Gold lost 77% in real terms from 1980 to 2001 and took until 2011 to regain the 1980 level (Damodaran data, 2026). Bitcoin fell 76% in real terms inside its 12 years and swings 67% a year: at that volatility, losing three quarters is an ordinary event, not a tail.
+- What it costs to buy, hold and sell, and what that does to the return. Worked, assumed: a real gain of 5% over ten years, a 2% spread to buy and sell, 0.4% a year for storage or a fund fee: 1.05 x 0.98 x 0.996^10 = 0.99. The holder beat inflation before costs and lost to it after.
+- What job it does in this person's wealth, and whether it did that job in the past. A hedge is tested against what it hedges, in the same months: did it rise when their shares, their currency or their income fell?
+- How much to hold: an amount whose total loss changes nothing in their plans.
+
+**What you cannot say:** that it is cheap, that it is worth x, or what it will return. A fall from the peak does not make a price low, because nothing anchors it. "Positive in 90% of ten-year windows" is weak: twenty years of monthly data hold 121 overlapping ten-year windows and only two that do not overlap.
+
+By kind:
+
+- **Gold and silver.** Decide the form first: coins and small bars (wide spread, storage, sometimes sales tax on silver), an account with a refiner or bank (a claim on the provider unless the metal is allocated in the holder's name), or an exchange-traded product (low spread, yearly fee, the issuer's structure matters). Compare the delivered price both ways with the spot price on the same day. Gold tends to fall when real interest rates rise, because holding it costs the interest given up.
+- **Commodities through futures.** The chart of the front contract is not what a holder earned: a fund must roll contracts, and when later contracts cost more than near ones it loses on every roll. Use the fund's own return.
+- **Crypto.** Custody is part of the investment: coins on an exchange are a claim on that exchange; coins in a wallet are lost with the key. Check the provider in the regulator's register (in the EU under the MiCA rules), which says it is licensed, not that the token is sound. For a token other than bitcoin check the supply: value at today's price of all tokens that will ever exist against the tokens trading now, and the dates locked tokens are released. A staking yield paid in new tokens is mostly dilution: real yield = (1 + yield) / (1 + supply growth) - 1, so 5% paid while supply grows 6% is -0.9%. If the protocol earns fees that reach holders, value that cash like a business. Borrowing to hold any of this turns an ordinary fall into a forced sale.
+- **Collectibles.** Only sold prices for the same item in the same condition count: 10 to 30 sales from the last 6 to 12 months, the 25th, 50th and 75th percentile, sales per month, and the trend (newer half against older half). Net to the seller = price x (1 - fee) - shipping - insurance. eBay takes 13.6% plus 0.40 per order in most categories in the US (eBay fee page, 2026; check the user's country site), and auction houses charge both sides: look up the seller's commission and the buyer's premium and count both. The price to pay is set from the net sale price, not from the asking prices of other hopefuls. A grade or certificate can multiply the price; grade only when expected graded value x odds, less grading cost, beats selling raw. A fake is a total loss: check the certificate number with the grader, ask for provenance, buy where returns are accepted. Two sales a month means a long wait or a discount.
+- **Bare land and land banking.** It pays nothing and costs tax each year; the value is an option on a permit. Price it as the odds of the permit x the value with it, less the holding costs, and check the zoning plan yourself.
+
+By hand: ask for the price paid, the form held, the costs and the share of wealth; give the three "can say" points. With a shell: `finman.py asset GC=F --peers SI=F` (real returns, falls, hold ranges net of `--set spread=0.02 --set carry=0.004`) and `finman.py collectible item.json` (sold comparables, fees, grading).
+
+### How much of it
+
+For anything held beside the plain alternative, size the position from the loss the user can carry, not from how good the story is: most that can go in = the share of wealth they accept to lose / the loss in the bad case. Take the bad case from history, not from comfort:
+
+```csv
+asset,bad case to plan with,basis
+gold,-77% real over 21 years,"1980-2001, table above"
+bitcoin,-76% so far; plan with more,"12 years of history, table above"
+one startup,-100%,65% of financings lose money
+a spread of 25 startup cheques,most of it for ten years,36% chance of no 10x
+a B-rated bond,-55% of the stake if it defaults,recovery 44.9
+let property with a loan,-(price fall x leverage),a 20% fall at 2.6 times is -51% of own money
+one collectible,-100% if fake; else the fees both ways,
+```
+
+Worked: a user who accepts losing 5% of their wealth in the worst case can hold 5 / 0.77 = 6.5% in gold, or 5% across startups. Two more limits apply: money needed within five years stays out, and an asset that cannot be sold within the time the user might need the money counts as locked for that long.
+
+### An asset nobody listed
+
+A share in a wind park, a taxi licence, a forest, a loan to a cousin's restaurant, a place in a crowd-investing round, a structured note from the bank. Work through six questions in order and the method builds itself:
+
+1. **What pays me, who pays it, when, and by what right?** Read the contract or prospectus, not the brochure. If you cannot say where the return comes from, it comes from the next investor.
+2. **What is it worth by the row of the first table it sits in?**
+3. **What does it cost to get in, to hold and to get out,** tax included? Layers of fees (platform, manager, insurer, distributor) are the main reason packaged products lose to the plain alternative.
+4. **How and when can I sell, to whom, at what discount?** No market means the price on the statement is an opinion.
+5. **What takes it to zero, and how often has that happened to things like it?** Find the base rate for the class before the story of this one.
+6. **Against the plain alternative, what am I paid for the extra risk, work and lock-up?** If the honest expected return is not clearly higher, the answer is no, however good the story.
+
+Signs that should stop the analysis and turn the answer into a warning: a guaranteed return above the government bond yield, pressure to decide today, returns paid from new deposits, a seller who is paid by commission and calls it advice, no audited accounts, and money that must be sent abroad or in crypto to "unlock" a gain.
+
+### What models get wrong here
+
+- Valuing a thing that pays nothing with a growth story, or refusing to say anything about it. Do neither: give range, costs, role and size.
+- Comparing a mortgage payment with rent and calling the difference the answer. The down payment's lost return, upkeep and the costs of buying and selling are missing.
+- Quoting gross yield as the return on a let property, and forgetting that a loan above the net yield lowers the return.
+- Taking a startup's last round price times the user's shares as their wealth. That price was paid for preferred shares; common sits below them.
+- Treating past returns of the last ten years as the forecast, in any asset.
+- Comparing a bond fund with a bond held to its date, or a fund's price return with an index's total return.
+- Sizing a position by conviction. Size comes from the loss the user can carry.
+- Answering with a country's tax or cost from memory. Every such number is looked up, or marked "from memory, as of <date>: verify".
 
 ## Personal finance
 
