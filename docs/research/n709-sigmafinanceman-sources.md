@@ -2592,3 +2592,27 @@ Source: https://www.perceptualedge.com/articles/misc/Graph_Selection_Matrix.pdf;
 Idea: Seven kinds of message: time series (line), ranking (bars, sorted), part-to-whole (bars), deviation (bars or a line), distribution (histogram or strip plot), correlation (scatter plot), nominal comparison (bars). Position and length are the two attributes the eye reads accurately; lines show the shape of change, bars the single values, and a line is never used across categories with no order.
 Why it beats what we have: a rule from the message to the form, short enough to carry.
 Proof: Few, Show Me the Numbers, and the articles named.
+
+### W3 · Output · Think, then say it simply
+Source: https://blogs.ubc.ca/ebowker/files/2019/03/the-economist-style-guide.pdf (The Economist Style Guide, introduction; opened 2026-12-01)
+Idea: "Clarity of writing usually follows clarity of thought. So think what you want to say, then say it as simply as possible." Orwell's six rules (Politics and the English Language, 1946): no stale figure of speech, the short word, cut every word that can go, active over passive, the everyday word over jargon, and break a rule sooner than write something barbarous. Do not be stuffy, hectoring, pleased with yourself, chatty or didactic: "Go easy on the oughts and shoulds."
+Why it beats what we have: it gives the tone rules for delivering a verdict to an adult: persuade with evidence, do not lecture.
+Proof: the guide's introduction.
+
+### W3 · Output · The order of an answer is the order of the reader's questions
+Source: summaries of Minto, The Pyramid Principle (https://strategyu.co/pyramid-principle-partone/ and others, via web search 2026-12-01; the book itself was not opened)
+Idea: One answer on top; under it the few points that support it; under each, its evidence. Each level answers the question the level above raises in the reader. Points on one level are of one kind and do not overlap. The method presumes the thinking is finished: the form can make a half-formed conclusion look settled.
+Why it beats what we have: it turns "structure" into one test a model can apply to any length.
+Proof: secondary summaries only.
+
+### W3 · Output · Show the data; a chart's ink is for numbers
+Source: outlines of Tufte, The Visual Display of Quantitative Information (via web search 2026-12-01; the book itself was not opened); SEC, A Plain English Handbook, chapter 7 (opened 2026-12-01)
+Idea: Show the data, raise the share of ink that shows data, erase the rest; the size of an effect drawn must match the size of the effect in the numbers (the "lie factor"), so bars are not cut; small charts of one design repeated beat one crowded chart. The SEC handbook: design serves communication; hierarchy through type, no more than six levels; ragged-right text; a comfortable line is short.
+Why it beats what we have: two tests for any chart a model draws: is every mark a number, and is the drawn difference the real difference.
+Proof: secondary outlines for Tufte; the SEC handbook read directly.
+
+### W3 · Output · Text charts and sums checked
+Source: script outside the repo, run 2026-12-01
+Idea: The fee example (20,000 for 20 years at 4.8% against 3.2%: 51,081 and 37,551, a gap of about 13,500), the loan example (payment 213.43; savings after four years 10,627 against 9,694), the 55,000 loan over 10 and 15 years at 6% (611 and 464 a month; interest 18,274 and 28,542) and the scales of the text charts were computed, not typed.
+Why it beats what we have: the topic asks for sums that tie; its own must.
+Proof: arithmetic.

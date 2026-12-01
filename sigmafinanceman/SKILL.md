@@ -2408,7 +2408,7 @@ Before:
 After:
 > The shares look dear: 62, against a value near 48. The price assumes profits grow 9% a year for a decade; in the last ten years they grew 4%.
 
-The second version is shorter, gives two numbers the first lacks, and can be proved wrong. Aim for that every time.
+The second version is shorter, gives two numbers the first lacks, and can be proved wrong.
 
 ### Numbers a non-expert can follow
 
