@@ -2103,3 +2103,15 @@ Source: computed (10 years of growth g, then 3% forever, FCF0 = 1)
 Idea: At 9%: 0% growth 13.7x, 5% 20.0x, 10% 29.3x, 15% 42.9x, 20% 62.5x, 25% 90.5x; the same at 8% and 10% in the skill. A phone model reads the implied growth from the trailing P/FCF without a spreadsheet.
 Why it beats what we have: a reverse DCF that works with no code.
 Proof: arithmetic; checked by script.
+
+### W1 · numbers-and-sources · Correction to "Clinical success rates for rNPV" (W1, above): primary checked
+Source: https://go.bio.org/rs/490-EHZ-999/images/ClinicalDevelopmentSuccessRates2011_2020.pdf
+Idea: The report itself gives, for all indications: Phase I 52.0% (n=4,414), Phase II 28.9% (n=4,933), Phase III 57.8% (n=1,928), NDA/BLA to approval 90.6% (n=1,453), likelihood of approval from Phase I 7.9%.
+Why it beats what we have: the earlier entry rested on search summaries; these figures come from the PDF text.
+Proof: BIO, Informa Pharma Intelligence, QLS Advisors, Feb 2021.
+
+### W1 · numbers-and-sources · SPIVA 20-year figure: primary blocked
+Source: https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-mid-year-2026.pdf (HTTP 403 on 2026-12-01); secondary reports of the same scorecard
+Idea: Secondary reports give 92.61% of US large-cap funds trailing the S&P 500 over 20 years to 2026-06-30 (83.33% over 10, 90.49% over 15). The skill now says "about 93%, as quoted by secondary reports" and tells the model to open the current scorecard.
+Why it beats what we have: no exact figure stands on an unread source.
+Proof: none read at the primary; secondary only.
