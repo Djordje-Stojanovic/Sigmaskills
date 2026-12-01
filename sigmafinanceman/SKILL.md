@@ -1244,23 +1244,7 @@ Then decompose revenue the way the business works:
 
 **Know which numbers drive this business.** Every industry has two or three operating numbers that lead the accounts. Track them from the filings and calls, check each definition (companies change them), and compare them with the leading rivals. A filing defines such a number; it does not vouch for it. Operating metrics and adjusted figures sit outside the audited statements, and the SEC expects only that each comes with its definition, its use and a note when the method changes (SEC Release 33-10751, 2020). Write "as the company defines and reports it" and give the definition; never call such a number accurate or verified.
 
-```csv
-business,numbers that lead,common trap
-subscription software,net revenue retention; gross retention; new annual recurring revenue; payback of acquisition cost,net retention shown without gross retention hides churn
-consumer brands,volume; net price; distribution; share,growth from price while volume falls
-retail and restaurants,same-store sales split into traffic and ticket; new-store returns; four-wall margin,closing weak stores flatters same-store sales
-internet platforms,active users; engagement; take rate; ad price and volume,changed user definitions
-payments,payment volume; net take rate; transactions,take rate computed on gross revenue; incentives growing faster than revenue
-industrials,orders; book-to-bill; backlog quality; service share of revenue,channel restocking read as end demand; backlog definition changed without restating
-semiconductors,inventory days at the company and its customers; utilisation; pricing,peak margins treated as normal
-banks,net interest margin; deposit costs; credit costs against the cycle average; CET1,low provisions late in the cycle
-insurers,combined ratio by accident year; reserve development; rate changes,reserve releases counted as underwriting profit
-telecoms,postpaid net adds; churn; service revenue; capex to sales,EBITDA lifted by lease accounting; dividend above free cash flow
-airlines and shipping,unit revenue minus unit cost; fleet orders against existing fleet,ships or planes ordered at the peak; ancillary fees hiding weak fares
-pharma and medtech,pipeline stage; patent expiry dates; procedure volumes,secondary endpoints sold as success
-hardware,units; average price; sell-through against sell-in; channel inventory,sell-in growth while activations fall
-autos,deliveries by region; inventory at dealers; gross profit per vehicle excluding credits,regulatory credits inside gross margin
-```
+The industry sheet in Industry structure and the capital cycle lists, for each industry, the numbers to ask for first and what misleads.
 
 ### Unit economics
 
@@ -1349,21 +1333,50 @@ Then place the industry in one of three cases (Greenwald and Kahn, Competition D
 - *One firm has an advantage:* it should defend and extend it; judge whether it does, and whether the barrier is weakening.
 - *A few firms share the advantages:* profit depends on how they treat each other. Stable prices, matched capacity and no price wars mean cooperation; one firm buying share with price means the cooperation is ending, and margins for all can fall.
 
-**Industry base rates.** Compare the company's ten-year record with its industry. US data as of January 2026 (Damodaran, margins and EVA by sector, January 2026; one year, not a cycle average):
+**The industry sheet.** One row per industry, for starting a report with or without the web. Find the company's row; ask for or look up the numbers in the third column first, from the company's own filings; then compare the company with the row and with its own ten-year record. The row is a starting point for questions, never the company: a firm far from its row needs a reason. Margins are pre-tax operating margins and returns after-tax returns on capital of US listed firms in January 2026, one year and not a cycle average (Damodaran, margins and EVA by industry, January 2026); for financial firms, return on equity against cost of equity. "Breaks: X" is paragraph X of Stocks: valuation, Where the standard model breaks; "Dividends" and "Unit economics" are parts with those names.
 
 ```csv
-industry,firms,gross margin,pre-tax operating margin,after-tax return on capital,cost of capital
-Software (System & Application),309,71.72%,32.98%,29.32%,9.34%
-Semiconductor,66,58.97%,35.33%,27.23%,10.55%
-Drugs (Pharmaceutical),228,71.73%,29.54%,16.95%,7.85%
-Household Products,110,51.04%,18.62%,34.42%,7.03%
-Machinery,105,37.47%,15.86%,24.41%,7.70%
-Restaurant/Dining,64,32.24%,15.79%,18.36%,7.16%
-Telecom. Services,39,58.82%,20.47%,12.04%,5.39%
-Retail (Grocery and Food),15,26.31%,2.29%,6.76%,7.24%
-Air Transport,23,24.79%,5.32%,7.93%,6.72%
-Auto & Truck,33,10.41%,2.32%,2.25%,9.38%
-Total Market (without financials),4822,34.39%,13.14%,15.07%,7.72%
+industry,makes money by,numbers to ask first,op margin / ROC (Damodaran US Jan 2026),what ends the moat or cycle,value with,misleads
+software,subscriptions and usage,net and gross retention; new ARR; RPO; stock pay / revenue,33.0% / 29.3%,a platform bundling it; churn after price rises,reverse DCF; DCF with stock pay as cost,EV/revenue without retention
+internet platforms,ads or a cut of transactions,users; engagement; impressions x ad price; net take rate; capex,3.7% / 3.4% (29 firms; read the leaders' filings),regulation; users moving to a new format,SOTP; reverse DCF,changed user definitions; GMV multiples
+semiconductors and equipment,chips per device; tools to fabs,units x ASP; inventory days at firm and customers; utilisation; orders; export-restricted sales,35.3% / 27.2%; equipment 26.2% / 28.4%,inventory glut; rival node; customer-made chips; export rules,Breaks: Cyclicals; reverse DCF,P/E on peak earnings
+hardware and devices,devices plus services,units; ASP; sell-through vs sell-in; services attach,22.5% / 44.8% (computers),missed product cycle; platform shift,DCF on normal margins; SOTP,pass-through revenue
+telecom,monthly plans,postpaid net adds; churn; service revenue; capex / sales; FCF vs dividend,20.5% / 12.0%,new entrant; spectrum cost; fibre overbuild,EV/EBITDA after leases; FCF yield,EBITDA before leases
+media and games,subscriptions; ads; content and game sales,subscribers or players; churn; spend per user; content cash vs amortisation,10.6% / 12.4%; games 33.9% / 27.0%,hits fading; a platform owning the customer,DCF on content cash; SOTP of IP,one hit extrapolated
+banks,lending deposits; fees,net interest margin; deposit cost; credit cost vs cycle average; CET1; ROTCE; uninsured deposits,ROE 12.9% vs COE 7.3% (large); 9.8% vs 5.7% (regional),deposit flight; credit cycle; rate cuts,Breaks: Banks,EV/EBITDA; low provisions late in a cycle
+P&C insurers,investing premiums until claims,combined ratio by accident year; reserve development; rate changes,ROE 18.7% vs COE 6.1%,soft pricing; reserve shortfalls; catastrophes,Breaks: Insurers,a quiet catastrophe year; reserve releases
+life insurers,spread and fees on long promises,new business value; spread over guarantees; lapses; solvency,ROE 12.9% vs COE 6.8%,rates below guarantees; lapse waves,Breaks: Insurers (embedded value),book value at face
+asset managers,fee on assets,AUM; net flows excluding markets; fee rate,op 25.5%; ROE 15.9% vs COE 6.9%,flows to index funds; fee cuts,P/E or DCF on normal AUM,AUM at a market peak
+exchanges and payments,fee per trade or payment; data,volume x capture; open interest; payment volume; net take rate; incentives,op 18.5%; ROE 28.8% vs COE 8.3% (non-bank finance),fee caps; volatility fading; new rails,DCF; EV/EBITDA,take rate on gross revenue
+brokers and investment banks,commissions; spreads; interest on client cash,client assets; net new assets; rate sensitivity,ROE 17.8% vs COE 9.2%,rate cuts; trading slump,P/TBV vs ROTCE,peak-year P/E
+REITs,rent,AFFO per share; same-store NOI; occupancy; lease spreads; payout; debt maturities,op 24.6%; ROE 5.0% vs COE 6.8%,new supply; cap rates up; tenant failure,Breaks: REITs,P/E; payout above 90% of AFFO
+homebuilders,houses on own land,net orders; cancellations; backlog; margin after incentives; lots optioned,12.6% / 14.9%,mortgage rates; land bought at the peak,P/B vs ROE; Breaks: Cyclicals,P/E at peak margin
+autos,vehicles plus financing,deliveries; dealer inventory; gross profit per vehicle without credits; breakeven volume,2.3% / 2.3% (WACC 9.4%),price war; technology shift; recalls,mid-cycle P/E; finance arm apart,EV/sales; peak earnings
+airlines,seats above unit cost,unit revenue; unit cost without fuel; load factor; fleet orders,5.3% / 7.9%,capacity growth; fuel; labour deals,mid-cycle EV/EBITDAR; fleet value floor,P/E at the top
+shipping and logistics,freight rates,time-charter rates; orderbook vs fleet; fleet age; breakeven rate,7.6% / 13.0% (transportation),ships ordered at the peak,fleet NAV less debt,P/E at peak rates
+railroads,freight with pricing power,operating ratio; volume by commodity; price vs inflation,37.4% / 14.2%,trucks; coal decline; service failures,DCF; EV/EBIT,ratio cut by starving capex
+capital goods,equipment plus service,orders; book-to-bill; backlog; dealer inventory; service share; price,15.9% / 24.4% (machinery); 9.5% / 15.6% (electrical),destocking; customers' capex cycle,Breaks: Cyclicals,restocking read as demand
+aerospace and defence,long contracts; aftermarket,backlog years; book-to-bill; fixed-price share; aftermarket share,8.7% / 16.0%,fixed-price overruns; budget cuts,DCF over the backlog; EV/EBIT,profit booked before cash
+chemicals,price above feedstock,volume; spread over feedstock; utilisation; new capacity,2.7% / 3.7% (basic); 12.2% / 11.0% (specialty),new capacity; feedstock cost,mid-cycle EV/EBITDA,peak spreads
+mining,ore above all-in cost,production; grade; all-in sustaining cost and cost-curve place; reserve life,23.9% / 27.0%; precious 40.4% / 25.5%,price; grade decline; country risk,Breaks: Miners,P/E at spot prices
+oil and gas,producing below the price,production per share; reserve replacement; decline rate; breakeven price,25.4% / 13.7% (producers); 11.3% / 8.5% (integrated),price; new supply; reserve cuts,Breaks: Miners; FCF at mid-cycle price,spot price forever
+utilities,regulated return on assets,rate base growth; allowed vs earned ROE; regulatory lag; FFO / debt,23.5% / 6.0% (WACC 4.4%),rate cases; disaster liability; overruns,Breaks: Regulated utilities,yield alone
+renewables,contracted power,contracted MW; PPA prices; project return vs cost of capital,19.9% / 3.6% (WACC 6.0%),rates up; subsidy change,sum of project NPVs,EV/EBITDA on a pipeline
+pharma,patented medicines,sales by product; patent expiry dates; pipeline; gross-to-net,29.5% / 17.0%,patent cliffs; price controls,DCF per product; Breaks: Drug developers,P/E before a cliff
+biotech,future drug sales; partners,cash runway; trial stages and dates; peak-sales basis,9.0% / 3.5% (496 firms; ROE -5.7%),trial failure; dilution,Breaks: Drug developers,secondary endpoints sold as success
+medical devices,systems plus consumables,procedure volume; installed base; consumables per system; recalls,15.3% / 17.0%,reimbursement cuts; rival platform,DCF; EV/EBIT,sales multiples on placements
+health insurers and services,premiums less medical costs,medical care ratio; members by segment; cost ratio,3.0% / 31.2% (support services),medical cost trend; government rates,normalised P/E,one good cost year
+hospitals,fees per patient,admissions; revenue per admission; payer mix; labour cost,13.4% / 22.2%,reimbursement; staff shortages,EV/EBITDA after leases and minorities,EBITDA before rent
+food and household staples,brands bought weekly,volume vs price and mix; organic growth; share,18.6% / 34.4% (household); 10.6% / 16.0% (food),private label; retailer power,DCF; Dividends,growth from price alone
+beverages,drinks via distributors,volume; price and mix; depletions vs shipments,20.5% / 29.0% (soft); 22.8% / 15.7% (alcohol),habits changing,DCF; P/E,shipments read as demand
+tobacco,price rises on falling volume,volume decline; price; smoke-free share,43.5% / 63.1%,volume falling faster than price rises,DCF; Dividends,yield alone
+apparel; shoes; luxury,brands at full price,organic growth by region; full-price sell-through; markdowns; inventory,9.1% / 15.8% (apparel); 9.0% / 20.9% (shoes),brand fatigue,DCF; P/E vs its history,sell-in above sell-through
+retail and e-commerce,goods above cost,same-store sales as traffic x ticket; inventory turns; fulfilment cost; take rate,6.8% / 13.6% (general); 2.3% / 6.8% (grocery),cheaper channel; scale rival,DCF; EV/EBIT after leases,comps lifted by closures
+restaurants,meals; franchise fees,comparable sales as traffic x check; restaurant margin; new-unit returns,15.8% / 18.4%,traffic falls; wages,Unit economics; EV/EBITDA after leases,comps lifted by closures
+hotels; travel; gambling,rooms; bookings; house edge,RevPAR; net unit growth; room nights; payers and spend per payer; hold after promotions,19.4% / 14.6% (hotels and gaming),new supply; recession; gaming tax,SOTP of fees and owned assets; DCF,revenue before promotions
+education,tuition and service fees,enrollment; retention; revenue per student; public funding share,14.0% / 15.9%,funding rules; demographics,DCF; EV/EBIT,enrollment without retention
+business services and staffing,fees for work or data; hours billed,organic growth; clients; retention; hours x bill rate (staffing),12.3% / 28.3% (services); 11.9% / 22.2% (information),insourcing; automation; staffing falls first in a slowdown,DCF; EV/EBIT; Breaks: Cyclicals (staffing),adjusted EBITDA at serial acquirers
+agriculture,crops; inputs; farm machines,crop prices; acreage; dealer sales; input costs,5.5% / 7.3%,crop price cycle; weather,Breaks: Cyclicals,peak-year earnings
 ```
 A company far above its industry needs a named barrier; one far below needs a reason it will close the gap. Stable shares do not prove a moat on their own: US car makers' shares moved little from 2018 to 2023 (Mauboussin and Callahan, Measuring the Moat, 2024, exhibit 13), yet the industry earns below its cost of capital in the table above. Apply both tests.
 
