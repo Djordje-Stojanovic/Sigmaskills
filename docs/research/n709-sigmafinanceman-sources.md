@@ -2065,3 +2065,41 @@ Proof: CFA Institute Standard V(B) calls for including factors important to the 
 23. Use the actual share count after the IPO
 24. Build a used-item comparable set from closes
 25. Name the single input with the largest decision impact
+
+## W1: lap 1 reading for Stocks: valuation
+
+### W1 · equity · Sales-growth base rates by size, with real numbers
+Source: https://sorfis.com/wp-content/uploads/2021/09/The-Base-Rate-Book-Integrating-the-Past-to-Better-Anticipate-the-Future-September-2016.pdf (Exhibits 2, 4, 8, 9)
+Idea: Top 1,000 global companies 1950-2015, inflation-adjusted: 20.6% grew real sales 10%+ a year for 10 years, 9.0% 15%+, 4.5% 20%+ (median 4.9%); over $50B of sales: 3.9%, 0.9%, 0.0% (median 1.1%); under $325M: 49.0%, 28.6%, 18.1%. Year-to-year growth correlation 0.30 (1y), 0.17 (3y), 0.19 (5y): shrink forecasts toward the median by r.
+Why it beats what we have: replaces "1-3% keep 20% for 10 years" (unsourced) with the published buckets.
+Proof: Mauboussin, Callahan and Majd, The Base Rate Book, Credit Suisse, Sept 2016.
+
+### W1 · equity · Pace of mean reversion in returns on capital by sector
+Source: same PDF, Exhibit 8
+Idea: Four-year correlation of CFROI: consumer staples 0.78, consumer discretionary 0.67, health care 0.64, industrials 0.62, utilities 0.57, telecom 0.55, IT 0.50, financials 0.43, materials 0.41, energy 0.35. A spread of 10 points keeps r x 10 after four years.
+Why it beats what we have: a sector-specific fade rate for ROIC instead of one generic fade.
+Proof: Credit Suisse HOLT, 1983-2015.
+
+### W1 · equity · IPO base rates, November 2026 update
+Source: https://site.warrington.ufl.edu/ritter/files/IPO-Statistics.pdf (Table 1, Table 9, Table 11a)
+Idea: 9,345 US IPOs 1980-2025 averaged a 19.0% first-day return; 70% of 2011-2025 IPOs had negative trailing EPS; 2012-2024 IPOs had an average 3-year buy-and-hold return of 7.6%, market-adjusted -25.5%.
+Why it beats what we have: dated numbers for the IPO question.
+Proof: Jay Ritter, Initial Public Offerings: Updated Statistics, 5 Nov 2026.
+
+### W1 · numbers-and-sources · Implied ERP and US cost of capital, January 2026
+Source: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histimpl.html; .../datafile/wacc.html; .../datafile/vebitda.html
+Idea: Implied ERP 4.23% and 10-year T-bond 4.18% at the start of 2026 (4.24% start of 2022, 5.94% start of 2023). Cost of capital: total market excl. financials 7.72% (ke 8.37%), software 9.34%, semiconductors 10.55%, utilities 4.36%. EV/EBITDA: semis 42.7x, software 31.8x, integrated oil 8.1x.
+Why it beats what we have: the old default ERP of 5% overstates the rate in a high-priced market.
+Proof: Damodaran data pages, updated Jan 2026.
+
+### W1 · equity · Clinical success rates for rNPV
+Source: BIO, Informa Pharma Intelligence and QLS Advisors, Clinical Development Success Rates 2011-2020 (Feb 2021), via web search summaries
+Idea: 7.9% of programmes entering Phase I were approved; Phase I to II 52.0%, II to III 28.9%, III to filing 57.8%, filing to approval 90.6%; so about 52% from Phase III.
+Why it beats what we have: we had no number for drug-pipeline valuation.
+Proof: 12,728 phase transitions, 9,704 programmes.
+
+### W1 · equity · Justified P/FCF lookup for a hand reverse DCF
+Source: computed (10 years of growth g, then 3% forever, FCF0 = 1)
+Idea: At 9%: 0% growth 13.7x, 5% 20.0x, 10% 29.3x, 15% 42.9x, 20% 62.5x, 25% 90.5x; the same at 8% and 10% in the skill. A phone model reads the implied growth from the trailing P/FCF without a spreadsheet.
+Why it beats what we have: a reverse DCF that works with no code.
+Proof: arithmetic; checked by script.
