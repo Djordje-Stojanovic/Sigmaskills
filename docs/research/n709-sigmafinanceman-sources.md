@@ -2066,38 +2066,6 @@ Proof: CFA Institute Standard V(B) calls for including factors important to the 
 24. Build a used-item comparable set from closes
 25. Name the single input with the largest decision impact
 
-
-## W2: lap 1 additions (grill, intake, cognitive checks)
-
-### W2 · grill · Identify which game the user is playing before pricing anything
-Source: Morgan Housel, The Psychology of Money (Harriman House, 2020), ch. 16 ("You & Me") and ch. 19 ("All Together Now")
-Idea: Ask horizon and game before judging any price. The same asset at the same price can make sense for a short-term momentum trader and ruin a 10-year holder; harm happens when a long-term buyer takes cues from short-term players. Never answer a person's buy/sell question without naming which game they are playing.
-Why it beats what we have: gives a clear behavioral reason for asking exact timeline and exit style in turn 1, beyond generic "horizon".
-Proof: Housel, The Psychology of Money (2020), ch. 16 (Cisco 1999 and 2000-2004 Florida housing flip examples; author synthesis).
-
-### W2 · grill · Separate personal circumstances from goals and handle missing intake explicitly
-Source: https://www.cfp.net/ethics/code-of-ethics-and-standards-of-conduct (Practice Standards, Step 1: Understanding the Client's Personal and Financial Circumstances)
-Idea: Collect both quantitative constraints (income, expenses, debts, obligations, tax home) and qualitative constraints (attitudes, risk willingness, priorities) before picking goals or products. Confirm inconsistencies openly; when decisive facts remain missing, narrow the scope or state conditional answers instead of filling gaps silently.
-Why it beats what we have: separates "who this person is financially" from "what they say they want", catching goal-vs-capacity mismatches before modeling.
-Proof: CFP Board Code of Ethics and Standards of Conduct, Practice Standards Step 1.
-
-### W2 · grill · Allow "not sure" and embed lookup hints without burying vital rules
-Source: https://design-system.service.gov.uk/patterns/question-pages/
-Idea: Offer an explicit "I am not sure / use default" choice whenever a user may lack exact numbers, and add a short lookup hint right inside the prompt showing where the figure sits. Keep vital constraints out of hint text and avoid duplicate asks across turns.
-Why it beats what we have: stops non-experts from inventing fake precision or abandoning a financial intake on a phone.
-Proof: GOV.UK Design System question pages and hint text user-research guidance.
-
-### W2 · grill · Test understanding on specifics and put pressure on the claim, never the person
-Source: John Hattie and Helen Timperley, "The Power of Feedback", Review of Educational Research 77(1), 2007, pp. 81-112; Barak Rosenshine, "Principles of Instruction", American Educator, Spring 2012, pp. 12-19
-Idea: Asking "do you understand the risks?" or "any questions?" checks nothing; ask the user to react to a concrete loss figure or name what would change their mind. Keep every challenge aimed at the claim or assumption with low personal threat so the user updates instead of getting defensive.
-Why it beats what we have: makes premise-challenging and risk-check questions work without sounding preachy or adversarial toward the user.
-Proof: Hattie & Timperley (2007) review of 131 studies (mean effect 0.38; praise/self-level 0.09-0.12; low threat raises uptake); Rosenshine (2012) classroom questioning research.
-
-### W2 · grill · Keep intake short so rushing and interruptions do not break it
-Source: NASA ASRS CALLBACK 410 (2014) and CALLBACK 403 (2013); Haynes et al., "A Surgical Safety Checklist to Reduce Morbidity and Mortality in a Global Population", NEJM, 2009
-Idea: Long, branching checklists fail under interruption and time pressure, causing users to skip whole blocks. Keep the opening round to the fewest high-leverage questions that actually change the verdict, and keep the structure flat enough to answer in one quick reply.
-Why it beats what we have: explains why a 3-to-6 question cap beats a 15-question intake form in real chat sessions.
-Proof: NASA ASRS CALLBACK 410/403 incident reports on checklist omission under distraction/rushing; Haynes et al. (2009) 19-item surgical checklist adoption data.
 ## W3: third C, lap 1 (other investments)
 
 ### W3 · other-investments · Long-run real returns by asset class, one file
@@ -2202,3 +2170,260 @@ Source: Philip E. Tetlock & Dan Gardner, Superforecasting (Crown, 2015); Herzog 
 Idea: Triage questions into clocklike (tight rules, precise answers), Goldilocks (mixed skill and noise, worth real analysis), and cloud-like (pure noise beyond ~3-5 years, where EPJ's 284 experts over 28,000 forecasts performed near chance). Replace vague words ("serious possibility", interpreted from 20% to 80%) with explicit numeric odds scored over time by Brier score. Check scope sensitivity (does a 6-month probability exceed a 3-month probability by a sensible margin?), use Fermi decomposition for unknown inside-view variables, and apply "the crowd within" (assume your first estimate is wrong, explain why, and re-estimate; Herzog & Hertwig 2009 showed averaging both rivals consulting a second person).
 Why it beats what we have: provides exact mechanical tools for triaging research depth, catching horizon-blind probabilities, and debiasing single-analyst estimates.
 Proof: Tetlock EPJ (284 experts, ~28,000 forecasts) and Good Judgment Project (~500 questions, >1M forecasts), Herzog & Hertwig (2009), Kahneman & Frederick (2002).
+## W3: third C, lap 1 (personal finance)
+
+### W3 · personal-finance · Starting withdrawal rate with its conditions
+Source: https://assets.contentstack.io/v3/assets/blt9415ea4cc4157833/bltb73b87c5d0c70ead/The_State_of_Retirement_Income_2025.pdf (Morningstar, 3 Dec 2025; opened 2026-12-01)
+Idea: 3.9% is the highest starting rate for fixed inflation-adjusted spending over 30 years with a 90% chance of money left (best with 30-50% shares); 3.5% over 35 years; 1% yearly costs cut it to 3.4%; flexible spending rules lift the start to as much as 5.7%; a 30-year inflation-linked Treasury ladder paid 4.5% on 30 Sept 2025. Historic range for 50/50 since 1927: 3.9% (retired late 1968) to 10.5% (mid-1982). Always quote the rate with horizon, success chance, costs and that it is US data.
+Why it beats what we have: the old skill had no retirement maths at all.
+Proof: Morningstar Monte Carlo study, 1,000 paths per mix, data to 30 Sept 2025.
+
+### W3 · personal-finance · The first five years of retirement decide
+Source: same Morningstar report, Section II
+Idea: Nearly 70% of failed all-share paths had lost value by the end of year 5; high inflation early (retiring in 1966, 1969, 1973) broke a 5% plan. The fix is a cash and short-bond buffer plus a rule agreed in advance: skip the inflation raise, or cut 10%, after a bad year.
+Why it beats what we have: turns "sequence risk" into two actions.
+Proof: Morningstar simulations and US history from 1926.
+
+### W3 · personal-finance · Surprises are the normal year
+Source: https://www.federalreserve.gov/publications/files/2025-report-economic-well-being-us-households-202605.pdf (May 2026; opened 2026-12-01)
+Idea: 59% of US adults had a major unexpected expense in 12 months (vehicle 30%, house or appliance 22%, medical 21%; median 1,000 to 1,999 dollars); 63% would cover 400 dollars with cash or its equivalent, 12% could not pay it at all; 55% hold three months of expenses. Size the reserve from how long income could stop and how much spending is fixed.
+Why it beats what we have: a sourced reason for the reserve, not a slogan.
+Proof: Federal Reserve SHED survey, fielded October 2025.
+
+### W3 · personal-finance · Euro-area household rates, for the debt-or-invest order
+Source: https://www.ecb.europa.eu/press/stats/mfi/html/ecb.mir2611~2502265512.en.html (2 Nov 2026; opened 2026-12-01)
+Idea: September 2026: new loans for house purchase 3.62% (composite cost of borrowing), new consumer loans 7.82%, new household deposits up to one year 2.33%, overnight deposits 0.30%, three months' notice 1.26%. Compare a debt's rate with the deposit rate after tax and a sober share return to place it in the order.
+Why it beats what we have: gives the order of "next unit of money" live thresholds for Europe.
+Proof: ECB MFI interest rate statistics.
+
+### W3 · personal-finance · Closing accounts keeps people paying
+Source: https://journals.sagepub.com/doi/abs/10.1509/jmr.11.0272 (abstract via search, 2026-12-01; the paper itself was not opened)
+Idea: Among clients of a debt-settlement firm, the fraction of accounts closed predicted clearing all debt; the money balance closed added nothing once that fraction was known. Recommend highest rate first, and smallest balance first when motivation is the constraint and the cost gap is small (compute the gap).
+Why it beats what we have: evidence for when to leave the mathematical optimum.
+Proof: Gal and McShane, Can Small Victories Help Win the War?, Journal of Marketing Research 49(4), 2012.
+
+### W3 · personal-finance · State pensions replace very different shares of pay
+Source: https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/pensions-at-a-glance-2025_76510fe4/e40274c1-en.pdf (opened 2026-12-01)
+Idea: A full-career average-wage worker entering in 2024 at 22 is projected to get a net pension of 63% of net wages on OECD average; under 40% in Estonia, Ireland, Korea and Lithuania; above 85% in Austria, Greece, Luxembourg, Portugal and Spain; 76% on average for half-average earners. Start from the person's own statement; the average only shows how much the country matters.
+Why it beats what we have: stops a US-style "you need 25 times spending" answer for an Austrian with a full career.
+Proof: OECD, Pensions at a Glance 2025, chapter 1 and Table 4.4.
+
+### W3 · personal-finance · Savings rate and room for error
+Source: Morgan Housel, The Psychology of Money, chapters 10, 13 and 20
+Idea: Wealth is the gap between income and spending; the savings rate is in the saver's control and returns are not. Plan with a return a third below history, keep cash so that no asset is sold by force, and avoid any single point of failure such as one pay cheque with no buffer.
+Why it beats what we have: the behavioural frame for the cash-flow and reserve parts.
+Proof: none: opinion of the source.
+
+## W3: third C, lap 1 (buying, selling, planning)
+
+### W3 · buy-sell-plan · Reserve from finished projects, with the uplift numbers
+Source: https://arxiv.org/pdf/1302.3642 (Flyvbjerg, From Nobel Prize to Project Management: Getting Risks Right, Project Management Journal 37(3), 2006; opened 2026-12-01)
+Idea: Cost overrun in constant prices averaged 44.7% for rail, 33.8% for bridges and tunnels, 20.4% for roads. From 172 road projects: an uplift of 15% gives a 50% chance of holding the budget, 32% an 80% chance; rail needs 40% and 57%. Method in three steps: pick a class of finished similar projects, get the spread of final cost against first estimate, place this project in it. Use lower uplifts only with evidence of being better than the class.
+Why it beats what we have: gives the "reserve" a method and a sourced size; the earlier B entry named the paper without numbers.
+Proof: Flyvbjerg, Holm and Buhl data; UK Department for Transport guidance 2004.
+
+### W3 · buy-sell-plan · Quote animals and produce on one stated basis
+Source: https://noe.lko.at/nö-lämmerpreise-woche-47-2026+2400+4076464 (Landwirtschaftskammer Niederösterreich, 25 Nov 2026; opened 2026-12-01)
+Idea: The weekly report of the Austrian sheep and goat exchange shows why the basis matters: lambs category I 3.82 EUR/kg live ex loading station against 7.97 EUR/kg carcass free slaughterhouse (organic 8.45), category II/III 2.33 live, old ewes and rams 0.92 live, all net payout prices from real sales. The same animal has two honest prices that differ by half; class and basis come before any multiplication. Kept out of the skill text as a number (the text may not carry its test cases); the method is in "Animals, crops and other produce".
+Why it beats what we have: a local official source and the live-or-carcass trap, where the earlier entry cited US reports.
+Proof: Preisbericht der Österreichischen Schaf- und Ziegenbörse.
+
+### W3 · buy-sell-plan · Who names the first number
+Source: https://www.pon.harvard.edu/daily/negotiation-skills-daily/what-is-anchoring-in-negotiation/ and https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/ (opened 2026-12-01)
+Idea: The first number pulls the outcome even when arbitrary (Tversky and Kahneman: a wheel stopping on 10 or 65 moved estimates from 25% to 45%) and even among estate agents. Open first when you know the range well; let the other side open when they know more; defuse an extreme anchor by naming it as far out of range and countering at once with a reasoned number. Turn the best alternative into a number in the terms of this deal and update it as facts arrive.
+Why it beats what we have: the old skill had no negotiation method.
+Proof: Program on Negotiation, Harvard Law School, summarising published experiments.
+
+### W3 · buy-sell-plan · Not found this pass
+Source: n/a
+Idea: The Knot's cost page, willhaben's help pages and an Arbeiterkammer insurance page could not be opened (403, blocked, cancelled). Numbers seen only in search snippets (US celebration cost per guest, willhaben buyer-protection fee) were left out of the skill text.
+Why it beats what we have: records the gap so the next writer does not repeat the attempt blind.
+Proof: none.
+## W1: lap 1 reading for Stocks: valuation
+
+### W1 · equity · Sales-growth base rates by size, with real numbers
+Source: https://sorfis.com/wp-content/uploads/2021/09/The-Base-Rate-Book-Integrating-the-Past-to-Better-Anticipate-the-Future-September-2016.pdf (Exhibits 2, 4, 8, 9)
+Idea: Top 1,000 global companies 1950-2015, inflation-adjusted: 20.6% grew real sales 10%+ a year for 10 years, 9.0% 15%+, 4.5% 20%+ (median 4.9%); over $50B of sales: 3.9%, 0.9%, 0.0% (median 1.1%); under $325M: 49.0%, 28.6%, 18.1%. Year-to-year growth correlation 0.30 (1y), 0.17 (3y), 0.19 (5y): shrink forecasts toward the median by r.
+Why it beats what we have: replaces "1-3% keep 20% for 10 years" (unsourced) with the published buckets.
+Proof: Mauboussin, Callahan and Majd, The Base Rate Book, Credit Suisse, Sept 2016.
+
+### W1 · equity · Pace of mean reversion in returns on capital by sector
+Source: same PDF, Exhibit 8
+Idea: Four-year correlation of CFROI: consumer staples 0.78, consumer discretionary 0.67, health care 0.64, industrials 0.62, utilities 0.57, telecom 0.55, IT 0.50, financials 0.43, materials 0.41, energy 0.35. A spread of 10 points keeps r x 10 after four years.
+Why it beats what we have: a sector-specific fade rate for ROIC instead of one generic fade.
+Proof: Credit Suisse HOLT, 1983-2015.
+
+### W1 · equity · IPO base rates, November 2026 update
+Source: https://site.warrington.ufl.edu/ritter/files/IPO-Statistics.pdf (Table 1, Table 9, Table 11a)
+Idea: 9,345 US IPOs 1980-2025 averaged a 19.0% first-day return; 70% of 2011-2025 IPOs had negative trailing EPS; 2012-2024 IPOs had an average 3-year buy-and-hold return of 7.6%, market-adjusted -25.5%.
+Why it beats what we have: dated numbers for the IPO question.
+Proof: Jay Ritter, Initial Public Offerings: Updated Statistics, 5 Nov 2026.
+
+### W1 · numbers-and-sources · Implied ERP and US cost of capital, January 2026
+Source: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histimpl.html; .../datafile/wacc.html; .../datafile/vebitda.html
+Idea: Implied ERP 4.23% and 10-year T-bond 4.18% at the start of 2026 (4.24% start of 2022, 5.94% start of 2023). Cost of capital: total market excl. financials 7.72% (ke 8.37%), software 9.34%, semiconductors 10.55%, utilities 4.36%. EV/EBITDA: semis 42.7x, software 31.8x, integrated oil 8.1x.
+Why it beats what we have: the old default ERP of 5% overstates the rate in a high-priced market.
+Proof: Damodaran data pages, updated Jan 2026.
+
+### W1 · equity · Clinical success rates for rNPV
+Source: BIO, Informa Pharma Intelligence and QLS Advisors, Clinical Development Success Rates 2011-2020 (Feb 2021), via web search summaries
+Idea: 7.9% of programmes entering Phase I were approved; Phase I to II 52.0%, II to III 28.9%, III to filing 57.8%, filing to approval 90.6%; so about 52% from Phase III.
+Why it beats what we have: we had no number for drug-pipeline valuation.
+Proof: 12,728 phase transitions, 9,704 programmes.
+
+### W1 · equity · Justified P/FCF lookup for a hand reverse DCF
+Source: computed (10 years of growth g, then 3% forever, FCF0 = 1)
+Idea: At 9%: 0% growth 13.7x, 5% 20.0x, 10% 29.3x, 15% 42.9x, 20% 62.5x, 25% 90.5x; the same at 8% and 10% in the skill. A phone model reads the implied growth from the trailing P/FCF without a spreadsheet.
+Why it beats what we have: a reverse DCF that works with no code.
+Proof: arithmetic; checked by script.
+
+## W3: third C, lap 1 (Austria)
+
+### W3 · austria · KESt: rates, who withholds, what must be declared
+Source: https://www.bmf.gv.at/themen/steuern/sparen-veranlagen/besteuerung-kapitalertraege-inland.html (last update 1 Jan 2026; opened 2026-12-01)
+Idea: 25% on interest from savings books and current accounts, 27.5% on bond interest, dividends and gains on shares and securitised derivatives. A domestic depot or paying agent withholds and the tax is final (not in the return). Gains in a foreign depot have no KESt deduction and must be assessed: "Eine Pflicht zur Veranlagung besteht grundsätzlich immer dann, wenn Kapitalerträge nicht dem KESt-Abzug unterliegen." The tariff option exists only for all capital income together.
+Why it beats what we have: adds the declare-or-withheld split a model needs before it names a broker.
+Proof: BMF page; EStG §27a.
+
+### W3 · austria · Loss offset: same year, same rate class, not automatic across banks
+Source: https://www.bmf.gv.at/themen/steuern/sparen-veranlagen/verluste-aus-veraeusserung-von-kapitalvermoegen-und-derivaten.html (last update 1 Jan 2026; opened 2026-12-01)
+Idea: Losses from capital assets, derivatives and crypto offset only gains from private capital assets at the special rate in the same year; not bank deposit interest, not foundation payouts, not other income; no general carry-forward. Depot banks offset automatically for the depots they keep (joint, business and trust depots excluded); across banks, with foreign income, or crypto against other capital income only in the assessment through the loss-offset option (§97 Abs 2). From income year 2025 a standard Steuerreporting on request replaces the automatic Verlustausgleichsbescheinigung (BGBl II 213/2024).
+Why it beats what we have: the course note had the rules but not the 2025 reporting change.
+Proof: BMF page; EStG §27 Abs 8.
+
+### W3 · austria · Funds: deemed distributions and the non-reporting estimate
+Source: https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20007389&Paragraf=186 (InvFG 2011 §186, version in force since 20 Jul 2024; opened 2026-12-01)
+Idea: Undistributed income counts as distributed each year: income from capital and crypto in full plus 60% of the positive balance of realised gains. Without a report by a tax representative the income is estimated at 90% of the difference between the first and last redemption price of the calendar year, at least 10% of the year-end price, deemed received on 31 December; a real distribution without a report is fully taxable; the holder may prove the real figures.
+Why it beats what we have: the old skill did not know Meldefonds at all; this is the main Austrian trap for an ETF buyer.
+Proof: RIS, InvFG §186 Abs 2.
+
+### W3 · austria · Crypto
+Source: https://www.bmf.gv.at/themen/steuern/sparen-veranlagen/steuerliche-behandlung-von-kryptowaehrungen.html (last update 1 Jan 2026; opened 2026-12-01)
+Idea: 27.5% for coins acquired after 28 February 2021; crypto-to-crypto swap is no sale and carries the cost over; mining and lending rewards taxed on receipt; staking, airdrops, bounties and hard forks not taxed on receipt but with zero acquisition cost; domestic providers withhold on income arising after 31 December 2023; losses offset other capital income under the general rules (in the assessment).
+Why it beats what we have: we had nothing on Austrian crypto tax.
+Proof: BMF page.
+
+### W3 · austria · Income tax bands 2026
+Source: https://www.usp.gv.at/themen/steuern-finanzen/einkommensteuer-ueberblick/weitere-informationen-est/tarifstufen.html (last update 1 Jan 2026; opened 2026-12-01)
+Idea: 0% to 13,539; 20% to 21,992; 30% to 36,458; 40% to 70,365; 48% to 104,859; 50% to 1,000,000; 55% above, limited to 2029. The page's own example: 40,000 of income gives 7,447.20.
+Why it beats what we have: dated bands for the marginal-rate sums (letting, tariff option).
+Proof: USP; EStG §33.
+
+### W3 · austria · Property: buying costs, family tariff, ImmoESt, lending guidance
+Source: https://www.bmf.gv.at/themen/steuern/immobilien-grundstuecke/grunderwerbsteuer/steuersatz.html (1 Jan 2026); https://www.usp.gv.at/themen/steuern-finanzen/weitere-steuern-und-abgaben/immobilienertragsteuer.html (1 Jan 2026); https://www.oesterreich.gv.at/en/themen/steuern_und_finanzen/immobilienertragsteuer/1/Seite.2420006 and Seite.2420007 (1 Jan 2026); https://www.justiz.gv.at/service/gebuehren-und-einbringungsrecht/ggg-richtlinie-25a-temporaere-befreiung.e12.de.html; https://www.oenb.at/themen/stabiler-finanzmarkt/systemische-risiken/puffer-und-massnahmen/Kreditnehmer-innen-bezogene-Massnahmen.html (all opened 2026-12-01)
+Idea: GrESt 3.5% of the consideration (at least the property value); family and gratuitous transfers 0.5% to 250,000, 2% on the next 150,000, 3.5% above, on the property value. With register fees 1.1% and 1.2% of the lien, agent 3% plus VAT and contract 1 to 3% (oesterreich.gv.at entry above), buying costs run 10 to 12% with an agent and an 80% loan, 6.5 to 8.5% without an agent: the "about a tenth" of pass 1 holds and is now stated as a range. Register-fee exemption for a home: two years from applications filed on 1 July 2024. ImmoESt 30% since 2016; property acquired before 31 March 2002: 4.2% of proceeds (86% deemed cost) or 18% after a rezoning since 1988, 23.4% on land rezoned after 2024; main residence exempt after 2 years from purchase or 5 of the last 10, land to 1,000 m2; self-built building exempt if no income from it in 10 years. KIM-V in force 1 Aug 2022 to end of June 2025; since then FMSG guidance: 90% loan-to-collateral, 40% debt service, 35 years, exceptions at most 20% of new lending per quarter. fma.gv.at itself returned 403 to every fetch; the OeNB page carries the same figures.
+Why it beats what we have: the old realestate file had US defaults only.
+Proof: the pages named.
+
+### W3 · austria · Pension account, Bausparen, Zukunftsvorsorge
+Source: https://www.pv.at/web/pension/pensionshoehe (31 Aug 2026); https://www.oesterreich.gv.at/de/lebenslagen/Ich-gehe-oder-bin-in-Pension (16 Feb 2026); https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=108; https://www.oesterreich.gv.at/de/themen/bauen_und_wohnen/bauen/Seite.2260502 (1 Jan 2026); https://www.bmf.gv.at/themen/finanzmarkt/altersvorsorge.html (last update 24 Sep 2021) (all opened 2026-12-01)
+Idea: Each year credits 1.78% of the contribution base; the revalued sum is the yearly gross pension, divided by 14; corridor pension costs 5.1% a year; standard age 65 for men and for women born after 30 June 1968; monthly maximum contribution base 6,930 in 2026. Bausparprämie 1.5% for 2026 on up to 1,200 a year per person, reclaimed on withdrawal within six years. Zukunftsvorsorge bonus 4.25% to 6.75%, contributions up to 1.53% of 36 times the maximum contribution base, capital guarantee on annuitisation, exit after ten years (the BMF page is from 2021: the yearly rate is in its table). Abfertigung neu rate and payout tax were seen only in a search result (USP), so the skill text names the scheme without numbers.
+Why it beats what we have: we had nothing on Austrian pensions or state bonuses.
+Proof: the pages named.
+### W1 · numbers-and-sources · Correction to "Clinical success rates for rNPV" (W1, above): primary checked
+Source: https://go.bio.org/rs/490-EHZ-999/images/ClinicalDevelopmentSuccessRates2011_2020.pdf
+Idea: The report itself gives, for all indications: Phase I 52.0% (n=4,414), Phase II 28.9% (n=4,933), Phase III 57.8% (n=1,928), NDA/BLA to approval 90.6% (n=1,453), likelihood of approval from Phase I 7.9%.
+Why it beats what we have: the earlier entry rested on search summaries; these figures come from the PDF text.
+Proof: BIO, Informa Pharma Intelligence, QLS Advisors, Feb 2021.
+
+### W1 · numbers-and-sources · SPIVA 20-year figure: primary blocked
+Source: https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-mid-year-2026.pdf (HTTP 403 on 2026-12-01); secondary reports of the same scorecard
+Idea: Secondary reports give 92.61% of US large-cap funds trailing the S&P 500 over 20 years to 2026-06-30 (83.33% over 10, 90.49% over 15). The skill now says "about 93%, as quoted by secondary reports" and tells the model to open the current scorecard.
+Why it beats what we have: no exact figure stands on an unread source.
+Proof: none read at the primary; secondary only.
+
+## W1: lap 1 reading for Stocks: the business
+
+### W1 · business · Thorndike, The Outsiders (CEO records and crisis behaviour)
+Source: William N. Thorndike, The Outsiders (2012), ch. 1-3 and preface.
+Idea: judge a CEO by compound return per share over the tenure against the index and peers; General Dynamics 1991-2008 (23.3% a year against 8.9% for the S&P 500 and 17.6% for two peers), Teledyne buybacks of 90% of shares in eight tenders 1972-1984 for $2.5 billion, Capital Cities bids at 60-70% of the final price.
+Why it beats what we have: gives dated, numbered company histories that show how to tell a history briefly and what it predicts.
+Proof: the book's printed dollar totals and rates disagree in places (checked by recomputing); the topic quotes rates with their periods only.
+
+### W1 · business · Greenwald and Kahn, Competition Demystified (moat tests)
+Source: Bruce Greenwald and Judd Kahn, Competition Demystified (2005), ch. 1-5 and 7.
+Idea: barriers to entry first; two numeric tests (returns on capital over a decade; average absolute share change over five to eight years); three market cases (no advantage, one dominant firm, a few sharing advantages); Wal-Mart margin 7.8% (1985) to 4.2% (1997); Philips and the CD.
+Why it beats what we have: turns "moat" from an adjective into checks a model can run on filed numbers.
+Proof: the topic carries a worked share-change example (2, 3 and 1 points, average 2.0).
+
+### W1 · business · Forensic screens (Sloan 1996; Beneish 1999; Altman 1968; Piotroski 2000)
+Source: Sloan, The Accounting Review (1996); Beneish, Financial Analysts Journal (1999); Altman, Journal of Finance (1968); Piotroski, Journal of Accounting Research (2000); Schilit, Financial Shenanigans; O'Glove, Quality of Earnings.
+Idea: accruals, the eight-variable M-score with the -1.78 line, Z-score zones, F-score; an A-D earnings credibility grade that caps the action at "wait" on C.
+Why it beats what we have: the valuation topic referred to the grade without defining it; this defines it with worked numbers (M = -1.64 from stated indices).
+Proof: coefficients and the cut-off checked against the published M-score; the worked sum recomputed by script.
+
+### W1 · business · Helmer, 7 Powers; Grove, Only the Paranoid Survive; Christensen, The Innovator's Dilemma
+Source: Hamilton Helmer, 7 Powers (2016), ch. 3 and 9; Andrew Grove (1996), ch. 5; Clayton Christensen (1997), introduction.
+Idea: look at the barrier first; powers form only at certain stages (takeoff is one window); Intel's memory and microprocessor units had the same leaders and only one gained power; disk-drive leaders kept the lead in two of six architecture changes.
+Why it beats what we have: separates the business's advantage from the managers' skill, and gives the timing of moats.
+Proof: facts taken from the books' text notes with chapter locators.
+
+### W1 · business · Supplier finance and structure rules
+Source: FASB ASU 2022-04 (effective 2023); IASB amendments to IAS 7 and IFRS 7 (effective 2024); US DOJ and FTC Merger Guidelines (2023, HHI above 1,800 highly concentrated); SEC Chair statement on Chinese VIEs (July 2021); Holding Foreign Companies Accountable Act (2020, amended 2022); Lakonishok and Lee, Review of Financial Studies (2001); Rosenzweig, The Halo Effect (2007).
+Idea: dated rules and studies behind hidden debt, concentration, foreign-structure and insider-trade checks.
+Why it beats what we have: each check now names the rule that makes the data exist.
+Proof: from memory of the primary documents, as of 2026; not re-fetched this lap.
+
+## W1: lap 1 pass 2b, primary checks and new reading for Stocks: the business
+
+### W1 · business · Correction: the six memory-cited rules, checked against primaries
+Source: FASB ASU 2022-04 (storage.fasb.org, PDF); IFRS Foundation news release "IASB increases transparency of companies' supplier finance" (May 2023); US DOJ and FTC Merger Guidelines (December 2023, PDF, section 2.1); SEC Chair Gensler, "Statement on Investor Protection Related to Recent Developments in China" (30 July 2021, sec.gov); Holding Foreign Companies Accountable Act, Public Law 116-222 (govinfo PDF) and the SEC HFCAA page (staff statement on the Consolidated Appropriations Act, 2023); Lakonishok and Lee, "Are Insider Trades Informative?", Review of Financial Studies 14(1), 79-111 (2001), abstract via EconPapers (the NBER PDF fetched was unreadable).
+Idea: ASU 2022-04 is effective for fiscal years beginning after 15 December 2022, with the rollforward of confirmed obligations one year later; it changes disclosure only, not recognition. The IAS 7 and IFRS 7 amendments apply to annual periods beginning on or after 1 January 2024. The guidelines call an HHI above 1,800 highly concentrated and a change above 100 significant. The SEC statement says neither the VIE shell nor its holders own equity in the China-based operating company. The HFCA Act's trading ban came after 3 consecutive non-inspection years; the Consolidated Appropriations Act, 2023 (signed 29 December 2022) cut that to 2. Lakonishok-Lee: NYSE, Amex and Nasdaq firms 1975-1995; predictive power comes from purchases, sales show none, and it is driven by smaller firms.
+Why it beats what we have: every dated rule in the topic now matches its primary text, with the effective dates stated precisely.
+Proof: passages read in the downloaded documents; the only memory-era claim that changed in substance is the HFCA Act wording (three years cut to two), now stated with the amending law.
+
+### W1 · business · Damodaran, margins and returns by industry (US, data as of January 2026)
+Source: Aswath Damodaran, "Operating and Net Margins by Sector (US)" and "EVA, ROE and ROC by Sector (US)", pages.stern.nyu.edu, updated January 2026.
+Idea: one-year industry base rates for gross margin, pre-tax operating margin, after-tax return on capital and cost of capital, e.g. Software (System & Application) 309 firms, gross 71.72%, operating 32.98%, ROC 29.32% against cost of capital 9.34%; Auto & Truck 33 firms, operating 2.32%, ROC 2.25% against 9.38%; Total Market without financials 4,822 firms, operating 13.14%, ROC 15.07% against 7.72%.
+Why it beats what we have: gives Industry structure dated numbers to compare a company's ten-year record with.
+Proof: rows parsed from the HTML tables by script; one year of data, not a cycle average.
+
+### W1 · business · Mauboussin and Callahan, Measuring the Moat (Consilient Observer, 15 October 2024)
+Source: Michael J. Mauboussin and Dan Callahan, "Measuring the Moat: Assessing the Magnitude and Sustainability of Value Creation", Morgan Stanley Counterpoint Global, 15 October 2024 (read from the Readwise-hosted copy; the Morgan Stanley URL returned Access Denied).
+Idea: from 1961 to mid-2024 about two-thirds of the S&P 500's price was steady-state value and one-third anticipated value creation; life-cycle stages from cash-flow signs carry median ROIC of -2.8% (introduction), 10.6% (growth), 11.2% (maturity), 3.8% (shake-out), -12.0% (decline); in the classic study of over 250,000 US manufacturing firms (1963-1982), about 60% of new entrants exit within five years and nearly 80% within ten; Greenwald's average absolute share change, with worked industry tables.
+Why it beats what we have: turns company history into a life-cycle stage from the cash-flow statement, and gives base rates for entrants.
+Proof: figures read from the paper's text and exhibit tables. The capital allocation paper could not be opened (Morgan Stanley Access Denied).
+
+### W1 · business · Filing passages for the forensic checks (FY2025 10-Ks)
+Source: Graphic Packaging Holding Co 10-K for 2025 (filed 2 March 2026), notes on receivables sold and the supplier finance program; Uber Technologies 10-K for 2025 (filed 13 February 2026), auditor's critical audit matter on gross versus net revenue, and the Adjusted EBITDA reconciliation in MD&A.
+Idea: Graphic Packaging: receivables on the balance sheet 760 million on net sales of 8,617 million (32 days), while 814 million of sold receivables with continuing involvement sat off the balance sheet (66.7 days if added back); 3,606 million sold in the year; confirmed supplier-finance obligations only 27 million. Uber: income from operations 5,565 million, Adjusted EBITDA 8,730 million, the gap including stock-based compensation 1,826 million and legal, tax and regulatory reserve changes of 564 million (1,123 million in 2024); the auditor named principal-versus-agent presentation a critical audit matter.
+Why it beats what we have: the checks now say where in a real filing the evidence sits and how big the effect can be.
+Proof: passages extracted from the EDGAR documents; the bridge was re-added by script (5,565 + 719 + 1,826 + 564 + 2 + 43 + 2 + 9 = 8,730).
+
+### W1 · business · External research repo, five industry appendices (industrials, payments, telecom, transport, hardware)
+Source: the external equity-research repo's industry files for industrials, payments and fintech, telecom, transport, hardware.
+Idea: industry red flags: backlog definitions changed without restating history; net take rate falling and gross/net revenue switches; telecom dividends above free cash flow and EBITDA lifted by IFRS 16; ships and aircraft ordered at the freight-rate peak; hardware sell-in growth while sell-through falls.
+Why it beats what we have: sharper traps for the leading-numbers table.
+Proof: practitioner checklists, no dated statistics; used only as checks, not as facts about the world.
+
+## W2: lap 1 additions (grill, intake, cognitive checks)
+
+### W2 · grill · Identify which game the user is playing before pricing anything
+Source: Morgan Housel, The Psychology of Money (Harriman House, 2020), ch. 16 ("You & Me") and ch. 19 ("All Together Now")
+Idea: Ask horizon and game before judging any price. The same asset at the same price can make sense for a short-term momentum trader and ruin a 10-year holder; harm happens when a long-term buyer takes cues from short-term players. Never answer a person's buy/sell question without naming which game they are playing.
+Why it beats what we have: gives a clear behavioral reason for asking exact timeline and exit style in turn 1, beyond generic "horizon".
+Proof: Housel, The Psychology of Money (2020), ch. 16 (Cisco 1999 and 2000-2004 Florida housing flip examples; author synthesis).
+
+### W2 · grill · Separate personal circumstances from goals and handle missing intake explicitly
+Source: https://www.cfp.net/ethics/code-of-ethics-and-standards-of-conduct (Practice Standards, Step 1: Understanding the Client's Personal and Financial Circumstances)
+Idea: Collect both quantitative constraints (income, expenses, debts, obligations, tax home) and qualitative constraints (attitudes, risk willingness, priorities) before picking goals or products. Confirm inconsistencies openly; when decisive facts remain missing, narrow the scope or state conditional answers instead of filling gaps silently.
+Why it beats what we have: separates "who this person is financially" from "what they say they want", catching goal-vs-capacity mismatches before modeling.
+Proof: CFP Board Code of Ethics and Standards of Conduct, Practice Standards Step 1.
+
+### W2 · grill · Allow "not sure" and embed lookup hints without burying vital rules
+Source: https://design-system.service.gov.uk/patterns/question-pages/
+Idea: Offer an explicit "I am not sure / use default" choice whenever a user may lack exact numbers, and add a short lookup hint right inside the prompt showing where the figure sits. Keep vital constraints out of hint text and avoid duplicate asks across turns.
+Why it beats what we have: stops non-experts from inventing fake precision or abandoning a financial intake on a phone.
+Proof: GOV.UK Design System question pages and hint text user-research guidance.
+
+### W2 · grill · Test understanding on specifics and put pressure on the claim, never the person
+Source: John Hattie and Helen Timperley, "The Power of Feedback", Review of Educational Research 77(1), 2007, pp. 81-112; Barak Rosenshine, "Principles of Instruction", American Educator, Spring 2012, pp. 12-19
+Idea: Asking "do you understand the risks?" or "any questions?" checks nothing; ask the user to react to a concrete loss figure or name what would change their mind. Keep every challenge aimed at the claim or assumption with low personal threat so the user updates instead of getting defensive.
+Why it beats what we have: makes premise-challenging and risk-check questions work without sounding preachy or adversarial toward the user.
+Proof: Hattie & Timperley (2007) review of 131 studies (mean effect 0.38; praise/self-level 0.09-0.12; low threat raises uptake); Rosenshine (2012) classroom questioning research.
+
+### W2 · grill · Keep intake short so rushing and interruptions do not break it
+Source: NASA ASRS CALLBACK 410 (2014) and CALLBACK 403 (2013); Haynes et al., "A Surgical Safety Checklist to Reduce Morbidity and Mortality in a Global Population", NEJM, 2009
+Idea: Long, branching checklists fail under interruption and time pressure, causing users to skip whole blocks. Keep the opening round to the fewest high-leverage questions that actually change the verdict, and keep the structure flat enough to answer in one quick reply.
+Why it beats what we have: explains why a 3-to-6 question cap beats a 15-question intake form in real chat sessions.
+Proof: NASA ASRS CALLBACK 410/403 incident reports on checklist omission under distraction/rushing; Haynes et al. (2009) 19-item surgical checklist adoption data.
