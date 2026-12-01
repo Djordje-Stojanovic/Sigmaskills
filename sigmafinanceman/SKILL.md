@@ -72,7 +72,354 @@ _Not written yet._
 
 ## Stocks: valuation
 
-_Not written yet._
+A share is a claim on the cash a business will pay its owners. Valuation answers two questions, in this order: what does today's price already assume, and is that assumption too high, too low or about right? The second question needs evidence about the business (see Stocks: the business). This topic gives the arithmetic, the base rates that keep the arithmetic honest, and the cases where the standard model breaks.
+
+Three habits separate a good valuation from a spreadsheet exercise:
+- **Start from the price, not from a forecast.** A forward DCF built first anchors on its own guesses. Solve for what the price needs, then argue with that.
+- **Every growth number is paid for.** Growth needs reinvestment; reinvestment lowers free cash flow. Growth and margin are not free dials.
+- **Give a range, then a verdict.** A value to the cent is false precision. Say which input moves the answer most and where the verdict flips. Round to the precision the inputs support: two significant figures for a value range is usually honest.
+
+### Pick the method from the case
+
+No method fits every stock. Choose by how the business makes and keeps cash, then cross-check with one method that rests on different inputs. Two methods that agree are evidence; two that disagree point to the input you have not understood.
+
+| The business | Lead with | Cross-check | Never |
+|---|---|---|---|
+| Profitable, reinvests most cash, grows | reverse DCF, then a DCF with a fade | warranted multiple; base rates on growth | flat high growth for 10 years with no extra capex |
+| Mature, pays out most cash | owner earnings yield, DDM or FCFE | DCF; payout tests | a DDM alone when buybacks carry most of the payout |
+| Cyclical (steel, chips, shipping, autos, chemicals) | mid-cycle earnings x mid-cycle multiple | replacement cost; capital-cycle check | a low P/E at peak margins called "cheap" |
+| Miner, oil producer | NAV per asset at a long-run price | P/NAV history; cost-curve position | spot price forever, or a perpetuity on a mine with a 15-year life |
+| Bank | P/TBV against normalised ROTCE | excess-capital dividend model | EV, EBITDA or an FCFF DCF |
+| Insurer | P/B against normalised ROE; combined ratio | reserve development; P/EV for life insurers | judging premium growth as value |
+| REIT | NAV from NOI and cap rates; P/AFFO | AFFO payout; debt maturities | P/E on net income |
+| Loss-maker, young growth | reverse DCF on the margin it must reach; a failure case | EV/revenue with the margin beside it; cash runway | a revenue multiple with no margin path |
+| Holding company, conglomerate | SOTP | discount history; who controls the cash | one multiple for the whole group |
+| New listing (IPO) | reverse DCF at the offer price, post-offer diluted shares | IPO base rates; lock-up dates | the first-day pop as an achievable return |
+
+When the user names a method ("just give me a DCF"), run it, and add the one cross-check that would change the answer if it disagreed.
+
+**The smallest useful valuation, by hand.** When nothing runs and time is short, five moves usually carry most of the answer: (1) market value and EV from price, diluted shares, debt and cash; (2) normalised FCF or owner earnings, and the P/FCF multiple; (3) the growth that multiple implies, from the lookup table below; (4) that growth placed against the base rates for a firm of its size; (5) a bear and a bull value from a growth or margin change you can defend, with the input that flips the verdict. Add the sector check when the business is a bank, insurer, REIT, cyclical or miner. Say which numbers came from the user, which from memory with their date, and that the sums were done by hand.
+
+### What to ask, what to look up
+
+Fetch before you ask: the price, the share count, the last annual and quarterly filing, debt, cash, and the 10-year yield are public. Ask the user only what no source holds: the decision they face (buy, add, hold, sell, size), their horizon, the share of their wealth involved, their cost basis and tax country if a sale is on the table, and any view they already hold ("I think margins double").
+
+With no web, ask for the five inputs that move the answer most, in one message, each with where to find it: price and diluted shares (broker screen or the filing's cover page), last year's revenue and operating income (income statement), cash from operations and capex (cash-flow statement), debt and cash (balance sheet), and the dividend if any. When the user cannot supply them, use what you know, mark each such number "from memory, as of <date>, check it", and answer anyway with the range widened to match.
+
+Facts that change and must be looked up, even when you feel sure: price, shares, the latest quarter, rates, the ERP, analysts' estimates, index membership, pending deals, lock-up dates, and tax rules.
+
+Where to get them with web or a shell: SEC EDGAR company facts and filings for US issuers (set a `SEC_USER_AGENT` with a name and email), the company's investor-relations site and annual report for others, FRED series DGS10 for the US 10-year yield, Damodaran's data pages for the implied ERP, country risk premiums and industry betas, margins and multiples, and a quote page for price and share count. Record for every number the form (10-K, 10-Q, annual report), the period end and the filing date; in a back-test, use only what was filed by the valuation date. Consensus estimates are the best free proxy for what the price expects in the next two years; take them from one named source with its date, and label them as estimates, never as reported figures.
+
+Smallness alone is a weak reason for a higher discount rate. Some analysts add a size premium; if you do, show the value with and without it, since the evidence for the premium is disputed and one adjustment invites many (Damodaran, Investment Valuation, ch. 8).
+
+### Price first: what the market already assumes
+
+Expectations investing (Rappaport and Mauboussin, Expectations Investing) turns the DCF around. Hold the discount rate and the cost structure fixed, and solve for the growth, margin or duration that makes value equal price. The result is the market's bet, in business terms. A buy or sell case is then a disagreement with that bet, backed by evidence and a date when the evidence arrives. "Good company" is not a disagreement: a good company priced for perfection is a poor investment.
+
+**The fastest hand version: P/FCF lookup.** Take trailing free cash flow per share (CFO minus capex, minus stock-based pay if the firm pays staff in shares), divide the price by it, and find the row the multiple sits in. Each cell is the P/FCF that a DCF justifies when FCF grows at g for 10 years, then 3% a year forever. The figure in brackets is the share of value that comes after year 10.
+
+```csv
+growth for 10 years,P/FCF at 8% discount,P/FCF at 9%,P/FCF at 10%
+0%,16.3 (59%),13.7 (53%),11.8 (48%)
+5%,24.1 (64%),20.0 (59%),17.1 (54%)
+10%,35.8 (69%),29.3 (64%),24.7 (60%)
+15%,53.0 (73%),42.9 (68%),35.8 (64%)
+20%,77.8 (76%),62.5 (72%),51.8 (68%)
+25%,113.2 (78%),90.5 (75%),74.4 (71%)
+```
+
+Worked: a stock trades at 40x trailing FCF and the discount rate is 9%. 40 sits between the 10% row (29.3) and the 15% row (42.9), close to 14%. The price needs FCF to grow about 14% a year for ten years and then 3% a year forever. Next, test that against the base rates below, after taking out 2-3 points of expected inflation: about 11-12% real for a decade sits between the share that grew 10%+ (about one company in five) and 15%+ (about one in eleven), and far fewer large companies managed it.
+
+The table assumes FCF already pays for the growth. When reinvestment is heavy (a firm spending most of its cash flow on new plant or stores), trailing FCF understates its earning power; use NOPAT and the reinvestment rule in the next section instead.
+
+**Two more hand tools.**
+- *Perpetuity check.* If growth is steady: implied g = r - FCF1/P. Price 100, next year's FCF 3, r 8%: the price assumes 5% growth forever. Long-run nominal GDP growth is the ceiling for "forever", so 5% forever is already a strong claim.
+- *PVGO split.* Value with no growth is EPS / r. Price minus that is the present value of growth opportunities (PVGO). Price 100, EPS 4, r 9%: no-growth value 44.4, PVGO 55.6, so 56% of the price pays for growth not yet earned. Above half, the answer must say where that growth comes from and what it costs.
+
+**Implied duration.** Some businesses are easy to model but their advantage period is the unknown. Fix the consensus growth, margin and reinvestment, and extend the high-return years one at a time until value reaches the price. The year count is how long the market expects returns above the cost of capital. Rappaport and Mauboussin found implied periods for US stocks clustered at 10 to 15 years, from near zero to about 30 for the strongest firms (Expectations Investing, ch. 5, 2001). A period far longer than peers' needs a moat you can name; far shorter can be a buy signal if the profile matches the industry. A dated case: in April 2000 Gateway traded at $52. With consensus inputs (20% sales growth, 9% operating margin, 10% cost of capital) the price needed seven years of value-creating growth. A low case of 6% growth and a 6% margin was worth $18; the stock traded in the low twenties a year later (Rappaport and Mauboussin, Expectations Investing, ch. 5-6).
+
+**Which input is the turbo trigger.** Move sales growth across a plausible high-low range and note the value range. Then ask how far margin or capital intensity would have to move to swing value as much. Usually sales growth wins, and the analysis should drill into its two or three leading indicators (new stores and sales per store; net revenue retention and new customers; backlog and book-to-bill), not into the discount rate. Rates move every stock alike and rarely make a stock-specific case.
+
+**With a shell:** `python3 sigmafinanceman/scripts/finman.py dcf TICKER` prints the reverse DCF three ways: the discount rate, year-1 growth and EBIT margin that each return today's price with the rest held. Lead with the implied rate: it is the most stable of the three. Set the ERP to the current implied figure, since the script's default is a fixed 5%: `--set erp=0.0423` (Damodaran, Jan 2026). **By hand:** use the P/FCF table, the perpetuity check and PVGO; state that the result is hand-computed.
+
+**Test the story, then the numbers.** Every valuation is a story turned into numbers (Damodaran, Narrative and Numbers, ch. 7). Grade the story the price needs: *possible* (breaks no limit of maths, markets or accounts: a firm bigger than its market, or growth above the economy forever, fails here), *plausible* (others have done it from a similar start), *probable* (you can put numbers and odds on it). Probable parts go into the cash flows, plausible parts into the growth rates and scenarios, and merely possible parts only into an option value, if anywhere. Match the story to the firm's age: an expansive growth story for a declining company, or a steady-dividend story for a start-up, is the commonest mismatch (same book, ch. 14). Early in life the story carries the value; in maturity the numbers lead.
+
+**Rates hit long-duration stocks hardest.** From the P/FCF table: moving the discount rate from 8% to 9% cuts the justified multiple of a zero-growth stock by 16% (16.3 to 13.7) and of a 20%-growth stock by 20% (77.8 to 62.5). A rate rise is a larger event for a stock whose value lies far in the future.
+
+### Judge the implied numbers against base rates
+
+An implied number means nothing until you place it in the distribution of what companies actually did. The best public source is The Base Rate Book (Mauboussin, Callahan and Majd, 2016): the top 1,000 global companies by market value, 1950-2015, sales growth adjusted for inflation (so add expected inflation before comparing with a nominal forecast).
+
+```csv
+starting annual sales,real sales CAGR 10%+ for 10 years,15%+ for 10 years,20%+ for 10 years,median 10-year real CAGR
+under $325M,49.0%,28.6%,18.1%,9.8%
+all companies,20.6%,9.0%,4.5%,4.9%
+over $50B,3.9%,0.9%,0.0%,1.1%
+```
+Source: Mauboussin, Callahan and Majd, The Base Rate Book, Exhibits 2 and 4, Sept 2016; shares summed from the published buckets.
+
+What the table means for the analysis:
+- Over five years, 8.5% of all companies grew real sales 20% a year or more, and 20.0% shrank (same source, Exhibit 2). Growth fades fast; a story that needs a decade of 20% from a large company needs a reason found in very few firms.
+- Sales growth barely persists. The correlation of one year's growth with the next is 0.30; for 3-year and 5-year periods it is 0.17 and 0.19 (Exhibits 8-9). With correlations that low, start a 3-year-plus forecast at the base-rate median and move away only for named reasons.
+- Shrink toward the mean with a formula: forecast = base-rate median + r x (company's recent rate - median). A firm that grew 25% against a 5% median, with r = 0.19 over five years, gets 5 + 0.19 x 20 = 8.8% as the outside-view starting point.
+- Returns on capital persist more than growth, and the pace depends on the sector. The four-year correlation of CFROI is 0.78 in consumer staples, 0.62 in industrials, 0.50 in technology and 0.35 in energy (Base Rate Book, Exhibit 8, 1983-2015). A staples firm 10 points above its sector keeps about 7.8 points after four years; an energy firm keeps about 3.5.
+- Growth stocks rarely stay growth stocks: only 19% kept that status for a decade over a 33-year sample (Chancellor, Capital Account, essay "Higgledy-Piggledy Growth", late 1990s).
+- Analysts' long-term growth forecasts run well above what companies later deliver (Chan, Karceski and Lakonishok, NBER Working Paper 8282, 2001). Treat consensus beyond two years as optimistic until tested.
+
+Write each key assumption with its rough percentile ("12% real for 10 years from $8B of sales: about the top tenth"). Above the 80th percentile, name the structural reason and the leading indicator that would show it, or cut the assumption. The bear case should sit at or below the 30th percentile, not at "still grows 10%".
+
+### A DCF that holds together
+
+Build the DCF only after the reverse DCF has shown which inputs matter. Show the user each stage before the next one: inputs, revenue path, FCF schedule, discount rate, equity bridge. A wrong margin found after the sensitivity grid means rebuilding everything below it.
+
+**The chain.** Sales growth and operating margin give EBIT. EBIT x (1 - cash tax rate) = NOPAT. NOPAT minus net reinvestment (capex minus D&A, plus the rise in working capital, plus acquisitions) = FCFF. Discount FCFF at WACC to get EV; bridge EV to equity. Discount FCFE (after interest and net borrowing) at the cost of equity instead. Never mix the two: FCFF at the cost of equity overstates value, and FCFE at WACC does the same through the back door.
+
+Worked one year (Rappaport and Mauboussin, Expectations Investing, ch. 2): sales 100 grow 12% to 112; margin 10% gives EBIT 11.20; tax 35% leaves NOPAT 7.28; fixed-capital investment 10% and working-capital investment 5% of the 12 of new sales total 1.80; FCF = 5.48.
+
+**Growth must be paid for.** In a steady state, g = reinvestment rate x ROIIC, so reinvestment rate = g / ROIIC. Value of the operations = NOPAT1 x (1 - g / ROIIC) / (WACC - g). Worked, NOPAT1 100, g 4%, WACC 8%:
+
+| ROIIC | Reinvested | Value | What it means |
+|---|---|---|---|
+| 15% | 27% | 1,833 | growth creates value |
+| 8% (= WACC) | 50% | 1,250 | the same as 100 / 8%: growth adds nothing |
+| 6% | 67% | 833 | growth destroys value |
+
+So: when ROIIC equals WACC, raising g changes nothing; below WACC, faster growth lowers value. A model that raises g while holding FCF margins fixed has assumed infinite returns on new capital. Check the implied ROIIC of every forecast: change in NOPAT over the forecast / cumulative net reinvestment.
+
+**Forecast length and fade.** Five years suits a mature firm; seven to ten suits a firm still far from its mature size. Fade growth, margin, ROIIC and beta toward a mature state over the last years, not in one step at the terminal year. Name the constraint that sets the length (contract terms, patent expiry, store count in a country, share of the addressable market).
+
+**Terminal value, five checks.**
+1. g stays below the long-run nominal growth of the economy and currency the cash is earned in, and below the risk-free rate of that currency when in doubt. 2-3% for a US-dollar firm is normal; 4% needs a reason.
+2. Terminal reinvestment = g / terminal ROIIC. With no moat argument, set terminal ROIIC = WACC, so the terminal value equals NOPAT / WACC.
+3. TV share of EV: about 50-75% is typical for a 5-10 year forecast (see the brackets in the P/FCF table). Above 80%, the answer leans on the distant future: lengthen the forecast or say plainly that the price buys a far-off story.
+4. The implied exit multiple (TV / final-year FCF or EBITDA) must not exceed what mature peers trade at today. An exit at 25x FCF with 3% growth is hidden optimism.
+5. Timing: TV sits at the end of the last forecast year, built on the next year's cash flow, and is discounted by the same number of years. Mid-year discounting (periods 0.5, 1.5 ...) adds about half a year of WACC to value; use it consistently or not at all.
+
+**The equity bridge** is where cheap-looking valuations hide errors. Equity = EV - debt + cash - leases (only when EBITDA excludes lease costs) - minority interests - preferred - pension deficit + equity-method stakes and other non-operating assets at market value. Divide by diluted shares. Worked: EV 50,000; debt 8,000; cash 3,000; leases 1,500; minority 500; listed stake 1,000; pension deficit 700 gives equity 43,300, or 108.25 a share on 400 million diluted shares.
+
+**Stock-based pay is a real cost.** Count it once: either as an operating expense (preferred, since grants continue), or as future dilution in the share count. Granted options and RSUs outstanding are a claim on equity: value them, or use the diluted count. The treasury method is the quick version: 10 million options with a strike of 40 and a share price of 60 bring in 400 million on exercise, which buys back 6.67 million shares, so the net new shares are 3.33 million. It ignores the options' time value, so it understates the claim; an option-pricing value per option is better when grants are large. Adding stock pay back to "adjusted EBITDA" and also ignoring dilution counts it zero times.
+
+**Fix the accounts before you discount them.** Reported earnings are not cash flow. Restate three things when they are material:
+- *R&D (and other spending that builds a lasting asset):* capitalise it over its useful life. Worked with a 5-year life: R&D this year 100, earlier years 90, 80, 70, 60, 50. Amortisation this year is (90 + 80 + 70 + 60 + 50) / 5 = 70, so EBIT rises by 100 - 70 = 30. The research asset still on the books is 100 + 0.8 x 90 + 0.6 x 80 + 0.4 x 70 + 0.2 x 60 = 260. A firm reporting EBIT 200 on capital 800 (pre-tax ROIC 25%) becomes EBIT 230 on capital 1,060 (21.7%): earnings were understated and returns overstated (Damodaran, Investment Valuation, ch. 9).
+- *Leases:* treat them as debt or as operating costs, but on one basis everywhere: in EBITDA, in the bridge and in the peer multiples.
+- *One-off charges:* a "non-recurring" charge seen three years running is a cost of doing business. Rebuild normalised profit from the reported figure, listing each adjustment so the user can undo it. The full forensic checks are in Stocks: the business; a C or D grade there caps the action at "wait" whatever the valuation says.
+
+**Taxes.** Move the effective rate toward the marginal rate over the forecast. Tax-loss carryforwards are an asset worth their discounted tax saving; do not model zero tax forever for a firm that will become profitable.
+
+**A DCF by hand.** Reinvestment can be tied to growth with a sales-to-capital ratio: reinvestment = increase in revenue / (revenue per unit of new capital). Take it from the firm's history (change in revenue over change in invested capital, over 3-5 years) or its industry. Worked, all inputs assumed: revenue 1,000; growth 12%, 10%, 8%, 6%, 4%; EBIT margin 15%; tax 21%; sales-to-capital 2.0; WACC 8.5%; then 3% growth with terminal ROIIC 10%; net debt 500; 100 million shares.
+
+```csv
+year,revenue,NOPAT,reinvestment,FCFF,discount factor,present value
+1,1120,132.7,60.0,72.7,0.922,67.0
+2,1232,146.0,56.0,90.0,0.849,76.4
+3,1331,157.7,49.3,108.4,0.783,84.9
+4,1410,167.1,39.9,127.2,0.722,91.8
+5,1467,173.8,28.2,145.6,0.665,96.8
+```
+
+Present value of years 1-5: 417. Year-6 NOPAT 179.0; terminal reinvestment 3% / 10% = 30% leaves FCFF 125.3; TV = 125.3 / (8.5% - 3%) = 2,279, worth 1,515 today. EV 1,932, so the TV is 78% of EV: above the 75% line, so say the value leans on years after five, or extend the forecast. The implied exit multiple is 15.6x year-5 FCF, a normal level for a mature firm. Equity 1,932 - 500 = 1,432, or 14.32 a share. Debt magnifies errors: with net debt at 60% of EV, a 10% error in EV is a 25% error in equity.
+
+**Tie out the inputs.** Before trusting any model, fetched or hand-built, hold five numbers against the filing: debt (interest expense / debt between about 2% and 12%, or a line is missing or double-counted), shares (price x diluted shares near the quoted market value), cash (restricted cash out), D&A (between 0.5x and 2x capex for a mature firm) and revenue and EBIT (to the million). Keep every balance on one date and say which. Say in the answer which numbers tie and which could not be checked.
+
+**Sanity checks before reporting.** Value more than 50% off the price: name the input that drives the gap (usually margin, capex or growth). Scenario order must hold: bull > base > bear for revenue, FCF and value. The centre cell of every sensitivity grid must equal the base model. Flex WACC by at least 1 point and terminal g by 0.5-1 point; narrower grids hide the real uncertainty.
+
+**With a shell:** `finman.py dcf TICKER` builds the 5-year model from SEC filings, fades growth to the terminal rate, charges terminal reinvestment, rolls EV to the newest balance sheet, and writes a workbook with live formulas and a WACC x g grid. Override any input with `--set name=value` (fractions for percentages: `growth_y1`, `ebit_margin`, `terminal_g`, `tax_rate`, `beta`, `erp`, `rf`, `debt`, `cash`, `shares`); `fetch TICKER` shows what was read. Tie out debt, shares, cash, D&A and revenue against the filing before you trust the output. **By hand:** a 5-year table with one row per year (revenue, EBIT, NOPAT, reinvestment, FCF, discount factor, PV), then the terminal row, then the bridge. Keep bear, base and bull as three columns.
+
+### The discount rate
+
+The discount rate is the return investors could earn elsewhere at the same risk. It is not a dial to reach a target price.
+
+- **Risk-free rate:** the 10-year government yield in the currency of the cash flows. Look it up on the day; mark a remembered figure with its date. The US 10-year was 4.18% at the start of 2026 (Damodaran, Jan 2026).
+- **ERP:** use a forward-looking implied premium, not a fixed historical constant. Damodaran's implied ERP for the S&P 500 was 4.23% at the start of 2026, against 4.24% at the start of 2022 and 5.94% at the start of 2023 (Damodaran, histimpl data, Jan 2026). A fixed 5-6% from an old textbook overstates the discount rate when the market is priced high.
+- **Beta:** prefer the industry's unlevered beta, relevered to the firm's target debt, over a single regression on one stock (noisy, and distorted when one stock dominates its index).
+- **Cost of debt:** the rate the firm would pay today on new long-term debt (risk-free + its credit spread), times (1 - marginal tax rate).
+- **Weights:** market values, at the target capital structure.
+- **Country risk:** add it by where revenue is earned, not where the stock is listed.
+- **Count risk once.** Put a risk either in the discount rate or in the scenario probabilities, never in both. A 15% "risky stock" rate plus a heavy bear-case weight double-counts.
+
+Worked WACC: rf 4.18%, ERP 4.23%, beta 1.1 gives ke = 4.18 + 1.1 x 4.23 = 8.83%. Pre-tax cost of debt 5.5% at a 21% tax rate gives kd 4.35% after tax. At 85% equity and 15% debt, WACC = 0.85 x 8.83 + 0.15 x 4.35 = 8.16%.
+
+Reference costs of capital by US industry, to catch an odd input (Damodaran, wacc data, Jan 2026):
+
+```csv
+industry,beta,cost of equity,debt/(debt+equity),cost of capital
+total market excl. financials,0.99,8.37%,14.7%,7.72%
+software,1.28,9.64%,5.3%,9.34%
+semiconductors,1.52,10.72%,2.5%,10.55%
+soft beverages,0.64,6.81%,17.1%,6.33%
+general retail,0.81,7.54%,7.4%,7.27%
+pharmaceuticals,0.98,8.33%,12.7%,7.85%
+steel,1.06,8.69%,19.0%,7.76%
+general utilities,0.24,5.02%,44.9%,4.36%
+```
+
+Rules: a WACC below the risk-free rate, or within 1 point of terminal g, means the model is broken. A small, illiquid or controlled company may merit a higher rate; show the value with and without the premium. When the user insists on a hurdle rate ("I want 12%"), discount at it and say so: the result is "the price at which I earn 12% if the forecast holds", which is a fair question, not intrinsic value.
+
+### Multiples, comparables and the warranted multiple
+
+A multiple is a DCF with the assumptions hidden. Use multiples to check a DCF and to see what the market pays for similar risk, never as the only answer.
+
+**Pick the multiple from the business.** EV/EBIT or EV/NOPAT for most firms (EBITDA hides capex that differs by business). P/E when capital structures are alike. EV/revenue only for firms without stable profit, always shown beside the margin. P/TBV for banks, P/B for insurers, P/AFFO and P/NAV for REITs, EV per subscriber or per unit of capacity only inside one industry. Match the period (trailing versus forward, same fiscal year) for every name in the set.
+
+**Peer rules.** Start from 8-15 candidates; keep 5-10 with the same business model, similar size and the same region. Show the quartiles (25th, median, 75th), not only the mean, and drop extreme outliers. Show the stock's own 5-10 year range of the multiple beside the peers. Negative earnings make P/E meaningless: mark it n/a. Relative value assumes the peer group is priced right on average; in a sector bubble every peer is wrong together.
+
+Worked comps: peers trade at 12, 14, 15, 17 and 22x EV/EBIT, so the quartiles are 14x, 15x and 17x. The target has EBIT 500, net debt 1,000 and 100 million shares. Implied value per share = (multiple x EBIT - net debt) / shares: 60 at 14x, 65 at 15x, 75 at 17x. Before using 17x, show that the target grows faster or earns more on capital than the peers at 17x. With a shell: `finman.py comps TICKER --peers A,B,C` prints the multiples, quartiles and a football field from the filings.
+
+**The warranted multiple.** The fundamentals set the multiple: steady-state forward P/E (or EV/NOPAT with WACC) = (1 - g / ROIIC) / (r - g). Worked at r 8%, g 4%: ROIIC 15% gives 18.3x; ROIIC 8% gives 12.5x. Compare the market's multiple with the warranted one. The gap is either the market's error (an opportunity) or a risk you missed (an alarm); name which, with evidence.
+
+**PEG is a weak shortcut.** P/E divided by growth falls and then rises as growth rises, and it ignores the return on capital and risk. Use it only to sort firms with similar growth and returns.
+
+**Multiples differ by industry for a reason.** Sector EV/EBITDA at the start of 2026: semiconductors 42.7x, software 31.8x, restaurants 21.4x, utilities 15.0x, integrated oil and gas 8.1x, telecom services 7.5x, basic chemicals 6.9x (Damodaran, vebitda data, Jan 2026, US). A low multiple in a capital-heavy, cyclical or shrinking industry is not cheap until the fundamentals say so.
+
+**Earnings power value and the Greenwald tranches** (Greenwald and Kahn, Competition Demystified, ch. 16). Value in three layers, from most to least reliable:
+1. *Assets at reproduction cost:* what an entrant would pay to rebuild the business (cash at 100%, receivables 80-90%, inventory 50-90%, plant at replacement cost, goodwill 0).
+2. *EPV:* normalised after-tax operating earnings (one-offs folded back in, cycle-adjusted, maintenance capex in place of D&A) / WACC, with no growth. Worked: earnings power 135 at 9% gives EPV 1,500.
+3. *Growth:* only worth something when EPV clearly exceeds asset value, which is the sign of a moat. If EPV is close to asset value, growth adds nothing; if below it, growth destroys value.
+Use EPV to test any story stock: the share of the price above EPV is the bet on growth, and it must sit inside a moat you can name.
+
+**Economic profit shows whether growth pays.** EVA = NOPAT - WACC x invested capital, and value = invested capital + the present value of future EVA. Worked: capital 1,000 earning 14% against an 8% WACC makes EVA 60 a year. If the 6-point spread fades evenly to zero over 10 years, the EVA is worth 247 today and the business 1,247. If the spread lasted forever it would be worth 1,750: the gap of 503 is the price of believing in a lasting moat. A "growth" company with years of negative EVA destroys value as it grows. For banks and insurers use the equity form: net income - cost of equity x book equity.
+
+**Growth and value are one method.** Value investing buys a gap between price and value today; growth investing buys a gap that will widen tomorrow (Marks, The Most Important Thing, ch. 3). Both need the same arithmetic. Over 1926-07 to 2026-09, US small value stocks compounded 14.23% a year against 10.36% for the market, yet over the last 20 years of that span they returned 8.49% against 11.27% (Ken French data library, value-weighted). Large high-profitability firms returned 12.06% against 8.65% for low-profitability firms from 1963-07 (same source). The premiums are real over a century and unreliable over a decade.
+
+### Where a stock's return comes from
+
+Return over a holding period = shareholder yield (dividends plus net buybacks) + growth in earnings per share + the change in the multiple. The last term is the one investors forget.
+- *Both engines:* EPS that grows 15% a year for 10 years rises 4.05x. If the P/E also rises from 15 to 25, the price rises 6.74x. If the P/E falls from 40 to 20, the price rises only 2.02x, 7.3% a year, despite the same earnings growth. Buying growth at a high multiple spends part of the growth in advance. A price that rises 100-fold usually needs both earnings growth and a higher multiple (Mayer, 100 Baggers; Rothchild, The Davis Dynasty, the "double play").
+- *Speed of convergence:* if value is 100 and the price is 80, at a 10% cost of equity, the annual return is 23.0% if the market agrees within 2 years, but 15.0% if it takes 5 (Rappaport and Mauboussin, Expectations Investing, ch. 7). A cheap stock with no reason for the gap to close soon can earn little more than the cost of equity; name the catalyst or say there is none.
+- *Quick expected return:* with a stable multiple, expected annual return is about FCF yield (or shareholder yield) + long-run growth in per-share cash flow. A 4% FCF yield and 5% growth give about 9%, near the 8.4% of the plain alternative in the market section: no reward for the extra risk of one stock unless the growth or the multiple beats that.
+- *Inflation:* lower inflation does not by itself justify a higher P/E, because it also lowers future nominal earnings (Chancellor, Capital Account, essay "Money Illusion").
+
+### Dividends, buybacks and owner earnings
+
+**Owner earnings** (Buffett, Berkshire Hathaway letter, 1986) = net income + D&A and other non-cash charges - maintenance capex - working capital needed to stay in place. Filings do not split maintenance from growth capex: take the lower of capex and D&A as maintenance, and also show the strict version with all capex. Owner earnings / market value is the owner-earnings yield; compare it with the 10-year government yield.
+
+**Dividend discount model.** Value = present value of expected dividends at the cost of equity. Two-stage: dividends grow g1 for 5-10 years, then g2 forever, with g2 at or below long-run nominal growth. The one-stage form gives the growth the price implies: g = (ke x P - D0) / (P + D0). Worked: price 60, dividend 1.80, ke 7.5% gives g = (4.50 - 1.80) / 61.80 = 4.37% forever. If the dividend has grown 2% a year for a decade, the price assumes a speed-up.
+
+Worked two-stage: dividend 2.00 grows 6% a year for 5 years, then 3% forever, at ke 8%. The five dividends are worth 9.46 today; the year-5 dividend is 2.676, so the terminal value is 2.676 x 1.03 / 5% = 55.13, worth 37.52 today; value 46.98. Nearly 80% of it lies past year five, so the long-run growth rate decides the answer. With a shell: `finman.py dividend TICKER` runs the DDM, the safety tests, owner earnings and the buyback record from the filings and the dividend history.
+
+A DDM undervalues firms that return cash through buybacks; use FCFE or total shareholder yield ((dividends + net buybacks) / market value) beside it.
+
+**Dividend safety.** The tests, in order of weight:
+- Dividends under about 75% of FCF (CFO - capex): the test that matters most. Payout above 100% of FCF for two years running is a cut in waiting.
+- Under 75% of net income; FCF covers the dividend 1.3x or more.
+- Net debt / EBITDA 3x or less; EBIT covers interest 5x or more.
+- Revenue not shrinking over three years.
+- A yield far above the stock's own history means the market expects a cut.
+One year's failure can be a one-off (a tax payment, a cash acquisition): read the cash-flow statement before calling a cut. Then stress the dividend in the bear case together with debt maturities, and say which constraint breaks first.
+
+**Buybacks: the golden rule** (Rappaport and Mauboussin, Expectations Investing, ch. 11). A buyback creates value for the owners who stay only when the price is below intrinsic value and no better use of the cash exists. Return to continuing owners = cost of equity / (price / value). Worked at ke 9%: buying at 80% of value returns 11.25%; buying at 125% of value returns 7.2%, below the cost of equity. EPS accretion proves nothing: a buyback lifts EPS whenever the earnings yield beats the after-tax interest rate, even while it destroys value.
+
+How to read a buyback:
+- Count shares, not dollars. Buybacks that only offset stock-pay grants return nothing; they convert cash into employee pay.
+- Compute the average price paid (buyback spending / shares retired, from the equity note) and set it against your value range for those years.
+- Signal strength rises with size, a tender at a premium, high insider ownership and no insider selling. Open-market authorisations are the weakest signal: about a quarter are not completed within three years (Stephens and Weisbach, Journal of Finance, 1998).
+- Debt-funded buybacks raise the risk the safety tests catch.
+
+### Where the standard model breaks
+
+**Banks.** Debt is the raw material, so EV, EBITDA and FCFF mean nothing. Value the equity: warranted P/TBV = (ROTCE - g) / (COE - g). Worked at COE 10% and g 4%: ROTCE 14% gives 1.67x tangible book; a normalised ROTCE of 11% gives 1.17x. Use through-the-cycle ROTCE, not a peak year with low loan-loss provisions. A bank cannot pay out all its earnings while its loans grow, or its capital ratios fall below the regulatory minimum (Damodaran, Investment Valuation, ch. 21), so a dividend model must hold capital at the target CET1 ratio. Check: credit costs against their cycle average, deposit mix and uninsured share, unrealised losses on held-to-maturity bonds against equity, and loan growth far above peers late in a cycle. For a floor, adjust TBV for those losses and any reserve shortfall.
+
+**Insurers.** Value on P/B against normalised ROE, like a bank; life insurers also on embedded value. Property and casualty, life, health and reinsurance run on different economics; never compare them on one multiple or one set of ratios. The combined ratio (losses + expenses as a share of earned premium) below 100% means an underwriting profit; split the current accident year from prior-year reserve releases, because a ratio under 100 only through releases is borrowed from earlier years. Premium growth during soft pricing destroys value. The float (premiums held before claims are paid) is cheap funding only when underwriting is at or near break-even. Worked: losses 68% of premium plus expenses 29% is a combined ratio of 97%, a 3% underwriting margin before investment income. With a normalised ROE of 12%, ke 9% and g 3%, the warranted P/B is (12 - 3) / (9 - 3) = 1.5x. Some of the best long records came from buying sound insurers when the group sold at a deep discount to other stocks: earnings and the multiple then rose together, the "double play" (Rothchild, The Davis Dynasty).
+
+**REITs.** Depreciation of property depresses net income, so use FFO (net income + real-estate depreciation - gains on property sales) and AFFO (FFO - maintenance capex - straight-line rent and other non-cash adjustments). Value per share = NAV: (net operating income / market cap rate + other assets - net debt) / shares. Worked: NOI 500 at a 6.0% cap rate is 8,333 of property; plus 200 other assets, less 3,500 net debt, over 100 shares, gives 50.33. At a 6.5% cap rate it is 43.92, down 12.7% on a 0.5-point move. Always show cap rate +/- 0.5 point. Interest rates move both the cap rate and the cost of debt, so a rate rise hits a REIT twice. Warning signs: AFFO payout above 90%, adjustments that grow each year, and new shares issued below NAV to buy property. Mortgage REITs are leveraged spread books; never compare them with equity REITs on the same multiple.
+
+**Cyclicals.** Value on mid-cycle earnings: revenue x the midpoint of the 10-year margin band (or a full-cycle average return on capital) x a mid-cycle multiple. Worked: revenue 10,000 at a peak margin of 22% gives EBIT 2,200; a 10-year band of 6-22% has a midpoint of 14%, so mid-cycle EBIT is 1,400. A stock at 8x peak earnings is at about 12.6x mid-cycle earnings. In cyclicals a low P/E at the top is often the most expensive moment, and a high or negative P/E at the bottom the cheapest. Watch supply, not demand: industry capex well above depreciation, a wave of IPOs and acquisitions in the sector, and new entrants mark late-cycle risk; capacity leaving, consolidation and capex below depreciation mark the turn (Chancellor, Capital Returns). Two dated cases from the same book: brewers' capex fell from about 2x to below 1.5x depreciation as the industry consolidated, the good phase; the five largest oil majors raised capex from 1.2x depreciation (2003-2007) to 1.7x (2007-2012) while their return on equity fell from 27% in 2007 to 17% in 2012. Asset growth predicts lower returns: firms that expand assets fastest have tended to trail those that shrink (same source, citing the academic work). Capital-cycle calls can be early by years: Marathon's telecom warnings came more than six years before the collapse (Chancellor, Capital Account).
+
+**Miners and oil producers.** Use NAV: each asset's production x (realised price - all-in sustaining cost) over its remaining life, discounted, minus net debt and closure liabilities. Mines end; never put a perpetuity on one. Price the commodity at the forward curve near term and at a long-run incentive price (roughly the cost of the marginal producer) later; never spot forever. Position on the industry cost curve decides survival: low-cost producers ride through the cycle, high-cost producers are options on the price. Explorers are options, not cash-flow assets. Show commodity price +/- 20%; with debt, equity moves several times as much.
+
+**Loss-makers and young growth firms.** Run the reverse DCF on the margin it must reach: what revenue in year 10 and what mature operating margin (borrowed from mature peers with the same model) does the price need? Translate revenue into customers x spend and compare with the addressable market. Model survival separately: value if it reaches scale, times the probability it does, plus a failure value with realistic recovery; say whether the discount rate already prices failure, so it is not counted twice. Compare cash and committed financing with cumulative burn: if the base case runs out of cash, add the new shares at a plausible price before that date. For software, the Rule of 40 (revenue growth + FCF margin, with stock pay counted as cost) is a screen, not a value.
+
+**Drug developers.** Value each product as a risk-adjusted NPV: the NPV if approved, times the probability of reaching approval from its current phase, minus the trial and launch costs still to be spent. Across 2011-2020, 7.9% of programmes entering Phase I were approved; the step from Phase II to Phase III succeeded 28.9% of the time, Phase III to filing 57.8%, and filing to approval 90.6% (BIO, Informa and QLS, Clinical Development Success Rates 2011-2020, Feb 2021). From Phase III the odds are about 0.578 x 0.906 = 52%. Worked: a Phase III drug worth 2,000 if approved, with 150 of trial cost to go, is worth 0.5237 x 2,000 - 150 = 897. Odds differ widely by disease area, so look up the area's rates. Patent expiry ends the cash flows; model the drop, not a perpetuity.
+
+**Regulated utilities.** Value comes from the rate base and the return regulators allow on it. Equity is worth about book value when the earned ROE equals the cost of equity; use P/B = (ROE - g) / (ke - g) with the earned, not the allowed, ROE. Warning signs: earned ROE well below allowed, and dividends funded by new share issues.
+
+**Distressed equity.** When debt is close to or above the value of the business, the equity behaves like an option on that value: it can be worth something even when EV is below debt, and it loses most of its value when a restructuring hands the business to creditors. Value the operations first, rank the claims by seniority, and find where value runs out (the fulcrum security). Common stock of bankrupt companies often trades well above its value under the reorganisation plan, which is often close to zero (Klarman, Margin of Safety, ch. 12). As a screen, the Altman Z-score (public manufacturers) below 1.81 marks distress risk and above 2.99 safety (Altman, Journal of Finance, 1968).
+
+**Holding companies and conglomerates.** SOTP: each segment at its own peers' multiple (or its own DCF), listed stakes at market, plus net cash, minus capitalised head-office cost. Measure today's discount to SOTP against the company's own history of that discount. It narrows only with a catalyst (a spin-off, a buyback below NAV, a sale, a change of control) and deserves to persist when the controller allocates poorly or treats minorities badly.
+
+**Spin-offs and other forced sales.** Holders of the parent often sell a spun-off company they never chose, index funds sell what falls out of their index, and creditors sell the shares they get in a restructuring. The price can sit below value for reasons that have nothing to do with the business. Value it like any other company, then ask who is selling and whether they must (Klarman, Margin of Safety, ch. 10).
+
+**IPOs.** Value per diluted post-offer share; only primary proceeds add cash to the company, secondary proceeds go to selling holders. Base rates: 9,345 US IPOs from 1980 to 2025 rose 19.0% on their first day on average (Ritter, IPO statistics, Table 1, Nov 2026), a return the public rarely gets at the offer price. From 2011 to 2025, 70% of US IPOs had negative trailing earnings (same source, Table 9). From 1980 to 2024, the average IPO's three-year return trailed the market by 20.5% (Ritter, long-run IPO statistics, Oct 2026). Lock-up expiry has cost about 1-3% around the date (Field and Hanka, Journal of Finance, 2001; Ofek and Richardson, 2000). Sellers choose the moment and price of an IPO; the cheaper events are those where holders sell for non-price reasons (spin-offs, post-bankruptcy equity, mutual-bank conversions) (Klarman, Margin of Safety, ch. 10-12).
+
+**Takeovers, mergers and the private-buyer floor.**
+- *For the acquirer's owners:* a deal adds value only when the premium is below the present value of realistic, mostly cost, savings net of integration costs (Greenwald and Kahn, Competition Demystified, ch. 17). Worked: a 30% premium on a 1,000 target is 300; savings of 50 a year pre-tax, 37.5 after a 25% tax, are worth 37.5 / 9% = 417, less 100 of integration cost = 317. Before any phase-in delay, the buyer keeps almost nothing. Acquirers' shares have fallen about 4% around deals, and acquirers have lost about 20% of value over the next five years in the studies the authors cite (same source). Paying in shares that are overvalued hands part of the overvaluation to the seller; paying in cheap shares hands value away.
+- *Merger arbitrage:* where the price sits between the offer and the price the stock would fall to if the deal broke implies the market's odds of closing. Worked: cash offer 50, price 47, price if the deal breaks 38: p x 50 + (1 - p) x 38 = 47 gives p = 75%. The 6.4% spread over six months is 13.2% a year, earned only if the deal closes on time. Check the financing, the antitrust and regulatory reviews, and the vote.
+- *Private-buyer floor:* what could a buyout fund pay and still earn its target return? Worked: EBITDA 100 bought at 10x (EV 1,000) with 500 of debt; EBITDA grows 5% a year to 127.6; 200 of debt is repaid; exit at 10x gives equity 976 on 500 put in: 1.95x, 14.3% a year. With a shell: `finman.py lbo TICKER` builds this from the filings with an entry x exit multiple grid. A stock priced well below the level where a buyer earns 20% has a floor only if a buyer can actually get control.
+
+**Foreign listings and currencies.** Forecast cash flows and pick the risk-free rate in the same currency; mixing a high-inflation currency's cash flows with a dollar rate inflates value. Dual-listed shares are one company with two prices; value it once and convert. For a company listed in one country but earning in others, add country risk by revenue weight. State the exchange rate and its date whenever a value is converted.
+
+**Prices far above any DCF of today's business.** Price = value of the existing business + value of growth options not yet in the cash flows (Rappaport and Mauboussin, Expectations Investing, ch. 8). When the gap is large, name the options (a new market, a platform, a technology), give each a rough size and probability as a scenario, and say how much of the price they carry. Use this for young firms and firms that reinvent themselves; for most firms the reverse DCF already covers it.
+
+**After a big price move or an earnings report.** Revisit the expectations, not the target price. Before a report, the options market prices an expected move; compare it with the stock's own past reactions and say which three numbers (often revenue growth, margin and guidance) will decide the reaction. First remove the market: firm-specific move = stock move - its sector's move on the same day (the stock +8% and peers +5% is +3% of news). Then ask whether the news changes the long-run drivers or only a quarter. A warning about a "temporary" slowdown that cuts the price by a quarter is a buying chance only if the slowdown is truly temporary (Rappaport and Mauboussin, Expectations Investing, ch. 5).
+
+**Reconcile the methods.** Put each method's range in one table (a football field): reverse DCF (what the price needs), DCF scenarios, EPV or asset value, warranted multiple, SOTP where it applies. Explain every gap above about 20%; never average two methods without saying why each deserves its weight. When outcomes are wide, a simulation of the main drivers (growth, margin, a narrow band for WACC) adds the chance that intrinsic value is below the price, the probability that buying now is wrong; it supplements the three scenarios and does not replace them.
+
+### Scenarios, expected value and the verdict
+
+**Scenarios are coherent worlds, not base +/- 20%.** Each one sets growth, margin, reinvestment and capital needs that fit together; in the bear case, ask what a rational management would do. Give each a probability that sums to 1 and a line of evidence. If recent results already support the bull or bear case, raise its weight or say why not.
+
+**Expected value and asymmetry.** Worked: bear 60 (30%), base 110 (50%), bull 170 (20%), price 95. Expected value = 18 + 55 + 34 = 107, 12.6% above the price. Upside to bull 79%, downside to bear 37%, an asymmetry of 2.1. Below about 1.5, an "undervalued" call rarely justifies a position. When the range is narrow, a buy needs a non-consensus probability; when it is wide, a clear signal can come even when the consensus case is most likely (Rappaport and Mauboussin, Expectations Investing, ch. 7). Then push the probabilities to the least favourable plausible mix and report whether the verdict flips.
+
+**Why is it cheap?** Before calling anything a bargain, answer five questions (Marks, The Most Important Thing, ch. 2): why should a bargain exist here; what hidden risk might explain it; why is the seller selling; do you really know more than the seller; why has nobody else bought it? A cheap stock with no answer to these is usually cheap for a reason: a falling business, accounting you have not read, or a controller who takes the cash. Bargains exist when perception is much worse than reality: neglect, a forced seller, a fixable problem, a disliked sector.
+
+**Margin of safety** = 1 - price / value. Ask for 25% or more when the estimate is uncertain; less for a predictable business with a moat; more when tangible value is thin or debt is high. A negative margin is stated plainly ("the price is 1.4x this value"). Low price is the main source of room for error (Marks, The Most Important Thing, ch. 17). A wide margin also saves work: Klarman's Esco Electronics traded at $3 against $25 of tangible book in October 1990, and "one didn't have to know exactly what it was worth" (Klarman, Margin of Safety, ch. 8). When the discount is that large, a rough range is enough; when it is thin, no precision rescues the call.
+
+**A reproducible label.** With a value range [L, H] and price P: P below 0.5L strongly undervalued; 0.5L-0.85L undervalued; 0.85L-1.15H fair; 1.15H-1.5H overvalued; above 1.5H strongly overvalued. Derive the label from the rule, not from mood or the user's hopes.
+
+**A price target is value carried forward.** Target in 12 months = value today x (1 + ke) - dividends paid in the year. A target without a date and the assumption it rests on is not useful.
+
+**With a shell, simulate when the range is wide.** Draw growth, margin and WACC from ranges you can defend, run the DCF a few thousand times, and report the 10th, 50th and 90th percentile values and the share of runs below the price. Keep correlated inputs together (high growth usually comes with more reinvestment). State that the result is only as good as the ranges.
+
+**Three separate answers.** Value (what it is worth), path (what the market is likely to trade on next: the next quarter's revenue, a margin reset, a rate move) and action (what to do at these odds). "Fair value" does not mean "will not rise"; when path and value differ, say "hold, do not add", "wait for a price near X" or "review if Y happens", each with its trigger.
+
+**Before any buy or sell, three questions.** What is the biggest disagreement with the price, in one number (growth, margin, duration)? Why is the market wrong (extrapolation, a forced or indifferent seller, a short horizon, an unnoticed change)? What data, on what date, would show the view is wrong? With no answer to any of them, the action is "wait": a valuation without a disagreement is a description.
+
+### The market: cycles, base rates, sizing and selling
+
+**What single stocks do.** Most lose to cash. Of US stocks from 1926 to 2016, 42.6% beat one-month Treasury bills over their listed lives, and about 4% of firms explain the whole net gain of the market (Bessembinder, "Do Stocks Outperform Treasury Bills?", Journal of Financial Economics, 2018). Across 64,000 global stocks from 1990 to 2020, 2.39% of firms created all net wealth (Bessembinder, Chen, Choi and Wei, Financial Analysts Journal, 2023). Over 20 years, 92.61% of US large-cap funds trailed the S&P 500 (S&P Dow Jones Indices, SPIVA U.S. Mid-Year 2026). Great companies fall hard on the way up: Amazon fell 94.4% from 1999 to 2001, Nvidia 89.7% in 2002 and Apple 81.8% from 2000 to 2003 (Yahoo adjusted closes, peak to trough, computed Oct 2026). A thesis that cannot survive a 50% fall in the price is not a long-term thesis.
+
+**Where the market stands.** Do not forecast the economy; work out where the cycle is (Marks, The Most Important Thing, ch. 15). Signs of a late, risky market: a low implied ERP, record issuance of new shares and weak-covenant debt, "this time is different" stories, IPOs of firms with no profits, and lenders competing on terms. Signs of an early one: forced sellers, a high implied ERP, capital leaving an industry. Risk is highest where it is least perceived: the widespread belief that there is no risk is itself a warning (Marks, The Most Important Thing, ch. 6). High prices mean low prospective returns: the expected long-run return of the plain alternative, a low-cost index fund, is roughly the risk-free rate plus the implied ERP, about 8.4% nominal at the start of 2026 (4.18% + 4.23%, Damodaran, Jan 2026). A single stock must beat that by enough to pay for its extra risk. Over 1926-2026 the US market's median 10-year window compounded 11.20% a year and its worst lost 5.41% a year (Ken French data library, value-weighted, to 2026-09). A decade of nothing is a real outcome, not a tail.
+
+```csv
+signal,early or cheap market,late or dear market
+implied ERP,high against its own history,low against its own history
+new share issuance and IPOs,few; profitable issuers,record; loss-making issuers
+credit,lenders demand covenants and spreads are wide,weak covenants; debt raised to pay dividends
+corporate investment,capex below depreciation; capacity leaving,capex well above depreciation; new entrants
+stories,"nothing will work","this time is different"
+```
+Tick the rows for the market or the sector in question; when most sit on the right, demand a wider margin of safety (Marks, The Most Important Thing, ch. 15; Chancellor, Capital Returns).
+
+**Sizing.** Size from what the user can lose, not from conviction alone:
+- *Loss budget:* position = the most the user accepts losing on the whole portfolio / the loss in the bear case. A 2% budget and a bear case of -50% gives a 4% position.
+- *Kelly as a ceiling:* in a lognormal model the growth-optimal share is excess return / variance. At 10% excess return and 60% volatility that is 0.10 / 0.36 = 28%; at 40% volatility, 0.10 / 0.16 = 62%. Full Kelly is too much because the inputs are guesses; use a quarter of it at most.
+- *Concentration:* at a 25% weight a total loss costs a quarter of the account; at 90%, 90%. In a simple 20-year simulation (one stock with a 10% mean return, 60% volatility and a 2% yearly chance of a 90% crash; the rest of the account 8% and 20%), a 90% weight fell to a tenth of its peak in about 47% of paths, a 50% weight in about 5%, a 25% weight in about 1%. It is a model with stated assumptions, not data; it shows the shape of the risk. Ask the user's horizon, other assets and the loss that would force them to sell, then size.
+
+**When to sell.** Three good reasons (Rappaport and Mauboussin, Expectations Investing, ch. 7): the price has reached your updated value; a clearly better use of the money exists; or your expectations fell because a thesis pillar broke. Bad reasons: the price fell (a fall alone changes the odds, not the thesis), the price rose (selling winners early is the most common costly error), or the need to "lock in" a gain. Separate a mistaken purchase from a business that changed (Fisher, Common Stocks and Uncommon Profits, ch. 6). Before switching, count the tax over a one-year view: required return on the new holding = (1 + r) x P / (P - t x (P - C)) - 1, where P is the price, C the cost basis, t the capital-gains tax rate and r the expected return of the old holding. Worked: bought at 100, now 125, expected 10% a year, 20% tax: the replacement must earn 14.6% to break even. Use the user's own tax rate (see the country sections). The most active 20% of traders earned 5.5 points a year less than the least active (Barber and Odean, Journal of Finance, 2000).
+
+**Shorting.** The loss on a short has no ceiling and the gain is capped at 100%; borrow fees, recalls and squeezes add to the cost, and overvalued stocks can stay overvalued for years. A short needs the same valuation plus a dated catalyst, a small size, and a stop defined in money, not in conviction.
+
+**Averaging down.** Add after a fall only when a fresh analysis, not the old cost price, still shows value above the price. Adding to recover a loss is the escalation trap (Rappaport and Mauboussin, Expectations Investing, ch. 7).
+
+**Ask before sizing or selling:** the user's horizon, the share of their wealth in the stock, their tax situation and cost basis, and whether they would add after a 40% fall. If they would not add, the position is probably too big (Klarman, Margin of Safety, ch. 13).
+
+### How a valuation answer reads
+
+An illustration of the shape, not a form to fill: "At 182 the price assumes free cash flow grows about 14% a year for ten years. Firms of this size did that less than one time in ten. My range is 120-165, base 140, so the stock looks overvalued by about a quarter. The answer turns on the operating margin: at 31% instead of 26%, the value reaches the price. What would change my mind: two quarters of margin above 29%. I used the 10-K for fiscal 2025 and the price on 1 December 2026; I could not check the segment margins, which the filing does not split." Verdict first, then what the price assumes, the range, the input that decides it, the trigger, and what was not checked.
+
+### Errors to catch before answering
+
+- A forecast with high growth and no extra capital, or an implied ROIIC far above anything the firm has earned.
+- A terminal growth rate at or above the risk-free rate, a WACC within a point of g, or a TV above 80% of value with no comment.
+- A peer-median multiple used as fair value; a PEG cut-off; a low P/E on peak cyclical earnings called cheap.
+- An FCF DCF or EV multiple for a bank, insurer or REIT.
+- Stock-based pay added back and dilution ignored; buybacks counted as value whatever the price paid.
+- Risk counted twice (a high rate and a heavy bear weight), or not at all.
+- An ERP, rate, price or multiple from memory with no date; a base rate with no source.
+- A single point value with no range, no flip point and no date when the view will be tested.
+- A verdict on the company ("great business") given as a verdict on the stock.
+- FCFF discounted at the cost of equity, or FCFE at WACC; a nominal forecast judged against real base rates; dollar rates on euro cash flows.
+- A worked number not redone: recompute every sum in the answer before sending it, and check that bull > base > bear.
 
 ## Stocks: the business
 
