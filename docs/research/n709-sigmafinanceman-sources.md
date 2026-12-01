@@ -2495,3 +2495,22 @@ Source: sigmafinanceman/scripts/fin_data.py and sigmafinanceman/scripts/finman.p
 Idea: `python3 scripts/finman.py fetch TICKER` dumps normalized SEC XBRL fundamentals (annual, quarterly, LTM, debt, cash_all, cover shares), Yahoo 5-year monthly price/beta, and FRED DGS10 (falling back to Yahoo ^TNX) with 24h/6h local caching (`SIGMAFIN_CACHE`). Every fetcher records its exact URL and date. Non-US quote currencies stop US company models by design; missing or blocked feeds accept explicit `--set` overrides (`cik=`, `price=`, `beta=`, `rf=`, `debt=`, `cash=`, `shares=`) which skip the blocked fetch cleanly.
 Why it beats what we have: gives exact verified commands, cache paths, header rules (`SEC_USER_AGENT`, FRED `curl/8.0`), and failure overrides without guessing flags.
 Proof: direct inspection of fin_data.py lines 1-412 and finman.py lines 1-352.
+## W1: lap 2 reading for the Grill rework
+
+### W1 · grill · Collect information in proportion to the product and the stake
+Source: ESMA, Guidelines on certain aspects of the MiFID II suitability requirements (ESMA35-43-3172, April 2023), general guideline 3, paragraphs 33-36, and general guideline 4, paragraphs 44-46
+Idea: the extent of "necessary information" varies with the product's complexity and risk, the service and the client; riskier or complex products justify more in-depth questions, while the standard of suitability stays the same. Client self-assessment should be balanced by objective checks.
+Why it beats what we have: gives a sourced rule for scaling the question round to the size of the question, the fault the blind judge found when an answer asked for bank statements and insurance details on a small fee question.
+Proof: ESMA guideline text, paragraphs 33-36 (read in the PDF).
+
+### W1 · grill · Ask once, allow "not sure", say why you ask
+Source: GOV.UK Design System, "Question pages" pattern (design-system.service.gov.uk/patterns/question-pages, read 2026-12-01)
+Idea: know why you ask every question and ask only for what you need; let users answer "I do not know" or "I'm not sure" when valid; ask for a piece of information only once and reuse what the user already gave; start with one question per page.
+Why it beats what we have: backs the rules that a stated fact binds the answer and that a one-line user number is asked for, not guessed.
+Proof: GOV.UK Design System guidance (read in full).
+
+### W1 · grill · Faults seen by the blind judge (internal)
+Source: orchestrator's summary of blind-judge comments on N709 answers, lap 1
+Idea: four faults: questions not scaled to the question (documents asked on a small choice); inputs guessed that the user could give in one line (an insurance premium; a savings rate taken from gross pay); a stated fact ignored (an unknown horizon treated as long); position size not tied to the amount the user named.
+Why it beats what we have: each fault now has a rule and a pre-send check line in the Grill.
+Proof: internal judge comments, not a world fact; used only to choose rules.
