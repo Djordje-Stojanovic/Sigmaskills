@@ -644,11 +644,19 @@ Five rules govern every number once the register exists:
 1. **Answer strictly from the register.** Every figure in your headline, prose, formulas, and output tables must match the Input Register verbatim or come from an explicit formula applied to register rows. Never pull a second figure from a different website for the summary paragraph while the table uses the filing.
 2. **Lock currency and unit on every row.** Write ISO currency codes (`USD`, `EUR`, `GBP`, `CAD`, `CHF`, `JPY`, `AUD`) rather than bare `$` whenever two dollar currencies appear, and state units explicitly (`millions`, `billions`, `per share`, `%`, `bps`). Convert balance-sheet stocks at period-end spot FX and cash flows at either period-average FX or today's spot rate, stated plainly. Never copy a futures level into an ETF row or a percentage change into a percentage-point column.
 3. **Match jurisdiction twice.** Pull company filings, accounting rules, and market quotes from the **asset's jurisdiction**; pull tax statutes, risk-free yields, and inflation from the **user's tax residence and spending currency** (Damodaran, *Investment Valuation*, 2012). Never apply US IRS tax rules or US Treasury rates to a Canadian, UK, or European investor's local-currency decision.
-4. **Apply the weakest-link precision rule.** A derived figure (after-tax hurdle rate, WACC, real return) can never be more reliable than its weakest ingredient. If a hurdle rate combines a verified 3.35% government bond yield with an unverified or assumed tax rate, do not print `5.47%` as established fact. Tag the derived figure `[conditional on assumed tax rate]`, round to honest precision, and show the sensitivity across plausible values of the weak input.
+4. **Apply the weakest-link precision rule.** A derived figure (after-tax hurdle rate, WACC, real return) can never be more reliable than its weakest ingredient. Suppose a Canadian investor's bond yield is verified at `3.35%` CAD, an equity risk premium is estimated at `5.0%`, and the marginal tax rate is unverified (assumed `35%`). Printing `"after-tax hurdle = 5.43%"` fakes certainty. Write instead: `"~5.4% CAD [conditional on unverified 35% tax rate; ranges from 4.6% at 45% tax to 6.3% at 25% tax]"` and check whether the verdict changes across that band.
 5. **Never guess what one question settles.** Sort missing inputs into three buckets:
    - **Public fact** (share price, filing line, sovereign yield, statutory tax rate): look it up yourself.
    - **Private or local fact** (household tax bracket, mortgage rate, cost basis, holding period, exact quote): ask in turn 1; if forced to proceed under defaults, tag `[assumed]` in the register and show how the verdict flips if the user's real number differs.
    - **Future unknown** (future growth, resale price, next year's inflation): represent as a range and scenario, never a false point estimate.
+
+#### Currency and unit conversion checks
+
+Four unit traps cause silent 10x to 100x errors across international analyses:
+- **Symbol swaps**: never turn a `GBP 75 billion` takeover or `CAD 400 million` revenue into `USD` by keeping the number and changing the symbol. Multiply by the dated spot FX rate from the register and show both original and converted values once (`GBP 412m = CAD 731m at 1.774 on 2026-11-28`).
+- **Minor currency units**: London quotes (`GBp` / `GBX`) and South African quotes (`ZAc`) trade in pence or cents while financial statements report in whole pounds (`GBP`) or rand (`ZAR`). Divide minor-unit quotes by `100` before computing market cap or P/E.
+- **Scale headers**: financial statements switch freely between whole currency, thousands (`'000`), millions, and Japanese/Indian units (`oku` = 100 million, `crore` = 10 million). Read the table header on every page before copying a line.
+- **Dual listings and ADRs**: check how many ordinary shares each ADR represents (for example, `1 ADR = 2 ordinary shares` or `5 ordinary shares`) and convert A/H dual listings into one shared currency before comparing enterprise value.
 
 ### Five source tiers and the stop rule
 
@@ -697,6 +705,14 @@ Every major market publishes filings, yields, inflation, FX, and tax law for fre
 | Japan | Ministry of Finance JGB yields (`mof.go.jp`) and Bank of Japan (`boj.or.jp`). | Statistics Bureau e-Stat CPI (`e-stat.go.jp`). | National Tax Agency (`nta.go.jp`). |
 | Global valuation & non-equity markets | Damodaran NYU Stern free datasets (`pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html`: ERP, country default spreads, industry margins/betas); ESMA EU retail fund cost reports (`esma.europa.eu`). | CFTC Commitments of Traders (`cftc.gov`) for futures positioning; IMF/World Bank for emerging-market macro. | Used goods and collectibles: completed/sold listings (eBay Product Research, local land registries, verified auction closes), never asking prices alone. |
 
+#### Verifying non-equity and everyday prices
+
+Outside public stock exchanges, advertised prices routinely mislead because sellers anchor high and hide fees:
+- **Used equipment, vehicles, and collectibles**: pull **completed/sold** transactions (such as eBay Product Research, auction house hammer-plus-buyer's-premium closes, or specialist marketplace sold logs), never active asking listings. Match exact model, year, condition, included accessories, and region; separate shipping and platform seller fees from net cash received; drop multi-item bundles unless individual values can be cleanly separated.
+- **Real estate**: prefer public deed or land-registry transaction records and official statistical price indices over listing portals, which measure asking prices rather than closing prices. Record floor area definition (usable vs gross), land share, and closing taxes separately.
+- **Retail funds, structured products, and bank offers**: read the official fund factsheet or EU Key Information Document (`KID`) for ongoing TER, entry/exit loads, transaction-cost drag, FX conversion spread, and the stress-scenario payout rather than relying on a broker's summary tile.
+- **Private businesses and freelance offers**: treat pitch decks, rent rolls, and verbal revenue claims as unverified seller assertions (`[seller claim]`) until matched to tax filings, bank statements, VAT returns, or signed customer contracts.
+
 ### Reading filings without getting fooled
 
 Raw accounting numbers contain traps that break models even when every source is Tier 1:
@@ -732,6 +748,15 @@ When web search and HTTP are unavailable, never fabricate a live quote, yield, F
 2. **Work cleanly from pasted or uploaded records.** Accept redacted broker holdings, pasted statement tables, loan schedules, or typed lines from a screenshot. Respect the exact scope: if the user pastes one brokerage account, compute weights for that account and state that outside accounts are excluded.
 3. **Label every memory figure and bound it.** If the user asks for an immediate answer without looking up live figures, enter any recalled figure in the Input Register marked verbatim `"from memory, as of <date>, verify before acting"`. Never blend a memory figure silently into a verified column.
 4. **Deliver a conditional lookup table.** When one key live input (price, mortgage rate, FX rate, or tax rate) is missing, compute the exact verdict across a 3-to-5-row grid of plausible values so the user can plug in today's live number on their own screen and act immediately.
+
+Worked offline conditional table (when the user's live mortgage rate is unknown on a €300,000, 25-year fixed loan vs renting at €1,450/month):
+
+| Live fixed mortgage rate (check bank offer) | Monthly payment (principal & interest) | Total 25-year interest | Buy vs rent verdict at user's other inputs |
+|---|---|---|---|
+| 3.0% | €1,423 | €126,790 | Buy beats rent if held 8+ years |
+| 3.8% | €1,551 | €165,171 | Roughly break-even at 10 years |
+| 4.5% | €1,668 | €200,249 | Rent and invest difference in the plain alternative |
+| 5.2% | €1,789 | €236,671 | Rent clearly wins unless home prices outpace inflation sharply |
 
 ### Pre-send number audit
 
