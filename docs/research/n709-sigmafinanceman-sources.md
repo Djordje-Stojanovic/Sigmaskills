@@ -2066,6 +2066,137 @@ Proof: CFA Institute Standard V(B) calls for including factors important to the 
 24. Build a used-item comparable set from closes
 25. Name the single input with the largest decision impact
 
+## W3: third C, lap 1 (other investments)
+
+### W3 · other-investments · Long-run real returns by asset class, one file
+Source: https://pages.stern.nyu.edu/~adamodar/pc/datasets/histretSP.xlsx (sheet "Returns by year", dated 2026-01-01; opened 2026-12-01)
+Idea: US 1928-2025, compounded real return a year: S&P 500 6.78%, 10-year Treasury 1.45%, Baa corporate 3.49%, 3-month bill 0.33%, home prices 1.13% (price only, no rent), gold 2.50%. From the same yearly series, worst real fall on year-end data: gold -77% (1980 to 2001, back at the 1980 real level in 2011), shares -55% (1928 to 1931), home prices -35% (2005 to 2011). Use it as the first reference row for "the plain alternative".
+Why it beats what we have: the old noyield file had no measured fall for gold and no cross-asset table.
+Proof: Damodaran's data file; the falls were computed from its yearly returns and inflation column.
+
+### W3 · other-investments · Housing returned as much as shares with half the swing, and half of it was rent
+Source: https://www.frbsf.org/wp-content/uploads/sites/4/wp2017-25.pdf (Table 3 and Table 6; opened 2026-12-01)
+Idea: 16 rich countries, 1870-2015, real mean return a year: housing 7.05% (sd 9.98), equity 6.89% (sd 21.94), bonds 2.50%, bills 0.98%; compounded 6.61% and 4.64%. Nominal housing return 11.22% = rental income 5.49% + capital gain 5.72%. A national index with net rent and no loan: one house swings more, and price-only series (Damodaran's 1.1% real) show how little is left without the rent.
+Why it beats what we have: gives rent-or-buy and buy-to-let a sourced base rate and the reason rent must be counted.
+Proof: Jorda, Knoll, Kuvshinov, Schularick, Taylor, The Rate of Return on Everything, 1870-2015 (FRBSF WP 2017-25; QJE 2019).
+
+### W3 · other-investments · Default rates by rating, cumulative
+Source: https://maalot.co.il/Publications/FTS20250331162126.pdf (S&P Global Ratings, 2024 Annual Global Corporate Default And Rating Transition Study, 27 March 2025, Table 24; opened 2026-12-01)
+Idea: Global corporate average cumulative default rates 1981-2024, 5 years: BBB 1.36%, BB 5.75%, B 15.60%, CCC/C 46.53%, investment grade 0.77%, speculative grade 13.64%; 10 years: BBB 2.86%, BB 10.44%, B 22.02%. Turn the 5-year figure into a yearly rate (B: 3.3%) and multiply by 1 - recovery (Moody's 44.9 per 100 for senior unsecured, 1982-2004, verified in the BU-hosted PDF) to get the yield a bond loses to defaults.
+Why it beats what we have: the old file told the model to "take the default rate from the newest study" and gave none.
+Proof: S&P CreditPro data in the study.
+
+### W3 · other-investments · What EU retail funds cost and returned, by type
+Source: https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf (3 March 2026, "Essential statistics - UCITS"; opened 2026-12-01)
+Idea: 2020-2024, five-year horizon, costs a year: equity funds (non-ETF) 1.9% (ongoing 1.38, entry 0.51, exit 0.04), bond funds 1.3%, mixed funds 2.0%, equity ETFs 0.5% (ongoing 0.22). Net performance a year: 7.5%, 0.0%, 2.7% and 10.1%. EUR 10,000 in a stylised UCITS portfolio 2015-2024 became 15,530 net of ongoing costs, 11,927 after inflation.
+Why it beats what we have: an official European base rate for "is this bank fund worth its fee".
+Proof: ESMA market report, eighth edition.
+
+### W3 · other-investments · Post-money SAFE: what the cap is "post" of
+Source: https://www.ycombinator.com/documents (opened 2026-12-01)
+Idea: Ownership sold = investment / post-money cap. The cap is post all SAFE money and the option pool existing before the equity financing; it is not post the equity financing's money nor the pool increase adopted in it. YC's example: USD 1m at a 6.7m post-money cap is about 15%; 500k at 5.5m plus 500k at 8.3m is also about 15%.
+Why it beats what we have: adds the pool and new-money boundary to the earlier B entry, which the worked cap table needs.
+Proof: Y Combinator SAFE documents page.
+
+### W3 · other-investments · Bitcoin: measured swing and fall
+Source: sigmafinanceman/scripts/finman.py asset BTC-USD (Yahoo monthly closes Sep 2014 to Nov 2026, FRED CPIAUCSL; run 2026-12-01)
+Idea: Volatility 66.7% a year, worst real fall -76.0%, 35 months below a real peak, 12 years of history (two separate 5-year holds). Quote these instead of an unsourced "above 60%".
+Why it beats what we have: replaces a remembered number with a computed one and its dates.
+Proof: the model's output page.
+
+### W3 · buy-sell-plan · eBay US seller fees
+Source: https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822 (opened 2026-12-01; page undated, copyright 2026)
+Idea: Most categories: 13.6% of the total sale amount up to USD 7,500 per item, 2.35% above, plus USD 0.40 per order (0.30 for orders of USD 10 or less). Trading cards and coins 13.25%; watches 15% to USD 1,000, 6.5% to 7,500, 3% above. Country sites differ: look up the user's.
+Why it beats what we have: the old file said "about 13%".
+Proof: eBay fee page.
+
+### W3 · austria · Buying costs of property, official list
+Source: https://www.oesterreich.gv.at/de/themen/bauen_und_wohnen/wohnen/8/Seite.210150 (last updated 2026-08-01; opened 2026-12-01)
+Idea: Grunderwerbsteuer 3.5% of the price; Grundbuch entry 1.1% plus EUR 85 filing fee; Pfandrecht entry 1.2% of the lien; agent commission negotiable, up to 3% of the value above EUR 48,448.51 plus 20% VAT; notary or lawyer about 1 to 3% by chamber tariff. The page names no fee exemption.
+Why it beats what we have: one official page for every line of the buying-cost sum.
+Proof: oesterreich.gv.at.
+
+### W3 · other-investments · US withholding on income paid to foreign persons
+Source: https://www.irs.gov/individuals/international-taxpayers/nra-withholding (last reviewed 14 March 2026; opened 2026-12-01)
+Idea: "Most types of U.S. source income received by a foreign person are subject to U.S. tax of 30%"; a treaty with the holder's country may reduce it. For a fund, the fund's domicile decides what is lost inside it.
+Why it beats what we have: re-opened this run so the 30% carries a 2026 date.
+Proof: IRS page.
+
+### W3 · other-investments · Structured retail products: read the stress scenario
+Source: https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf (executive summary; opened 2026-12-01)
+Idea: For the median EU structured retail product of 2024, EUR 10,000 over five years gives 13,194 in the KID's moderate scenario, 13,765 favourable, 10,000 unfavourable and 1,519 under stress. Moderate and favourable hardly differ, so the stress row carries the information. The same report notes that distribution is 48% of UCITS total costs (ESMA, total costs of investing in UCITS and AIFs, November 2025).
+Why it beats what we have: we had nothing on structured notes or on who receives a fund's fee.
+Proof: ESMA market report, March 2026.
+
+## W3: third C, lap 1 (personal finance)
+
+### W3 · personal-finance · Starting withdrawal rate with its conditions
+Source: https://assets.contentstack.io/v3/assets/blt9415ea4cc4157833/bltb73b87c5d0c70ead/The_State_of_Retirement_Income_2025.pdf (Morningstar, 3 Dec 2025; opened 2026-12-01)
+Idea: 3.9% is the highest starting rate for fixed inflation-adjusted spending over 30 years with a 90% chance of money left (best with 30-50% shares); 3.5% over 35 years; 1% yearly costs cut it to 3.4%; flexible spending rules lift the start to as much as 5.7%; a 30-year inflation-linked Treasury ladder paid 4.5% on 30 Sept 2025. Historic range for 50/50 since 1927: 3.9% (retired late 1968) to 10.5% (mid-1982). Always quote the rate with horizon, success chance, costs and that it is US data.
+Why it beats what we have: the old skill had no retirement maths at all.
+Proof: Morningstar Monte Carlo study, 1,000 paths per mix, data to 30 Sept 2025.
+
+### W3 · personal-finance · The first five years of retirement decide
+Source: same Morningstar report, Section II
+Idea: Nearly 70% of failed all-share paths had lost value by the end of year 5; high inflation early (retiring in 1966, 1969, 1973) broke a 5% plan. The fix is a cash and short-bond buffer plus a rule agreed in advance: skip the inflation raise, or cut 10%, after a bad year.
+Why it beats what we have: turns "sequence risk" into two actions.
+Proof: Morningstar simulations and US history from 1926.
+
+### W3 · personal-finance · Surprises are the normal year
+Source: https://www.federalreserve.gov/publications/files/2025-report-economic-well-being-us-households-202605.pdf (May 2026; opened 2026-12-01)
+Idea: 59% of US adults had a major unexpected expense in 12 months (vehicle 30%, house or appliance 22%, medical 21%; median 1,000 to 1,999 dollars); 63% would cover 400 dollars with cash or its equivalent, 12% could not pay it at all; 55% hold three months of expenses. Size the reserve from how long income could stop and how much spending is fixed.
+Why it beats what we have: a sourced reason for the reserve, not a slogan.
+Proof: Federal Reserve SHED survey, fielded October 2025.
+
+### W3 · personal-finance · Euro-area household rates, for the debt-or-invest order
+Source: https://www.ecb.europa.eu/press/stats/mfi/html/ecb.mir2611~2502265512.en.html (2 Nov 2026; opened 2026-12-01)
+Idea: September 2026: new loans for house purchase 3.62% (composite cost of borrowing), new consumer loans 7.82%, new household deposits up to one year 2.33%, overnight deposits 0.30%, three months' notice 1.26%. Compare a debt's rate with the deposit rate after tax and a sober share return to place it in the order.
+Why it beats what we have: gives the order of "next unit of money" live thresholds for Europe.
+Proof: ECB MFI interest rate statistics.
+
+### W3 · personal-finance · Closing accounts keeps people paying
+Source: https://journals.sagepub.com/doi/abs/10.1509/jmr.11.0272 (abstract via search, 2026-12-01; the paper itself was not opened)
+Idea: Among clients of a debt-settlement firm, the fraction of accounts closed predicted clearing all debt; the money balance closed added nothing once that fraction was known. Recommend highest rate first, and smallest balance first when motivation is the constraint and the cost gap is small (compute the gap).
+Why it beats what we have: evidence for when to leave the mathematical optimum.
+Proof: Gal and McShane, Can Small Victories Help Win the War?, Journal of Marketing Research 49(4), 2012.
+
+### W3 · personal-finance · State pensions replace very different shares of pay
+Source: https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/pensions-at-a-glance-2025_76510fe4/e40274c1-en.pdf (opened 2026-12-01)
+Idea: A full-career average-wage worker entering in 2024 at 22 is projected to get a net pension of 63% of net wages on OECD average; under 40% in Estonia, Ireland, Korea and Lithuania; above 85% in Austria, Greece, Luxembourg, Portugal and Spain; 76% on average for half-average earners. Start from the person's own statement; the average only shows how much the country matters.
+Why it beats what we have: stops a US-style "you need 25 times spending" answer for an Austrian with a full career.
+Proof: OECD, Pensions at a Glance 2025, chapter 1 and Table 4.4.
+
+### W3 · personal-finance · Savings rate and room for error
+Source: Morgan Housel, The Psychology of Money, chapters 10, 13 and 20
+Idea: Wealth is the gap between income and spending; the savings rate is in the saver's control and returns are not. Plan with a return a third below history, keep cash so that no asset is sold by force, and avoid any single point of failure such as one pay cheque with no buffer.
+Why it beats what we have: the behavioural frame for the cash-flow and reserve parts.
+Proof: none: opinion of the source.
+
+## W3: third C, lap 1 (buying, selling, planning)
+
+### W3 · buy-sell-plan · Reserve from finished projects, with the uplift numbers
+Source: https://arxiv.org/pdf/1302.3642 (Flyvbjerg, From Nobel Prize to Project Management: Getting Risks Right, Project Management Journal 37(3), 2006; opened 2026-12-01)
+Idea: Cost overrun in constant prices averaged 44.7% for rail, 33.8% for bridges and tunnels, 20.4% for roads. From 172 road projects: an uplift of 15% gives a 50% chance of holding the budget, 32% an 80% chance; rail needs 40% and 57%. Method in three steps: pick a class of finished similar projects, get the spread of final cost against first estimate, place this project in it. Use lower uplifts only with evidence of being better than the class.
+Why it beats what we have: gives the "reserve" a method and a sourced size; the earlier B entry named the paper without numbers.
+Proof: Flyvbjerg, Holm and Buhl data; UK Department for Transport guidance 2004.
+
+### W3 · buy-sell-plan · Quote animals and produce on one stated basis
+Source: https://noe.lko.at/nö-lämmerpreise-woche-47-2026+2400+4076464 (Landwirtschaftskammer Niederösterreich, 25 Nov 2026; opened 2026-12-01)
+Idea: The weekly report of the Austrian sheep and goat exchange shows why the basis matters: lambs category I 3.82 EUR/kg live ex loading station against 7.97 EUR/kg carcass free slaughterhouse (organic 8.45), category II/III 2.33 live, old ewes and rams 0.92 live, all net payout prices from real sales. The same animal has two honest prices that differ by half; class and basis come before any multiplication. Kept out of the skill text as a number (the text may not carry its test cases); the method is in "Animals, crops and other produce".
+Why it beats what we have: a local official source and the live-or-carcass trap, where the earlier entry cited US reports.
+Proof: Preisbericht der Österreichischen Schaf- und Ziegenbörse.
+
+### W3 · buy-sell-plan · Who names the first number
+Source: https://www.pon.harvard.edu/daily/negotiation-skills-daily/what-is-anchoring-in-negotiation/ and https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/ (opened 2026-12-01)
+Idea: The first number pulls the outcome even when arbitrary (Tversky and Kahneman: a wheel stopping on 10 or 65 moved estimates from 25% to 45%) and even among estate agents. Open first when you know the range well; let the other side open when they know more; defuse an extreme anchor by naming it as far out of range and countering at once with a reasoned number. Turn the best alternative into a number in the terms of this deal and update it as facts arrive.
+Why it beats what we have: the old skill had no negotiation method.
+Proof: Program on Negotiation, Harvard Law School, summarising published experiments.
+
+### W3 · buy-sell-plan · Not found this pass
+Source: n/a
+Idea: The Knot's cost page, willhaben's help pages and an Arbeiterkammer insurance page could not be opened (403, blocked, cancelled). Numbers seen only in search snippets (US celebration cost per guest, willhaben buyer-protection fee) were left out of the skill text.
+Why it beats what we have: records the gap so the next writer does not repeat the attempt blind.
+Proof: none.
 ## W1: lap 1 reading for Stocks: valuation
 
 ### W1 · equity · Sales-growth base rates by size, with real numbers
