@@ -360,6 +360,16 @@
   "near": "sigmawrite"
  },
  {
+  "prompt": "Balance the units and factions in my strategy game: tanks lose to cheap infantry",
+  "skill": "sigmagamemaster",
+  "near": "sigmareview"
+ },
+ {
+  "prompt": "Design a cost curve and a counter system for the cards in my game",
+  "skill": "sigmagamemaster",
+  "near": "sigmaclimb"
+ },
+ {
   "prompt": "Sync the house files: bring ENGINEERING.md and DESIGN.md in this repo up to date with my masters",
   "skill": "sigmasetup",
   "near": "sigmamusk"

@@ -62,6 +62,7 @@ Each skill has one job. Say its name to start it.
 | `sigmaresearch` | Reads public sources (Reddit, X, Hacker News, GitHub, Stack Overflow, YouTube, arXiv, SEC EDGAR, other languages) and counts only those read in full. | Python 3 |
 | `sigmadeeplook` | Looks inside what an agent cannot read: video, audio, scans, hidden Excel sheets, SQLite, binaries. `--ask` gives one exact answer. | Python 3.10+; optional ffmpeg, tesseract and more (`look.py doctor`) |
 | `sigmafinanceman` | Values any investment (a stock, a startup, a purchase, a home, gold, a collectible, a bond, a budget) and answers any money question, trades, options and taxes included. Fetches free live data and runs the model, or works it by hand where no code runs. | Python 3.10+ with `openpyxl` and `python-pptx` for the files |
+| `sigmagamemaster` | Designs, balances and diagnoses a game: units and factions, cost curves, counters, economy, randomness, difficulty. A small map loads only the knowledge files a task needs; the balance file is distilled from *Game Balance* (Schreiber and Romero). | |
 | `sigmawrite` | Plain technical English for every reply, until you turn it off. "humanize" rewrites a draft to read like a person wrote it, every fact kept ([blader/humanizer](https://github.com/blader/humanizer)); "easy talk" adds an interactive status board. | Python 3 for the optional fact check |
 | `sigmacourse` | Plans and builds a tutorial, guide or course of any size. It starts from what the learner can do at the end and derives the parts and the process from that. | |
 | `sigmacreate` | Makes a new skill, public (proven free of personal data) or local to one repo or machine, and ends with it installed and picked up. | |
@@ -89,6 +90,7 @@ $sigmaresearch Recent discussions about local language models
 $sigmadeeplook What happens at 2:10 in demo.mp4?
 $sigmafinanceman What does the price of KO assume?
 $sigmafinanceman Should I buy or rent an H100 for six months?
+$sigmagamemaster Tanks lose to massed infantry in my strategy game; find out why
 $sigmatour Give me a 30 minute tour of this repo
 $sigmaclimb Make my model serve faster on this GPU without losing quality
 $sigmaclimb Keep improving my 2-minute stock pitch until I say stop

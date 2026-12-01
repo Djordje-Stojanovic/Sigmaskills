@@ -1,0 +1,11 @@
+interface:
+  display_name: SigmaGameMaster
+  short_description: Design, balance and diagnose a game from book-backed knowledge files
+  default_prompt: Use $sigmagamemaster to pick the knowledge files this game question needs, state the problem
+    as a number from the game's own data, propose the smallest change, and prove it with a simulation.
+policy:
+  products:
+  - chatgpt
+  - codex
+  - atlas
+  allow_implicit_invocation: false

@@ -28,7 +28,7 @@ Then ask one message, defaults marked ★. Accept "defaults".
 1. **Authority:** A — read the source only · B — may install the declared dependencies and run the existing tests, builds, the local app, benchmarks and safe security probes in an isolated workspace ★ · C — custom. Production systems, paid APIs, shared infrastructure and other people's services are never in scope.
 2. **Goals and budgets:** the primary users and journeys, latency, frame-time, memory, size or cost budgets, known complaints or telemetry. Default: infer them from the repository and label every inference.
 
-With no answer (unattended run), use the defaults, state them at the top of the report, and continue. Work as one agent; use subagents only when the user asks for them. You are the only writer of the report and never modify the reviewed code, tests or docs.
+With no answer (unattended run), use the defaults, state them at the top of the report, and continue. Work as one agent; use subagents only when the user asks for them ([harnesses.md](references/harnesses.md) names your harness's tool). You are the only writer of the report and never modify the reviewed code, tests or docs.
 
 ## 2. Map
 

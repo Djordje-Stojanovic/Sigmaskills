@@ -32,6 +32,7 @@ Sigmaskills/
 ├── sigmacreate/              SKILL.md · agents/
 ├── sigmacourse/              SKILL.md · agents/ · references/
 ├── sigmafinanceman/          SKILL.md · agents/ · references/ · assets/ · scripts/ (finman.py and its fin_* modules)
+├── sigmagamemaster/          SKILL.md · agents/ · references/ (one knowledge file per game design area)
 ├── sigmasetup/               SKILL.md · agents/ · references/ · scripts/
 ├── sigmaask/                 SKILL.md · agents/ · references/ · scripts/
 └── sigmacreatearena/ SKILL.md · agents/ · references/ · kit/

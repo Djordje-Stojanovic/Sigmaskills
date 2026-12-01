@@ -33,6 +33,10 @@ A job is a batch of units: lessons, guide sections or scenes. Size it so one rev
 
 The spec names the user's tool for each kind, its machine and its limits; the run file names the skill that drives it, else the command. HyperFrames, when installed, for lesson videos and animations from data; SigmaDeepLook to transcribe and cut real footage; the user's generators for likenesses, voices, pictures and 3D. Every video gets a spec file, captions, a transcript and a contact-sheet check before it counts.
 
+- **Real assets first.** An open-licensed model, scan, photo or recording, stored with its source and licence, beats a stand-in built in code: a body or an organ built from code primitives looks like a toy (`lessons.md` 21). "No build step" rules out a bundler, not assets. When a new asset replaces one layer of a model, every layer fitted to the old one moves to it or goes.
+- **Narration.** One narrator voice for the whole course unless the user picks more (`lessons.md` 19). Voice and music each have their own off switch, captions always show, and music drops under speech. Each clip stores a hash of the text it reads: an edited line plays its captions in silence, never the old words.
+- **Polish time.** One builder per part or two, with time for two or three rounds of render, look, fix. One pass spread over many parts changes nothing visible (`lessons.md` 23).
+
 ## Review gates (those that apply)
 
 1. Source check: every quote, date and number matches a stored file.

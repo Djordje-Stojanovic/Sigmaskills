@@ -14,23 +14,23 @@ Overnight climbs hang at 4 AM for four reasons: a test runs for hours, the agent
 
 ## Harness loop modes
 
-Full host details live in `sigmaloop/references/hosts.md`. Pick your harness:
+Workers, sub-agents and the Antigravity 1x/4x quota rule: [harnesses.md](harnesses.md). Loop modes, pick your harness:
 
-| Harness | Loop & stop check | Background & workers | Watchdog |
-|---|---|---|---|
-| **Claude Code** | `/goal` (small model reads transcript; 4,000-char max; `/goal clear`); `claude -p "/goal …"` headless; `/loop` (`ScheduleWakeup` `stop: true`) | `Bash` (`run_in_background: true`), `Agent` (`isolation: "worktree"`); completion wakes next turn, defers `/goal` check | `/goal` check-in at 30 min (`CLAUDE_CODE_GOAL_CHECKIN_MINUTES=15`; `0` off; backs off to 4x; max 3 idle interactive, turn-end only in `-p`) |
-| **Codex** | `/goal` in CLI, app, IDE (4,000-char max; `/goal pause`, `resume`, `clear`); `codex exec` skips `/goal` (headless: `.codex/hooks.json` `Stop` hook returning `{"decision":"block","reason":"…"}` or `codex exec resume --last`) | `spawn_agent`, `send_input` (`/subagents` in CLI) | None in CLI (scheduled tasks in desktop app and web only) |
-| **Antigravity** | `/goal` (no turn cap; stop hook checks evidence, waits for helpers; tell it to stop or start a new `/goal`); `agy -p "/goal …"` (`--print-timeout`) | `invoke_subagent` (`TypeName: "self"`, `Workspace: "branch"` or `"share"`, `send_message`, depth 10); `/swarm` (below) | `schedule` (`DurationSeconds` + `TimerCondition: "any"`, or 5-field `CronExpression` + `MaxIterations`; `/tasks`) |
-| **T3 Code** | Provider's `/goal` in a thread (Codex, Claude, Antigravity 1.5+, OpenCode 2.2.5+); Full access | `delegate_task` (`isolation:'worktree'`, `mode:'async'`); `t3_thread_send` steers; `task_cancel` stops | Antigravity thread: `schedule`; else `schedule_task` + `t3_queue` + `delete_scheduled_task` |
-| **pi** | Stock `pi` has no loop or scheduler (`pi -p` runs once); drive via `--mode rpc` (`prompt`/`follow_up`) or extension `agent_before_settle` (`continue: true`) | None built in | None built in |
-| **No loop mode** | Owner sends "continue" | Shell waiter with timeout | Owner runs `python climb.py status` |
+| Harness | Loop & stop check | Watchdog |
+|---|---|---|
+| **Claude Code** | `/goal` (small model reads transcript; 4,000-char max; `/goal clear`); `claude -p "/goal …"` headless; `/loop` (`ScheduleWakeup` `stop: true`) | `/goal` check-in at 30 min (`CLAUDE_CODE_GOAL_CHECKIN_MINUTES=15`; `0` off; backs off to 4x; max 3 idle interactive, turn-end only in `-p`) |
+| **Codex** | `/goal` in CLI, app, IDE (4,000-char max; `/goal pause`, `resume`, `clear`); `codex exec` skips `/goal` (headless: `.codex/hooks.json` `Stop` hook returning `{"decision":"block","reason":"…"}` or `codex exec resume --last`) | None in CLI (scheduled tasks in desktop app and web only) |
+| **Antigravity** | `/goal` (no turn cap; stop hook checks evidence, waits for helpers; tell it to stop or start a new `/goal`); `agy -p "/goal …"` (`--print-timeout`) | `schedule` (`DurationSeconds` + `TimerCondition: "any"`, or 5-field `CronExpression` + `MaxIterations`; `/tasks`) |
+| **T3 Code** | Provider's `/goal` in a thread (Codex, Claude, Antigravity 1.5+, OpenCode 2.2.5+); Full access | Antigravity thread: `schedule`; else `schedule_task` + `t3_queue` + `delete_scheduled_task` |
+| **pi** | Stock `pi` has no loop or scheduler (`pi -p` runs once); drive via `--mode rpc` (`prompt`/`follow_up`) or extension `agent_before_settle` (`continue: true`) | None built in |
+| **No loop mode** | Owner sends "continue"; a shell waiter with a timeout | Owner runs `python climb.py status` |
 
 Host notes:
 
 - **Claude Code:** Set permission mode (e.g. auto mode) before `/goal`. In `-p`, `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS` caps idle waits at 10 min (`0` removes it). Background shells vanish on `--resume`; restart from the last commit.
 - **Codex:** CLI lacks timers and scheduled tasks; `/goal` stops on a plan limit. Set `--sandbox workspace-write` or `/permissions` first.
-- **Antigravity `/swarm`:** Preview on all plans. Turns the session into a coordinator with named workers, `@verifier`, and `@monitor` watchdog on one `@mention` board; idle members sleep with zero token spend, and workers can get separate working copies. Fits a climb crew when parallel tracks benefit from sharing dead ends on one board: keep the orchestrator as sole writer of `climb.md`/champion, restrict `@verifier` to mechanical script checks (never content scoring), and note Swarm burns quota faster and pauses on quota without auto-retrying.
-- **T3 Code:** Start at Full access (children inherit at most parent permissions). Keep the server up with `t3 service install` (Linux, macOS, Windows; on Windows it runs only while the user is signed in). With `schedule_task` (`{schedule:{type:'interval', everyMs}, bindToCurrentThread:true}`), set `everyMs` >= a normal turn and clear stacked wakes via `t3_queue`.
+- **Antigravity `/swarm` & quota:** Preview on all plans. Turns the session into a coordinator with named workers, `@verifier`, and `@monitor` watchdog on one `@mention` board; idle members sleep with zero token spend, and workers can get separate working copies. Fits a climb crew when parallel tracks benefit from sharing dead ends on one board: keep the orchestrator as sole writer of `climb.md`/champion, restrict `@verifier` to mechanical script checks (never content scoring), and note Swarm burns quota faster and pauses on quota without auto-retrying. Outside Swarm, follow the quota rule in [harnesses.md](harnesses.md).
+- **T3 Code:** Start at Full access (children inherit at most parent permissions). Command-running workers are `delegate_task` children ([harnesses.md](harnesses.md#t3-code)). Keep the server up with `t3 service install` (Linux, macOS, Windows; on Windows it runs only while the user is signed in). With `schedule_task` (`{schedule:{type:'interval', everyMs}, bindToCurrentThread:true}`), set `everyMs` >= a normal turn and clear stacked wakes via `t3_queue`.
 - **pi / no loop mode:** Every turn starts by reading `climb.md` and ends with `python climb.py status`.
 
 ## Long-run prompt skeleton

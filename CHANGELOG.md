@@ -32,6 +32,37 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Added
+
+- **sigmagamemaster (new).** Game design knowledge as on-demand files. `SKILL.md` is a small map of ten areas (balance, combat and mechanics, economy and progression, characters and factions, quests and levels, lore and worldbuilding, AI and difficulty, multiplayer and meta, playtesting and telemetry, game feel and UX); the agent reads only the one to three files a task needs. The first file, `references/balance.md`, is an original synthesis of the method in *Game Balance* (Ian Schreiber and Brenda Romero, 2021): anchors, curves, cost curves, shadow costs, payoff matrices for counters, combat math, asymmetric factions, feedback loops, luck and skill, economies, difficulty, simulation and telemetry, a red-flag list and a one-page `BALANCE.md` template. The other nine areas get a file when a book has been read for them.
+
+### Changed
+
+- **sigmacreate: three host facts and one pattern.** Descriptions are now written short on purpose: every installed skill's description loads on every turn, and Claude Code and Codex cut the list when it outgrows its share of the context. `SKILL.md` stays under 500 lines. A skill that holds a field of knowledge is built as a small map plus one file per area, read on demand. Antigravity can load a shared skills folder through `~/.gemini/config/skills.json`.
+
+## [0.33.0] — 2026-11-30
+
+### Added
+
+- **One harness file for every skill.** `registry/harnesses.md` is the one source for how each harness (Claude Code, Codex, Antigravity, T3 Code, Cursor, OpenCode, pi, Gemini CLI) starts, messages and stops agents and runs headless. It holds the T3 Code `acp-mcp-call delegate_task` bridge for Antigravity threads that lack the tool, and the `agy` 1.5.17+ 1x/4x quota rule. `npm run harnesses:sync` copies it into sigmaloop, sigmaship, sigmaclimb, sigmacourse, sigmareview, sigmadebug and sigmacreate, so each still installs alone.
+
+### Changed
+
+- The copied T3 and quota paragraphs in sigmaloop `hosts.md`, sigmacourse `hosts.md`, sigmaclimb `run.md`, sigmaship `review-round.md` and sigmacreate are gone; each links its `harnesses.md`.
+- `test/harnesses.test.js` fails when a copy drifts, a target skill stops linking it, the source loses a fact, or any other skill file repeats the quota rule or the bridge.
+
+## [0.32.2] — 2026-11-29
+
+### Changed
+
+- `sigmacourse`: lessons from an interactive 3D course built in five versions. Delivery now fixes one shared look and narrator voice before the first part, counts only the first load against the budget (heavy files load per part; a budget that forces fakes is the defect), saves progress with one visible restart, and has the builder and a fresh reviewer look at full-size phone, desktop and close-up screenshots beside real reference pictures. The build method prefers real open-licensed assets over code-built stand-ins, keeps narration optional and captioned with clips keyed to their text, and gives each part time for two or three render-look-fix rounds. `lessons.md` adds nine lessons (21 to 29) with their evidence; variety adds a "real record beside the model" shape and "find it on the model" and "two learners at once" tasks. A new test checks that every numbered `lessons.md` pointer resolves.
+
+## [0.32.1] — 2026-11-29
+
+### Changed
+
+- `sigmaloop`, `sigmaship`, `sigmaclimb`: verified host facts against T3 Code 0.1.13, Antigravity CLI 1.5.16–1.5.20 / App 2.36.0, Claude Code 2.1.332, Codex 0.172.0, and Gemini CLI 0.71.0. Added explicit 1x-quota guidance for Gemini 4 subagents in T3 Code and Antigravity: use `delegate_task` (1x ACP) for command/worktree workers and built-in `invoke_subagent` (`self`/`research`) for short read-only lookups; never pass `--agent <name>` or invoke custom `.agents/agents/*` / plugin agents (`agy` 1.5.17+ bills them at 4x quota). Documented Claude Code `/goal` trust/hooks requirements and new bundled `/ship`, `/steward`, `/verify`, `/run`, and `/batch` skills, T3 Code PR-watch parent ownership and durable TypeScript Workflows, and Antigravity 1.5.16–1.5.20 ACP fixes.
+- `sigmacreate`: updated Antigravity global skill discovery for CLI 1.5.16+ and App 2.36.0+ (`~/.agents/skills/` is now read alongside `~/.gemini/config/skills/`, with `~/.gemini/config/skills/` taking precedence).
 - `sigmadebug`: each topic is now one short card: the decision as the title, then Why, Done, Left and Pick. Done holds the state now instead of replaying "what I said / what you answered", and each option says what it costs and whether it can be undone. The voice rules fit in one paragraph, the Algorithm quotes became one line, and the skill is shorter.
 
 ## [0.32.0] — 2026-11-27
@@ -1078,7 +1109,10 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.0...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.33.0...HEAD
+[0.33.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.2...v0.33.0
+[0.32.2]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.1...v0.32.2
+[0.32.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.0...v0.32.1
 [0.32.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.31.8...v0.32.0
 [0.31.8]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.31.7...v0.31.8
 [0.31.7]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.31.6...v0.31.7

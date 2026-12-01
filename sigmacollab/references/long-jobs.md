@@ -11,7 +11,7 @@ Seen in one run, 23 to 24 Nov 2026, on CPU High-RAM (0.26 units per hour; 1 h 45
 
 ## Output back
 
-`colab exec` returns what the cell prints. A long child process has to be streamed through the cell's stdout, or nothing comes back:
+`colab exec` returns only what the cell prints, and only while its connection holds. A long child process runs detached (SKILL.md section 5): send its stdout and stderr to a log file on the runtime and read the tail with short `exec` calls. Stream a child through the cell's stdout only when the whole call is short:
 
 ```python
 p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
