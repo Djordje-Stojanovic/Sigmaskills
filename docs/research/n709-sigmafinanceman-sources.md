@@ -2121,3 +2121,9 @@ Source: https://www.irs.gov/individuals/international-taxpayers/nra-withholding 
 Idea: "Most types of U.S. source income received by a foreign person are subject to U.S. tax of 30%"; a treaty with the holder's country may reduce it. For a fund, the fund's domicile decides what is lost inside it.
 Why it beats what we have: re-opened this run so the 30% carries a 2026 date.
 Proof: IRS page.
+
+### W3 · other-investments · Structured retail products: read the stress scenario
+Source: https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf (executive summary; opened 2026-12-01)
+Idea: For the median EU structured retail product of 2024, EUR 10,000 over five years gives 13,194 in the KID's moderate scenario, 13,765 favourable, 10,000 unfavourable and 1,519 under stress. Moderate and favourable hardly differ, so the stress row carries the information. The same report notes that distribution is 48% of UCITS total costs (ESMA, total costs of investing in UCITS and AIFs, November 2025).
+Why it beats what we have: we had nothing on structured notes or on who receives a fund's fee.
+Proof: ESMA market report, March 2026.
