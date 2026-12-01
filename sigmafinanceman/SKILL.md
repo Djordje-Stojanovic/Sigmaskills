@@ -29,31 +29,68 @@ Short forms used in this file. Spell a form out the first time you use it with a
 
 ```csv
 form,meaning
+APR,"annual percentage rate of charge, the one yearly cost figure of a loan"
 bps,basis points; 100 bps = 1 percentage point
 CAGR,compound annual growth rate
 capex,capital expenditure
 CAPM,capital asset pricing model: cost of equity = risk-free rate + beta x ERP
+CET1,common equity tier 1 capital ratio of a bank
+CFO,"cash flow from operations; in a sentence about people, the chief financial officer"
+CFROI,cash flow return on investment
+COE,cost of equity (the same as ke)
+CPI,consumer price index (HICP: the EU's harmonised version)
 D&A,depreciation and amortisation
 DCF,discounted cash flow valuation
+DDM,dividend discount model
+DPI / TVPI,"cash paid out / total value, each over cash paid in (private funds)"
+DSCR,debt service cover ratio = NOI / yearly loan payments
 EBIT / EBITDA,earnings before interest and tax / and before D&A
 EPS,earnings per share
+EPV,"earnings power value = normalised after-tax operating earnings / WACC, no growth"
 ERP,equity risk premium
 ETF,exchange-traded fund
 EV,enterprise value = equity value + net debt + other claims
+EVA,economic value added = NOPAT minus WACC x invested capital
 FCF,free cash flow (FCFF: to all capital; FCFE: to equity only)
+FFO / AFFO,funds from operations / adjusted FFO (REITs)
+FX,foreign exchange
+GAAP,generally accepted accounting principles (US GAAP: the US rules)
+GrESt,Austrian land transfer tax (Grunderwerbsteuer)
+IFRS,International Financial Reporting Standards
+ImmoESt,Austrian tax on gains from selling property (Immobilienertragsteuer)
+IPO,initial public offering
 IRR,internal rate of return
+ISIN,international securities identification number
+ke / kd,cost of equity / after-tax cost of debt
 KESt,Austrian tax on capital income (Kapitalertragsteuer)
+KID,key information document of a retail investment product (EU)
+KIM-V,"Austrian mortgage lending regulation, in force August 2022 to June 2025"
 LTV,loan to value
+Meldefonds,a fund that reports its yearly tax figures in Austria (to OeKB)
+MiCA,the EU Markets in Crypto-Assets Regulation
+NAV,net asset value
+NOI,net operating income of a property: rent less empty months and running costs
 NOPAT,net operating profit after tax
 NPV,net present value
 NWC,net working capital
 P/E,price to earnings
+PEG,P/E divided by the growth rate
+PVGO,present value of growth opportunities = price minus EPS / r
+REIT,real estate investment trust
+rf,risk-free rate
 ROE / ROIC,return on equity / on invested capital
+ROIIC,return on incremental invested capital
+ROTCE,return on tangible common equity
+SAFE,simple agreement for future equity
 SBC,share-based compensation
+SOTP,sum of the parts
 TAM,total addressable market
+TBV,tangible book value
 TCO,total cost of ownership
 TER,total expense ratio of a fund
 TV,terminal value
+UCITS,the EU's standard retail fund form
+VAT,value added tax
 WACC,weighted average cost of capital
 YTM,yield to maturity
 ```
