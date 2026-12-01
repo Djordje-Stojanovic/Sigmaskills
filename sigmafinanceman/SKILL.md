@@ -383,7 +383,181 @@ Signs that should stop the analysis and turn the answer into a warning: a guaran
 
 ## Personal finance
 
-_Not written yet._
+Personal finance questions rarely arrive as "plan my finances". They arrive as "should I pay off the car loan or invest", "can I afford this flat", "is this job offer better". Behind each sits the same household, and three numbers describe it well enough to answer most of them:
+
+- **The monthly surplus:** net income less everything spent. It is the only source of every goal.
+- **The reserve in months:** cash that can be reached within days / essential monthly spending.
+- **The dearest debt:** the highest interest rate they pay on anything.
+
+Get these three before you advise on anything else, from the user or from what they paste. Then ask only what the question needs: who depends on the income, how safe the income is, the country, and the goal with its date. Do not ask for a full inventory when the question is small.
+
+### Cash flow
+
+A budget is a measurement first and a plan second. Measure three months of real spending before proposing any cut: people misjudge their own spending, and a plan built on a guess fails in week three.
+
+**From a bank export or a list:** sum each category over the last three months and divide by three. Add the yearly bills (insurance, car tax, holidays, heating top-up, presents) as one twelfth each: they are what "breaks" a budget that looks fine monthly. Sort every line into one of three kinds: **needs** (housing, energy, food, transport to work, insurance, minimum debt payments, child costs), **wants** (eating out, hobbies, subscriptions, travel), **saving** (saving, investing, extra debt payments). When a line could be either, ask; the user's answer stands.
+
+Surplus = net income - needs - wants. Saving rate = (saving + surplus left over) / net income.
+
+Worked: net income 3,600. Needs 1,950 (54%), wants 900 (25%), saving 750 (21%). Against the common yardstick of 50 / 30 / 20 this household is on track; the yardstick is a first reference, not a law. In a dear city needs run at 60% and the plan must say where the difference comes from.
+
+How to read the result:
+
+- **Needs above about 60% of net income** is a structural problem. Cutting coffee does not fix it: the levers are housing, the car and income. Say that plainly.
+- **Find the three biggest lines first.** Housing, transport and food are most of the spending in most households; one renegotiated rent, loan or insurance beats thirty small cuts and needs no willpower afterwards.
+- **Fixed against flexible:** the share of spending that cannot be cut within a month sets how big the reserve must be and how much risk the household can carry elsewhere.
+- **Make the plan run by itself:** saving leaves the account by standing order on payday; what remains is spendable. A plan that depends on discipline every day loses to one that depends on one set-up.
+- **Irregular income** (self-employed, commission, seasonal farm income): budget on the lowest three-month average of the last two years, pay yourself a fixed monthly amount from a buffer account, and set tax aside on the day the money arrives.
+- A raise is the cheapest moment to raise the saving rate: commit half of it before the spending adjusts. Wealth builds from the gap between income and spending far more reliably than from returns (Housel, The Psychology of Money).
+
+With a shell: `finman.py budget household.json` gives the split, the left-over and the month the reserve runs out. By hand: the table above takes ten minutes with three months of statements.
+
+### The next unit of money
+
+When someone asks "what should I do with 300 a month" or "with 20,000", walk down this list and stop at the first rung that is not done. Each rung beats the next on return for the risk, which is why the order holds in most countries; the country sections change the details.
+
+| Rung | Do this | Why it comes here |
+|---|---|---|
+| 1 | Pay every bill and minimum payment on time | Late fees, a damaged credit record and default interest cost more than anything below earns |
+| 2 | A starter reserve: one month of essential spending | Without it the next car repair goes on the dearest credit |
+| 3 | Take any employer match or state bonus that needs your own contribution | An instant, certain return on the amount put in; nothing below pays as much. Check the vesting rule and the lock-up |
+| 4 | Clear debt that costs more than about 7 to 8% | A certain, tax-free return at the debt's rate, above what shares can be expected to pay |
+| 5 | Fill the reserve to 3 to 6 months | See "Reserve" |
+| 6 | Insure the risks that would ruin you | See "Insurance" |
+| 7 | Invest for goals 10 years or more away, tax-favoured wrappers first | The plain alternative in `## Other investments`; the wrapper adds return without risk |
+| 8 | Debt between about 4% and 7%: split, or follow temperament | The expected gain from investing instead is small and uncertain; paying off is certain |
+| 9 | Cheap debt (below a safe deposit rate after tax): pay as agreed, invest the rest | Paying it early earns less than a deposit |
+| 10 | Goals under 5 years (a home deposit, a car, a wedding): deposits or bonds that mature on the date | Shares can be down by half when the date comes |
+
+The thresholds move with interest rates: compare the debt's rate after tax with what a safe deposit pays after tax, and with a sober expected return on shares (4 to 5% after inflation, less costs and tax). A debt rate above the expected share return is rung 4; one below the deposit rate is rung 9. Euro-area banks paid households 2.33% on new deposits of up to one year and charged 7.82% on new consumer loans and 3.62% on new home loans (ECB, bank interest rate statistics for September 2026): by those numbers a consumer loan is rung 4 and a home loan sits near rung 8 or 9.
+
+Two things override the order. Money with a date and a purpose is not "spare": a lump sum already earmarked for tax or a deposit skips to rung 10. And the user's sleep counts: someone who hates debt may clear a 3% loan first, and the cost of that choice is small. Show it in money and let them choose.
+
+### Reserve
+
+The reserve exists so that no long-term asset is ever sold in a bad month and no surprise goes on a credit card. Its size follows from the household, not from a rule:
+
+months needed = how long the income could stop x the share of spending that cannot be cut
+
+| Household | Months of essential spending |
+|---|---|
+| Two secure incomes, renters, no dependants | 3 |
+| One income, or children, or an owned home or old car | 6 |
+| Self-employed, commission, seasonal, a single client | 6 to 12, plus the tax owed |
+| Retired, living from investments | 12 to 24 of withdrawals, so that shares need not be sold in a slump |
+
+Worked: essential spending 1,950; one income with a child: 6 x 1,950 = 11,700. Subtract what insurance or the state would pay in the bad case only if it is certain and fast.
+
+Why bother, in numbers: 59% of US adults had at least one major unexpected expense within twelve months, most often a vehicle repair (30%), with a typical cost of 1,000 to 1,999 dollars; 37% could not cover 400 dollars from cash, and 55% held three months of expenses (Federal Reserve, Economic Well-Being of U.S. Households in 2025, May 2026). A surprise each year is the normal case.
+
+Keep it in an insured account that pays out within days: an instant-access or short-notice savings account, not shares, not crypto, not a fixed term with a penalty. Its job is to be there, and its return is the forced sales and card interest it prevents. An unused credit line is not a reserve; lenders cut lines exactly when many people need them.
+
+### Debt
+
+List every debt in one table: balance, interest rate (the effective yearly rate including fees, not the advertised nominal rate), minimum payment, months left, whether the rate is fixed, and what early repayment costs. Without this table debt advice is guesswork; ask for it.
+
+**Which first.** Pay minimums on all, then send every spare unit to the debt with the highest rate ("avalanche"): it is the mathematical optimum. Paying the smallest balance first ("snowball") costs a little more and closes accounts sooner. Worked: a card of 4,000 at 19%, an overdraft of 1,200 at 11%, a car loan of 9,000 at 6.5%; minimums of 340 a month plus 300 extra. Highest rate first: debt-free in 25 months, 1,293 of interest. Smallest balance first: 25 months, 1,367. The gap is 74. In a study of debt-settlement clients, the share of accounts closed predicted who became debt-free, and the amounts paid did not once that share was known (Gal and McShane, Journal of Marketing Research, 2012). So: recommend the highest rate first, and switch to the smallest balance first when the user has tried and failed before or the gap is as small as here.
+
+**Reading a loan offer.** Three numbers decide: the effective yearly rate with all fees, the total repaid, and what leaving early costs. The monthly payment decides nothing; it is the number sellers quote because a longer term always makes it smaller. Worked at the euro-area consumer rate above: 15,000 at 7.82% over 5 years is 303 a month and 3,171 of interest; over 8 years it is 211 a month and 5,225 of interest. The payment fell by 30% and the cost rose by 65%. By hand, interest on an instalment loan is roughly loan x rate x years / 2 (here 2,933 and 4,692; the true figures run about a tenth higher). This month's interest is always balance x rate / 12, so early payments are mostly interest and every extra payment early saves the most.
+
+**Tools that change the rate:**
+
+- **Refinance or consolidate** when the new effective rate is lower and the term is not stretched. Compare total cost, not the monthly payment: a lower payment over more years often costs more. Break-even months = fees of the switch / monthly interest saved. A consolidation loan only works if the cards it clears are then closed or frozen.
+- **An overdraft or a card balance carried for months** is the dearest money most households use: move it to an instalment loan with an end date, then to zero.
+- **A 0% offer** is cheap only if the balance is gone before the offer ends and no fee was added to the price. Check both.
+- **Buy-now-pay-later and instalment plans in shops** hide the price of credit in the price of the goods: compare the cash price elsewhere.
+
+**Extra payments on a home loan.** The payment formula and a worked schedule are in `## Other investments` ("A home to live in"). An extra payment earns exactly the loan's rate, free of tax and risk, for the remaining term. Worked on that loan (320,000 at 3.8% over 25 years, 1,654 a month): 200 more a month ends it after 20.8 years and cuts the interest from 176,182 to 143,795. Compare 3.8% with a deposit after tax (lower: pay extra) and with expected share returns (somewhat higher, uncertain: split, or follow temperament). Check first what the contract allows free of charge, and never pay extra from the reserve.
+
+**When debt is out of control** (minimums cannot be met, new credit pays old): stop adding, list everything, keep housing, energy and food paid first, contact creditors before default, and use the free state-recognised debt advice service of the country; name it when you have the web. Paid "debt fixers" who charge upfront are to be avoided. This is a case where you say clearly that a formal procedure (a payment plan, insolvency) exists and may be the best financial decision.
+
+**Guarantees and loans to family.** Signing as guarantor is taking the loan: you owe all of it if they stop paying. Lend to family only an amount you can lose, in writing, with dates.
+
+### Insurance
+
+Insurance is a bad bet on average, by design: premiums exceed expected claims by the insurer's costs and profit. So buy it only where the loss would wreck the household's plans, and carry everything else yourself.
+
+The test for any policy: **could we pay this loss from the reserve or a few months of surplus?** If yes, do not insure it. If no, insure it properly, with a sum that covers the real loss.
+
+| Usually worth it | Because | Usually not worth it |
+|---|---|---|
+| Liability to others (private, car, as dog or home owner) | claims can reach millions; cover is cheap | Phone, glasses, luggage, extended warranties |
+| Health cover where the state system leaves gaps | a serious illness is unaffordable | Cover for small, frequent costs you can pay |
+| Loss of the ability to work, for anyone living from their work | the largest asset of a 30-year-old is 35 years of pay | Insurance bundled with savings, unless the tax rules clearly pay for its costs |
+| Term life cover while others depend on your income or a loan | the need ends when the children earn and the loan is paid | Life cover for someone with no dependants |
+| Buildings cover for an owned home; natural hazards where they occur | the house is most of the wealth | Loan payment protection sold with the loan, before comparing its price |
+
+Rules for the details:
+
+- **Sum insured from the need.** Term life: the debts plus the years of income the dependants need, less existing wealth. Disability: enough to cover essential spending to pension age. Under-insured is nearly as bad as uninsured.
+- **High deductible, high limit.** Worked: a policy costs 900 a year with a 300 deductible or 700 with a 1,000 deductible. The saving is 200 a year for 700 more risk per claim: it pays unless you claim more often than once in 3.5 years.
+- **Keep risk cover and saving apart.** A product that does both is hard to compare and costly to leave. Buy term cover and invest the difference yourself, unless a tax rule or an employer contribution changes the sum; then compute it.
+- Read the exclusions and the duty to disclose before the price. Review at each life change: a child, a home, self-employment, a paid-off loan.
+- The legally required covers and what the state already provides differ by country: look them up before calling anything a gap.
+
+### Retirement
+
+The question is always the same sum, run in one direction or the other: how much must be saved each month for a given income later, or what income a given saving buys. Work in today's money with returns after inflation, so nothing needs inflating.
+
+1. **Target:** monthly spending wanted in retirement, in today's money. Start from current spending, remove what ends (loan payments, commuting, saving itself, child costs), add what grows (health, leisure).
+2. **Less guaranteed income:** state and occupational pensions, from the person's own official pension statement, not from an average. Systems differ widely: a full-career average earner starting now can expect 63% of net pay on average in the OECD, under 40% in Estonia, Ireland, Korea and Lithuania, and over 85% in Austria, Greece, Luxembourg, Portugal and Spain (OECD, Pensions at a Glance 2025). Careers with gaps, part-time years or self-employment get less: ask.
+3. **The gap x 12 / a withdrawal rate = the capital needed.** A new retiree who wants the same inflation-adjusted amount every year for 30 years, with a 90% chance of not running out, can start at 3.9% of the portfolio; over 35 years, 3.5%; 1% of yearly costs lowers 3.9% to 3.4%; spending rules that cut after bad years allow up to 5.7% at the start (Morningstar, The State of Retirement Income, December 2025; US assets and inflation). Since 1927 the worst 30-year stretch for a half-shares, half-bonds portfolio supported 3.9% and the best 10.5% (same report).
+4. **Saving needed:** capital after n years of saving p a month at a yearly real return r is p x ((1 + r/12)^(12n) - 1) / (r/12).
+
+Worked: wanted 2,400 a month, pensions 1,400, gap 1,000. Capital = 12,000 / 0.039 = 307,700. At a 4% real return over 30 years, each 1 a month grows to 694, so 307,700 / 694 = 443 a month. Start ten years later and 20 years must do it: 839 a month. At a 2% real return over 30 years: 624. The two levers that matter are when saving starts and what it costs; the return is not in the saver's hands.
+
+Judgment that belongs with the sum:
+
+- **Use a sober return:** 4% real for a share-heavy mix before costs is a fair planning figure against the long-run record in `## Other investments`; show 2% as the bad case. A plan that needs 7% real is a hope.
+- **The early years of retirement decide.** Nearly 70% of simulated failures had lost value by the end of year five (Morningstar, 2025). So: hold one to two years of withdrawals in cash and short bonds at the start, and agree in advance to skip the inflation raise or cut 10% after a bad year. That flexibility is worth more than a better fund.
+- **A lifetime annuity** turns capital into an income that cannot be outlived; it suits someone in good health with no other guaranteed income covering essentials. Compare its payout rate with the withdrawal rate above, check whether it rises with inflation, and get several quotes.
+- **Deferring a state pension,** where the system pays a higher pension for a later start, is usually the cheapest inflation-linked annuity on offer for someone in good health.
+- **Tax-favoured pension wrappers** come before taxable investing when the tax gain exceeds the extra cost and the lock-up is acceptable: compute it with the country's rules, do not assume.
+- **Housing in retirement:** a paid-off home lowers the target by the rent not paid; it does not produce spending money unless it is sold, let or borrowed against.
+
+### Investing the surplus
+
+Once the list above reaches rung 7, three decisions carry nearly all of the result; a model that discusses funds for an hour and skips them has not helped.
+
+1. **The split between shares and safe assets,** set by when the money is needed and by the largest fall the person will sit through without selling. Plan with shares able to halve (`## Other investments`, first table). Worked: a person who would abandon the plan after losing 25% of the total holds at most half in shares. Ask what they did in the last fall; it predicts better than a questionnaire.
+2. **Cost and tax,** which are certain: the plain alternative in the cheapest wrapper the country offers.
+3. **Staying the course:** fix the split in writing, contribute automatically, and rebalance when a part drifts more than about 5 points from its target or once a year, using new money first. Shift toward safe assets as the spending date nears, starting about ten years before.
+
+A single stock, a flat to let, crypto and the like are decided after this, as a named share of the whole, with the sizing rule in `## Other investments` ("How much of it").
+
+### Pay, job offers and work decisions
+
+Earning more is often the largest lever a household has, and offers are rarely compared properly. Put both jobs on one sheet, per year and after tax:
+
+- Net pay, with bonus counted at its realistic payout, not its maximum.
+- Employer pension contributions, health cover, company car, meals, equipment, paid training: at what they would cost you.
+- Hours really worked and commuting time and cost; home-office days.
+- Costs of the change: a move, a second car, childcare, a dearer city (compare rents, not price indices).
+- Risk: probation, fixed term, how the employer is doing, how fast you would find the next job.
+- Equity: value it with "An option grant" in `## Other investments`, and count it as zero in the budget.
+- What the job does to pay in three years: skills, title, network. A lower-paid job that doubles later earning power can be the better offer; say what would have to be true.
+
+Worked, net figures assumed: job A pays 3,300 net for 40 hours with 30 minutes of commuting a day. Job B pays 3,600 net for 45 real hours with 90 minutes of commuting, and the commute costs 150 a month. Hours given: A 173 + 11 = 184 a month, B 195 + 33 = 227. Net per hour: A 3,300 / 184 = 17.90. B 3,450 / 227 = 15.20. B pays 300 more and 15% less per hour of life. Net pay from gross needs the country's tax and social insurance rules: use an official calculator with the web, or ask for the net figure in the offer.
+
+Negotiating pay: know the market range for the role from several sources, name a figure in the upper part of it with a reason tied to the work, negotiate the whole package (pay, hours, pension, start date, training), and get it in writing. The best lever is a real alternative; the worst is a bluff.
+
+The same sheet answers "should I go part-time", "is a second income worth the childcare", "employee or self-employed" (add the employer's social contributions, paid leave, sick pay and unbilled hours to the self-employed side before comparing day rates), and "is this degree or course worth it" (cost plus pay given up, against the after-tax pay difference over the years it lasts).
+
+### A lump sum or a life change
+
+An inheritance, a bonus, a property sale, a payout: park it in an insured account first (mind the deposit-guarantee limit per bank, `## Europe and other countries`), set aside any tax it triggers, then run it down the same list of rungs. Nothing about a windfall needs a decision this month, and the people who call with products the week it arrives are paid by commission. For the part that reaches rung 7, investing it at once has the higher expected value and spreading it over 6 to 12 months the smaller regret; state both and let the person pick.
+
+Life changes move the three numbers, so re-run them: moving in together or marrying (who pays what, what each owns, what happens to the home if it ends: agree it in writing while it is easy), a child (income falls and needs rise in the same year: build the reserve before, add term life and disability cover), separation (two households on the same income; the home is usually the hardest question and is answered with "Keep or sell" in `## Other investments`), and a death in the family (accept or refuse the estate only after listing its debts; the deadline and the tax are country rules to look up).
+
+### What models get wrong here
+
+- Advising on investments before asking about the reserve and the dearest debt.
+- Comparing a debt rate with a share return as if both were certain. One is; the other is an expectation with a wide range.
+- Quoting a withdrawal rate without its conditions: horizon, chance of success, costs, flexibility, and that it comes from US data.
+- Using an average state pension, or none, when the person's own statement exists.
+- Treating 50 / 30 / 20 as a verdict, or lecturing on small wants while housing takes 45% of income.
+- Recommending insurance by product name, not by the loss it covers.
+- Giving one "right" answer where temperament decides at small cost. Show the cost of the comfortable choice and let the person choose.
 
 ## Buying, selling, planning
 

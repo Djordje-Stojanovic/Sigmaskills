@@ -2127,3 +2127,47 @@ Source: https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494
 Idea: For the median EU structured retail product of 2024, EUR 10,000 over five years gives 13,194 in the KID's moderate scenario, 13,765 favourable, 10,000 unfavourable and 1,519 under stress. Moderate and favourable hardly differ, so the stress row carries the information. The same report notes that distribution is 48% of UCITS total costs (ESMA, total costs of investing in UCITS and AIFs, November 2025).
 Why it beats what we have: we had nothing on structured notes or on who receives a fund's fee.
 Proof: ESMA market report, March 2026.
+
+## W3: third C, lap 1 (personal finance)
+
+### W3 · personal-finance · Starting withdrawal rate with its conditions
+Source: https://assets.contentstack.io/v3/assets/blt9415ea4cc4157833/bltb73b87c5d0c70ead/The_State_of_Retirement_Income_2025.pdf (Morningstar, 3 Dec 2025; opened 2026-12-01)
+Idea: 3.9% is the highest starting rate for fixed inflation-adjusted spending over 30 years with a 90% chance of money left (best with 30-50% shares); 3.5% over 35 years; 1% yearly costs cut it to 3.4%; flexible spending rules lift the start to as much as 5.7%; a 30-year inflation-linked Treasury ladder paid 4.5% on 30 Sept 2025. Historic range for 50/50 since 1927: 3.9% (retired late 1968) to 10.5% (mid-1982). Always quote the rate with horizon, success chance, costs and that it is US data.
+Why it beats what we have: the old skill had no retirement maths at all.
+Proof: Morningstar Monte Carlo study, 1,000 paths per mix, data to 30 Sept 2025.
+
+### W3 · personal-finance · The first five years of retirement decide
+Source: same Morningstar report, Section II
+Idea: Nearly 70% of failed all-share paths had lost value by the end of year 5; high inflation early (retiring in 1966, 1969, 1973) broke a 5% plan. The fix is a cash and short-bond buffer plus a rule agreed in advance: skip the inflation raise, or cut 10%, after a bad year.
+Why it beats what we have: turns "sequence risk" into two actions.
+Proof: Morningstar simulations and US history from 1926.
+
+### W3 · personal-finance · Surprises are the normal year
+Source: https://www.federalreserve.gov/publications/files/2025-report-economic-well-being-us-households-202605.pdf (May 2026; opened 2026-12-01)
+Idea: 59% of US adults had a major unexpected expense in 12 months (vehicle 30%, house or appliance 22%, medical 21%; median 1,000 to 1,999 dollars); 63% would cover 400 dollars with cash or its equivalent, 12% could not pay it at all; 55% hold three months of expenses. Size the reserve from how long income could stop and how much spending is fixed.
+Why it beats what we have: a sourced reason for the reserve, not a slogan.
+Proof: Federal Reserve SHED survey, fielded October 2025.
+
+### W3 · personal-finance · Euro-area household rates, for the debt-or-invest order
+Source: https://www.ecb.europa.eu/press/stats/mfi/html/ecb.mir2611~2502265512.en.html (2 Nov 2026; opened 2026-12-01)
+Idea: September 2026: new loans for house purchase 3.62% (composite cost of borrowing), new consumer loans 7.82%, new household deposits up to one year 2.33%, overnight deposits 0.30%, three months' notice 1.26%. Compare a debt's rate with the deposit rate after tax and a sober share return to place it in the order.
+Why it beats what we have: gives the order of "next unit of money" live thresholds for Europe.
+Proof: ECB MFI interest rate statistics.
+
+### W3 · personal-finance · Closing accounts keeps people paying
+Source: https://journals.sagepub.com/doi/abs/10.1509/jmr.11.0272 (abstract via search, 2026-12-01; the paper itself was not opened)
+Idea: Among clients of a debt-settlement firm, the fraction of accounts closed predicted clearing all debt; the money balance closed added nothing once that fraction was known. Recommend highest rate first, and smallest balance first when motivation is the constraint and the cost gap is small (compute the gap).
+Why it beats what we have: evidence for when to leave the mathematical optimum.
+Proof: Gal and McShane, Can Small Victories Help Win the War?, Journal of Marketing Research 49(4), 2012.
+
+### W3 · personal-finance · State pensions replace very different shares of pay
+Source: https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/pensions-at-a-glance-2025_76510fe4/e40274c1-en.pdf (opened 2026-12-01)
+Idea: A full-career average-wage worker entering in 2024 at 22 is projected to get a net pension of 63% of net wages on OECD average; under 40% in Estonia, Ireland, Korea and Lithuania; above 85% in Austria, Greece, Luxembourg, Portugal and Spain; 76% on average for half-average earners. Start from the person's own statement; the average only shows how much the country matters.
+Why it beats what we have: stops a US-style "you need 25 times spending" answer for an Austrian with a full career.
+Proof: OECD, Pensions at a Glance 2025, chapter 1 and Table 4.4.
+
+### W3 · personal-finance · Savings rate and room for error
+Source: Morgan Housel, The Psychology of Money, chapters 10, 13 and 20
+Idea: Wealth is the gap between income and spending; the savings rate is in the saver's control and returns are not. Plan with a return a third below history, keep cash so that no asset is sold by force, and avoid any single point of failure such as one pay cheque with no buffer.
+Why it beats what we have: the behavioural frame for the cash-flow and reserve parts.
+Proof: none: opinion of the source.
