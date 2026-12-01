@@ -656,7 +656,157 @@ Apply Steps 1 through 8 the same way to any other unlisted question ("buy out a 
 
 ## Numbers
 
-_Not written yet._
+A wrong number is worse than a missing one. Most bad financial answers fail on basic data hygiene before the model even starts: pricing a GBP 75 billion deal as USD 75 billion, applying a US tax rule to a Canadian resident, quoting a payout ratio without naming the filing, printing two different figures for the same item in prose and table, presenting a two-decimal hurdle rate built on a guessed tax rate, or inventing a personal input that one turn-1 question would have settled.
+
+This section prevents all six failures with one discipline: collect primary numbers first, lock them into a single Input Register, compute and write strictly from that register, and run a six-point audit before answering.
+
+### The Input Register: one table, one truth
+
+Before writing a verdict, building a model, or quoting ratios, compile one small **Input Register** holding every hard input the answer relies on. Use six columns: item, value, unit, currency, period or date, and exact source plus verification status.
+
+Worked example (a Canadian investor checking dividend safety on a UK-listed engineering firm):
+
+| Item | Value | Unit | Currency | Period / Date | Source and status |
+|---|---|---|---|---|---|
+| Share price (close) | 28.40 | per share | GBP | 2026-11-28 | London Stock Exchange via Yahoo chart [verified] |
+| Basic shares outstanding | 142.6 | millions | shares | 2026-09-30 | FY2025 Annual Report cover & H1 2026 release [verified] |
+| Free cash flow | 412 | millions | GBP | FY2025 (ended 2025-12-31) | FY2025 Annual Report, p. 84 (FCA NSM) [verified] |
+| Cash dividends paid | 185 | millions | GBP | FY2025 (ended 2025-12-31) | FY2025 Annual Report, Cash Flow Statement, p. 86 [verified] |
+| GBP/CAD reference rate | 1.774 | CAD per GBP | FX | 2026-11-28 | Bank of Canada daily exchange rates [verified] |
+| Canada 10-year bond yield | 3.35 | % nominal | CAD | 2026-11-28 | Bank of Canada selected bond yields [verified] |
+| Investor marginal tax rate | 43.0 | % | CAD | 2026 tax year | User-supplied (Ontario bracket; CRA rules) [user-supplied] |
+
+Five rules govern every number once the register exists:
+
+1. **Answer strictly from the register.** Every figure in your headline, prose, formulas, and output tables must match the Input Register verbatim or come from an explicit formula applied to register rows. Never pull a second figure from a different website for the summary paragraph while the table uses the filing.
+2. **Lock currency and unit on every row.** Write ISO currency codes (`USD`, `EUR`, `GBP`, `CAD`, `CHF`, `JPY`, `AUD`) rather than bare `$` whenever two dollar currencies appear, and state units explicitly (`millions`, `billions`, `per share`, `%`, `bps`). Convert balance-sheet stocks at period-end spot FX and cash flows at either period-average FX or today's spot rate, stated plainly. Never copy a futures level into an ETF row or a percentage change into a percentage-point column.
+3. **Match jurisdiction twice.** Pull company filings, accounting rules, and market quotes from the **asset's jurisdiction**; pull tax statutes, risk-free yields, and inflation from the **user's tax residence and spending currency** (Damodaran, *Investment Valuation*, 2012). Never apply US IRS tax rules or US Treasury rates to a Canadian, UK, or European investor's local-currency decision.
+4. **Apply the weakest-link precision rule.** A derived figure (after-tax hurdle rate, WACC, real return) can never be more reliable than its weakest ingredient. Suppose a Canadian investor's bond yield is verified at `3.35%` CAD, an equity risk premium is estimated at `5.0%`, and the marginal tax rate is unverified (assumed `35%`). Printing `"after-tax hurdle = 5.43%"` fakes certainty. Write instead: `"~5.4% CAD [conditional on unverified 35% tax rate; ranges from 4.6% at 45% tax to 6.3% at 25% tax]"` and check whether the verdict changes across that band.
+5. **Never guess what one question settles.** Sort missing inputs into three buckets:
+   - **Public fact** (share price, filing line, sovereign yield, statutory tax rate): look it up yourself.
+   - **Private or local fact** (household tax bracket, mortgage rate, cost basis, holding period, exact quote): ask in turn 1; if forced to proceed under defaults, tag `[assumed]` in the register and show how the verdict flips if the user's real number differs.
+   - **Future unknown** (future growth, resale price, next year's inflation): represent as a range and scenario, never a false point estimate.
+
+#### Currency and unit conversion checks
+
+Four unit traps cause silent 10x to 100x errors across international analyses:
+- **Symbol swaps**: never turn a `GBP 75 billion` takeover or `CAD 400 million` revenue into `USD` by keeping the number and changing the symbol. Multiply by the dated spot FX rate from the register and show both original and converted values once (`GBP 412m = CAD 731m at 1.774 on 2026-11-28`).
+- **Minor currency units**: London quotes (`GBp` / `GBX`) and South African quotes (`ZAc`) trade in pence or cents while financial statements report in whole pounds (`GBP`) or rand (`ZAR`). Divide minor-unit quotes by `100` before computing market cap or P/E.
+- **Scale headers**: financial statements switch freely between whole currency, thousands (`'000`), millions, and Japanese/Indian units (`oku` = 100 million, `crore` = 10 million). Read the table header on every page before copying a line.
+- **Dual listings and ADRs**: check how many ordinary shares each ADR represents (for example, `1 ADR = 2 ordinary shares` or `5 ordinary shares`) and convert A/H dual listings into one shared currency before comparing enterprise value.
+
+### Five source tiers and the stop rule
+
+Rank every source by how close it sits to the legal record. Paid does not automatically beat free primary data.
+
+| Tier | Sources | Permitted role |
+|---|---|---|
+| Tier 1 (Primary legal record) | Statutory filings (SEC EDGAR, SEDAR+, Companies House, FCA NSM, EDINET, Unternehmensregister), central banks, official tax statutes, signed contracts, bank statements | Required for key financial statement lines, share counts, debt, covenants, and tax rates |
+| Tier 2 (Official and regulated market data) | Exchange closing quotes, official statistics agencies (BLS, Eurostat, ONS, StatCan), company earnings releases, fund KIDs / fact sheets | Valid for live prices, FX, inflation, yields, and recent interim figures; cross-check earnings releases against full filings |
+| Tier 3 (Institutional terminals) | Bloomberg, FactSet, Capital IQ, Refinitiv (when user supplies exports) | Useful for consensus and screens; still verify key balance-sheet and tax figures against Tier 1 |
+| Tier 4 (Free aggregators) | Yahoo Finance, Macrotrends, StockAnalysis, Finviz, TradingView | Good for price history, quick shortlists, and leads; verify key ratios, payouts, and share counts against Tier 1 before relying on them |
+| Tier 5 (Media, blogs, AI summaries) | News articles, brokerage notes, forum posts, search snippets | Leads only; zero evidentiary weight until confirmed in Tier 1 or Tier 2 |
+
+Four field rules keep retrieval honest:
+- **A search snippet is not a read.** Open the actual filing, official table, or statutory page before quoting a number. Search snippets routinely mix fiscal years, currencies, or outdated tax rules.
+- **Two independent sources or mark single-source.** Confirm decision-driving facts from a second independent source where practical; if only one source exists (such as a sole seller quote or a private deck), label it `[single-source]`.
+- **Reconcile contradictions openly.** When two sources disagree (say Yahoo reports 145 million shares and the latest 10-Q cover reports 142.6 million), do not silently average them or pick one quietly. Name both, state why Tier 1 wins, and use the Tier 1 figure.
+- **Stop-and-fallback rule.** After 2 to 3 failed attempts against one feed or URL, switch to the next free route immediately. If every route fails, log `"not obtained + reason"` in the register. A blocked or paywalled feed is missing evidence, never a zero or an empty calendar.
+
+### Free primary data directory, by kind and country
+
+Every major market publishes filings, yields, inflation, FX, and tax law for free without a paid key. Pick the row matching the asset's registry and the investor's country.
+
+#### Company filings, market quotes, and fund documents
+
+| Jurisdiction | Free primary filings | Market quotes and notes |
+|---|---|---|
+| United States | SEC EDGAR search (`sec.gov/edgar/searchedgar/companysearch`); XBRL Company Facts API (`data.sec.gov/api/xbrl/companyfacts/CIK##########.json`); ticker map (`sec.gov/files/company_tickers.json`). Requires contact `User-Agent` header and at most 10 requests/second. Forms: `10-K` (annual), `10-Q` (quarterly), `20-F`/`40-F` (foreign filers), `DEF 14A` (proxy), `8-K` (events), `13F` (delayed institutional holdings). | Yahoo Finance chart JSON (`query1.finance.yahoo.com/v8/finance/chart/<TICKER>`) for prices, splits, dividends, and 5-year monthly history. |
+| Canada | SEDAR+ (`sedarplus.ca`): audited annual statements, interim reports, MD&A, Annual Information Form (AIF). | TMX / Yahoo (`.TO`, `.V` suffixes); check whether reporting currency is `CAD` or `USD` (many Canadian miners and tech firms file in `USD`). |
+| United Kingdom | Companies House (`find-and-update.company-information.service.gov.uk`) for statutory accounts; FCA National Storage Mechanism (`data.fca.org.uk/#/nsm/nationalstoragemechanism`) for listed annual reports and RNS filings. | London Stock Exchange quotes often display in **pence (`GBp` / `GBX`)**, not pounds (`GBP`): divide pence by 100 before comparing with GBP statements. |
+| Germany and EU | Germany: Unternehmensregister (`unternehmensregister.de`) and issuer Investor Relations (IFRS annual/half-year reports). EU retail funds/ETFs: issuer Key Information Document (KID) and factsheet (look up TER, domicile, replication, and stress scenarios). | Check exchange suffix (`.DE`, `.PA`, `.AS`, `.MI`) and confirm IFRS reporting currency matches quote currency. |
+| Switzerland | Issuer Investor Relations annual reports (IFRS or Swiss GAAP FER) and SIX Exchange Regulation disclosures (`ser-ag.com`). | SIX quotes (`.SW`); many large Swiss multinationals report in `CHF`, `EUR`, or `USD` while trading in `CHF`. |
+| Japan | EDINET (`disclosure2.edinet-fsa.go.jp`) for official annual securities reports (Yuho) and quarterly filings. | Tokyo Stock Exchange (`.T`); statements are frequently printed in millions or billions of `JPY` and fiscal years commonly end March 31. |
+| Australia | ASX company announcements (`asx.com.au`) and ASIC registers (`asic.gov.au`). | ASX quotes (`.AX`); watch franking credits on dividends and June 30 fiscal year-ends. |
+
+#### Yields, inflation, FX, tax statutes, and non-equity markets
+
+| Jurisdiction / Category | Risk-free yields and FX | Inflation and macro | Statutory tax guides |
+|---|---|---|---|
+| United States | US Treasury daily par curve (`home.treasury.gov/resource-center/data-chart-center/interest-rates/textview?type=daily_treasury_yield_curve`); FRED CSV (`fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10`, `DGS1` to `DGS30`, `MORTGAGE30US`). | FRED `CPIAUCSL` (CPI), BLS (`bls.gov`). | IRS (`irs.gov`): capital gains, withholding, retirement rules. |
+| Eurozone / EU | ECB Euro Area Yield Curves (`ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_area_yield_curves/html/index.en.html`); ECB daily FX XML (`ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml`). | Eurostat HICP (`ec.europa.eu/eurostat/web/hicp`). | Match the specific member state; see `## Austria` and `## Europe and other countries`. |
+| United Kingdom | Bank of England yield curves (`bankofengland.co.uk/statistics/yield-curves`). | ONS CPI (`ons.gov.uk`). | HMRC (`gov.uk/capital-gains-tax`, `gov.uk/income-tax-rates`). |
+| Canada | Bank of Canada bond yields and daily FX (`bankofcanada.ca/rates/interest-rates/canadian-bonds/`). | Statistics Canada CPI (`statcan.gc.ca`). | CRA (`canada.ca/en/revenue-agency/services/forms-publications/publications/t4037/capital-gains.html`). |
+| Switzerland | Swiss National Bank Data Portal (`data.snb.ch`). | Federal Statistical Office CPI (`bfs.admin.ch`). | Federal Tax Administration (`estv.admin.ch`); note cantonal differences. |
+| Australia | Reserve Bank of Australia Table F2 yields (`rba.gov.au/statistics/tables/`). | Australian Bureau of Statistics CPI (`abs.gov.au`). | ATO (`ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax`). |
+| Japan | Ministry of Finance JGB yields (`mof.go.jp`) and Bank of Japan (`boj.or.jp`). | Statistics Bureau e-Stat CPI (`e-stat.go.jp`). | National Tax Agency (`nta.go.jp`). |
+| Global valuation & non-equity markets | Damodaran NYU Stern free datasets (`pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html`: ERP, country default spreads, industry margins/betas); ESMA EU retail fund cost reports (`esma.europa.eu`). | CFTC Commitments of Traders (`cftc.gov`) for futures positioning; IMF/World Bank for emerging-market macro. | Used goods and collectibles: completed/sold listings (eBay Product Research, local land registries, verified auction closes), never asking prices alone. |
+
+#### Verifying non-equity and everyday prices
+
+Outside public stock exchanges, advertised prices routinely mislead because sellers anchor high and hide fees:
+- **Used equipment, vehicles, and collectibles**: pull **completed/sold** transactions (such as eBay Product Research, auction house hammer-plus-buyer's-premium closes, or specialist marketplace sold logs), never active asking listings. Match exact model, year, condition, included accessories, and region; separate shipping and platform seller fees from net cash received; drop multi-item bundles unless individual values can be cleanly separated.
+- **Real estate**: prefer public deed or land-registry transaction records and official statistical price indices over listing portals, which measure asking prices rather than closing prices. Record floor area definition (usable vs gross), land share, and closing taxes separately.
+- **Retail funds, structured products, and bank offers**: read the official fund factsheet or EU Key Information Document (`KID`) for ongoing TER, entry/exit loads, transaction-cost drag, FX conversion spread, and the stress-scenario payout rather than relying on a broker's summary tile.
+- **Private businesses and freelance offers**: treat pitch decks, rent rolls, and verbal revenue claims as unverified seller assertions (`[seller claim]`) until matched to tax filings, bank statements, VAT returns, or signed customer contracts.
+
+### Reading filings without getting fooled
+
+Raw accounting numbers contain traps that break models even when every source is Tier 1:
+
+- **Never infer the fiscal quarter from the calendar.** Many firms end fiscal years in January, March, June, or September (Ittelson, *Financial Statements*, 2020). A February filing can be Q4 of the fiscal year just ended. Read exact period start and end dates from the filing header and label fiscal years explicitly (`FY2025`, never `FY-1`).
+- **Separate audited, unaudited, and management-adjusted numbers.** Annual reports (`10-K`, statutory annual accounts) are audited; interim quarterly reports (`10-Q`) are unaudited and rely more heavily on estimates; earnings press releases often lead with non-GAAP "pro forma" or "adjusted" profit that strips recurring expenses such as share-based compensation or amortization (Schilit, *Financial Shenanigans*, 2002). Start from audited GAAP or IFRS lines, then inspect every add-back line by line.
+- **Keep period labels and time windows consistent.** Label every ratio `LTM` (last twelve months: latest fiscal year plus newer year-to-date minus prior-year year-to-date) or `NTM` (next twelve months forecast), never vague "trailing" or "forward". Pull 4 fiscal years to show 3 growth rates and 8 quarters to show 4 year-over-year quarters. Compare peer stock returns only over identical start and end dates. Never mix an `LTM` numerator with an older fiscal-year balance sheet without noting the date gap.
+- **Recompute derived ratios from raw lines.** Never trust an aggregator's headline payout ratio, ROIC, or EV/EBITDA box without checking its numerator and denominator. Compute payout ratio directly from cash dividends paid divided by free cash flow (and net income) in the cash-flow statement, and name the exact filing and period. Reconcile segment totals to consolidated revenue and check that percentage shares sum to 100%; if a published breakdown fails to sum, flag the discrepancy instead of printing broken math.
+- **Watch share counts, ADR ratios, debt overlaps, and book-value limits.** Take latest basic shares from the filing cover (`EntityCommonStockSharesOutstanding`) and diluted shares from the income statement and equity footnotes, checking whether the table header states "in thousands" or "in millions". For American Depositary Receipts (`ADR`), divide or multiply by the exact ordinary-shares-per-ADR ratio before comparing price to per-share financials. For total debt, avoid double-counting short-term borrowings already inside current debt, and never estimate total liabilities as assets minus parent equity when noncontrolling (minority) interest exists. Remember that balance-sheet fixed assets sit at historical cost less depreciation, not market value (Ittelson, *Financial Statements*, 2020; Damodaran, *Investment Valuation*, 2012).
+- **Read `13F` and positioning reports at their real lag.** SEC Form `13F` shows US long equity positions only (no shorts, cash, or foreign exchanges) up to 45 days after quarter-end; check amended filings before computing quarter-over-quarter changes.
+
+### Calculator data commands (`scripts/finman.py`)
+
+When running in a coding agent with Python and outbound network access, use `scripts/finman.py` (backed by `scripts/fin_data.py`) to fetch cached, cited primary data automatically:
+
+```bash
+export SEC_USER_AGENT="YourName you@domain.com"   # required by SEC EDGAR (max 10 req/s)
+python3 scripts/finman.py fetch MSFT --years 5    # SEC XBRL annual/quarterly/LTM + Yahoo price/beta + FRED DGS10
+python3 scripts/finman.py fetch TICKER --set cik=0000123456   # use predecessor CIK if holding-co lacks 10-K history
+python3 scripts/finman.py selftest                # offline verification of every model and writer (no network)
+```
+
+Built-in live fetchers across asset commands:
+- **US stocks (`dcf`, `lbo`, `comps`, `three`, `ratios`, `analyze`, `score`, `earnings`, `dividend`, `all`)**: pulls SEC EDGAR XBRL facts (`debt` and `cash_all` reconciled from disjoint tags, cover shares scaled automatically), Yahoo 5-year monthly closes vs `^GSPC` for beta and daily highs/lows for 52-week range, and FRED `DGS10` (falling back to Yahoo `^TNX` if FRED times out; `fin_data.py` sends `User-Agent: curl/8.0` because FRED stalls on browser agents).
+- **Non-filing commands**: `asset TICKER [--peers TICKER]` pulls full Yahoo monthly history (`period1=0`, avoiding `range=max` thinning) plus FRED `CPIAUCSL`; `fund TICKER --peers BENCH --set fee=0.0003` pulls Yahoo total-return history; `property file.json` fills missing `mortgage_rate` from FRED `MORTGAGE30US`; `bond file.json` fills missing `treasury` from matching-maturity FRED `DGS1` to `DGS30`; `purchase file.json` fills missing `discount_rate` from FRED `DGS10` and optional `"gpu"` rent from public vast.ai offers (`console.vast.ai/api/v0/bundles/`); `collectible file.json` pulls optional `"pokemon"` TCGplayer market prices (`api.pokemontcg.io/v2/cards`).
+- **Cache and overrides**: responses cache locally for 24 hours (6 hours for prices) in `~/.cache/sigmafinanceman` (`SIGMAFIN_CACHE` overrides). Company models stop on non-USD quote currencies by design; when a feed blocks, a filer is foreign, or an XBRL tag is missing, pass explicit overrides (`--set price= --set beta= --set rf= --set debt= --set cash= --set shares= --set cik=`). Any value passed via `--set` skips that remote fetch cleanly.
+
+### Working with no web (phone chat or offline sandbox)
+
+When web search and HTTP are unavailable, never fabricate a live quote, yield, FX rate, or tax statute. Follow four steps:
+
+1. **Ask once for the decisive live inputs.** In turn 1, request only the 2 to 4 live figures that actually move the verdict, giving a 1-line lookup hint for each (for example: "latest share price and currency from your broker screen", "10-year government bond yield in your currency", "marginal capital gains tax rate from your last return").
+2. **Work cleanly from pasted or uploaded records.** Accept redacted broker holdings, pasted statement tables, loan schedules, or typed lines from a screenshot. Respect the exact scope: if the user pastes one brokerage account, compute weights for that account and state that outside accounts are excluded.
+3. **Label every memory figure and bound it.** If the user asks for an immediate answer without looking up live figures, enter any recalled figure in the Input Register marked verbatim `"from memory, as of <date>, verify before acting"`. Never blend a memory figure silently into a verified column.
+4. **Deliver a conditional lookup table.** When one key live input (price, mortgage rate, FX rate, or tax rate) is missing, compute the exact verdict across a 3-to-5-row grid of plausible values so the user can plug in today's live number on their own screen and act immediately.
+
+Worked offline conditional table (when the user's live mortgage rate is unknown on a €300,000, 25-year fixed loan vs renting at €1,450/month):
+
+| Live fixed mortgage rate (check bank offer) | Monthly payment (principal & interest) | Total 25-year interest | Buy vs rent verdict at user's other inputs |
+|---|---|---|---|
+| 3.0% | €1,423 | €126,790 | Buy beats rent if held 8+ years |
+| 3.8% | €1,551 | €165,171 | Roughly break-even at 10 years |
+| 4.5% | €1,668 | €200,249 | Rent and invest difference in the plain alternative |
+| 5.2% | €1,789 | €236,671 | Rent clearly wins unless home prices outpace inflation sharply |
+
+### Pre-send number audit
+
+Run six quick checks against the Input Register before sending any answer:
+
+| Check | What to verify | Fix if it fails |
+|---|---|---|
+| One-table match | Every figure in the verdict, prose, and tables equals the Input Register (or a shown formula from it) | Correct every mismatch to the single register value |
+| Currency and unit lock | Every figure states currency code and unit; no `£`/`$` or `USD`/`CAD` slip, no thousand/million shift | Convert at one dated FX rate and label every column |
+| Jurisdiction match | Tax rules, risk-free yield, and inflation match the user's country; filings match the asset's registry | Replace foreign proxy with the local primary source or flag as missing |
+| Filing attribution | Every ratio (payout, margin, P/E, yield) names its primary filing/source, exact period, and date | Add the filing/period citation or downgrade to `[unverified lead]` |
+| Weakest-link honesty | No exact-looking hurdle rate or DCF value hides a guessed or unverified tax, discount, or FX rate | Tag `[conditional]`, round honestly, and show sensitivity |
+| Recomputed math | Totals, segment sums, `%` shares (~100%), and derived ratios recompute cleanly from raw register rows | Fix the arithmetic or drop any broken subtotal rather than printing bad math |
 
 ## Stocks: valuation
 
