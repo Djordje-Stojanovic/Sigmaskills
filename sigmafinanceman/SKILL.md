@@ -427,7 +427,7 @@ When someone asks "what should I do with 300 a month" or "with 20,000", walk dow
 | 7 | Invest for goals 10 years or more away, tax-favoured wrappers first | The plain alternative in `## Other investments`; the wrapper adds return without risk |
 | 8 | Debt between about 4% and 7%: split, or follow temperament | The expected gain from investing instead is small and uncertain; paying off is certain |
 | 9 | Cheap debt (below a safe deposit rate after tax): pay as agreed, invest the rest | Paying it early earns less than a deposit |
-| 10 | Goals under 5 years (a home deposit, a car, a wedding): deposits or bonds that mature on the date | Shares can be down by half when the date comes |
+| 10 | Goals under 5 years (a home deposit, a car, a renovation): deposits or bonds that mature on the date | Shares can be down by half when the date comes |
 
 The thresholds move with interest rates: compare the debt's rate after tax with what a safe deposit pays after tax, and with a sober expected return on shares (4 to 5% after inflation, less costs and tax). A debt rate above the expected share return is rung 4; one below the deposit rate is rung 9. Euro-area banks paid households 2.33% on new deposits of up to one year and charged 7.82% on new consumer loans and 3.62% on new home loans (ECB, bank interest rate statistics for September 2026): by those numbers a consumer loan is rung 4 and a home loan sits near rung 8 or 9.
 
@@ -585,6 +585,10 @@ Worked, all inputs assumed: a new car at 30,000, worth 15,000 after five years, 
 
 **A thing that cuts a bill** (insulation, solar panels, a heat pump, an efficient car) is judged like an investment: yearly saving = units really replaced x the price you stop paying. Payback years = cost after subsidies / yearly saving. Worked, assumed: panels for 9,000 replace 2,500 kWh of bought power at 0.30 and feed in 2,000 kWh at 0.06: 750 + 120 = 870 a year, payback 10.3 years, a return of about 9.7% a year on the money while the panels last, falling if the power price falls. Count only the units you use yourself at the full price; test the bad case with a lower price.
 
+**Repair or replace.** Compare cost per further year of use. Repair cost / years the repair buys, against (new price - resale of the old one) / life of the new one, plus any saving in running cost. Worked: a 180 repair that buys three more years is 60 a year; a 650 replacement that lasts ten is 65 a year and saves 30 a year in power, so 35: replace. A repair on a thing with other parts near their end buys fewer years than it seems; ask the age.
+
+**Contracts that renew** (phone, internet, energy, insurance, gym, software): the cost is the yearly total, including the price after the introductory period. Put the end of the notice period in the calendar; an offer from a rival is the cheapest negotiation there is, and loyalty is usually charged for, not rewarded.
+
 **Finding and comparing.** With the web: independent test bodies first (consumer associations, standards labels), then a price comparison site for the exact model, then the price history, because a "sale" price is often the normal price. Check the seller: returns, warranty in the buyer's country, total with delivery and duty. Three written quotes for anything installed or built, on the same specification. Add-ons at the till (extended warranty, insurance, financing) are where the seller's margin is: decide them by the insurance rule in `## Personal finance`.
 
 **Buying used from a private seller:** the sold-price method below gives the fair price; then check identity and ownership (serial number, papers, original invoice), test the thing fully before paying, pay in a way that can be traced, and walk away from pressure, a price far under the market, a seller who cannot meet, or a request to pay outside the platform.
@@ -623,6 +627,12 @@ Rules that follow:
 - **Timing:** sell before the season of use and before the next model arrives; sell a thing that costs money each month (a car that is insured, an animal that eats, a store room) sooner, because waiting has a price. Compute it: monthly cost of keeping x expected months.
 - Tax: occasional private sales of used goods are usually untaxed, regular selling for profit is a business, and some assets have their own rules. Check the country.
 
+**A swap or a trade-in** is two deals at once, and the dealer earns on the one you watch less. Value each side separately at its net sale price: what your thing would bring you in a private sale, and what theirs could be bought for elsewhere. Worked: a shop offers 300 for an old piano against a 2,400 instrument, "600 off" on paper. If the old one sells privately for 500 and the new one costs 2,000 at another shop, the swap costs 2,400 - 300 = 2,100 where the two separate deals cost 2,000 - 500 = 1,500. Convenience has a price of 600 here; sometimes it is worth it, and the user should see it.
+
+**Buying to sell on.** Margin per item = net sale price - purchase price - fees both ways - shipping - repairs - an allowance for returns and items that never sell. Profit a year = margin x items sold; hourly pay = profit / hours. Set a markdown date at purchase, limit the money in any one item, and do not depend on one platform account.
+
+**Fraud aimed at sellers** follows a few patterns: a buyer who "overpays" and asks for the difference back, a payment confirmation that arrives as a screenshot or an email with a link, a courier "arranged by the buyer" who needs your card details, a request to move off the platform. Money counts when it shows in your own account or your hand.
+
 **Animals, crops and other produce** are priced per unit of weight or volume for a stated class, so the first job is to quote everything on one basis. Find the official or trade market report for the region and week (chambers of agriculture, market boards and auction houses publish them), and read exactly what the quoted price refers to: live weight or carcass weight, which quality class and weight band, net of tax or not, delivered or collected, and what the buyer deducts (transport, commission, slaughter, weighing). The same lot can carry two honest prices that differ by half because the basis differs. Split a mixed lot into its classes, price each, and sum. Then compare the channels on net: a dealer or the auction now, direct sale to end users at a higher price with your own labour, processing first where rules allow. Waiting costs feed, labour and risk each week; weigh that against the seasonal price pattern in the reports.
 
 Worked, assumed: 120 round bales of hay of about 250 kg. A dealer pays 28 a bale collected now: 3,360, or 112 a tonne. Horse owners pay 45 a bale delivered in winter; delivery costs 6 a bale, 5% spoil in storage, and it takes 15 hours of selling and driving. 114 x 39 = 4,446. The gain is 1,086 for 15 hours and the risk of unsold bales in spring: 72 an hour if all sell.
@@ -653,6 +663,17 @@ A renovation, a move, a big celebration, a long trip. These fail the same way: t
 Worked: quotes for a garden: terrace 6,500, fence 3,100, planting 2,200, lighting 1,200, total 13,000. With a 25% reserve the real budget is 16,250. If 15,000 is the limit, the plan must come down to 12,000: the lighting goes, or the terrace shrinks.
 
 **3. Put it on a calendar.** List every payment with its date: deposits, stage payments, final invoices. Next to each date write the cash available then. A budget that balances in total can still be short in month three. Pay by progress, never far ahead of the work; keep 5 to 10% back until defects are fixed where the contract allows it.
+
+Typical drivers, to find the dial quickly:
+
+```csv
+project,driver,what moves the cost most besides it
+renovation,square metres and the standard of finish,"what is found behind walls and floors, changes during the work"
+house move,volume in cubic metres x distance,"floors without a lift, date in peak season, packing done by whom"
+trip,people x nights,"season, booking lead time, transport to get there"
+celebration,guests,"day of the week and season, venue rules on suppliers"
+course or degree,months,"living costs and income given up, more than the fees"
+```
 
 **Order of commitments:** fix first what is scarce and sets the date (the venue, the contractor's slot, the removal van in peak season), with its cancellation terms read; then what depends on it; last what scales with the final number (catering counts, material quantities). Sign nothing non-refundable before the date and the budget stand. Get quotes on a written specification so that they compare, ask what is not included, and agree in writing how changes are priced: changes during the work are where budgets go.
 
