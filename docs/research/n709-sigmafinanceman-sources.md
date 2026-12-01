@@ -2115,3 +2115,35 @@ Source: https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-mid-year-2026
 Idea: Secondary reports give 92.61% of US large-cap funds trailing the S&P 500 over 20 years to 2026-06-30 (83.33% over 10, 90.49% over 15). The skill now says "about 93%, as quoted by secondary reports" and tells the model to open the current scorecard.
 Why it beats what we have: no exact figure stands on an unread source.
 Proof: none read at the primary; secondary only.
+
+## W1: lap 1 reading for Stocks: the business
+
+### W1 · business · Thorndike, The Outsiders (CEO records and crisis behaviour)
+Source: William N. Thorndike, The Outsiders (2012), ch. 1-3 and preface.
+Idea: judge a CEO by compound return per share over the tenure against the index and peers; General Dynamics 1991-2008 (23.3% a year against 8.9% for the S&P 500 and 17.6% for two peers), Teledyne buybacks of 90% of shares in eight tenders 1972-1984 for $2.5 billion, Capital Cities bids at 60-70% of the final price.
+Why it beats what we have: gives dated, numbered company histories that show how to tell a history briefly and what it predicts.
+Proof: the book's printed dollar totals and rates disagree in places (checked by recomputing); the topic quotes rates with their periods only.
+
+### W1 · business · Greenwald and Kahn, Competition Demystified (moat tests)
+Source: Bruce Greenwald and Judd Kahn, Competition Demystified (2005), ch. 1-5 and 7.
+Idea: barriers to entry first; two numeric tests (returns on capital over a decade; average absolute share change over five to eight years); three market cases (no advantage, one dominant firm, a few sharing advantages); Wal-Mart margin 7.8% (1985) to 4.2% (1997); Philips and the CD.
+Why it beats what we have: turns "moat" from an adjective into checks a model can run on filed numbers.
+Proof: the topic carries a worked share-change example (2, 3 and 1 points, average 2.0).
+
+### W1 · business · Forensic screens (Sloan 1996; Beneish 1999; Altman 1968; Piotroski 2000)
+Source: Sloan, The Accounting Review (1996); Beneish, Financial Analysts Journal (1999); Altman, Journal of Finance (1968); Piotroski, Journal of Accounting Research (2000); Schilit, Financial Shenanigans; O'Glove, Quality of Earnings.
+Idea: accruals, the eight-variable M-score with the -1.78 line, Z-score zones, F-score; an A-D earnings credibility grade that caps the action at "wait" on C.
+Why it beats what we have: the valuation topic referred to the grade without defining it; this defines it with worked numbers (M = -1.64 from stated indices).
+Proof: coefficients and the cut-off checked against the published M-score; the worked sum recomputed by script.
+
+### W1 · business · Helmer, 7 Powers; Grove, Only the Paranoid Survive; Christensen, The Innovator's Dilemma
+Source: Hamilton Helmer, 7 Powers (2016), ch. 3 and 9; Andrew Grove (1996), ch. 5; Clayton Christensen (1997), introduction.
+Idea: look at the barrier first; powers form only at certain stages (takeoff is one window); Intel's memory and microprocessor units had the same leaders and only one gained power; disk-drive leaders kept the lead in two of six architecture changes.
+Why it beats what we have: separates the business's advantage from the managers' skill, and gives the timing of moats.
+Proof: facts taken from the books' text notes with chapter locators.
+
+### W1 · business · Supplier finance and structure rules
+Source: FASB ASU 2022-04 (effective 2023); IASB amendments to IAS 7 and IFRS 7 (effective 2024); US DOJ and FTC Merger Guidelines (2023, HHI above 1,800 highly concentrated); SEC Chair statement on Chinese VIEs (July 2021); Holding Foreign Companies Accountable Act (2020, amended 2022); Lakonishok and Lee, Review of Financial Studies (2001); Rosenzweig, The Halo Effect (2007).
+Idea: dated rules and studies behind hidden debt, concentration, foreign-structure and insider-trade checks.
+Why it beats what we have: each check now names the rule that makes the data exist.
+Proof: from memory of the primary documents, as of 2026; not re-fetched this lap.
