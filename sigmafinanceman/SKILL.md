@@ -242,212 +242,363 @@ Challenge the claim, not the person: feedback aimed at the person changes little
 
 ## Method
 
-Every money decision has the same shape: you give up cash, time or borrowing power now for an uncertain stream of cash, use or resale value later, and you compare that with the best other use of the same money. The questions below are what a good adviser settles, for a listed company, a used van, a solar roof, a freelance contract or a startup share. They are not a fixed sequence. Take them in the order the case needs, skip the ones that cannot change the answer, and stop when the next fact could no longer flip the verdict or the size.
+Every money decision, listed in this file or invented on the spot, has one skeleton: you give up cash, time, or borrowing capacity today for an uncertain stream of cash, use, or resale value later, compared against the best alternative for the same money. The same eight steps work for a listed factory, a used delivery van, a solar roof, a freelance contract, a startup share, or an unpriced collectible.
 
-### Before any analysis: the user's facts, the deadlines, the country
+Mechanical rules handle the repeatable parts (baselines, cash-flow yardsticks, base rates, sizing caps, and exit triggers), while judgment handles facts unique to the case. Across 136 studies, mechanical scoring rules beat human clinical judgment by roughly 10% on average, and experts beat the rule in fewer than 5% of studies (Grove et al., *Psychological Assessment*, 2000). People pick variables well and combine them poorly in their heads (Dawes, *American Psychologist*, 1979). Valid intuition requires a stable environment plus fast, unambiguous feedback (Kahneman & Klein, *American Psychologist*, 2009); markets and multi-year bets rarely offer either.
 
-1. **List what the user stated,** one short line each: amounts, debts with their rates, dates, income, the reserve, what they own, their country. Use every item, or say in the answer why it does not change the verdict. A debt the user has now outranks any debt they might take on later; a date they gave outranks any horizon you would assume.
-2. **Find the deadlines.** Look for anything that loses value if the user waits: a refund or return window, an offer or quote that expires, a cancellation or notice period, a tax or filing date, a rate lock, a renewal that rolls over. Put the time-critical action first in the answer, with its date, before the analysis.
-3. **Answer in the user's country and currency.** Use their currency for every amount and their country's rules for tax, deposits and debt. Do not show another country's rule or example. The examples in this file use plain numbers without a currency so that none is copied by mistake. If the country is unknown and it changes the answer, ask (`## Grill`); otherwise give the arithmetic without tax and say so.
-4. **Ask the one private fact that decides the case.** If the verdict turns on something only the user knows (a balance, a premium, a rate, a date), ask for it, or show the verdict on both sides of it. Never send the user to look up public data; fetch it yourself or use a dated figure from this file.
+### Depth from stakes: match the work to the bet
 
-### How much work does this decision need?
+Classify the decision on three axes: predictability, money at stake, and reversibility.
 
-Match the work to the stakes and to how easily the choice can be undone.
+Predictability triage (Tetlock & Gardner, *Superforecasting*, 2015):
+- **Clocklike**: tight rules, narrow error bars (comparing two fixed mortgages, clearing a 19% credit card, pricing a held-to-maturity government bond). Run the exact math once and decide.
+- **Goldilocks**: real signal mixed with noise (valuing a business, buying vs leasing a van, weighing equity pay, sizing a stock). Run the full eight steps.
+- **Cloud-like**: past the predictability cliff (next year's interest rates, next month's FX move, a five-year macro shock). Across 284 experts making roughly 28,000 political and economic forecasts over 20 years, average accuracy three to five years out was near chance (Tetlock & Gardner, *Superforecasting*, 2015). Do not pretend to forecast; size for survival and keep options open.
 
-| Stakes | Examples | Work | Bar for acting |
+Match depth to stakes and reversibility:
+
+| Stakes and reversibility | Examples | Depth of work | Decision bar |
 |---|---|---|---|
-| Small, easy to undo | a software plan, a cheap tool, a small trial purchase | 5 to 10 lines: total cost, the baseline, one downside | act on most of the useful facts; waiting for all of them costs more than undoing a small error (Bezos, Amazon shareholder letter, 2016) |
-| Medium or partly reversible | a used car, a fund switch, a salary offer | a short cash-flow sheet, a base rate, three scenarios, one exit trigger | a clear gain over the baseline after costs and tax |
-| Large, easy to undo | a large stake in one listed stock, a rebalance, a refinancing | all questions below, the price test, a size limit, written exit rules | a named edge and a margin of safety, or the plain alternative |
-| Large, hard to undo | a building, a startup cheque, quitting a job, borrowing to invest | all questions plus a ruin test, a pre-mortem, and a legal and tax check | primary documents checked; pass if the bad case breaks the household |
+| Small, reversible (two-way door) | Software plan, €300 tool, small test buy | 5 to 10 lines: total cost, baseline, one downside check | Act at ~70% of useful facts; waiting for 90% costs more in delay than undoing a small error (Bezos, Amazon 2016 Shareholder Letter) |
+| Medium or partly reversible | Used car, solar kit, €5,000 ETF shift, salary offer | Half-page cash-flow sheet, base rate, 3 scenarios, trigger | Clear positive gap over the baseline after costs and tax |
+| Large, reversible | €50,000 listed stock, portfolio rebalance, refinancing | Full 8 steps, reverse price test, sizing cap, exit rules | Falsifiable edge and margin of safety, or default to the plain alternative |
+| Large, hard to reverse (one-way door) | Buying property or a warehouse, startup check, quitting a job, leveraged debt | Full 8 steps plus Bad and Ruin stress tests, pre-mortem, legal/tax check | Verify primary documents; pass if the Bad case breaks finances |
 
-Some answers are mechanical (two fixed-rate loans, clearing a 19% card): do the arithmetic once and decide. Some are close to unforecastable (next year's interest rates, a macro shock five years out): political and economic experts forecasting three to five years ahead did little better than chance (Tetlock and Gardner, *Superforecasting*, 2015). Do not forecast those; size so that any outcome is survivable.
+Follow the 80/20 research rule: roughly 80% of useful information arrives in the first 20% of effort (Klarman, *Margin of Safety*, 1991). In liquid markets, any discount disappears once every uncertainty is resolved. Stop researching when the next fact could no longer flip the verdict or bet size.
 
-### What exactly is the choice, and against what?
+### Step 1: Name the choice and the baseline
 
-State the decision in one sentence: the action, the amount, the date the money is needed, and the options. Use the user's own amount and date; if the user said the date is unknown, say so and plan for an early need rather than assuming a long horizon.
+State the decision in one sentence: exact action, amount, horizon, and competing options.
 
-Doing nothing is always an option and an active choice. Holding an asset today is the same as buying it today at what it would fetch after selling costs (Klarman, 1991).
+Always list doing nothing as an explicit option. Leaving cash idle, holding a losing stock, or renewing a costly lease are active choices. "Inertia is also a decision" (Klarman, *Margin of Safety*, 1991): holding an asset today is identical to buying it today at its net-of-cost sale price.
 
-Test every option against three hurdles, looked up on the day:
-1. **The most expensive debt.** Repaying a loan earns its after-tax interest rate with no risk. Clearing a 14% credit line beats almost any risky asset.
-2. **The safe rate in the spending currency.** The 10-year government yield (an insured deposit for money needed within three years), minus expected inflation.
-3. **The plain alternative.** For long-term money, a low-cost broad global index fund; for money needed within three years, an insured deposit or short government bills. Any active pick, private deal or project must beat it after fees, spreads, taxes and unpaid work, with extra margin for extra risk and illiquidity.
+Test every option against three live hurdles:
+1. **Dearest debt.** Paying down a loan earns its after-tax interest rate with zero variance. Clearing a 14% credit line or 8% car loan beats almost any risky asset on a risk-adjusted basis.
+2. **Risk-free yield in spending currency.** Use the 10-year government bond yield in the user's currency (or insured deposit rate for horizons under three years), minus expected inflation, to anchor real time value of money.
+3. **The plain alternative.** For long-term risk capital, a low-cost broad global equity index fund; for cash needed inside three years, an insured deposit or short government bill. Any active pick, private deal, or project must beat the plain alternative after fees, spreads, taxes, and unpaid work, with enough extra margin for its extra risk and illiquidity.
 
-Two pricing rules:
-- **What you own is worth its sale price today, not what you paid.** A coffee roaster bought for 12,000 that sells today for 5,500 net of fees costs 5,500 to keep. The 6,500 is gone either way.
-- **A switch must clear its costs.** The individual investors who traded most earned 11.4% a year against 17.9% for the market from 1991 to 1996 (Barber and Odean, *Journal of Finance*, 2000). A replacement must beat the current holding by more than the spreads, fees and the tax triggered by selling.
+Two pricing rules prevent silent errors:
+- **Opportunity cost equals today's net resale cash, never purchase price.** If a coffee roaster bought for €12,000 can sell today for €5,500 net of shipping and fees, keeping it costs €5,500 today. The €6,500 already lost is sunk.
+- **Apply a switching hurdle to swaps.** Active individual investors who traded most earned 11.4%/yr versus 17.9%/yr for the market over 1991 to 1996, losing roughly 6.5 percentage points a year to costs and poor timing (Barber & Odean, *Journal of Finance*, 2000). A replacement must beat the current holding by more than round-trip spreads, fees, and capital gains tax triggered on exit.
 
-### What does each option pay, measured the same way?
+### Step 2: Put every cash flow on one yardstick
 
-Ignore labels ("asset", "perk", "tax write-off"). Put every option on one dated sheet: money in `+`, money out `-`, and a difference column (option A minus option B) so shared costs cancel. Discount the difference at the user's hurdle rate. Match lives: if one machine lasts 4 years and another 8, compare two cycles of the first with one of the second. Include purchase, set-up, financing, running and repair costs, tax on the dates it is paid, the user's own unpaid hours where the options differ in effort, and resale value at the end.
+Ignore labels ("asset", "expense", "perk", "tax write-off") and put every competing option onto one dated cash-flow sheet: inflows `+`, outflows `-`, plus a difference column (`Option A minus Option B`) so shared costs cancel out.
 
-Worked: buy a commercial espresso machine (6,000, 400 a year upkeep, 1,500 resale in year 4) or lease it (1,900 a year), at a 7% after-tax hurdle:
+Match horizons. If Machine A lasts 4 years and Machine B lasts 8 years, model two cycles of A against one of B, or compare equivalent annual cost (net present cost divided by the lifespan annuity factor). Include purchase, setup, financing, running and maintenance costs, overhauls, taxes on actual payment dates, unpaid labor at a realistic hourly rate when options differ heavily in effort, and salvage value at the end date.
 
-| Year | Buy (A) | Lease (B) | A - B | Factor at 7% | Present value |
+#### One cash-flow sheet and hand math shortcuts
+
+Put competing choices side by side by date and discount only the difference (`Option A minus Option B`) at the user's hurdle rate; shared costs cancel automatically.
+
+Worked check: buy a commercial espresso machine (`€6,000`, `€400/yr` upkeep, `€1,500` year-4 resale) vs lease (`€1,900/yr`) at `7%` after-tax hurdle:
+
+| Year | Buy (A) | Lease (B) | Diff (`A-B`) | Factor (`7%`) | Present value |
 |---|---|---|---|---|---|
 | 0 | -6,000 | 0 | -6,000 | 1.000 | -6,000 |
 | 1 | -400 | -1,900 | +1,500 | 0.935 | +1,402 |
 | 2 | -400 | -1,900 | +1,500 | 0.873 | +1,310 |
 | 3 | -400 | -1,900 | +1,500 | 0.816 | +1,224 |
 | 4 | +1,100 | -1,900 | +3,000 | 0.763 | +2,289 |
-| Total | -6,100 | -7,600 | +1,500 | | **+225** |
+| Total | -6,100 | -7,600 | +1,500 | | **NPV +€225** |
 
-Buying wins by 225 in today's money: small enough that the resale estimate decides it.
+Hand shortcuts without a spreadsheet:
+- **Rule of 72**: doubling years ≈ `72 / r%` (`8%` doubles in `9` years; `3%` inflation halves cash in `24` years).
+- **Single payment**: `present_value = cash_flow / (1 + r)^t` (at `8%`: year 5 = `0.681`, year 10 = `0.463`).
+- **Growing perpetuity** (only durable cash flows with `r > g`, `g` at or below long-run nominal economic growth): `next_year_cash_flow / (r - g)`.
 
-By hand: doubling time is about 72 / rate in percent (8% doubles in 9 years); present value of one payment = cash / (1 + r)^t (at 8%, year 5 is 0.681, year 10 is 0.463); a cash flow growing for ever = next year's cash / (r - g), only when it lasts and g is at or below long-run economic growth.
+#### Money beats percent
 
-**Judge in money, not in percent.** Percentages hide size and can mislead:
-- Option A turns 100 into 140 (+40%, worth 29.63 today at 8%); option B turns 1,000 into 1,250 (+25%, worth 157.41). With 1,000 and one choice, B adds five times as much.
+Judge options in currency (NPV at the user's hurdle), not IRR or percent alone. Percentages hide scale and fail when cash-flow signs flip twice:
+- **Scale trap**: Option A turns `€100` into `€140` (`+40%`, NPV at 8% = `+€29.63`); Option B turns `€1,000` into `€1,250` (`+25%`, NPV = `+€157.41`). With `€1,000` and one pick, B creates over 5x the net wealth.
+- **Sign-flip trap**: prepaid cash flows `(+1,000, -2,300, +1,320)` have two valid IRRs (`10%` and `20%`), so IRR cannot rule on a `15%` hurdle; NPV at `15%` gives one answer (`-€2.08`, reject).
+Keep IRR secondary alongside NPV and payback; IRR also assumes interim payouts reinvest at that same IRR, so check terminal wealth reinvested at the plain alternative rate.
 
-**Five adjustments put every option on the same basis** (by hand or with `scripts/finman.py`):
-1. *All costs:* yearly drag ≈ ongoing fee + (entry fee + exit fee) / years held. A 1.5% fee plus a 4% entry charge over 4 years drags about 2.5% a year. Over 20 years, 7% a year grows money 3.87 times and 5.5% grows it 2.92 times: a quarter less at the end.
-2. *Tax on the date it is paid:* taxed every year at rate t, growth is (1 + r(1 - t))^T; taxed once at sale, 1 + ((1 + r)^T - 1)(1 - t). At 8% for 20 years and an assumed 25% tax, 10,000 becomes 32,071 taxed yearly and 37,457 taxed at the end.
-3. *Inflation:* real return = (1 + nominal) / (1 + inflation) - 1. At 3% inflation, 8% is 4.85% real and 2% is -0.97%.
-4. *Spending currency:* return at home = (1 + foreign return)(1 + currency change) - 1. A foreign stock up 12% while its currency falls 7% against the user's gains 4.16% at home.
-5. *Borrowing:* return on own money = asset return + (asset return - loan rate) x debt / equity. With 20% equity (debt / equity = 4) and a 5% loan, a building yielding 7% earns 15% on equity; at 2% it earns -10%; a 20% fall in value is -120%: the equity is gone and the loan is short.
+#### Five adjustments for one yardstick
 
-### What usually happens to cases like this?
+Convert every option to the same basis: after costs, after tax on the event date, real purchasing power, spending currency. All five run by hand or in `scripts/finman.py`:
 
-Start from the record of similar cases, then adjust for this one. Starting from the story anchors the estimate on its best case, and later adjustments rarely pull back enough (Tetlock and Gardner, 2015). Choose the comparison group before you look at the hoped-for numbers.
+1. **All-in costs**: `annual_fee_drag ≈ recurring_fee + (entry_fee + exit_fee) / T`. A `1.5%` ongoing fee plus `4%` upfront load over `4` years drags ~`2.5%/yr`; over `20` years, a `1.5%` annual fee gap turns `7%` (`3.87x`) into `5.5%` (`2.92x`), cutting final wealth nearly a quarter.
+2. **Tax on event date**: taxed yearly at rate `t`, `end_value = (1 + r*(1-t))^T`; taxed once at exit, `1 + ((1+r)^T - 1)*(1-t)`. At `8%` for `20` years and `27.5%` tax, `€10,000` reaches `€30,889` taxed yearly vs `€36,542` taxed at exit (`+€5,653` from deferral).
+3. **Real return (Fisher)**: `r_real = (1 + r_nominal) / (1 + inflation) - 1`. At `3%` inflation, `8%` nominal is `4.85%` real and `2%` cash is `-0.97%` real.
+4. **Spending currency**: `r_home = (1 + r_foreign) * (1 + r_fx) - 1`. A US stock up `+12%` in USD while USD falls `-7%` vs EUR yields `+4.16%` in EUR.
+5. **Leverage**: `r_equity = r_asset + (r_asset - r_debt) * (Debt / Equity)`. With `20%` equity (`D/E = 4`) at `5%` debt, a warehouse yielding `7%` earns `+15%` on equity; vacancy dropping yield to `2%` yields `-10%`; a `-20%` market drop hits `-120%` (equity wiped out plus debt shortfall).
 
-| Comparison group | What happened | Source |
+#### Growth creates value only above cost of capital
+
+Rising revenue or EPS creates value only when new capital earns more than its cost of capital (Rappaport & Mauboussin, *Expectations Investing*, 2001).
+
+Worked proof (Rappaport & Mauboussin, *Expectations Investing*, 2001): a firm earning €100 NOPAT on €1,000 capital (10% ROIC) with a 12% cost of capital that reinvests into factories earning 8% ROIC can grow reported EPS 13.3%/yr while destroying intrinsic value, because each retained euro invested at 8% is worth `8% / 12% = €0.67` in present value. Likewise, spending €30,000 on a rental upgrade that adds €1,200/yr net rent (4%) destroys wealth when your alternative earns 7%.
+
+### Step 3: Base rate first, then the specific case
+
+Anchor on the outside view before reading the pitch. Starting with the specific story (inside view) anchors expectations to the best case, and later adjustments rarely pull back enough (Kahneman & Tversky, *Judgment Under Uncertainty*, 1982; Tetlock & Gardner, *Superforecasting*, 2015). Choose the reference class **before** looking at headline target numbers so you cannot cherry-pick flattering peers.
+
+#### Sourced base rates for common money decisions
+
+| Reference class | Historical base rate | Source |
 |---|---|---|
-| US common stocks, 1926 to 2016 | 42.6% beat one-month T-bills over their listed life; about 4% of firms made all the net wealth above T-bills | Bessembinder, *Journal of Financial Economics*, 2018 |
-| Global listed stocks, 1990 to 2020 | 2.39% of firms made all the net global wealth above T-bills | Bessembinder et al., *Financial Analysts Journal*, 2023 |
-| US active mutual funds, 1984 to 2006 | average alpha about -0.81% a year after costs, value-weighted | Fama and French, *Journal of Finance*, 2010 |
-| 16 rich countries, 1870 to 2015 | real returns a year: bills 1.0%, bonds 2.5%, equities 6.9%, housing 7.1% including rent | Jordà et al., *Quarterly Journal of Economics*, 2019 |
-| US home prices, 1890 to 2025 | +0.57% a year after inflation, before rent: housing returns come mostly from rent earned or saved | Shiller, *Irrational Exuberance* data, 2025 |
-| US IPOs, 1980 to 2024 | three-year return 20.5% below the market on average | Ritter, IPO data, 2025 |
-| Company growth | about 3% of US firms beat the median operating-income growth five years running, close to what chance gives | Chan, Karceski and Lakonishok, *Journal of Finance*, 2003 |
+| US individual stocks vs 1-month T-bills (1926 to 2016) | 42.6% beat T-bills over their lifetime; 4% of firms created all net wealth above T-bills | Bessembinder, *Journal of Financial Economics*, 2018 |
+| Global listed stocks vs 1-month T-bills (1990 to 2020, 64,000 firms) | 43.2% globally (42.6% ex-US) beat T-bills; 2.39% of firms generated all net global wealth | Bessembinder et al., *Financial Analysts Journal*, 2023 |
+| US stock lifetime skew and tail loss (1926 to 2023) | 41.17% beat 1-month T-bills; median lifetime return -6.87%; 21.9% lost 90% or more | Bessembinder, *Arizona State University CRSP 100-Year Study*, 2024 |
+| Active US large-cap funds vs S&P 500 | 85.6% trailed over 10 years and 89.9% trailed over 15 years | S&P Dow Jones Indices, *SPIVA U.S. Scorecard*, Year-End 2025 |
+| Active US mutual fund net 3-factor alpha (1984 to 2006) | Value-weighted average alpha -0.81%/yr net of costs | Fama & French, *Journal of Finance*, 2010 |
+| Real total returns, 16 advanced economies (1870 to 2015) | Bills 1.0%/yr, bonds 2.5%/yr, equities 6.9%/yr, housing 7.1%/yr (including net rent) | Jordà et al., *Quarterly Journal of Economics*, 2019 |
+| US real home prices alone (1890 to 2025, ex-rent) | +0.57%/yr real; long-run housing returns come mostly from rent saved or earned | Shiller, *Irrational Exuberance* dataset, 2025 |
+| US initial public offerings, first 3 years (1980 to 2024) | Mean 3-year market-adjusted return -20.5%; 38.5% lost over half their value in 3 years | Ritter, University of Florida IPO Data, 2025 |
+| Venture-backed startup financings (2004 to 2013) | 65% returned under 1x; ~4% returned 10x+ and drove most upside | Correlation Ventures dataset, 2004 to 2013 |
+| Public company operating growth persistence | ~3% of US firms beat median operating income growth 5 years straight (coin flip: 3.1%) | Chan, Karceski & Lakonishok, *Journal of Finance*, 2003 |
 
-For a case with no published group (a bakery, a niche tool, a used lathe), build one from three anchors: survival or default rates in the trade, peer margins, and how fast used equipment loses value.
+For unlisted cases (a local bakery, a niche tool, a used metalworking lathe), build the reference class from three anchors: industry survival or default rate, peer operating margins, and used-equipment resale depreciation.
 
-**Pull a short record back toward the average.** Estimate = group average + weight x (this case - group average). The weight is near 1 where results repeat (a signed lease, a fixed rate, a fee level) and near 0 where luck dominates (one year of fund returns, one year of earnings growth). A quick test: where you could lose on purpose, skill matters; where you could not, it is mostly luck (Mauboussin, *The Success Equation*, 2012). Worked: a workshop grew 35% last year on one large contract while peers grew 4%; at a weight of 0.2 the estimate is 4% + 0.2 x (35% - 4%) = 10.2%, until repeat contracts show more.
+#### Blend outside and inside views with shrinkage
 
-**Break unknowns into checkable parts.** A café's profit is seats x turns a day x days open x average bill x gross margin, minus rent, staff, waste and power. Separate errors partly cancel, and an absurd input shows at once (Tetlock and Gardner, 2015). Then test the story behind the numbers: can it happen at all (physical, legal and market-size limits); is there evidence this team or asset can do it (contracts, unit economics, precedent); and is it the likeliest path, or a bull case presented as the base (Damodaran, *Narrative and Numbers*, 2017)?
+Place the task on the luck-skill continuum via the "lose on purpose" test (Mauboussin, *The Success Equation*, 2012): where you can reliably lose on purpose (costing a delivery route, running a workshop), skill dominates; where losing on purpose is as hard as winning (short-term currency or quarterly stock swings), luck dominates. As competitors grow more skilled, skill spread narrows and luck explains more short-run results (the paradox of skill).
 
-### What does the price already assume, and why would it be wrong?
+Shrink observed track records toward the base rate:
+`forecast = base_rate + weight * (observed_case - base_rate)`
+- **High persistence** (fund expense ratios year-to-year `r = 0.91`, signed leases, fixed rates, statutes): `weight` near `0.8` to `1.0`.
+- **Low persistence** (EPS growth `r = -0.13`, active fund excess returns `r = -0.15`, fund star ratings vs future excess return `r = -0.10`; Mauboussin, *The Success Equation*, 2012): `weight` near `0.0` to `0.2`, unless structural proof backs a durable edge.
 
-Before making your own forecast, work out the one the price contains (Rappaport and Mauboussin, 2001): what must come true for this price to clear the hurdle?
-- A listed stock: the growth, margin and years of high returns the share price needs (`## Stocks: valuation`, Price first: what the market already assumes).
-- A property or machine: the occupancy, rent, hours of use or resale value at which the deal only matches the plain alternative.
-- An equity job offer: the exit value and dilution at which the equity beats the higher salary.
-- A subscription: the hours used or customers won per month to break even.
-- A bond or private loan: the yearly default rate the extra yield can absorb before it trails a government bond.
+Worked check: a workshop grew revenue 35% last year after one large contract while local peers average 4%. At `weight = 0.2`, shrink to `4% + 0.2 * (35% - 4%) = 10.2%` until repeat contracts prove otherwise.
 
-Then ask the seller's side (Marks, *The Most Important Thing*, 2011, ch. 2): why is the seller selling at this price now? Do they know more than you (a used car's history, a founder's churn, a roof)? If it is cheap, why has no better-informed buyer taken it? Is the seller forced (an estate, an index change, a fund rule)? An asset bought too dear is a bad investment however good it is (Marks, ch. 4).
+#### Fermi decomposition and the 3P narrative gate
 
-To claim an edge against a liquid market price, answer three questions; fail one and there is no edge, so say so and recommend the plain alternative:
-1. Which assumption in the price do you disagree with? ("The price implies a 4% margin for ever; signed renewals lock in 9%.")
-2. Why is the market wrong now? (forced selling, a misread one-off charge, a hidden asset, a time-horizon mismatch)
-3. What evidence, by what date, would prove you wrong?
+Break missing inside-view inputs into checkable pieces (Fermi decomposition; Tetlock & Gardner, *Superforecasting*, 2015): model a café as `seats x turns/day x open days x ticket x gross margin - rent, staff, waste, utilities`. Separate errors partly cancel and absurd assumptions stand out immediately.
 
-### What is the range, and how bad can it get?
+Run every story through Damodaran's 3P gate (Damodaran, *Narrative and Numbers*, 2017):
+1. **Possible**: does it obey physical, legal, and market-size limits?
+2. **Plausible**: do contracts, unit economics, or precedents prove this team or asset can do it?
+3. **Probable**: is it the likeliest path, or a 15% bull case disguised as Base?
 
-A single value ("worth 84.30") is false precision; value is a range (Klarman, 1991). Build three scenarios in which the drivers move together, not ±20% on one input: in a downturn, volume falls, prices soften, fixed costs squeeze margins, borrowing costs more and buyers pay less. Let people react: operators cut spending in a slump, and high returns draw rivals in a boom.
+Early ventures lean heavier on narrative with wider ranges; mature cash-flowing assets stand mostly on audited numbers.
 
-Name the cases the same way in every answer:
-- **Bear:** a plausible bad outcome, at or below the bottom third of the comparison group, with a probability of about one in four or five.
-- **Worst case:** the outcome that would do lasting damage (a total loss, a forced sale, a missed payment). Check it separately; it is not the Bear.
-- The headline range always runs from the Bear to the Bull. Never give a range that leaves out the downside.
+### Step 4: Read what the price or offer already assumes
 
-Give each scenario a probability, the three summing to 100%. Words like "serious possibility" were read by analysts as anything from 20% to 80% (Tetlock and Gardner, 2015). Then compute:
-1. Expected value = sum of probability x value.
-2. Downside against upside: (Bull - price) / (price - Bear).
-3. The Bear probability at which the expected value equals today's price.
+Read the forecast baked into today's price before making your own (Rappaport & Mauboussin, *Expectations Investing*, 2001). Every price implies specific future cash flows; solving backward asks: "What must come true for this price to clear my hurdle?"
 
-Worked: a supplier's share at 100; Bear 25% at 70, Base 55% at 125, Bull 20% at 160. Expected value = 0.25 x 70 + 0.55 x 125 + 0.20 x 160 = 118.25. The other two scenarios average (0.55 x 125 + 0.20 x 160) / 0.75 = 134.33, so the expected value falls to 100 when the Bear probability reaches (134.33 - 100) / (134.33 - 70) = 53.4%, about twice the estimate.
+- **Listed stock**: reverse DCF for the growth rate, margin, or high-ROIC years required to justify today's share price; check whether implied revenue fits realistic market share.
+- **Property or machine**: solve for occupancy, rent growth, utilization hours, or resale value where NPV at the plain alternative hurdle equals zero.
+- **Equity job offer**: solve for exit valuation and dilution needed for equity to beat the higher cash salary.
+- **Subscription or service**: solve for break-even hours used or leads won per month.
+- **Bond or private loan**: solve for the annual default rate the credit spread absorbs before trailing a safe government bond.
 
-How often you are right matters less than how much you win or lose (Mauboussin, *More Than You Know*, 2008): 75% odds of +1% with 25% odds of -10% expects -1.75%; 30% odds of +100% with 70% odds of -20% expects +16%.
+#### Expectations triggers and threshold margin
 
-**Risk is permanent loss or a missed goal, not price swings** (Marks, 2011). Losses compound against you: -20% needs +25% to recover, -50% needs +100%, -80% needs +400%. Earning 16% a year for ten years (4.41 times) beats 20% for nine years and -15% in the tenth (4.39 times) (Klarman, 1991).
+When the reverse test shows what the price expects, trace which real-world driver can actually move the needle (Rappaport & Mauboussin, *Expectations Investing*, 2001):
+1. **Sales trigger** (volume, price, and mix): usually the single largest lever because higher sales also unlock operating leverage and economies of scale.
+2. **Operating cost trigger**: unit cost cuts or efficiency gains that widen operating margin without hurting customer retention.
+3. **Investment trigger**: squeezing more revenue out of each euro of working capital and fixed assets.
 
-Check four ways it can fail:
-1. **The asset:** demand fades, technology moves, the machine breaks, fraud appears.
-2. **The price:** the business does well, but buying at 45 times earnings gives years of flat returns as the multiple falls.
-3. **The funding:** borrowing, margin calls or a rate reset force a sale at the bottom. Volatility plus leverage is dynamite (Marks, 2011).
-4. **The timing:** the thesis needs five years and the money is needed in eighteen months, or a downturn hits the job and the asset together.
+Check the **threshold margin**: the minimum operating profit margin on new sales needed so incremental growth earns exactly the cost of capital. Growth above the threshold margin adds value; growth below it shrinks value even while headline revenue rises.
 
-Check how fast the user could sell in a bad market: a broad index fund in seconds, property, private stakes and special machines in months and at a discount (Klarman, 1991). Slow exits need wider margins and smaller shares. Where the market stands in its cycle, and how that changes the margin to demand, is in `## Stocks: valuation`, The market: cycles, base rates, sizing and selling.
+Apply **Treynor's test** before claiming a variant view (cited in Rappaport & Mauboussin, *Expectations Investing*, 2001): separate obvious facts everyone already reads in headlines (already reflected in price) from reflection ideas that connect operating drivers, unit economics, or capital allocation in a way the consensus has not yet priced.
 
-### How much, and when to get out?
+#### Second-level thinking and the seller's side
 
-The **reserve** stays whole in insured cash; risky money never comes from it or from money needed within three years. Borrow only on fixed, non-callable terms whose payments clear in the Bear case.
+First-level thinking buys a good company; second-level thinking asks what optimism is already priced in and how it could disappoint (Marks, *The Most Important Thing*, 2011). No asset is too good to overpay for, and few are too flawed to buy below salvage value.
 
-Size from the loss the user can bear: position = the most this one bet may lose / the loss in the Bear case, in the user's own currency. Worked: 100,000 of savings and a 2,000 limit give 5,000 for a stock with a -40% Bear case, and 2,000 for a bet that can go to zero. Count salary, employer stock and holdings in the same industry as one bet. Kelly sizing and its limits are in `## Stocks: valuation`, The market: cycles, base rates, sizing and selling.
+Ask five efficiency questions about the counterparty (Marks, *The Most Important Thing*, 2011):
+1. Why is the seller parting with this asset at this price today?
+2. What do we know, or see differently, that the seller and market do not?
+3. Does the seller hold private information (a used car's history, a founder's churn rate, a building's roof rot)?
+4. If it is truly cheap, why has no better-informed buyer taken it?
+5. Is there forced or structural selling (index deletion, estate sale, mandate limits, tiny deal size) creating a real mispricing?
 
-Write the exit rules before buying (Duke, *Thinking in Bets*, 2018). First ask: "If the price fell 30% next month with the business unchanged, would I buy more or panic?" Panic means the bet is too large or the reason too weak (Klarman, 1991). Sell for one of six reasons: the thesis broke; a clearly better use after costs and tax; the price passed the Bull value; the position grew past its limit; the money is needed within two or three years; the household is under strain. A falling price alone, with the thesis and the funding intact, is not a reason.
+#### Three-question independence test
 
-### What would prove this wrong?
+Before recommending any active bet against a liquid market price, answer all three:
+1. **Which exact assumption in the price do we disagree with?** (Example: "price implies 4% margin forever; signed renewals lock in 9%.")
+2. **Why is the market wrong right now?** (Forced selling, misunderstood one-time charge, hidden asset, horizon mismatch.)
+3. **What observable evidence, by what date, proves us wrong?**
 
-People stop looking once a neat story forms (Kahneman, *Thinking, Fast and Slow*, 2011), and intelligence does not protect against it (West, Meserve and Stanovich, *Journal of Personality and Social Psychology*, 2012). So try to break the conclusion:
-- **Pre-mortem** (Klein, *Harvard Business Review*, 2007): assume it is three years later and the decision failed badly; write the three likeliest chains of events. Imagining the failure as certain helps people find more of its causes (Mitchell, Russo and Pennington, *Journal of Behavioral Decision Making*, 1989).
-- Every serious failure chain must change something now: raise the Bear probability, cut the size, or turn buy into wait or pass. A risk that changes nothing does not belong in a footnote either; drop it or act on it.
-- Assume your first estimate is wrong, write two reasons why, estimate again and average the two (Herzog and Hertwig, *Psychological Science*, 2009). Write the strongest three-sentence case for the opposite action.
+Fail any one, and you lack an edge: say so plainly and default to the plain alternative.
 
-Turn the pre-mortem into two or three dated, numeric exit triggers ("sell if gross margin is below 32% for two quarters or net debt passes 3.0 times EBITDA"). Sort later news into three kinds (Damodaran, 2017): noise (hold), a real change (redo the value and the size), or a broken thesis (sell; do not wait to break even).
+### Step 5: Ranges, coherent worlds, and expected value
 
-Record at entry, so a later review judges the decision and not the luck (Duke, 2018):
+A point estimate ("worth €84.30") fakes precision. Value is a range; better to be roughly right across a range than precisely wrong on a point (Klarman, *Margin of Safety*, 1991).
+
+Build three coherent worlds (Bear, Base, Bull) instead of mechanical `+/-20%` tweaks:
+- **Link drivers**: in a downturn, volume falls, pricing softens, fixed costs squeeze margins, refinancing gets pricier, and exit multiples shrink together.
+- **Include rational reactions**: real operators cut discretionary capex in a slump; high returns attract rivals in a boom.
+- **Set an honest Bear**: anchor Bear at or below the 30th percentile of the reference class, leaving tail disasters for Step 6's Ruin test.
+
+#### Numeric odds and expected value
+
+Replace vague words ("possible", "serious risk") with explicit probabilities summing to 100%; intelligence analysts translated "serious possibility" anywhere from 20% to 80% (Tetlock & Gardner, *Superforecasting*, 2015).
 
 ```csv
-field,what to record at entry
-decision,action; amount in currency; date the money is needed; date
-baseline,the plain alternative or the debt it was compared with
-base rate,comparison group and the weight given to this case
-scenarios,Bear; Base; Bull values with probabilities summing to 100%
-main risk,the strongest failure chain and what it changed
-exit triggers,two or three dated numeric triggers and a review date
+band,meaning
+5% to 15%,tail world; needs several breaks in one direction
+20% to 30%,plausible bear or bull world with precedent
+40% to 60%,central base world; likeliest single path
+70% to 85%,strong base case with contractual or structural backing
+90%+,near-certain mechanical outcome only (fixed rate, statute)
 ```
 
-Two traps to check every time: judging a past decision by its result instead of by the recorded entry (Duke, 2018), and treating winners and losers differently; investors sold gains about 1.5 times as readily as losses (Odean, *Journal of Finance*, 1998). Ask of both: would I buy it today at this price?
+Compute three numbers from the scenarios:
+1. **Expected value**: `expected_value = sum(p_i * value_i)`.
+2. **Payoff asymmetry**: `(bull_value - price) / (price - bear_value)` (plus Base upside over Bear downside).
+3. **Break-even bear odds**: the Bear probability `p_bear` where expected value equals today's price.
 
-### What the method cannot tell
+Worked example: industrial supplier at `€100`: Bear (`25%`) `€70`, Base (`55%`) `€125`, Bull (`20%`) `€160`.
+- Expected value = `0.25*70 + 0.55*125 + 0.20*160 = €118.25` (`+18.25%`).
+- Asymmetry: Base/Bear `25 / 30 = 0.83x`; Bull/Bear `60 / 30 = 2.0x`.
+- Break-even Bear odds (non-bear weighted mean `€134.33`): `p_bear*70 + (1 - p_bear)*134.33 = 100` gives `p_bear = 53.4%`, over twice our estimated Bear odds.
 
-1. **An asset that pays nothing has no cash-flow value.** Gold, unstaked crypto, cards, watches, art and land without rent move on supply, demand and the next buyer (Klarman, 1991). Judge them by sold comparables, all costs of holding and trading, past falls, their role in the portfolio, and a size the user can lose (`## Other investments`, Things that pay nothing).
-2. **History is not a forecast.** Average returns shift with inflation, rates, tax and technology; use history as an anchor, not a promise.
-3. **Some risks cannot be measured.** Markets have fat tails: from 1978 to 2007 the S&P 500 returned 9.5% a year; without its 50 worst days, 18.2%; without its 50 best, 0.6% (Mauboussin, *More Than You Know*, 2008). Where tails dominate, cap the exposure, avoid debt that can force a sale, and test the worst case.
-4. **A seller's numbers are claims.** Pitch decks, rent rolls and informal books are unverified until matched to bank statements, tax returns or signed leases. Beyond three to five years, forecasts lose their edge (Tetlock and Gardner, 2015); build resilience instead of betting on them.
+#### Babe Ruth effect: magnitude beats win rate
 
-### Turning the work into one action
+Win frequency does not equal expected profit (Mauboussin, *More Than You Know*, 2008).
+- Strategy 1: `75%` chance of `+1%`, `25%` chance of `-10%` gives expected value `-1.75%` (high win rate, negative expectation).
+- Strategy 2: `30%` chance of `+100%`, `70%` chance of `-20%` gives expected value `+16.0%` (low win rate, strong profit if sized to survive streaks).
 
-Keep three judgments apart, then give one instruction:
-- **Value:** Bear, Base and Bull against today's price.
-- **Timing:** dates that favour acting now, in parts, or later (a rate reset, a lock-up, the user's own cash dates).
-- **Action:** one of buy, buy in parts, wait for a price, hold, trim, sell, pay down debt first, pass, or renegotiate, with the amount in the user's currency and the exit rule.
+Distinguish a **sensitivity table** (varying discount rate by 100 bps or growth by 200 bps to find which two drivers matter most) from a **probability distribution** (whether the bet is positive expected value at today's price).
 
-| Price against Base value | Uncertainty | Default action |
+### Step 6: Downside first, reversibility, and bet size
+
+Risk is permanent loss of capital or failing a real life goal, not price wiggle (Marks, *The Most Important Thing*, 2011). A stock swinging 25% while its business compounds is volatile, not necessarily risky for an unlevered 10-year holder; a calm note paying 9% for four years before defaulting 70% was risky all along.
+
+Compounding punishes losses asymmetrically (Klarman, *Margin of Safety*, 1991): `-20%` needs `+25%` to recover; `-50%` needs `+100%`; `-80%` needs `+400%`. Earning `16%/yr` for 10 years (`4.41x`) beats `20%/yr` for 9 years plus `-15%` in year 10 (`4.39x`).
+
+#### Cycle awareness: where we stand
+
+Asset prices and credit availability swing like a pendulum, and the return swing back toward caution is usually faster than the slow climb toward euphoria (Marks, *The Most Important Thing*, 2011). Risk is highest precisely when buyers feel safest, credit spreads are tight, leverage is cheap, and recent returns look effortless; risk is lowest after forced selling has already knocked prices down and nobody wants to touch the asset. You cannot time the exact turning point, yet you can observe current temperature (valuation multiples versus long-run history, lending standards, investor enthusiasm, and how easily weak projects raise money). When conditions run hot, demand a wider margin of safety, keep leverage lower, and hold more liquidity; when panic forces quality assets onto sale, deploy patient cash in planned tranches.
+
+#### Four failure paths and exit liquidity
+
+Check Base, Bad, and Ruin across four failure paths:
+1. **Bad asset**: demand fades, tech shifts, machine breaks, fraud surfaces, or unit economics stay negative.
+2. **Too high a price**: business thrives, yet buying at 45x earnings produces a decade of flat returns when multiples normalize.
+3. **Broken funding**: leverage, margin calls, rate resets, or cash crunch force a bottom-tick sale. "Volatility plus leverage is dynamite" (Marks, *The Most Important Thing*, 2011).
+4. **Wrong timing**: thesis needs five years while cash is needed in 18 months, or a downturn hits job income and asset value together.
+
+Test **exit liquidity under stress**, when buyers vanish (Klarman, *Margin of Safety*, 1991). A broad ETF exits in seconds; property, private equity, or specialized machines take months at steep fire-sale discounts. Demand wider safety margins and smaller portfolio shares whenever exit is slow or costly.
+
+Keep the user's **reserve** intact in liquid insured cash first; never fund risky bets from the reserve or money due inside three years. Borrow only on fixed-rate, non-callable terms whose payment clears under the Bad case, and avoid callable margin debt on volatile holdings.
+
+#### Loss-budget sizing and fractional Kelly
+
+Size from the downside up. Set a hard **loss budget** (maximum permanent currency loss this single bet may inflict without harming life plans, often 1% to 3% of liquid net worth for a single stock or a fixed cap for speculative bets):
+
+`max_position = loss_budget / bad_case_loss_fraction`
+
+Worked check: `€100,000` portfolio, `2%` loss budget (`€2,000`): a `-40%` Bear loss caps position at `€5,000` (`5%`); a `-100%` wipeout risk (startup or option) caps it at `€2,000` (`2%`).
+
+Cross-check with the **Kelly criterion** when odds are calibrated (Thorp, *Handbook of Asset and Liability Management*, 2006): binary bet `f* = p - (1 - p) / b`; continuous excess return `f* = mu / sigma^2`. Never bet full Kelly: estimated odds overshoot easily, and passing `2 * f*` turns long-run growth negative. Cap stakes at **half-Kelly** (75% of full-Kelly growth at half the volatility and one-quarter the variance) or **quarter-Kelly** under noisy inputs (example: `p = 0.55`, `b = 1` gives `f* = 10%`, half-Kelly `5%`, quarter-Kelly `2.5%`). Count correlated exposures (salary, employer stock, same-sector holdings) inside one loss-budget bucket.
+
+#### Exit rules written before entry (Ulysses contract)
+
+Write sell and walk-away triggers before risking money (Duke, *Thinking in Bets*, 2018). Run the **average-down kill test** first: "If price drops 30% next month with fundamentals intact, would I buy more or panic?" Panic means the bet is too big or the thesis too weak (Klarman, *Margin of Safety*, 1991).
+
+Six valid sell reasons: (1) thesis break, (2) clearly better net-of-cost and net-of-tax alternative, (3) price above Bull value, (4) holding past concentration cap, (5) cash needed within 2 to 3 years for a real goal, (6) household funding stress. One non-reason: a falling quote alone with thesis and funding intact.
+
+### Step 7: Pre-mortem, kill switches, and judgment traps
+
+Try hard to break your own conclusion. People stop searching once a neat story forms ("what you see is all there is"; Kahneman, *Thinking, Fast and Slow*, 2011), and smart people do not escape bias: higher cognitive ability correlated with a larger bias blind spot on six of seven classic biases (West, Meserve & Stanovich, *Journal of Personality and Social Psychology*, 2012).
+
+#### Prospective-hindsight pre-mortem and debiasing
+
+Run a **pre-mortem** (Klein, *Harvard Business Review*, 2007): jump forward two to three years, assume this decision failed badly, and write three specific chains of events explaining how. Prospective hindsight boosts identifying true failure causes by roughly 30% (Mitchell, Russo & Pennington, *Journal of Behavioral Decision Making*, 1989).
+
+Enforce the **tooth rule**: rate each failure chain weak, medium, or strong on evidence. Any medium or strong mechanism attacking the core thesis must visibly change at least one of three things right now: raise Bear odds, cut size, or flip buy to wait/pass. Never bury it in a decorative risks footer.
+
+Two fast debiasing checks:
+- **The crowd within**: assume your first estimate is wrong, name two concrete reasons why, make a second independent estimate, and average both; this rivals consulting a second person (Herzog & Hertwig, *Psychological Science*, 2009).
+- **Reverse the question**: write the strongest 3-sentence case for the opposite action before finalizing.
+
+#### Kill switches and outcome-blind review
+
+Turn the pre-mortem into 2 to 3 dated, numeric **kill switches** (example: "exit if gross margin drops below 32% for two quarters or net debt exceeds 3.0x EBITDA"). Classify new events into three tiers (Damodaran, *Narrative and Numbers*, 2017):
+- **Narrative shift**: minor noise (weather dip); hold and watch.
+- **Narrative change**: real repricing (rival cuts prices 15%); rerun value and size.
+- **Narrative break**: core thesis dead (patent voided, churn doubles); exit immediately without waiting to break even.
+
+Freeze the thesis, base rate, odds, and kill switches at entry in a compact decision log so future reviews stay honest:
+
+```csv
+field,what_to_freeze_at_entry
+decision_and_date,exact action, currency amount, horizon, date
+baseline,plain alternative or dearest debt hurdle at entry
+base_rate,reference class and shrinkage weight used
+scenarios_and_odds,Bear / Base / Bull values and probabilities summing to 100%
+premortem_threat,strongest core failure chain and how it changed odds or size
+kill_switches,2 to 3 dated numeric exit triggers and review date
+```
+
+Review past decisions **outcome-blind** first: judge the frozen memo before checking profit or loss (Duke, *Thinking in Bets*, 2018). Score repeat binary forecasts with the Brier score `(p - outcome)^2` (`0.00` perfect, `0.25` guessing 50%, `1.00` certain wrong; Tetlock & Gardner, *Superforecasting*, 2015).
+
+#### Ten judgment and incentive traps
+
+| Trap | Failure mode | Mechanical fix |
 |---|---|---|
-| more than 25% below, above the Bear | low to moderate | buy up to the size the loss limit allows; write the exit triggers |
-| more than 25% below | high | half size, or buy in parts, with a tight limit |
-| within about 15% | any | hold if owned and the thesis stands; otherwise pass unless the plain alternative is weaker |
-| above Base | low to moderate | do not buy; hold only if selling costs more in tax than the overvaluation; otherwise trim |
-| above Bull | any | sell or trim hard |
-| any price where the worst case breaks the household | any | pass, or shrink until it is survivable |
+| Resulting | Judging process by luck-driven outcomes (Duke, *Thinking in Bets*, 2018) | Grade the frozen entry memo before seeing profit or loss |
+| Anchoring | Fixating on asking price, 52-week high, or purchase cost (Kahneman & Tversky, 1982) | Estimate value or comparables before reading the asking price |
+| Sunk cost | Pouring good money after lost money to avoid admitting error | Price owned items at today's net resale cash; ask "buy today?" |
+| Disposition effect | Selling winners early, holding losers; investors sold gains at ~1.5x the rate of losses (Odean, *Journal of Finance*, 1998) | Apply identical forward-return and thesis-break rules to winners and losers |
+| Narrative fallacy | Trusting a vivid story over base rates and missing facts (Kahneman, 2011) | Enforce the 3P gate and tie every claim to a number |
+| Overconfidence | Setting narrow intervals reality misses repeatedly | Anchor Bear/Bull to reference-class percentiles; run "the crowd within" |
+| Scope insensitivity | Giving similar odds to 3 vs 6 months, or similar value to 2,000 vs 200,000 units (Kahneman & Frederick, 2002) | Verify odds and amounts scale sensibly with horizon and volume |
+| Myopic loss aversion | Daily checking magnifies ~2x loss pain and drives premature selling (Benartzi & Thaler, *Quarterly Journal of Economics*, 1995) | Match check frequency to holding horizon (quarterly/yearly) |
+| Survivorship bias | Ignoring dead peers; hedge fund survivorship bias inflated returns ~3.0%/yr, 13.2% vs 10.2% (Fung & Hsieh, *Financial Analysts Journal*, 2000) | Pull full-population base rates including delisted and failed entries |
+| Seller incentives | Brokers earn on trades, underwriters on closings, funds chase assets over returns (Klarman, *Margin of Safety*, 1991) | Ask "how does the pitcher get paid?" and verify primary documents |
 
-Before sending, check the answer against these rules:
-- **One instruction.** The verdict names one action. If two depend on a fact, say which fact and give both branches; never three loose instructions.
-- **A number the person can act on:** an amount, a price, a date or a limit, in their currency.
-- **Every headline assumption is the user's or is labelled.** A holding period, a discount, a tax rate or a premium the user did not give is marked "assumed" beside the number it drives, with the result at one other value.
-- **Nothing contradicts what the user said.** Re-read the user's stated facts (amount, dates, debts, reserve, what they already own) and check the verdict against each.
-- **The headline range includes the downside,** and the worst case is shown separately in currency.
-- **Deadlines come first.** A time-critical step (a refund window, an expiring offer, a tax date) opens the answer with its date.
-- **One country, one currency:** the user's. No amount, rule or example from another country.
+Close major analyses with a 9-item **Do-Confirm checklist**: baseline, one-yardstick cash flows, base rate, reverse price test, coherent scenarios summing to 100%, Ruin/funding check, loss-budget size, pre-mortem with teeth, dated kill switches. Rules stop predictable errors; they never override clear thinking when a rare fact breaks the template (Moltke's principle, cited in Tetlock & Gardner, *Superforecasting*, 2015).
 
-End with five lines:
-1. **Verdict and baseline:** the action ("buy up to 4,000", "keep the money in the plain alternative", "pay off the 11% loan first") and what it beats.
-2. **Range and expected value:** Bear, Base and Bull with probabilities, the expected value, and what today's price assumes.
-3. **Worst case in currency,** and why the reserve and plans survive it.
-4. **Size and timing:** the amount, its share of liquid savings, all at once or in parts.
-5. **What would change the verdict:** two or three dated, numeric triggers.
+### Step 8: Honest limits and turning work into action
 
-### Worked: a small decision done briefly
+State plainly where a model stops working instead of inventing precision.
 
-A user has 8,000 spare beyond a 6,000 reserve, a car loan at 6.5% with three years left, and asks whether to repay it or invest. Assumed, and labelled in the answer: a 25% tax on investment gains taxed yearly (no country's actual rate); the plain alternative expected near 8% a year before tax.
-- Baseline: repaying earns 6.5% with no risk, about 520 in the first year on 8,000.
-- Investing: 8% x (1 - 0.25) = 6.0% expected after tax, below 6.5% before counting any risk; in an assumed Bear year of -25%, the 8,000 becomes 6,000 while the loan still costs 6.5%.
-- Verdict: **pay 8,000 into the loan now**; it beats the expected return of the plain alternative and has no downside. It would change if the loan rate were well below the 6.0% expected after tax (under about 5%, a judgment, not a rule) or the money sat in a tax-free account; then invest and keep the loan.
+#### Four limits to name honestly
+
+1. **Zero-yield assets have no cash-flow fair value.** Gold, un-staked crypto, rare cards, vintage watches, fine art, and non-rent land pay zero cash flows; prices move on supply, demand, and the next buyer (Klarman, *Margin of Safety*, 1991; Erb & Harvey, NBER Working Paper 18706, 2013). State plainly that no cash-flow fair value exists, and evaluate via verified sold comparables, full carry/storage/spread costs, real drawdown history, diversification role, and loss-budget sizing.
+2. **History is not a forecast.** Return averages shift across inflation, rate, tax, and technology regimes; treat history as an anchor, not a promise.
+3. **Knightian uncertainty and fat tails.** Measurable risk has a known distribution; Knightian uncertainty does not (Knight, *Risk, Uncertainty and Profit*, 1921). Markets have fat tails: from 1978 to 2007 the S&P 500 returned 9.5%/yr, yet removing the 50 worst days raised it to 18.2% and removing the 50 best dropped it to 0.6% (Mauboussin, *More Than You Know*, 2008). In fat-tailed domains ("Quadrant 4"; Taleb, cited in Mauboussin, *The Success Equation*, 2012), normal curves understate crashes; cap exposure, avoid forced-sale debt, and stress the Ruin case.
+4. **Private seller claims and forecast cliffs.** Pitch decks, rent rolls, and informal ledgers are unverified seller claims until matched to bank statements, tax returns, or signed leases. Past three to five years, macro forecasts decay toward base rates (Tetlock & Gardner, *Superforecasting*, 2015); build resilience instead of betting on long-range macro calls.
+
+#### Separate Value, Path, and Action
+
+Keep three calls separate so good advice never gets muddled:
+- **Value verdict**: Bear / Base / Bull worth versus today's price and margin of safety.
+- **Path and timing verdict**: near-term catalysts, rate resets, lock-ups, or personal cash dates that favor acting now, tranching, or waiting.
+- **Action verdict**: one concrete choice (`Buy`, `Buy in tranches`, `Wait for trigger price`, `Hold`, `Trim`, `Sell / Exit`, `Pay debt first`, `Pass`, or `Renegotiate`) with exact size and exit rules.
+
+| Price vs Base value | Uncertainty | Default action |
+|---|---|---|
+| >25% below Base (above Bear floor) | Low to moderate | Buy up to loss-budget size; pre-write kill switches |
+| >25% below Base | High (wide range or industry trough) | Half-size starter or tranche over time; tight cap |
+| Within ~15% of Base | Any | Hold if owned and thesis intact; else pass/wait unless plain alternative is weaker |
+| Above Base value | Low to moderate | Do not buy; hold only if compounder and exit tax exceeds overvaluation gap; else trim |
+| Above Bull value | Any | Sell or trim sharply; downside dominates |
+| Any price, Ruin breaks finances | Any | Pass or shrink size until Ruin is survivable |
+
+#### The actionable verdict block
+
+End every analysis with five crisp lines a busy person can act on directly:
+1. **Verdict and baseline**: exact action ("Buy up to €4,000", "Pass and keep in the plain alternative", "Pay off the 11% loan first") and the alternative it beats.
+2. **Range and expected value**: Bear / Base / Bull with numeric odds, expected value, and the main assumption baked into today's price.
+3. **Worst case in currency**: exact Bad-case loss and proof the user's reserve and life plan survive it.
+4. **Size and staging**: exact currency amount, percent of liquid net worth, and lump sum versus tranches.
+5. **What changes our mind**: two to three dated, numeric triggers that flip the verdict or fire the exit rule.
+
+#### Same method across all three runtimes
+
+- **Phone chat (no web, no code)**: run Step 2 hand formulas in narrow tables, anchor with Step 3 base rates, label hand calculations plainly.
+- **Web-search chat (web, no shell)**: fetch live prices, yields, fees, tax rates, and sold comparables with source and date, then run Steps 2 to 8 by hand.
+- **Coding agent (shell plus `scripts/finman.py`)**: fetch primary data, run exact multi-period models (`dcf`, `reverse`, `property`, `purchase`, `venture`, `bond`, `fund`, `asset`, `budget`) via `scripts/finman.py`, sanity-check outputs against Step 2 hand math, and build charts or workbooks when stakes warrant.
+
+#### Worked walkthrough on an unlisted decision
+
+A freelance video producer considers buying an `€18,000` lighting and camera kit (`€900/yr` upkeep, `€6,000` year-4 resale) instead of renting at `€450/day`. Inputs: `€45,000` liquid savings above reserve, `35%` marginal tax rate, `6%` after-tax plain alternative hurdle over `4` years, `16` shoot days last year.
+
+- **Triage & Step 1 (Baseline)**: Medium stakes, partially reversible, Goldilocks. Compare buying vs renting and investing `€18,000` in the plain alternative at `6%` after tax.
+- **Step 2 (One yardstick, after tax)**: Net rental saved = `€450 * 0.65 = €292.50/day`; upkeep = `€585/yr`; straight-line depreciation shelters `€1,575/yr`; year-4 resale nets `€6,000 * 0.65 = €3,900` after depreciation recapture. At `16` days/yr, annual inflow is `€5,670`; discounted at `6%` (4-year annuity `3.465`, year-4 factor `0.792`), present value is `€22,736` (NPV `+€4,736`).
+- **Step 3 (Base rate & shrinkage)**: Peer freelancers average `11` gear-heavy days/yr across cycles. Shrinking last year's peak `16` days (`weight = 0.4`) gives `11 + 0.4*(16 - 11) = 13` days/yr.
+- **Step 4 (Reverse test)**: Zero-NPV annual cash flow is `(€18,000 - €3,089) / 3.465 = €4,303`; less net tax shield minus upkeep (`€990`) requires `€3,313 / €292.50 = 11.3` days/yr for four straight years.
+- **Step 5 (Scenarios)**: Bear (`30%`, `8` days/yr, `€2,400` net resale): NPV `-€4,560`; Base (`50%`, `13` days, `€3,900` net): `+€1,696`; Bull (`20%`, `17` days, `€4,500` net): `+€6,225`. Expected NPV = `+€725`.
+- **Step 6 & 7 (Downside, pre-mortem, kill switch)**: Bear loss `-€4,560` (`10.1%` of surplus savings) is steep for `+€725` expected NPV, and early exit suffers a sharp resale haircut. Pre-mortem: two anchor clients switch camera mounts within two years (medium evidence because camera bodies obsolete fast while studio lights stay standard). This flips the verdict from buying the full kit to splitting the bet. Kill switch: if rolling 12-month days drop under `10`, sell excess gear.
+- **Step 8 (Verdict)**: **Pass on the full €18,000 kit; buy the durable €6,000 lighting half and keep renting the camera body** until signed retainers lock in `14+` days/yr or a used body drops net outlay under `€7,500`.
+
+Apply Steps 1 through 8 the same way to any other unlisted question ("buy out a partner?", "prepay three years of servers?", "trade consulting for 1.5% equity?").
 
 ## Numbers
 
