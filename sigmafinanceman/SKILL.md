@@ -2397,7 +2397,8 @@ Some habits that keep a longer answer easy to walk through:
 - A heading says what the section found. "Why the high case needs a rate rise" tells the reader something; "Valuation", "Background" and "Overview" do not.
 - One paragraph, one point, with the point in its first sentence. A reader who reads only first sentences should still get the argument.
 - Group what belongs together and say it once. A caveat sits beside the claim it limits. A page of disclaimers at the end limits nothing.
-- A background section before the answer is nearly always a mistake. Give context at the place where the reader needs it to follow a step.
+- A background section before the answer is nearly always a mistake. Remind the reader of what they already know in a line, and give new context at the place where it is needed to follow a step.
+- Order the points in a group by something the reader can see: importance, time, or the parts of the thing. Reasons that each stand alone are sturdier than a chain in which one weak link breaks the case, so prefer them where the argument allows.
 - End on the last useful fact. A closing paragraph that repeats the opening can go.
 
 ### The shape follows the question
@@ -2558,6 +2559,9 @@ Rules that keep a chart honest and quick to read (Tufte, The Visual Display of Q
 - Mute the frame: light or no gridlines, no borders, no 3-D, no shadows.
 - Use colour for meaning. One colour for the thing in question, grey for the rest. Green and red only for gain and loss, with a sign or a word as well.
 - No second vertical axis: two scales invent a relation. Use two charts.
+- Amounts are shown by position and length. Bubbles and shaded areas make the reader guess how much bigger one is. Time runs left to right, a ranking is sorted, and a chart of differences shows the line it is measured from.
+- No number out of its context: show enough years to tell a trend from a blip, and money over long periods after inflation.
+- Leave out bars of zero and series that say nothing; make the chart wider than tall.
 - Unit, period, source and date on the chart itself, since charts get copied without their page.
 - Its numbers are the numbers in the text.
 
@@ -2623,13 +2627,13 @@ A few points across media:
 - Write the slide titles first, as sentences, and read them in a row. They should make the argument alone: "The shares cost 62 and are worth about 48." "The price needs 9% growth; ten years gave 4%." "A rate cut next year is the main risk." "Wait for 48 or for the 2027 decision." Then give each title the one chart, table or number that proves it. A slide whose title is a topic ("Financials") has no point yet.
 - A spreadsheet is for someone who will change the inputs. Tell them which cells to change and where to read the result. The usual colour code helps a reader trust it: typed inputs in blue, formulas in black, links to other sheets in green, negatives in brackets. Each input carries its source in a note. A model with a number typed inside a formula cannot be checked.
 
-With a shell, `finman.py` writes these from one report structure, so the page, the charts and the deck draw the same numbers: `--formats xlsx,pptx,svg,html` chooses the files, `finman.py audit FILE.xlsx` recalculates the workbook and compares its headline cells with the computed values, and `finman.py render FILE` makes page images to look at. The files are a start. The text of the answer is still yours to write.
+With a shell, `scripts/finman.py` writes these from one report structure, so the page, the charts and the deck draw the same numbers: `--formats xlsx,pptx,svg,html` chooses the files, `scripts/finman.py audit FILE.xlsx` recalculates the workbook and compares its headline cells with the computed values, and `scripts/finman.py render FILE` makes page images to look at. The files are a first draft, and they need an editor. A generated page leads with the model's own output: a raw number, a label that describes a formula, every table the model has. Before it goes out, rewrite its headline as a sentence, set the full range beside it, and cut the tables this reader does not need.
 
 A page written by hand, where files can be written but the script is absent, needs little: one HTML file with its styles inside, no outside fonts or scripts, so that it opens offline. Set the text in a single column about 70 characters wide, in the system's own typeface, at a body size of 16 to 18 pixels with line spacing near 1.5. Put the verdict at the top in the largest type on the page. Give tables right-aligned numbers of equal width and let a wide table scroll inside its own box. Draw charts as inline SVG with the values printed on them. Add a print style, and colours that hold in both light and dark mode. A PDF is that page printed to a file; then look at where the pages break.
 
 ### A full report on a company
 
-Some users ask for the full treatment: "a research report", "an initiation", "everything on this company". Readers of professional equity research expect certain contents, though the profession itself says there is no standard format (CFA Institute, Equity Research Report Essentials, 2020). Treat the list below as what a complete report answers. The order and the weight of each part come from the case.
+Some users ask for the full treatment: "a research report", "an initiation", "everything on this company". Readers of professional equity research expect certain contents, though the profession itself says there is no standard format (CFA Institute, Equity Research Report Essentials, 2020). Three initiation reports read for this file, of 18, 20 and 66 pages, had three different orders. All of them put the rating, the target, the price with its date and a thesis paragraph on page one, and all gave the thesis before the history. The shortest told the history in its first two sentences; the longest gave it four pages with a timeline. Treat the list below as what a complete report answers. The order and the weight of each part come from the case.
 
 - A first page that works alone: the company in one line, the action, price and date, the value range from bear to bull, the two or three reasons, the main risk, and what would change the view. Many readers go no further.
 - What the company does and how it makes money, in a paragraph a stranger follows.
@@ -2665,7 +2669,23 @@ Good design here means the reader finds the answer faster.
 - Take decoration away before adding any. Stock pictures, icons in rows, gradients and shadows carry no information.
 - Design for everyone: enough contrast between text and ground, a second cue beside colour, text that can be enlarged.
 
-Look at what you made. When this place can render (a browser, a screenshot tool, `finman.py render`), open the page, the PDF or the slides as the reader will see them, at phone width as well, before sending. Look for text that overflows or is cut, a table running off the screen, a chart with overlapping labels, a slide of small type, a heading alone at the foot of a page, a number that differs from the text. Fix what you see and look again. When you cannot render, say so in one line. Do not describe the look of a file you have not seen.
+Look at what you made. When this place can render (a browser, a screenshot tool, `scripts/finman.py render`), open the page, the PDF or the slides as the reader will see them, at phone width as well, before sending. Look for text that overflows or is cut, a table running off the screen, a chart with overlapping labels, a slide of small type, a heading alone at the foot of a page, a number that differs from the text. Fix what you see and look again. When you cannot render, say so in one line. Do not describe the look of a file you have not seen.
+
+What looking finds. Two reports written by the script for this file, a company valuation and a rent-or-buy case, were opened at desk and phone width. The sums were right and the tables tidy. A reader would still have faulted these, and each is a general fault:
+
+| On the page | What the reader needed |
+|---|---|
+| The headline "(116,273)" over the label "owner's wealth minus renter's after 10 years", in the colour for gains | A sentence: "Renting leaves you about 116,000 ahead after ten years", in a colour that agrees with its meaning |
+| A value to the cent as headline; a range of 264 to 328 five tiles away, labelled "inner 3x3"; a scenario table further down running from 239 to 354 | One range, the wide one, beside the headline, with plain names for its ends |
+| On the phone, a scenario table that showed two input columns and cut off the value and the gap to the price | The answer column next to the row label, the inputs after it |
+| Four phone screens of method steps before the first chart and the bear case | The range and the bear case on the first screen, the method below |
+| Chart titles that named a topic; a chart of two growing series with no value printed | The finding as the title, and the gap printed, since the gap was the point |
+| Axis labels that ran into each other; two bars of zero | Fewer bars; labels checked at the real size |
+| "$2,174,410m" | "$2.2 trillion" |
+| An accounting tag broken in the middle of a word; the tile "price implies WACC" | The document and the line in words; "the price assumes a return of 7.2% a year" |
+| Decks of ten and eleven slides, every title a topic, half or more of them tables, one with fifteen rows | Four or five slides, titles that state the argument, each table cut to the rows that decide |
+
+None of these shows in the numbers, and rereading your own text does not find them. Looking at the page as the reader gets it does.
 
 On a phone chat with no files, taste is restraint. Use short paragraphs, one small table or text chart where it helps, bold for the verdict only, and no headings in a short reply.
 
@@ -2683,7 +2703,7 @@ Read the answer once as the person who asked, from the top, at their speed.
 8. Is anything there for you and not for the reader: a command, a file list, a method label, a story of the work? Move it to the last block or cut it.
 9. Does it sound like a person? Search for the habits listed under Plain words and cut them.
 10. Is it as short as the stakes allow, with the detail on offer?
-11. If files go with it: did you look at them rendered, and do their figures match the text?
+11. If files go with it: did you look at them rendered, at phone width too, and do their figures match the text? Is the headline a sentence, is the answer column on screen, and is every label one the reader would use?
 12. Is what you could not check stated beside the claim it touches?
 
 Then send it without a closing offer or a summary of what you just said.

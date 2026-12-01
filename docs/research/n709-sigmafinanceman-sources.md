@@ -2763,3 +2763,34 @@ Source: Aswath Damodaran, Investment Valuation (3rd ed., 2012), risk-free rate c
 Idea: the government rate must match the currency of the cash flows being discounted.
 Why it beats what we have: a sourced form of the "two places, two sets of sources" rule.
 Proof: course book note with locator.
+## W3: third B, lap 1, pass 1b (Output, looked at)
+
+### W3 · Output · What a reader faults on the generated pages and decks
+Source: two runs on this box, 2026-12-01: `scripts/finman.py dcf` on a listed software company and `scripts/finman.py property` on the example flat; pages rendered in headless Chrome at 1280 and 390 pixels wide and looked at; decks read slide by slide through python-pptx (no LibreOffice on the box, so the decks were not rendered to images)
+Idea: Faults seen, in the order a reader meets them. (1) The headline of the rent-or-buy page is "(116,273)" over the label "USD: owner's wealth minus renter's after 10 years": a bracketed negative the reader must decode and a formula for a label, and it is printed in the green used for gains although it is a shortfall. (2) The DCF page's headline is a value to the cent with the range five tiles away under the label "Range (inner 3x3)", 263.70 to 328.17, while the scenario table further down runs from 238.55 to 354.07: two ranges for one thing, the wider one hidden. (3) On the phone the scenario table shows "growth, year 1" and "EBIT margin" first and cuts off "value per share" and "vs price" at the screen edge: the answer column is the one the reader must scroll for. (4) On the phone four screens of method steps come before the first chart and the bear case. (5) Chart titles are topics ("Wealth: owner against renter"), and that chart prints no value, so the gap, which is the finding, cannot be read. (6) On the desktop waterfall the axis labels overlap, and two bars of zero take a fifth of the width. (7) Money is printed as six-digit millions ("$2,174,410m") where the reader thinks in trillions. (8) Internal labels reach the page: "inner 3x3", an accounting tag wrapped in the middle of a word in the sources column, "price implies WACC". (9) The decks have ten and eleven slides, every title a topic, seven of them tables, one with fifteen rows. (10) The same section label is set in two styles (small capitals over tables, bold over charts).
+Why it beats what we have: Visual taste had tests and no evidence; these are faults on real output, and each maps to a check.
+Proof: the screenshots and the slide listing from the two runs.
+
+### W3 · Output · Tufte, from quotations
+Source: https://guypursey.com/blog/202001041530-tufte-principles-visual-display-quantitative-information (long extract with page-referenced quotations from The Visual Display of Quantitative Information; opened 2026-12-01; the book itself was not available)
+Idea: Integrity: "Show data variation, not design variation"; numbers drawn in proportion to the quantities; label on the graphic itself; money over time in deflated units; "Graphics must not quote data out of context". Data-ink: "Above all else, show the data", maximise the data-ink ratio, erase non-data-ink and redundant data-ink, "revise and edit". Small multiples are comparative, "drawn almost entirely with data-ink": "For non-data-ink, less is more. For data-ink, less is a bore." Graphics are "paragraphs about data". Shape: wider than tall, about 50% wider. His own limit: the principles "should not be applied rigidly or in a peevish spirit".
+Why it beats what we have: replaces the earlier entry built on search snippets.
+Proof: quotations as given on the page.
+
+### W3 · Output · Few, the rest of the article
+Source: https://www.perceptualedge.com/articles/ie/the_right_graph.pdf (read to the end, 2026-12-01)
+Idea: Only position and length encode quantities well; size and colour make "a visual puzzle" (so no bubbles or shaded areas for amounts). Time always on the horizontal axis; a ranking is sorted, descending to stress the high values; parts of a whole as bars, stacked only when the whole must show too; a deviation chart always carries its reference line.
+Why it beats what we have: three rules the first pass left out.
+Proof: Few, 2004.
+
+### W3 · Output · Minto, from a long summary with quotations
+Source: https://strategyu.co/pyramid-principle-partone/ (opened 2026-12-01; the book itself was not available)
+Idea: Three rules: ideas in a group are of one kind; an idea summarises those under it; a group is ordered (by time, by structure, by degree of importance). The top statement "invokes a question because it is something new", which the next level answers. The opening reminds the reader of what they know (situation, complication, question) and gives the answer; it should "remind, rather than inform". "You never want to have a section labeled 'Background' or 'Introduction'". An inductive grouping survives the loss of one point; a deductive chain fails at one broken link.
+Why it beats what we have: the rule for ordering points inside a group, and the reason an answer with independent reasons is sturdier than a chain.
+Proof: quotations as given on the page.
+
+### W3 · Output · Three real initiation reports: first page and where history sits
+Source: https://paygrouplimited.com/wp-content/uploads/2021/09/Research-Report-PYG-initiation.pdf (Canaccord Genuity, 30 June 2020, 18 pages); https://www.elcorp.com/documents/169/2026-05-18_09_00_Wendel_Initiation_VF_Anglais.pdf (18 May 2026, 66 pages); https://mitasec.com/mita_cms/wp-content/uploads/2022/02/3994_MoneyForward_20220207_Initiation_eng.pdf (Mita Securities, 7 Feb 2022, 20 pages); first pages and contents read 2026-12-01
+Idea: Every first page carries the rating, the target price, the price with its date, market value and a thesis paragraph; two add a small table of forecasts and a price chart; one lists the upside and downside risks there. History: the 18-page report gives it in the first two sentences of page one (formed 2006, listed 2018, one acquisition) and nowhere else; the 66-page report opens its company overview with "Heritage" and a timeline (pages 8 to 11) after the thesis; the 20-page report puts "Company overview: History" last, after thesis, forecasts and valuation. The contents orders differ (thesis, overview, earnings, forecasts, valuation, risks, management in one; snapshot, thesis, overview, industry, the bull case in three named pillars, financial analysis in another). Most headings are topics; the pillar headings state claims.
+Why it beats what we have: shows there is no one order, that the thesis always precedes the history, and that a short report can carry the history in two sentences.
+Proof: the three reports.
