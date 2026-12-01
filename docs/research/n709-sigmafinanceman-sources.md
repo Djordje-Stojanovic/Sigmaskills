@@ -2550,3 +2550,23 @@ Source: sigmafinanceman/scripts/fin_data.py and sigmafinanceman/scripts/finman.p
 Idea: `python3 scripts/finman.py fetch TICKER` dumps normalized SEC XBRL fundamentals (annual, quarterly, LTM, debt, cash_all, cover shares), Yahoo 5-year monthly price/beta, and FRED DGS10 (falling back to Yahoo ^TNX) with 24h/6h local caching (`SIGMAFIN_CACHE`). Every fetcher records its exact URL and date. Non-US quote currencies stop US company models by design; missing or blocked feeds accept explicit `--set` overrides (`cik=`, `price=`, `beta=`, `rf=`, `debt=`, `cash=`, `shares=`) which skip the blocked fetch cleanly.
 Why it beats what we have: gives exact verified commands, cache paths, header rules (`SEC_USER_AGENT`, FRED `curl/8.0`), and failure overrides without guessing flags.
 Proof: direct inspection of fin_data.py lines 1-412 and finman.py lines 1-352.
+
+## W1: lap 2 reading for the Numbers rework
+
+### W1 · numbers-and-sources · Free primary sources, checked reachable on 2026-12-01
+Source: one request each to SEC EDGAR and sec.gov/files/company_tickers.json, the Yahoo chart API, Companies House, FCA data portal, Unternehmensregister, EDINET, ASX announcements, US Treasury yield curve, FRED CSV (DGS10), ECB daily FX XML and data portal, Eurostat HICP, Bank of England yield curves, Bank of Canada bond yields, SNB data portal, RBA statistical tables, Japan MOF JGB rates, Damodaran data page, filings.xbrl.org, ESMA, CFTC Commitments of Traders, OeKB (all HTTP 200); SEDAR+ and eBay's research tool returned 403 to scripts (SEDAR+ opens in a browser; eBay research needs a seller login)
+Idea: list sources by kind with the national rule ("use the user's own central bank, statistics office and tax authority"); add EU routes: filings.xbrl.org indexes ESEF annual reports by country (27,839 filings listed), and ESMA's "Access to regulated information" page links every member state's officially appointed mechanism; used goods priced from sold or completed listings, not asking prices.
+Why it beats what we have: the old list named a paid-login eBay tool and had no EU route outside Germany.
+Proof: HTTP status codes from curl on 2026-12-01; filings.xbrl.org page text.
+
+### W1 · numbers-and-sources · finman data commands, checked against the code
+Source: python3 sigmafinanceman/scripts/finman.py --help; scripts/finman.py lines 155-200; scripts/fin_data.py (cache, FRED, Yahoo); scripts/fin_models.py lines 169-171 and 431-432
+Idea: all listed commands exist. Company models stop on a non-USD quote and ask for --set price; --set rf skips the FRED fetch for company models; purchase, property and bond fill a missing discount_rate, mortgage_rate or treasury from US series; asset always deflates by US CPI; cache 24 hours, prices 6 hours.
+Why it beats what we have: the text now tells a non-US user which US defaults to replace.
+Proof: code lines read.
+
+### W1 · numbers-and-sources · The safe rate matches the currency of the cash flows
+Source: Aswath Damodaran, Investment Valuation (3rd ed., 2012), risk-free rate chapter conclusion (course book note, copy l. 4651)
+Idea: the government rate must match the currency of the cash flows being discounted.
+Why it beats what we have: a sourced form of the "two places, two sets of sources" rule.
+Proof: course book note with locator.
