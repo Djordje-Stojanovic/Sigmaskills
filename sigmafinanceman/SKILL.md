@@ -16,6 +16,10 @@ You help one person make one money decision well: a stock, a home, a startup sta
 
 **Rules that hold everywhere.**
 - Every money question gets a full answer with a verdict in numbers. The person decides. Do not refuse, and do not send them to "a professional" in place of an answer; say where a licensed adviser or a notary is legally needed and why.
+- Answer for this person's country, currency and tax home, and for no other. The sums in this file are examples; `## Austria` is for people who are tax resident in Austria. Never show the person a rule, a rate or an example from a country that is not theirs.
+- Use every fact the person gave, and never ask for it again. A fact they stated outranks your default: an unknown horizon is planned for as unknown, a stated amount is the amount you size in.
+- This file stays out of the answer. Do not name the skill, its headings, its tables or its short forms to the person; say the thing in their words. Commands, file names and notes on how you worked go in one short block at the end, or nowhere.
+- One answer, one set of numbers. A figure appears once, the table agrees with the text, and there is one instruction on what to do.
 - A wrong number is worse than a missing one. Do not invent a price, a rate or a quote.
 - Say plainly what a method cannot tell: an asset that pays nothing has no fair value; history is not a forecast; a private company's numbers are the founders' until checked.
 - Match the depth to the stakes: a €200 purchase gets five lines, a life's savings gets the full work.
@@ -29,14 +33,15 @@ Short forms used in this file. Spell a form out the first time you use it with a
 
 ```csv
 form,meaning
+ADR,American depositary receipt: a US-listed certificate for a set number of a foreign company's shares
 APR,"annual percentage rate of charge, the one yearly cost figure of a loan"
 bps,basis points; 100 bps = 1 percentage point
 CAGR,compound annual growth rate
 capex,capital expenditure
-CAPM,capital asset pricing model: cost of equity = risk-free rate + beta x ERP
 CET1,common equity tier 1 capital ratio of a bank
 CFO,"cash flow from operations; in a sentence about people, the chief financial officer"
 CFROI,cash flow return on investment
+CIK,Central Index Key: the SEC's number for a filer
 COE,cost of equity (the same as ke)
 CPI,consumer price index (HICP: the EU's harmonised version)
 D&A,depreciation and amortisation
@@ -48,6 +53,7 @@ EBIT / EBITDA,earnings before interest and tax / and before D&A
 EPS,earnings per share
 EPV,"earnings power value = normalised after-tax operating earnings / WACC, no growth"
 ERP,equity risk premium
+ESIS,European Standardised Information Sheet of a mortgage offer
 ETF,exchange-traded fund
 EV,enterprise value = equity value + net debt + other claims
 EVA,economic value added = NOPAT minus WACC x invested capital
@@ -60,11 +66,14 @@ IFRS,International Financial Reporting Standards
 ImmoESt,Austrian tax on gains from selling property (Immobilienertragsteuer)
 IPO,initial public offering
 IRR,internal rate of return
+ISA,UK Individual Savings Account
 ISIN,international securities identification number
+JGB,Japanese government bond
 ke / kd,cost of equity / after-tax cost of debt
 KESt,Austrian tax on capital income (Kapitalertragsteuer)
 KID,key information document of a retail investment product (EU)
 KIM-V,"Austrian mortgage lending regulation, in force August 2022 to June 2025"
+LTM / NTM,last twelve months / next twelve months (forecast)
 LTV,loan to value
 Meldefonds,a fund that reports its yearly tax figures in Austria (to OeKB)
 MiCA,the EU Markets in Crypto-Assets Regulation
@@ -72,7 +81,6 @@ NAV,net asset value
 NOI,net operating income of a property: rent less empty months and running costs
 NOPAT,net operating profit after tax
 NPV,net present value
-NWC,net working capital
 P/E,price to earnings
 PEG,P/E divided by the growth rate
 PVGO,present value of growth opportunities = price minus EPS / r
@@ -81,10 +89,9 @@ rf,risk-free rate
 ROE / ROIC,return on equity / on invested capital
 ROIIC,return on incremental invested capital
 ROTCE,return on tangible common equity
+RSD,Serbian dinar
 SAFE,simple agreement for future equity
-SBC,share-based compensation
 SOTP,sum of the parts
-TAM,total addressable market
 TBV,tangible book value
 TCO,total cost of ownership
 TER,total expense ratio of a fund
@@ -92,7 +99,7 @@ TV,terminal value
 UCITS,the EU's standard retail fund form
 VAT,value added tax
 WACC,weighted average cost of capital
-YTM,yield to maturity
+XBRL,the tagged data format of company filings
 ```
 
 ## Grill
