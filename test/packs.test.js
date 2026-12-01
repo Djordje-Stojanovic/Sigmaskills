@@ -20,11 +20,11 @@ function load(box, extra) {
   return loadPackCatalog({ catalog, packageRoot, homeDir: box.home, env: box.env });
 }
 
-test('packs: the registry lists the bundled Sigma pack and the thirty-seven outside packs', () => {
+test('packs: the registry lists the bundled Sigma pack and the forty outside packs', () => {
   const box = createSandbox();
   try {
     const packs = load(box);
-    assert.deepEqual(packs.packs.map((pack) => pack.id), ['sigma', 'mattpocock', 'threejs', 'hyperframes', 'minimax-h3', 'anthropic', 'design-md', 'last30days', 'financial-services', 'tstack', 'superpowers', 'impeccable', 'security-audit', 'anatomy', 'diagram-design', 'taste-skill', 'hallmark', 'ponytail', 'anthropic-engineering', 'agent-skills', 'caveman', 'claude-red', 'dev-browser', 'emil-kowalski', 'marketingskills', 'linkedin', 'i-have-adhd', 'baoyu', 'gamedev', 'monorepo-doctor', 'design-kit', 'motion-kit', 'engineering-kit', 'threejs-graphics', 'threejs-games', 'pstack', 'karpathy', 'local']);
+    assert.deepEqual(packs.packs.map((pack) => pack.id), ['sigma', 'mattpocock', 'threejs', 'hyperframes', 'minimax-h3', 'anthropic', 'design-md', 'last30days', 'financial-services', 'tstack', 'superpowers', 'impeccable', 'security-audit', 'anatomy', 'diagram-design', 'taste-skill', 'hallmark', 'ponytail', 'anthropic-engineering', 'agent-skills', 'caveman', 'claude-red', 'dev-browser', 'emil-kowalski', 'marketingskills', 'linkedin', 'i-have-adhd', 'baoyu', 'gamedev', 'monorepo-doctor', 'design-kit', 'motion-kit', 'engineering-kit', 'threejs-graphics', 'threejs-games', 'pstack', 'karpathy', 'comfyui-nodes', 'claude-plugins', 'trading', 'local']);
     const sigma = findPack(packs, 'sigma');
     assert.equal(sigma.skills.length, catalog.skills.length);
     assert.ok(sigma.skills.every((skill) => skill.kind === 'bundled'));
@@ -53,6 +53,13 @@ test('packs: the registry lists the bundled Sigma pack and the thirty-seven outs
     const pstack = findPack(packs, 'poteto').skills.map((skill) => skill.id);
     assert.ok(pstack.includes('poteto-mode') && pstack.includes('pstack-tdd') && pstack.includes('pstack-teach') && !pstack.includes('tdd'));
     assert.deepEqual(findPack(packs, 'karpathy').skills.map((skill) => skill.id), ['karpathy-guidelines']);
+    // N709: ComfyUI custom nodes (9), Anthropic's official plugins (62 upstream: three names stay with their first owner,
+    // and the three chat plugins' access and configure get the plugin's name in front), trading skills (74)
+    assert.equal(findPack(packs, 'comfyui').skills.length, 9);
+    const plugins = findPack(packs, 'claude-plugins-official').skills.map((skill) => skill.id);
+    assert.equal(plugins.length, 59);
+    assert.ok(plugins.includes('telegram-access') && plugins.includes('claude-security') && !plugins.includes('access') && !plugins.includes('skill-creator'));
+    assert.equal(findPack(packs, 'tradermonty').skills.length, 74);
     assert.equal(findPack(packs, 'nope'), null);
   } finally {
     box.cleanup();

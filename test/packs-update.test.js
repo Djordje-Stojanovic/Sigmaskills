@@ -173,11 +173,11 @@ test('stageSkills: licence files go into every skill folder, and a renamed skill
     assert.match(fs.readFileSync(path.join(out, 'router', 'references', 'table.md'), 'utf8'), /`game-perf-check`/);
     // A name that is a plain word (pstack's teach) is renamed where it is written as a name, never in prose.
     fs.mkdirSync(path.join(repo, 'skills', 'teach'));
-    fs.writeFileSync(path.join(repo, 'skills', 'teach', 'SKILL.md'), '---\nname: teach\ndescription: T.\n---\nRun /teach, `teach` or the **teach** skill. Then teach the words.\n');
+    fs.writeFileSync(path.join(repo, 'skills', 'teach', 'SKILL.md'), '---\nname: teach\ndescription: T.\n---\nRun /teach, `teach` or the **teach** skill. Then teach the words. State: `~/x/teach.json`. Or /teach.\n');
     const out2 = path.join(box.root, 'out2');
     stageSkills({ rename: { teach: 'pstack-teach' } }, path.join(repo, 'skills'), repo, out2);
     assert.equal(fs.readFileSync(path.join(out2, 'pstack-teach', 'SKILL.md'), 'utf8'),
-      '---\nname: pstack-teach\ndescription: T.\n---\nRun /pstack-teach, `pstack-teach` or the **pstack-teach** skill. Then teach the words.\n');
+      '---\nname: pstack-teach\ndescription: T.\n---\nRun /pstack-teach, `pstack-teach` or the **pstack-teach** skill. Then teach the words. State: `~/x/teach.json`. Or /pstack-teach.\n');
   } finally {
     box.cleanup();
   }

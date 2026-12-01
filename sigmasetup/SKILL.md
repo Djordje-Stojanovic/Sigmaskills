@@ -23,6 +23,10 @@ The installer puts skills on the machine; a repo still needs its own setup (trac
 4. **Do the yes items.** House files: `node <sigmasetup>/scripts/house.mjs apply . --add <the missing files he said yes to>` writes them in one go and prints its undo command; a missing file not in `--add` is not written. A `seed` row means the repo lacks that file: write it from the named template with this repo's facts. Then each pack step. Check every step worked; run `house.mjs check .` again, it exits 0. Commit on a branch when the repo uses PRs.
 5. **Report.** A table with the columns Item, Set up, Checked and Undo, one row per change, then what is left for the owner.
 
+## Review board
+
+One item of the list in step 3, in every repo: where is this repo's review board, the page where the owner answers and grades? Skip it when `docs/agents/issue-tracker.md` already has a `## Review board` section. Write the answer there as that section (create the file when it is missing), for example `Review board: https://review.example.com/<repo>`; when the repo has no board, write `Review board: none`. Undo: delete the section.
+
 ## Ponytail
 
 Offer it where agents write code: `npx @djordje-stojanovic/sigmaskills ponytail --project .` turns on [Ponytail](https://github.com/DietrichGebert/ponytail) (the smallest code that works) for this repo. Check: `ponytail --check --project .`. Undo: `ponytail --remove --project .`.
