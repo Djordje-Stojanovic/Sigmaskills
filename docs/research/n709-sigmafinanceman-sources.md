@@ -2498,6 +2498,11 @@ Source: judge's notes on lost and tied lines in this run (a deal in pounds price
 Idea: Five checks before sending: one currency per figure and a named rate and date for each conversion; one action with one price, repeated word for word; the headline range runs from bear to bull; a payout or yield names the statement, period and definition; price change and total return are kept apart.
 Why it beats what we have: the topic's error list checked the model, not the answer's own consistency.
 Proof: each fault cost a blind comparison.
+### W1 · grill · Faults seen by the blind judge (internal)
+Source: orchestrator's summary of blind-judge comments on N709 answers, lap 1
+Idea: four faults: questions not scaled to the question (documents asked on a small choice); inputs guessed that the user could give in one line (an insurance premium; a savings rate taken from gross pay); a stated fact ignored (an unknown horizon treated as long); position size not tied to the amount the user named.
+Why it beats what we have: each fault now has a rule and a pre-send check line in the Grill.
+Proof: internal judge comments, not a world fact; used only to choose rules.
 ### W2 · core-method · Mechanical rules vs clinical intuition and valid intuition conditions
 Source: Grove, Zald, Lebow, Snitz & Nelson (2000), "Clinical Versus Mechanical Prediction: A Meta-Analysis", Psychological Assessment 12(1):19-30 (extending Meehl 1954); Dawes (1979), "The Robust Beauty of Improper Linear Models in Decision Making", American Psychologist; Kahneman & Klein (2009), "Conditions for Intuitive Expertise: A Failure to Disagree", American Psychologist 64(6):515-526
 Idea: Across 136 studies, mechanical scoring rules beat human clinical judgment by roughly 10% on average, and human experts beat the mechanical rule in fewer than 5% of studies. Dawes showed humans are good at selecting variables and poor at combining them; even equal-weighted checklists outperform holistic intuition. Kahneman and Klein established that valid intuition requires two conditions: a stable, regular environment and fast, unambiguous feedback. Financial markets fail both, so repeatable steps (base rates, hurdles, sizing, kill switches) belong in mechanical rules while judgment handles unique facts.
@@ -2540,6 +2545,37 @@ Idea: Triage questions into clocklike (tight rules, precise answers), Goldilocks
 Why it beats what we have: provides exact mechanical tools for triaging research depth, catching horizon-blind probabilities, and debiasing single-analyst estimates.
 Proof: Tetlock EPJ (284 experts, ~28,000 forecasts) and Good Judgment Project (~500 questions, >1M forecasts), Herzog & Hertwig (2009), Kahneman & Frederick (2002).
 
+## W1: lap 2 reading for the Method rework
+
+### W1 · core-method · Name the downside the same way everywhere, and keep it in the headline
+Source: Howard Marks, The Most Important Thing (2011), ch. 5 ("worst cases are often not negative enough", "Risk shows up lumpily"); Seth Klarman, Margin of Safety (1991), ch. 5 and ch. 8 (value is a range; compounding after one large loss); blind-judge comments on N709 answers (internal)
+Idea: Bear is a plausible bad outcome with stated odds; the worst case is the outcome that does lasting damage and is checked separately; the headline range always runs from Bear to Bull. Judges faulted answers whose headline range left out the downside and that called one scenario "worst case".
+Why it beats what we have: one fixed vocabulary for the downside, so the headline cannot hide it.
+Proof: book notes with chapter locators; judge comments are internal and used only to choose the rule.
+
+### W1 · core-method · Shrink a short record toward the group average
+Source: Michael Mauboussin, The Success Equation (2012), ch. 3, "Reversion to the Mean and the James-Stein Estimator"
+Idea: estimate = group average + factor x (observed - group average); factor 1.0 for pure skill, 0 for pure luck, about 0.2 for batting averages in Efron and Morris's example; the "lose on purpose" test places an activity on the skill-luck line.
+Why it beats what we have: the same formula as before, now without persistence correlations that the course notes do not show in the book.
+Proof: course book note, ch. 3 locators.
+
+### W1 · core-method · Seller questions and price before quality
+Source: Howard Marks, The Most Important Thing (2011), ch. 2 (five questions: why a bargain exists, hidden risk, why the seller sells, whether you know more than the seller, why no one else bought) and ch. 4 ("no asset is so good that it can't become a bad investment if bought at too high a price")
+Idea: test any purchase from the seller's side before trusting the cheapness.
+Why it beats what we have: chapter locators for a rule Method already used.
+Proof: course book note with copy-line locators.
+
+### W1 · core-method · Answer checks the judge asked for
+Source: blind-judge comments on N709 answers, lap 1 (internal, via the orchestrator)
+Idea: a headline must not rest on an assumption the user never gave (a holding period, a discount); one instruction, not three; no advice that the user's stated facts contradict; a verdict must carry a number the person can act on.
+Why it beats what we have: each becomes one pre-send check in Method's last part.
+Proof: internal; not a world fact.
+
+### W1 · core-method · Stated facts, deadlines and the user's country before any analysis
+Source: blind-judge comments on Method answers, lap 2 (internal, via the orchestrator); GOV.UK Design System, "Question pages" (ask once, reuse what the user gave); ESMA MiFID II suitability guidelines (2023), guideline 4 (information must be consistent and used)
+Idea: list the user's stated facts and use each; put time-critical actions (refund windows, expiring offers, tax dates) first; answer only in the user's currency and country, with examples in the skill written without a currency so none is copied; ask the one private fact that decides instead of sending the user to research public data.
+Why it beats what we have: the judge found answers that missed an expiring refund, reasoned about a future debt while ignoring a stated one, asked the user to research public data, and showed a US homeowner euros and another country's tax rule.
+Proof: internal judge comments; not a world fact.
 ## W3: third C, lap 1 (Europe and other countries)
 
 ### W3 · europe-world · EU consumer protections, from the Commission's citizen pages
@@ -2707,3 +2743,23 @@ Source: script outside the repo, run 2026-12-01
 Idea: The fee example (20,000 for 20 years at 4.8% against 3.2%: 51,081 and 37,551, a gap of about 13,500), the loan example (payment 213.43; savings after four years 10,627 against 9,694), the 55,000 loan over 10 and 15 years at 6% (611 and 464 a month; interest 18,274 and 28,542) and the scales of the text charts were computed, not typed.
 Why it beats what we have: the topic asks for sums that tie; its own must.
 Proof: arithmetic.
+
+## W1: lap 2 reading for the Numbers rework
+
+### W1 · numbers-and-sources · Free primary sources, checked reachable on 2026-12-01
+Source: one request each to SEC EDGAR and sec.gov/files/company_tickers.json, the Yahoo chart API, Companies House, FCA data portal, Unternehmensregister, EDINET, ASX announcements, US Treasury yield curve, FRED CSV (DGS10), ECB daily FX XML and data portal, Eurostat HICP, Bank of England yield curves, Bank of Canada bond yields, SNB data portal, RBA statistical tables, Japan MOF JGB rates, Damodaran data page, filings.xbrl.org, ESMA, CFTC Commitments of Traders, OeKB (all HTTP 200); SEDAR+ and eBay's research tool returned 403 to scripts (SEDAR+ opens in a browser; eBay research needs a seller login)
+Idea: list sources by kind with the national rule ("use the user's own central bank, statistics office and tax authority"); add EU routes: filings.xbrl.org indexes ESEF annual reports by country (27,839 filings listed), and ESMA's "Access to regulated information" page links every member state's officially appointed mechanism; used goods priced from sold or completed listings, not asking prices.
+Why it beats what we have: the old list named a paid-login eBay tool and had no EU route outside Germany.
+Proof: HTTP status codes from curl on 2026-12-01; filings.xbrl.org page text.
+
+### W1 · numbers-and-sources · finman data commands, checked against the code
+Source: python3 sigmafinanceman/scripts/finman.py --help; scripts/finman.py lines 155-200; scripts/fin_data.py (cache, FRED, Yahoo); scripts/fin_models.py lines 169-171 and 431-432
+Idea: all listed commands exist. Company models stop on a non-USD quote and ask for --set price; --set rf skips the FRED fetch for company models; purchase, property and bond fill a missing discount_rate, mortgage_rate or treasury from US series; asset always deflates by US CPI; cache 24 hours, prices 6 hours.
+Why it beats what we have: the text now tells a non-US user which US defaults to replace.
+Proof: code lines read.
+
+### W1 · numbers-and-sources · The safe rate matches the currency of the cash flows
+Source: Aswath Damodaran, Investment Valuation (3rd ed., 2012), risk-free rate chapter conclusion (course book note, copy l. 4651)
+Idea: the government rate must match the currency of the cash flows being discounted.
+Why it beats what we have: a sourced form of the "two places, two sets of sources" rule.
+Proof: course book note with locator.
