@@ -2197,6 +2197,43 @@ Source: n/a
 Idea: The Knot's cost page, willhaben's help pages and an Arbeiterkammer insurance page could not be opened (403, blocked, cancelled). Numbers seen only in search snippets (US celebration cost per guest, willhaben buyer-protection fee) were left out of the skill text.
 Why it beats what we have: records the gap so the next writer does not repeat the attempt blind.
 Proof: none.
+## W1: lap 1 reading for Stocks: valuation
+
+### W1 · equity · Sales-growth base rates by size, with real numbers
+Source: https://sorfis.com/wp-content/uploads/2021/09/The-Base-Rate-Book-Integrating-the-Past-to-Better-Anticipate-the-Future-September-2016.pdf (Exhibits 2, 4, 8, 9)
+Idea: Top 1,000 global companies 1950-2015, inflation-adjusted: 20.6% grew real sales 10%+ a year for 10 years, 9.0% 15%+, 4.5% 20%+ (median 4.9%); over $50B of sales: 3.9%, 0.9%, 0.0% (median 1.1%); under $325M: 49.0%, 28.6%, 18.1%. Year-to-year growth correlation 0.30 (1y), 0.17 (3y), 0.19 (5y): shrink forecasts toward the median by r.
+Why it beats what we have: replaces "1-3% keep 20% for 10 years" (unsourced) with the published buckets.
+Proof: Mauboussin, Callahan and Majd, The Base Rate Book, Credit Suisse, Sept 2016.
+
+### W1 · equity · Pace of mean reversion in returns on capital by sector
+Source: same PDF, Exhibit 8
+Idea: Four-year correlation of CFROI: consumer staples 0.78, consumer discretionary 0.67, health care 0.64, industrials 0.62, utilities 0.57, telecom 0.55, IT 0.50, financials 0.43, materials 0.41, energy 0.35. A spread of 10 points keeps r x 10 after four years.
+Why it beats what we have: a sector-specific fade rate for ROIC instead of one generic fade.
+Proof: Credit Suisse HOLT, 1983-2015.
+
+### W1 · equity · IPO base rates, November 2026 update
+Source: https://site.warrington.ufl.edu/ritter/files/IPO-Statistics.pdf (Table 1, Table 9, Table 11a)
+Idea: 9,345 US IPOs 1980-2025 averaged a 19.0% first-day return; 70% of 2011-2025 IPOs had negative trailing EPS; 2012-2024 IPOs had an average 3-year buy-and-hold return of 7.6%, market-adjusted -25.5%.
+Why it beats what we have: dated numbers for the IPO question.
+Proof: Jay Ritter, Initial Public Offerings: Updated Statistics, 5 Nov 2026.
+
+### W1 · numbers-and-sources · Implied ERP and US cost of capital, January 2026
+Source: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histimpl.html; .../datafile/wacc.html; .../datafile/vebitda.html
+Idea: Implied ERP 4.23% and 10-year T-bond 4.18% at the start of 2026 (4.24% start of 2022, 5.94% start of 2023). Cost of capital: total market excl. financials 7.72% (ke 8.37%), software 9.34%, semiconductors 10.55%, utilities 4.36%. EV/EBITDA: semis 42.7x, software 31.8x, integrated oil 8.1x.
+Why it beats what we have: the old default ERP of 5% overstates the rate in a high-priced market.
+Proof: Damodaran data pages, updated Jan 2026.
+
+### W1 · equity · Clinical success rates for rNPV
+Source: BIO, Informa Pharma Intelligence and QLS Advisors, Clinical Development Success Rates 2011-2020 (Feb 2021), via web search summaries
+Idea: 7.9% of programmes entering Phase I were approved; Phase I to II 52.0%, II to III 28.9%, III to filing 57.8%, filing to approval 90.6%; so about 52% from Phase III.
+Why it beats what we have: we had no number for drug-pipeline valuation.
+Proof: 12,728 phase transitions, 9,704 programmes.
+
+### W1 · equity · Justified P/FCF lookup for a hand reverse DCF
+Source: computed (10 years of growth g, then 3% forever, FCF0 = 1)
+Idea: At 9%: 0% growth 13.7x, 5% 20.0x, 10% 29.3x, 15% 42.9x, 20% 62.5x, 25% 90.5x; the same at 8% and 10% in the skill. A phone model reads the implied growth from the trailing P/FCF without a spreadsheet.
+Why it beats what we have: a reverse DCF that works with no code.
+Proof: arithmetic; checked by script.
 
 ## W3: third C, lap 1 (Austria)
 
@@ -2268,39 +2305,110 @@ Idea: UK: ISA limit GBP 20,000 for 2026 to 2027; capital gains allowance GBP 3,0
 Why it beats what we have: the earlier B entry cited Topic 409 without figures.
 Proof: gov.uk and IRS pages.
 ## W1: lap 1 reading for Stocks: valuation
+### W1 · numbers-and-sources · Correction to "Clinical success rates for rNPV" (W1, above): primary checked
+Source: https://go.bio.org/rs/490-EHZ-999/images/ClinicalDevelopmentSuccessRates2011_2020.pdf
+Idea: The report itself gives, for all indications: Phase I 52.0% (n=4,414), Phase II 28.9% (n=4,933), Phase III 57.8% (n=1,928), NDA/BLA to approval 90.6% (n=1,453), likelihood of approval from Phase I 7.9%.
+Why it beats what we have: the earlier entry rested on search summaries; these figures come from the PDF text.
+Proof: BIO, Informa Pharma Intelligence, QLS Advisors, Feb 2021.
 
-### W1 · equity · Sales-growth base rates by size, with real numbers
-Source: https://sorfis.com/wp-content/uploads/2021/09/The-Base-Rate-Book-Integrating-the-Past-to-Better-Anticipate-the-Future-September-2016.pdf (Exhibits 2, 4, 8, 9)
-Idea: Top 1,000 global companies 1950-2015, inflation-adjusted: 20.6% grew real sales 10%+ a year for 10 years, 9.0% 15%+, 4.5% 20%+ (median 4.9%); over $50B of sales: 3.9%, 0.9%, 0.0% (median 1.1%); under $325M: 49.0%, 28.6%, 18.1%. Year-to-year growth correlation 0.30 (1y), 0.17 (3y), 0.19 (5y): shrink forecasts toward the median by r.
-Why it beats what we have: replaces "1-3% keep 20% for 10 years" (unsourced) with the published buckets.
-Proof: Mauboussin, Callahan and Majd, The Base Rate Book, Credit Suisse, Sept 2016.
+### W1 · numbers-and-sources · SPIVA 20-year figure: primary blocked
+Source: https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-mid-year-2026.pdf (HTTP 403 on 2026-12-01); secondary reports of the same scorecard
+Idea: Secondary reports give 92.61% of US large-cap funds trailing the S&P 500 over 20 years to 2026-06-30 (83.33% over 10, 90.49% over 15). The skill now says "about 93%, as quoted by secondary reports" and tells the model to open the current scorecard.
+Why it beats what we have: no exact figure stands on an unread source.
+Proof: none read at the primary; secondary only.
 
-### W1 · equity · Pace of mean reversion in returns on capital by sector
-Source: same PDF, Exhibit 8
-Idea: Four-year correlation of CFROI: consumer staples 0.78, consumer discretionary 0.67, health care 0.64, industrials 0.62, utilities 0.57, telecom 0.55, IT 0.50, financials 0.43, materials 0.41, energy 0.35. A spread of 10 points keeps r x 10 after four years.
-Why it beats what we have: a sector-specific fade rate for ROIC instead of one generic fade.
-Proof: Credit Suisse HOLT, 1983-2015.
+## W1: lap 1 reading for Stocks: the business
 
-### W1 · equity · IPO base rates, November 2026 update
-Source: https://site.warrington.ufl.edu/ritter/files/IPO-Statistics.pdf (Table 1, Table 9, Table 11a)
-Idea: 9,345 US IPOs 1980-2025 averaged a 19.0% first-day return; 70% of 2011-2025 IPOs had negative trailing EPS; 2012-2024 IPOs had an average 3-year buy-and-hold return of 7.6%, market-adjusted -25.5%.
-Why it beats what we have: dated numbers for the IPO question.
-Proof: Jay Ritter, Initial Public Offerings: Updated Statistics, 5 Nov 2026.
+### W1 · business · Thorndike, The Outsiders (CEO records and crisis behaviour)
+Source: William N. Thorndike, The Outsiders (2012), ch. 1-3 and preface.
+Idea: judge a CEO by compound return per share over the tenure against the index and peers; General Dynamics 1991-2008 (23.3% a year against 8.9% for the S&P 500 and 17.6% for two peers), Teledyne buybacks of 90% of shares in eight tenders 1972-1984 for $2.5 billion, Capital Cities bids at 60-70% of the final price.
+Why it beats what we have: gives dated, numbered company histories that show how to tell a history briefly and what it predicts.
+Proof: the book's printed dollar totals and rates disagree in places (checked by recomputing); the topic quotes rates with their periods only.
 
-### W1 · numbers-and-sources · Implied ERP and US cost of capital, January 2026
-Source: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histimpl.html; .../datafile/wacc.html; .../datafile/vebitda.html
-Idea: Implied ERP 4.23% and 10-year T-bond 4.18% at the start of 2026 (4.24% start of 2022, 5.94% start of 2023). Cost of capital: total market excl. financials 7.72% (ke 8.37%), software 9.34%, semiconductors 10.55%, utilities 4.36%. EV/EBITDA: semis 42.7x, software 31.8x, integrated oil 8.1x.
-Why it beats what we have: the old default ERP of 5% overstates the rate in a high-priced market.
-Proof: Damodaran data pages, updated Jan 2026.
+### W1 · business · Greenwald and Kahn, Competition Demystified (moat tests)
+Source: Bruce Greenwald and Judd Kahn, Competition Demystified (2005), ch. 1-5 and 7.
+Idea: barriers to entry first; two numeric tests (returns on capital over a decade; average absolute share change over five to eight years); three market cases (no advantage, one dominant firm, a few sharing advantages); Wal-Mart margin 7.8% (1985) to 4.2% (1997); Philips and the CD.
+Why it beats what we have: turns "moat" from an adjective into checks a model can run on filed numbers.
+Proof: the topic carries a worked share-change example (2, 3 and 1 points, average 2.0).
 
-### W1 · equity · Clinical success rates for rNPV
-Source: BIO, Informa Pharma Intelligence and QLS Advisors, Clinical Development Success Rates 2011-2020 (Feb 2021), via web search summaries
-Idea: 7.9% of programmes entering Phase I were approved; Phase I to II 52.0%, II to III 28.9%, III to filing 57.8%, filing to approval 90.6%; so about 52% from Phase III.
-Why it beats what we have: we had no number for drug-pipeline valuation.
-Proof: 12,728 phase transitions, 9,704 programmes.
+### W1 · business · Forensic screens (Sloan 1996; Beneish 1999; Altman 1968; Piotroski 2000)
+Source: Sloan, The Accounting Review (1996); Beneish, Financial Analysts Journal (1999); Altman, Journal of Finance (1968); Piotroski, Journal of Accounting Research (2000); Schilit, Financial Shenanigans; O'Glove, Quality of Earnings.
+Idea: accruals, the eight-variable M-score with the -1.78 line, Z-score zones, F-score; an A-D earnings credibility grade that caps the action at "wait" on C.
+Why it beats what we have: the valuation topic referred to the grade without defining it; this defines it with worked numbers (M = -1.64 from stated indices).
+Proof: coefficients and the cut-off checked against the published M-score; the worked sum recomputed by script.
 
-### W1 · equity · Justified P/FCF lookup for a hand reverse DCF
-Source: computed (10 years of growth g, then 3% forever, FCF0 = 1)
-Idea: At 9%: 0% growth 13.7x, 5% 20.0x, 10% 29.3x, 15% 42.9x, 20% 62.5x, 25% 90.5x; the same at 8% and 10% in the skill. A phone model reads the implied growth from the trailing P/FCF without a spreadsheet.
-Why it beats what we have: a reverse DCF that works with no code.
-Proof: arithmetic; checked by script.
+### W1 · business · Helmer, 7 Powers; Grove, Only the Paranoid Survive; Christensen, The Innovator's Dilemma
+Source: Hamilton Helmer, 7 Powers (2016), ch. 3 and 9; Andrew Grove (1996), ch. 5; Clayton Christensen (1997), introduction.
+Idea: look at the barrier first; powers form only at certain stages (takeoff is one window); Intel's memory and microprocessor units had the same leaders and only one gained power; disk-drive leaders kept the lead in two of six architecture changes.
+Why it beats what we have: separates the business's advantage from the managers' skill, and gives the timing of moats.
+Proof: facts taken from the books' text notes with chapter locators.
+
+### W1 · business · Supplier finance and structure rules
+Source: FASB ASU 2022-04 (effective 2023); IASB amendments to IAS 7 and IFRS 7 (effective 2024); US DOJ and FTC Merger Guidelines (2023, HHI above 1,800 highly concentrated); SEC Chair statement on Chinese VIEs (July 2021); Holding Foreign Companies Accountable Act (2020, amended 2022); Lakonishok and Lee, Review of Financial Studies (2001); Rosenzweig, The Halo Effect (2007).
+Idea: dated rules and studies behind hidden debt, concentration, foreign-structure and insider-trade checks.
+Why it beats what we have: each check now names the rule that makes the data exist.
+Proof: from memory of the primary documents, as of 2026; not re-fetched this lap.
+
+## W1: lap 1 pass 2b, primary checks and new reading for Stocks: the business
+
+### W1 · business · Correction: the six memory-cited rules, checked against primaries
+Source: FASB ASU 2022-04 (storage.fasb.org, PDF); IFRS Foundation news release "IASB increases transparency of companies' supplier finance" (May 2023); US DOJ and FTC Merger Guidelines (December 2023, PDF, section 2.1); SEC Chair Gensler, "Statement on Investor Protection Related to Recent Developments in China" (30 July 2021, sec.gov); Holding Foreign Companies Accountable Act, Public Law 116-222 (govinfo PDF) and the SEC HFCAA page (staff statement on the Consolidated Appropriations Act, 2023); Lakonishok and Lee, "Are Insider Trades Informative?", Review of Financial Studies 14(1), 79-111 (2001), abstract via EconPapers (the NBER PDF fetched was unreadable).
+Idea: ASU 2022-04 is effective for fiscal years beginning after 15 December 2022, with the rollforward of confirmed obligations one year later; it changes disclosure only, not recognition. The IAS 7 and IFRS 7 amendments apply to annual periods beginning on or after 1 January 2024. The guidelines call an HHI above 1,800 highly concentrated and a change above 100 significant. The SEC statement says neither the VIE shell nor its holders own equity in the China-based operating company. The HFCA Act's trading ban came after 3 consecutive non-inspection years; the Consolidated Appropriations Act, 2023 (signed 29 December 2022) cut that to 2. Lakonishok-Lee: NYSE, Amex and Nasdaq firms 1975-1995; predictive power comes from purchases, sales show none, and it is driven by smaller firms.
+Why it beats what we have: every dated rule in the topic now matches its primary text, with the effective dates stated precisely.
+Proof: passages read in the downloaded documents; the only memory-era claim that changed in substance is the HFCA Act wording (three years cut to two), now stated with the amending law.
+
+### W1 · business · Damodaran, margins and returns by industry (US, data as of January 2026)
+Source: Aswath Damodaran, "Operating and Net Margins by Sector (US)" and "EVA, ROE and ROC by Sector (US)", pages.stern.nyu.edu, updated January 2026.
+Idea: one-year industry base rates for gross margin, pre-tax operating margin, after-tax return on capital and cost of capital, e.g. Software (System & Application) 309 firms, gross 71.72%, operating 32.98%, ROC 29.32% against cost of capital 9.34%; Auto & Truck 33 firms, operating 2.32%, ROC 2.25% against 9.38%; Total Market without financials 4,822 firms, operating 13.14%, ROC 15.07% against 7.72%.
+Why it beats what we have: gives Industry structure dated numbers to compare a company's ten-year record with.
+Proof: rows parsed from the HTML tables by script; one year of data, not a cycle average.
+
+### W1 · business · Mauboussin and Callahan, Measuring the Moat (Consilient Observer, 15 October 2024)
+Source: Michael J. Mauboussin and Dan Callahan, "Measuring the Moat: Assessing the Magnitude and Sustainability of Value Creation", Morgan Stanley Counterpoint Global, 15 October 2024 (read from the Readwise-hosted copy; the Morgan Stanley URL returned Access Denied).
+Idea: from 1961 to mid-2024 about two-thirds of the S&P 500's price was steady-state value and one-third anticipated value creation; life-cycle stages from cash-flow signs carry median ROIC of -2.8% (introduction), 10.6% (growth), 11.2% (maturity), 3.8% (shake-out), -12.0% (decline); in the classic study of over 250,000 US manufacturing firms (1963-1982), about 60% of new entrants exit within five years and nearly 80% within ten; Greenwald's average absolute share change, with worked industry tables.
+Why it beats what we have: turns company history into a life-cycle stage from the cash-flow statement, and gives base rates for entrants.
+Proof: figures read from the paper's text and exhibit tables. The capital allocation paper could not be opened (Morgan Stanley Access Denied).
+
+### W1 · business · Filing passages for the forensic checks (FY2025 10-Ks)
+Source: Graphic Packaging Holding Co 10-K for 2025 (filed 2 March 2026), notes on receivables sold and the supplier finance program; Uber Technologies 10-K for 2025 (filed 13 February 2026), auditor's critical audit matter on gross versus net revenue, and the Adjusted EBITDA reconciliation in MD&A.
+Idea: Graphic Packaging: receivables on the balance sheet 760 million on net sales of 8,617 million (32 days), while 814 million of sold receivables with continuing involvement sat off the balance sheet (66.7 days if added back); 3,606 million sold in the year; confirmed supplier-finance obligations only 27 million. Uber: income from operations 5,565 million, Adjusted EBITDA 8,730 million, the gap including stock-based compensation 1,826 million and legal, tax and regulatory reserve changes of 564 million (1,123 million in 2024); the auditor named principal-versus-agent presentation a critical audit matter.
+Why it beats what we have: the checks now say where in a real filing the evidence sits and how big the effect can be.
+Proof: passages extracted from the EDGAR documents; the bridge was re-added by script (5,565 + 719 + 1,826 + 564 + 2 + 43 + 2 + 9 = 8,730).
+
+### W1 · business · External research repo, five industry appendices (industrials, payments, telecom, transport, hardware)
+Source: the external equity-research repo's industry files for industrials, payments and fintech, telecom, transport, hardware.
+Idea: industry red flags: backlog definitions changed without restating history; net take rate falling and gross/net revenue switches; telecom dividends above free cash flow and EBITDA lifted by IFRS 16; ships and aircraft ordered at the freight-rate peak; hardware sell-in growth while sell-through falls.
+Why it beats what we have: sharper traps for the leading-numbers table.
+Proof: practitioner checklists, no dated statistics; used only as checks, not as facts about the world.
+
+## W2: lap 1 additions (grill, intake, cognitive checks)
+
+### W2 · grill · Identify which game the user is playing before pricing anything
+Source: Morgan Housel, The Psychology of Money (Harriman House, 2020), ch. 16 ("You & Me") and ch. 19 ("All Together Now")
+Idea: Ask horizon and game before judging any price. The same asset at the same price can make sense for a short-term momentum trader and ruin a 10-year holder; harm happens when a long-term buyer takes cues from short-term players. Never answer a person's buy/sell question without naming which game they are playing.
+Why it beats what we have: gives a clear behavioral reason for asking exact timeline and exit style in turn 1, beyond generic "horizon".
+Proof: Housel, The Psychology of Money (2020), ch. 16 (Cisco 1999 and 2000-2004 Florida housing flip examples; author synthesis).
+
+### W2 · grill · Separate personal circumstances from goals and handle missing intake explicitly
+Source: https://www.cfp.net/ethics/code-of-ethics-and-standards-of-conduct (Practice Standards, Step 1: Understanding the Client's Personal and Financial Circumstances)
+Idea: Collect both quantitative constraints (income, expenses, debts, obligations, tax home) and qualitative constraints (attitudes, risk willingness, priorities) before picking goals or products. Confirm inconsistencies openly; when decisive facts remain missing, narrow the scope or state conditional answers instead of filling gaps silently.
+Why it beats what we have: separates "who this person is financially" from "what they say they want", catching goal-vs-capacity mismatches before modeling.
+Proof: CFP Board Code of Ethics and Standards of Conduct, Practice Standards Step 1.
+
+### W2 · grill · Allow "not sure" and embed lookup hints without burying vital rules
+Source: https://design-system.service.gov.uk/patterns/question-pages/
+Idea: Offer an explicit "I am not sure / use default" choice whenever a user may lack exact numbers, and add a short lookup hint right inside the prompt showing where the figure sits. Keep vital constraints out of hint text and avoid duplicate asks across turns.
+Why it beats what we have: stops non-experts from inventing fake precision or abandoning a financial intake on a phone.
+Proof: GOV.UK Design System question pages and hint text user-research guidance.
+
+### W2 · grill · Test understanding on specifics and put pressure on the claim, never the person
+Source: John Hattie and Helen Timperley, "The Power of Feedback", Review of Educational Research 77(1), 2007, pp. 81-112; Barak Rosenshine, "Principles of Instruction", American Educator, Spring 2012, pp. 12-19
+Idea: Asking "do you understand the risks?" or "any questions?" checks nothing; ask the user to react to a concrete loss figure or name what would change their mind. Keep every challenge aimed at the claim or assumption with low personal threat so the user updates instead of getting defensive.
+Why it beats what we have: makes premise-challenging and risk-check questions work without sounding preachy or adversarial toward the user.
+Proof: Hattie & Timperley (2007) review of 131 studies (mean effect 0.38; praise/self-level 0.09-0.12; low threat raises uptake); Rosenshine (2012) classroom questioning research.
+
+### W2 · grill · Keep intake short so rushing and interruptions do not break it
+Source: NASA ASRS CALLBACK 410 (2014) and CALLBACK 403 (2013); Haynes et al., "A Surgical Safety Checklist to Reduce Morbidity and Mortality in a Global Population", NEJM, 2009
+Idea: Long, branching checklists fail under interruption and time pressure, causing users to skip whole blocks. Keep the opening round to the fewest high-leverage questions that actually change the verdict, and keep the structure flat enough to answer in one quick reply.
+Why it beats what we have: explains why a 3-to-6 question cap beats a 15-question intake form in real chat sessions.
+Proof: NASA ASRS CALLBACK 410/403 incident reports on checklist omission under distraction/rushing; Haynes et al. (2009) 19-item surgical checklist adoption data.
