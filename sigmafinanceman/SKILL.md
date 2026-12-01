@@ -1560,13 +1560,13 @@ Pick the row before you pick a formula. Many assets are two rows at once: a home
 
 Three questions come before any model, for every asset here. If the user's message does not answer them, ask:
 
-1. **What is the money for and when is it needed?** Money needed within 5 years does not belong in anything that can fall by half or cannot be sold in a week.
+1. **What is the money for and when is it needed?** Money needed within 5 years does not belong in anything that can fall by half or cannot be sold in a week. Place no part of the sum before you know this. If the user has not said, ask; if you must answer now, give the plan for both cases (needed within five years, not needed for ten) and say which one fits what they told you.
 2. **How much of their wealth is this, and what else do they own?** A flat that is 300% of net worth with a loan is a different risk from a bond that is 3%.
 3. **Country of tax residence.** It sets the tax, the buying costs and often what can be bought at all. Then read `## Austria` or `## Europe and other countries`.
 
 ### The plain alternative
 
-Judge every asset against the thing the user could buy instead in five minutes: for money not needed for ten years or more, a low-cost fund on a world share index; for shorter money, an insured deposit or a government bond that matures when the money is needed. Call this the plain alternative, and put it in the same table as the asset: same currency, same years, after costs and after tax. An asset that is harder to sell, harder to understand or more concentrated must beat it by a margin, or the answer is the plain alternative.
+Judge every asset against the thing the user could buy instead in five minutes: for money not needed for ten years or more, a low-cost fund on a world share index; for shorter money, an insured deposit or a government bond that matures when the money is needed. Call this the plain alternative, and put it in the same table as the asset: same currency, same years, after costs and after tax. When the user names what to compare with (a fund, their deposit, their loan), that comparison comes first and the plain alternative is a second column: someone weighing a rental flat against a world fund gets the flat against the fund, not against a government yield. An asset that is harder to sell, harder to understand or more concentrated must beat it by a margin, or the answer is the plain alternative.
 
 What the classes returned, as a first reference. Re-check when you have the web; say "from memory, as of <date>" when you do not.
 
@@ -1586,7 +1586,7 @@ Bitcoin,not a base rate: 12 years of data,-76%; volatility 67% a year,Sep 2014 t
 
 Read the table with three cautions. The housing row is a national index with net rent and no loan: about half of the return was rent (5.5 of 11.2 nominal points), and one house swings far more than an index of all houses. The US home-price row shows what is left when rent is not counted: little. Past returns are a reference, never the forecast: build the expected return from today's yield, growth and price (see "Funds").
 
-**One sheet for any comparison.** Write the cash out and the cash in for each option by year, in today's currency, after tax: purchase and costs out, income in, running costs out, sale less costs in. Then one number each: the wealth at the end of the horizon, or the IRR (the yearly return that makes the cash flows sum to zero in present value). With a shell, any of the `finman.py` models below does this. By hand, use end wealth: it needs only multiplication.
+**One sheet for any comparison.** Write the cash out and the cash in for each option by year, in today's currency, after tax: purchase and costs out, income in, running costs out, sale less costs in. Then one number each: the wealth at the end of the horizon, or the IRR (the yearly return that makes the cash flows sum to zero in present value). With a shell, any of the `finman.py` models below does this. By hand, use end wealth: it needs only multiplication. The horizon, any discount on the price and the growth rate are inputs, not facts: when the user has not given one, show the result at two or three plausible values and say where the verdict turns. A headline advantage that holds only for a ten-year stay, or only at a 10% discount the seller never offered, carries that condition in the same sentence.
 
 ### A home to live in
 
@@ -1613,7 +1613,7 @@ Decision rules that follow from the formula:
 **The loan.** Monthly payment = L x r / (1 - (1 + r)^-n), with L the loan, r the yearly rate / 12, n the months. Worked: 320,000 at 3.8% over 25 years: r = 0.0031667, n = 300, payment 1,654 a month; total interest 176,182. After 10 years the balance is still 226,659. If the rate was fixed for those 10 years and resets to 5.8%, the payment for the last 15 years is 1,888: plus 234 a month.
 
 - Always run that reset. A payment the household cannot carry at +2 points is a floating-rate bet with a delay. A floating loan gets the test today.
-- Lenders cap the payment as a share of net income and the loan as a share of the value (country rules: `## Austria`). The adviser's test is stricter: can they pay it on one income, or through six months without work?
+- Lenders apply four tests: the loan as a share of the value, the yearly payments as a share of net income, the loan as a multiple of income, and the payment at a higher stress rate; many also cap the term. Each country's central bank or financial regulator sets the limits, and they change: the UK keeps loans of 4.5 times income or more to 15% of new mortgages across the market (Bank of England, PS19/26, Oct 2026); the US requires the lender to make "a reasonable and good faith determination" that the borrower can repay, with no fixed ratio in that rule (CFPB, 12 CFR 1026.43, 2026); Austria's criteria are in `## Austria`. Look up the user's country with the web, or ask the bank for its limits in writing. The adviser's test is stricter: can they pay it on one income, or through six months without work?
 - Loans quoted with a starting repayment share instead of a term (common in Germany): years to repay = ln((r + t) / t) / ln(1 + r), with yearly rate r and first-year repayment share t. At 4% and 2% repayment: ln(3) / ln(1.04) = 28 years.
 - Keep a reserve after closing: the reserve (`## Personal finance`) plus the first repairs. Emptying every account for a bigger down payment trades a slightly lower rate for fragility.
 - Borrow in the currency of the salary. A loan in a foreign currency with a lower rate (Swiss franc loans in Austria, euro-linked loans on a dinar salary) is the loan plus a currency bet the size of the whole debt: a 20% move in the exchange rate adds 20% to what is owed.
@@ -1657,7 +1657,9 @@ Use this when the question is "what is this flat worth" or "is the asking price 
 4. **Reconcile.** Give more weight to the sales needing the fewest adjustments. For a let property, cross-check with the income value: sustainable NOI / the net yield buyers accept locally. For a house on valuable land, check land value plus the building's replacement cost less wear. Explain the gap between methods; never average blindly.
 5. **Report** low, likely, high per square metre and in total, the asking price against it, and what would move it: an inspection finding, the association's minutes, an unpaid special levy.
 
-Worked, adjustments assumed: a comparable sold 14 months ago at 5,000 per m2. Index +3% since: 5,150. It has no lift on the third floor, the subject has one: +4%, 5,356. It needed a new bathroom, the subject is renovated: +300, 5,656. Three such adjusted sales give 5,400, 5,656 and 5,800. For a 72 m2 flat: 389,000 to 418,000, likely near 405,000. Asked 449,000: 11% over the likely value, so open with the evidence, not with a round discount.
+Size each adjustment from evidence and name it: the local price index for time, two sales in one building that differ in one feature (floor, balcony, parking) for that feature, a builder's quote for work the comparable needed. A comparable that needs many large adjustments is a weak one: weight it less, or drop it.
+
+Worked, adjustments assumed: a comparable sold 14 months ago at 5,000 per m2. Index +3% since: 5,150. It has no lift on the third floor, the subject has one: +4%, 5,356. It needed a new bathroom, the subject is renovated: +300, 5,656. Two more sales, adjusted the same way, give 5,400 and 5,800; they needed larger changes, so the first weighs half and each of the others a quarter: 0.5 x 5,656 + 0.25 x 5,400 + 0.25 x 5,800 = 5,628. For a 72 m2 flat: 389,000 to 418,000, likely 405,000. Asked 449,000: 11% over the likely value, so open with the evidence, not with a round discount.
 
 By hand, with no web: ask the user for three to five recent sales they know of (the agent must show comparables on request; neighbours and the building's manager know them) and do steps 3 to 5. Never produce a per-m2 value for a street from memory.
 
@@ -1684,7 +1686,7 @@ Worked: founders hold 8,000,000 shares. SAFE 1: 500,000 at a 5m post-money cap =
 
 **Notes and old SAFEs.** A convertible note converts principal plus interest at the lower of the cap price and the discounted round price; a pre-money SAFE or note sets its cap price as cap / shares before it. Worked: a 200,000 note at 6% simple interest for 18 months converts 218,000. Round price 1.116, 20% discount gives 0.893; a 4m cap over 8,000,000 shares gives 0.50. It converts at 0.50: 436,000 shares. An uncapped SAFE has an unknown share until the round: value it with a range of round prices.
 
-**Later dilution.** Share kept = (1 - d1) x (1 - d2) x ... over the rounds to come. Rounds that sell 20%, 20% and 15% leave 0.8 x 0.8 x 0.85 = 54% of today's stake. Look up current medians per stage (Carta publishes them quarterly) with the web; without it, ask the founder for the planned rounds and use the plan.
+**Later dilution.** Share kept = (1 - d1) x (1 - d2) x ... over the rounds to come. Rounds that sell 20%, 20% and 15% leave 0.8 x 0.8 x 0.85 = 54% of today's stake. Median dilution in Q2 2026 was 19.4% at seed, 18.7% at Series A and 13.4% at Series B, and the median founding team held about 56% after the seed round and 36% after Series A (Carta, round benchmarks Q2 2026 and Founder Ownership Report 2026). With the web, take the newest quarter; without it, use these as "2026 medians, check", or the founder's own plan.
 
 **The exit you need to believe in.** Required exit value = cheque x target multiple / share owned at exit. Worked: 25,000 buys 0.5%; after the dilution above it is 0.272%. To get 10 times the money: 250,000 / 0.00272 = 92m for the equity, after preferences. Then ask whether a company of this kind sells for that: revenue it would need at the multiples listed peers trade at (`## Stocks: valuation`), and how many firms in the field ever reached it. An investor cannot diversify away one startup, so the target multiple carries the failures: a cheque that can at best triple is a bad cheque even if the company does well.
 
@@ -1711,12 +1713,13 @@ Worked: founders hold 8,000,000 shares. SAFE 1: 500,000 at a 5m post-money cap =
 
 ```csv
 fact,number,source
-venture financings that returned less than the money put in,65%,"Correlation Ventures, 21,640 US financings 2004-2013 (via S. Levine, 2014)"
+venture financings that returned less than the money put in,65%,"Correlation Ventures, over 21,000 US financings 2004-2013 (S. Levine, 2014)"
 financings that returned 10x or more,4%,same
-deals returning 10x or more and their share of all returns,6% of deals made 60%,"Horsley Bridge data (B. Evans, 2016)"
-year in which the average venture fund's IRR turns positive,year 9,"Ljungqvist and Richardson, NBER w9454, 2003"
+venture investments that returned less than the money put in,about half,"Horsley Bridge, about 7,000 investments 1985-2014 (B. Evans, 2016)"
+investments returning 10x or more and their share of all returns,6% of deals made 60%,same
+time for a private equity fund to return its capital with an excess return,over ten years,"Ljungqvist and Richardson, NBER w9454, 2003"
 venture funds of 2017-2018 that had paid back 1x in cash by March 2026,fewer than 1 in 5,"Carta, VC Fund Performance Q1 2026"
-average US IPO three-year return against the market,-20.5%,"Ritter, IPO statistics 1980-2024, Oct 2026"
+average US IPO three-year return against the market (firms with sales under 10m: -52.3%),-20.5%,"Ritter, IPO Statistics, 9,253 IPOs 1980-2024, Nov 2026"
 ```
 
 With a 4% chance of 10x per cheque, the chance of at least one in n cheques is 1 - 0.96^n: 34% with 10, 64% with 25, 87% with 50. So: many small cheques or none, money that can be lost in full and is not needed for ten years, and a reserve to follow the few that work. A plan of three startup cheques is a plan to lose most of the money, most of the time.
@@ -1728,7 +1731,7 @@ A fund's own numbers: DPI = cash paid back / cash paid in; TVPI adds the marked 
 **A profitable small firm or a partner's stake** is row 1 of the first table, with private-company corrections:
 
 - Start from the owner's real cash flow: profit plus the owner's pay and private costs run through the firm, minus a market salary for the work the buyer must now do or pay for, minus the investment needed to keep the equipment going.
-- Value = that cash flow x the multiple firms of this size and trade sold for. Look up sold multiples for the country and sector (broker reports, chamber of commerce); small firms sell for far lower multiples than listed ones because the buyer cannot diversify, cannot sell quickly, and the customers may follow the seller.
+- Value = that cash flow x the multiple firms of this size and trade sold for. In the US, the 2,117 small firms sold in Q2 2026 went for an average of 2.7 times cash flow and 0.7 times revenue, at a median price of 349,250 USD (BizBuySell Insight Report, Q2 2026, broker-reported). Check which earnings a published multiple uses before applying it, and look up the user's country and sector (broker reports, chamber of commerce). Small firms sell for far lower multiples than listed ones because the buyer cannot diversify, cannot sell quickly, and the customers may follow the seller.
 - Subtract debt, unpaid taxes and holiday pay, and a normal level of working capital; ask what leaves with the seller: key customers, the lease, licences, the one employee who knows everything.
 - A minority stake with no say and no exit is worth less than its share of the whole: ask for a shareholder agreement with dividend rules, tag-along and a buy-out formula before the price.
 - Prefer terms that test the seller's claims: part of the price paid later from the profits, a handover period, a non-compete.
@@ -1747,8 +1750,8 @@ A bond is a loan with fixed payments, so the maths is exact; the questions are w
 - **Credit.** Spread = yield - the government yield of the same currency and maturity. Expected loss a year = default rate x (1 - recovery). Five-year cumulative default rates, 1981-2024: BBB 1.4%, BB 5.8%, B 15.6%, CCC and below 46.5% (S&P Global, 2024 Annual Global Corporate Default Study, 2025). Senior unsecured bonds recovered a mean 44.9 per 100 (Moody's, 1982-2004). Worked for B: 15.6% over five years is 3.3% a year; x (1 - 0.449) = 1.8 points of yield lost a year on average, and far more in a recession. A spread below that pays nothing for the risk. An unrated bond sold to the public by a small firm (a "retail bond", a subordinated note, a loan through a crowd platform) belongs with B or lower until its accounts prove otherwise: compute interest cover (operating profit / interest) and ask what is senior to you.
 - **Inflation.** Real yield = (1 + yield) / (1 + expected inflation) - 1: 3.0% with 2.2% inflation is 1.030 / 1.022 - 1 = 0.8%, before tax on the full 3.0%. An inflation-linked government bond locks in a real yield if held to maturity; sold early it has price risk like any bond.
 - **Money with dates:** split it over deposits or bonds that mature when each sum is needed (a ladder). Each rung pays its known amount whatever rates do in between, and nothing has to be sold in a bad month.
-- **Currency.** A higher yield in another currency is the market's pay for that currency's expected fall and its swings. For spending in euros, the safe asset is in euros.
-- **Deposits and government savings products:** compare net of tax at the same term, check what early withdrawal costs, and check whose deposit insurance covers it and up to what sum per bank (`## Europe and other countries`).
+- **Currency.** A higher yield in another currency is the market's pay for that currency's expected fall and its swings. The safe asset is in the currency the money will be spent in, priced off that country's government bonds.
+- **Deposits and government savings products:** compare net of tax at the same term, check what early withdrawal costs, and check whose deposit insurance covers it and up to what sum per bank: 100,000 EUR in the EU (`## Europe and other countries`), 250,000 USD per depositor, bank and ownership category in the US (FDIC, 2026), 120,000 GBP per person and bank in the UK since 1 December 2025 (FSCS, 2026).
 
 By hand: price, yield of a one- or two-payment bond, D x move, expected loss. With web: the government curve, the bond's prospectus and a dated quote, the newest default study. With a shell: `finman.py bond bond.json` (yield, duration, convexity, rate shocks, spread).
 
@@ -1766,7 +1769,7 @@ equity ETFs,0.5%,0.22%,10.1%
 "mixed funds, not ETFs",2.0%,1.47%,2.7%
 ```
 
-End value = start x (1 + gross return - cost)^years. Worked: 10,000 for 30 years at 6% gross. At 0.2% cost: 10,000 x 1.058^30 = 54,271. At 1.9%: 10,000 x 1.041^30 = 33,383. The dearer fund takes 38% of the end wealth. About half of what a fund costs in the EU pays the seller, not the manager (distribution is 48% of total costs: ESMA, 2025). So a fund with a higher cost must show why it will earn more before costs, and most do not: that is the base rate to state when someone asks about an active fund, a bank's house fund, or a fund inside a life insurance policy (add the policy's own costs on top).
+End value = start x (1 + gross return - cost)^years. Worked: 10,000 for 30 years at 6% gross. At 0.2% cost: 10,000 x 1.058^30 = 54,271. At 1.9%: 10,000 x 1.041^30 = 33,383. The dearer fund takes 38% of the end wealth. US funds cost less: equity mutual funds charged 0.40% a year weighted by assets in 2025, though the average fund on offer charged 1.09% (ICI Fact Book 2026). About half of what a fund costs in the EU pays the seller, not the manager (distribution is 48% of total costs: ESMA, 2025). So a fund with a higher cost must show why it will earn more before costs, and most do not: that is the base rate to state when someone asks about an active fund, a bank's house fund, or a fund inside a life insurance policy (add the policy's own costs on top).
 
 Checks, in the order they matter:
 
@@ -1775,7 +1778,7 @@ Checks, in the order they matter:
 3. **Structure:** physical or swap-based; fund size and age (small funds get closed, which forces a taxable sale); the legal form (a UCITS fund's assets are held apart from the manager's; an exchange-traded note is the issuer's debt).
 4. **Tax form:** accumulating or distributing, the fund's domicile and the user's country. The US taxes dividends paid to foreign holders at 30% unless a treaty lowers it (IRS, NRA withholding, 2026); the fund's domicile decides what is lost inside the fund. Some countries tax funds they do not recognise punitively: check before buying a fund from another market (`## Austria`: Meldefonds).
 5. **Currency:** the index's currencies are the exposure, whatever currency the fund trades in. A hedged share class removes the swings and costs the interest-rate gap.
-6. **The document.** In the EU a packaged product needs a KID; read its cost table and holding period, and treat its performance scenarios as a prescribed format, not a forecast.
+6. **The document.** In the EU a packaged product needs a KID; read its cost table and holding period, and treat its performance scenarios as a prescribed format, not a forecast. Elsewhere read the fee table in the prospectus.
 
 Three wrappers need a second look. A fund of things that do not trade daily (open property funds, private-equity or private-credit funds sold to savers) quotes an appraised price and can suspend withdrawals exactly when many holders want out: treat its notice period as a lock-up. A fund inside an insurance policy or pension product may win on tax and lose more on cost: put both in the sheet over the real holding period, including what leaving early costs. A managed portfolio or robo-adviser is the funds inside plus its own fee: ask what it does that one world fund and a deposit do not. A structured note from a bank is a bond of that bank plus options: read the KID's stress scenario, not the moderate one (the median EU product of 2024 turns 10,000 into 13,194 in the moderate case and 1,519 under stress: ESMA, 2026), and ask what the same protection costs as a deposit plus a small holding of the index.
 

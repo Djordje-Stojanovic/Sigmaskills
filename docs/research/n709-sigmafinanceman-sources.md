@@ -2838,3 +2838,29 @@ Source: sigmawrite/SKILL.md; sigmawrite/references/human.md, patterns.md, lanes.
 Idea: five tells act on one sighting (contrast with nothing, closers, deep-sounding sayings, staged run-ups and chat wrappers, arguing with no one); the rest count in clusters; the check is to read as the reader, search again for the strong five, and compare numbers after the rewrite, since the rewrite is where they drift.
 Why it beats what we have: the old list mixed strong and weak tells and had no check routine.
 Proof: the files named.
+
+## W1: lap 3 reading for the Other investments rework
+
+### W1 · Other investments · Small-business sale multiples
+Source: BizBuySell Insight Report, Q2 2026 (archived copy of bizbuysell.com/insight-report of 4 Oct 2026; the live page returned 403), opened 2026-12-01
+Idea: 2,117 US small businesses sold in Q2 2026; average cash-flow multiple 2.7 (up 2% a year), average revenue multiple 0.7, median sale price 349,250 USD, median cash flow 155,921; data reported voluntarily by brokers from about 50,000 listed and sold businesses.
+Why it beats what we have: the text said "look up sold multiples" with no number at all.
+Proof: page text quoted.
+
+### W1 · Other investments · Dilution per round and founder ownership
+Source: Carta, "Series A funding" learn page with Q2 2026 round benchmarks (archived 30 Sep 2026) and Carta Founder Ownership Report 2026 (archived 27 Nov 2026); live pages returned 403
+Idea: median dilution Q2 2026: seed 19.4%, Series A 18.7%, Series B 13.4% (Carta round benchmarking). Median founding team holds about 56% after the seed round and 36% after Series A (rounds 2021-2025).
+Why it beats what we have: the text pointed to Carta with no figure.
+Proof: page text quoted.
+
+### W1 · Other investments · Venture base rates, re-opened
+Source: S. Levine, "Venture outcomes are even more skewed than you think" (2014, Correlation Ventures data); B. Evans, "In praise of failure" (2016, Horsley Bridge data); NBER w9454 abstract (Ljungqvist and Richardson, 2003); Carta VC Fund Performance Q1 2026 (archived 7 Oct 2026); J. Ritter, IPO Statistics, 5 Nov 2026, Table 16; all opened 2026-12-01
+Idea: Correlation: over 21,000 financings 2004-2013, 65% returned less than 1x, 4% 10x or more. Horsley Bridge: just over 7,000 investments 1985-2014, about half returned less than the money, 6% returned 10x or more and made 60% of all returns. NBER w9454: "over ten years for capital to be returned to generate excess returns" (private equity funds). Carta: under 20% of 2017 and 2018 funds had reached 1x DPI. Ritter: 9,253 US IPOs 1980-2024, average three-year return 20.5% below the market; firms with sales under 10m, 52.3% below.
+Why it beats what we have: the old table came from a note; two rows were off (sample size "21,640"; "IRR turns positive in year 9", which the abstract does not say).
+Proof: page and PDF text quoted.
+
+### W1 · Other investments · Lending tests and deposit insurance outside the euro area
+Source: Bank of England, PS19/26 High loan-to-income lending (Oct 2026); CFPB, 12 CFR 1026.43 ability-to-repay rule; FDIC, Understanding deposit insurance; FSCS, banks and building societies cover; ICI Fact Book 2026 ch. 6; all opened 2026-12-01
+Idea: UK: at most 15% of new owner-occupier mortgages, in aggregate, at 4.5 times income or more; the firm-level cap was removed from 28 Oct 2026. US: a lender must make "a reasonable and good faith determination" of ability to repay. Deposits: FDIC 250,000 USD per depositor, per bank, per ownership category; FSCS 120,000 GBP per person per bank since 1 Dec 2025. US equity mutual funds: asset-weighted expense ratio 0.40% in 2025, simple average 1.09%.
+Why it beats what we have: the topic sent every non-Austrian reader to the Austria section for lending limits and gave only EU fund costs.
+Proof: page text quoted.
