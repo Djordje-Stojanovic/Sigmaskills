@@ -55,7 +55,7 @@ class Book:
             put(ws, f"B{len(self.checks) + 5}", f"=AND(B4:B{len(self.checks) + 3})", "calc", bold=True)
         if PRINCIPLES:
             ws = self.sheet("Method", (24, 90))
-            title(ws, 1, "Method", "Principles applied (SKILL.md)")
+            title(ws, 1, "Method", "Principles applied (assets/masters.md)")
             put(ws, "A3", "Principles applied", bold=True)
             put(ws, "B3", ", ".join(PRINCIPLES))
         self.wb.save(path)
