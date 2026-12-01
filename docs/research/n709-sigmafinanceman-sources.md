@@ -2620,3 +2620,90 @@ Source: the topic's own source list (Item 1, ten years of letters, proxy, 8-Ks) 
 Idea: The history part listed seven things to collect and six kinds of source, with no order for a short budget. A fixed order makes it doable: Item 1 and the selected ten-year figures; the first and the latest shareholder letter; the largest deal and the worst year. From memory the same five lines are possible when each carries its year and is marked as memory.
 Why it beats what we have: a model with ten minutes could not tell which of the sources to open.
 Proof: reading of the topic as a tired reader.
+## W3: third C, lap 1 (Europe and other countries)
+
+### W3 · europe-world · EU consumer protections, from the Commission's citizen pages
+Source: https://europa.eu/youreurope/citizens/consumers/financial-products-and-services/ (sub-pages bank-accounts-eu, consumer-credits-and-loans, investment-products, mortgages; last checked dates in 2026; opened 2026-12-01); https://finance.ec.europa.eu/banking/banking-regulation/deposit-guarantee-schemes_en (17 Jul 2026)
+Idea: Deposits protected to EUR 100,000 per depositor per institution, accounts at one bank combined; right to a basic payment account. Consumer credit of EUR 200 to 75,000: APR, standard information form, 14 calendar days to withdraw, early repayment with compensation no higher than the interest forgone. Mortgages: ESIS, APRC, at least 7 days to reflect, creditworthiness check, exchange-rate examples for foreign-currency loans, insurance may not be tied. KID: at most 3 A4 pages, risk 1 to 7, four scenarios, costs over time in money and percent. Authorised firms are in ESMA's register; FIN-NET for cross-border disputes.
+Why it beats what we have: one sourced table of what holds in all 27 states; the earlier B entries named two of these without the terms.
+Proof: Your Europe pages (European Commission).
+
+### W3 · europe-world · Serbia: income tax on capital, gains, rent; filing deadlines
+Source: https://www.paragraf.rs/propisi/zakon-o-porezu-na-dohodak-gradjana.html (consolidated text listing Sl. glasnik RS 80/2026; opened 2026-12-01)
+Idea: Income from capital 15% (Art 64); interest on dinar savings and on bonds of the Republic, province, municipalities or NBS exempt (Art 65). Capital gains on real estate, shares, securities, fund units and digital assets 15% (Art 72, 77), purchase price indexed by consumer prices (Art 74); exemptions include first-line inheritance, transfers between spouses and direct relatives and a ten-year holding (Art 72a: check which assets it covers before relying on it); losses offset and carried forward five years (Art 78); housing reinvestment within 90 days exempt, within 12 months refunded (Art 79). Rent over 30 days: 20% after 25% flat costs (Art 65v, 65g). Annual tax above three average yearly salaries: 10%, then 15% above six (Art 87-89). Payer withholds on capital income (Art 99, 101); otherwise self-assessment (Art 100a); returns within 30 days of a property or share transfer, 30 days after each half-year for securities, 120 days after the quarter for digital assets, annual return by 15 May (Art 92, 95).
+Why it beats what we have: replaces the earlier B entry's headline rate with the rules, exemptions and deadlines.
+Proof: the consolidated law at Paragraf; purs.gov.rs was not opened for forms this pass.
+
+### W3 · europe-world · Serbia: property transfer, inheritance, yearly property tax, deposits, dinar
+Source: https://www.paragraf.rs/propisi/zakon_o_porezima_na_imovinu.html (consolidated to Sl. glasnik RS 94/2024); https://www.aod.rs/downloads/osiguranje-depozita_eng.pdf; https://www.nbs.rs/en/ciljevi-i-funkcije/monetarna-politika/kamatne-stope/ (all opened 2026-12-01)
+Idea: Transfer of absolute rights 2.5% of the contract price (Art 30, 27), taxpayer is the seller (Art 25), not due where VAT is charged (Art 24a), first-home exemption for 40 m2 plus 15 m2 per household member (Art 31a). Inheritance and gift: first line, spouse and parent exempt (Art 21), second line 1.5%, others 2.5% (Art 19). Yearly property tax for individuals up to 0.40% to RSD 10 million, rising to 2.0% above RSD 50 million, set by the municipality (Art 11). Deposits insured to EUR 50,000 per depositor per bank, payout starting within 7 business days. NBS key policy rate 6.00%, deposit facility 4.75%, lending facility 7.25%; the managed float is from the NBS 2026 Monetary Policy Programme as shown in a search result (the PDF did not download).
+Why it beats what we have: we had nothing on Serbian property or on the dinar question.
+Proof: the law text, the Deposit Insurance Agency brochure, the NBS rates page.
+
+### W3 · europe-world · UK and US wrappers and gains tax, dated
+Source: https://www.gov.uk/individual-savings-accounts; https://www.gov.uk/capital-gains-tax/allowances; https://www.gov.uk/capital-gains-tax/rates; https://www.irs.gov/taxtopics/tc409 (9 Nov 2026); https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits (8 Apr 2026); https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-ira-contribution-limits (23 Sep 2026) (all opened 2026-12-01)
+Idea: UK: ISA limit GBP 20,000 for 2026 to 2027; capital gains allowance GBP 3,000; 18% within the basic-rate band and 24% above, from 6 April 2026. US: 401(k) employee limit USD 24,500 for 2026 (catch-up 8,000; 11,250 at ages 60 to 63); IRA USD 7,500 (8,600 from age 50); long-term gains 0%, 15%, 20% with 2025 thresholds (single: 48,350 and 533,400); net capital loss deductible to USD 3,000 a year with carry-forward.
+Why it beats what we have: the earlier B entry cited Topic 409 without figures.
+Proof: gov.uk and IRS pages.
+
+## W3: third B, lap 1 (Output)
+
+### W3 · Output · Write to one named reader
+Source: https://www.sec.gov/pdf/handbook.pdf (SEC, A Plain English Handbook, 1998; preface by Warren Buffett; chapters 3, 5 and 6; opened 2026-12-01)
+Idea: Buffett writes the annual report to his sisters: "highly intelligent" but "not experts in accounting or finance"; he gives them "the information I would wish them to supply me if our positions were reversed". The handbook: the least sophisticated investor has the greatest need; present the big picture before the details; headings that say what the section holds ("general" and "background" do not); group related information; active voice with strong verbs; find the verb hidden in a noun ("made an application" becomes "applied"); personal pronouns; concrete words for abstractions; "guidelines, not hard and fast rules".
+Why it beats what we have: one picture of the reader replaces a list of tone rules, and it comes from the regulator of the documents this skill reads.
+Proof: SEC Office of Investor Education and Assistance, 1998.
+
+### W3 · Output · The house writing rules a single file must carry
+Source: sigmawrite/SKILL.md; sigmawrite/references/human.md, patterns.md, lanes.md (read in full, 2026-12-01)
+Idea: Facts come from the source only. Lead with the answer; keep only the reasoning that would change whether the reader agrees. Every kept sentence adds something the reader did not have. The strongest tells act on one sighting: a contrast with something nobody claimed, a one-line closer that repeats, a saying that sounds deep, a staged run-up, arguing with no one. Then: ideas forced into threes, dashes as the universal joint, stacked qualifiers, stock words, inflated significance, unnamed experts, bold labels on every list item, chat wrappers, writing about the document, re-explaining what the reader knows, a new name for one thing in each sentence. A two-line question gets a two-line answer.
+Why it beats what we have: the Output topic must work for a user who has only this file.
+Proof: blader/humanizer v4.0.0 (MIT), from Wikipedia's "Signs of AI writing".
+
+### W3 · Output · Taste: one thing leads, colour has a job, the chart's title is its answer
+Source: sigmataste/SKILL.md and references/lenses (charts, type, colour, first-glance, rhythm, one-bold-place, spent-defaults, everyone, prose); DESIGN.md (read 2026-12-01)
+Idea: Look for one second and name the one thing seen; squint: two or three masses of clearly different size. A type scale with few decisive steps; body lines of 45 to 80 characters; tabular figures. Colour roles: surface, support, one accent with one meaning; meaning never by colour alone. A chart is titled with its finding, labels sit on the lines, the frame is muted, bars start at zero, the source and date are printed. A speaker deck holds one idea per slide; a reading deck holds self-contained detail; when content overflows, split, do not shrink. Judge only what was seen rendered.
+Why it beats what we have: gives the visual part tests a model can run, not adjectives.
+Proof: the lens files and their sources.
+
+### W3 · Output · What the scripts write
+Source: sigmafinanceman/scripts/finman.py, fin_report.py, fin_svg.py, fin_pptx.py, fin_xlsx.py; git show origin/main:sigmafinanceman/references/outputs.md (read 2026-12-01)
+Idea: One report structure (hero line, KPI row, tables, charts) feeds the page, the charts and the deck, so the three cannot disagree. `--formats xlsx,pptx,svg,html`, `--out DIR`; `audit FILE.xlsx` recalculates and compares the headline cells; `render FILE` makes PDF and PNG pages to look at. Charts: waterfall, bars, horizontal bars, football field, each drawn wide and narrow for a phone. Workbook: inputs blue with a source comment, links green, formulas black, a Checks sheet. Deck: title slide with the hero number, one slide per chart, 14 table rows a slide, a notes-and-sources slide. Negatives in brackets; green and red only for gain and loss.
+Why it beats what we have: the topic can name what exists and what to check.
+Proof: the code.
+
+### W3 · Output · What an equity research report holds
+Source: https://www.cfainstitute.org/sites/default/files/-/media/documents/support/research-challenge/challenge/rc-equity-research-report-essentials.pdf (CFA Institute, Equity Research Report Essentials, Sept 2020; opened 2026-12-01)
+Idea: "There is no industry standard when it comes to format", but thorough reports share elements: basic information (ticker, exchange, sector, recommendation, price, market value, target), business description, industry and competitive position, investment summary (why the security is mispriced and what will make the market re-price it), valuation with more than one model, financial analysis with a forecast, investment risks, governance.
+Why it beats what we have: a named professional body says the parts are common and the format is free: guidelines, no template.
+Proof: CFA Institute Research Challenge guide.
+
+### W3 · Output · Choose the chart from the message
+Source: https://www.perceptualedge.com/articles/misc/Graph_Selection_Matrix.pdf; https://www.perceptualedge.com/articles/ie/the_right_graph.pdf (Stephen Few, 2004; opened 2026-12-01)
+Idea: Seven kinds of message: time series (line), ranking (bars, sorted), part-to-whole (bars), deviation (bars or a line), distribution (histogram or strip plot), correlation (scatter plot), nominal comparison (bars). Position and length are the two attributes the eye reads accurately; lines show the shape of change, bars the single values, and a line is never used across categories with no order.
+Why it beats what we have: a rule from the message to the form, short enough to carry.
+Proof: Few, Show Me the Numbers, and the articles named.
+
+### W3 · Output · Think, then say it simply
+Source: https://blogs.ubc.ca/ebowker/files/2019/03/the-economist-style-guide.pdf (The Economist Style Guide, introduction; opened 2026-12-01)
+Idea: "Clarity of writing usually follows clarity of thought. So think what you want to say, then say it as simply as possible." Orwell's six rules (Politics and the English Language, 1946): no stale figure of speech, the short word, cut every word that can go, active over passive, the everyday word over jargon, and break a rule sooner than write something barbarous. Do not be stuffy, hectoring, pleased with yourself, chatty or didactic: "Go easy on the oughts and shoulds."
+Why it beats what we have: it gives the tone rules for delivering a verdict to an adult: persuade with evidence, do not lecture.
+Proof: the guide's introduction.
+
+### W3 · Output · The order of an answer is the order of the reader's questions
+Source: summaries of Minto, The Pyramid Principle (https://strategyu.co/pyramid-principle-partone/ and others, via web search 2026-12-01; the book itself was not opened)
+Idea: One answer on top; under it the few points that support it; under each, its evidence. Each level answers the question the level above raises in the reader. Points on one level are of one kind and do not overlap. The method presumes the thinking is finished: the form can make a half-formed conclusion look settled.
+Why it beats what we have: it turns "structure" into one test a model can apply to any length.
+Proof: secondary summaries only.
+
+### W3 · Output · Show the data; a chart's ink is for numbers
+Source: outlines of Tufte, The Visual Display of Quantitative Information (via web search 2026-12-01; the book itself was not opened); SEC, A Plain English Handbook, chapter 7 (opened 2026-12-01)
+Idea: Show the data, raise the share of ink that shows data, erase the rest; the size of an effect drawn must match the size of the effect in the numbers (the "lie factor"), so bars are not cut; small charts of one design repeated beat one crowded chart. The SEC handbook: design serves communication; hierarchy through type, no more than six levels; ragged-right text; a comfortable line is short.
+Why it beats what we have: two tests for any chart a model draws: is every mark a number, and is the drawn difference the real difference.
+Proof: secondary outlines for Tufte; the SEC handbook read directly.
+
+### W3 · Output · Text charts and sums checked
+Source: script outside the repo, run 2026-12-01
+Idea: The fee example (20,000 for 20 years at 4.8% against 3.2%: 51,081 and 37,551, a gap of about 13,500), the loan example (payment 213.43; savings after four years 10,627 against 9,694), the 55,000 loan over 10 and 15 years at 6% (611 and 464 a month; interest 18,274 and 28,542) and the scales of the text charts were computed, not typed.
+Why it beats what we have: the topic asks for sums that tie; its own must.
+Proof: arithmetic.
