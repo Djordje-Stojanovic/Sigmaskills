@@ -2554,3 +2554,41 @@ Source: https://www.gov.uk/individual-savings-accounts; https://www.gov.uk/capit
 Idea: UK: ISA limit GBP 20,000 for 2026 to 2027; capital gains allowance GBP 3,000; 18% within the basic-rate band and 24% above, from 6 April 2026. US: 401(k) employee limit USD 24,500 for 2026 (catch-up 8,000; 11,250 at ages 60 to 63); IRA USD 7,500 (8,600 from age 50); long-term gains 0%, 15%, 20% with 2025 thresholds (single: 48,350 and 533,400); net capital loss deductible to USD 3,000 a year with carry-forward.
 Why it beats what we have: the earlier B entry cited Topic 409 without figures.
 Proof: gov.uk and IRS pages.
+
+## W3: third B, lap 1 (Output)
+
+### W3 · Output · Write to one named reader
+Source: https://www.sec.gov/pdf/handbook.pdf (SEC, A Plain English Handbook, 1998; preface by Warren Buffett; chapters 3, 5 and 6; opened 2026-12-01)
+Idea: Buffett writes the annual report to his sisters: "highly intelligent" but "not experts in accounting or finance"; he gives them "the information I would wish them to supply me if our positions were reversed". The handbook: the least sophisticated investor has the greatest need; present the big picture before the details; headings that say what the section holds ("general" and "background" do not); group related information; active voice with strong verbs; find the verb hidden in a noun ("made an application" becomes "applied"); personal pronouns; concrete words for abstractions; "guidelines, not hard and fast rules".
+Why it beats what we have: one picture of the reader replaces a list of tone rules, and it comes from the regulator of the documents this skill reads.
+Proof: SEC Office of Investor Education and Assistance, 1998.
+
+### W3 · Output · The house writing rules a single file must carry
+Source: sigmawrite/SKILL.md; sigmawrite/references/human.md, patterns.md, lanes.md (read in full, 2026-12-01)
+Idea: Facts come from the source only. Lead with the answer; keep only the reasoning that would change whether the reader agrees. Every kept sentence adds something the reader did not have. The strongest tells act on one sighting: a contrast with something nobody claimed, a one-line closer that repeats, a saying that sounds deep, a staged run-up, arguing with no one. Then: ideas forced into threes, dashes as the universal joint, stacked qualifiers, stock words, inflated significance, unnamed experts, bold labels on every list item, chat wrappers, writing about the document, re-explaining what the reader knows, a new name for one thing in each sentence. A two-line question gets a two-line answer.
+Why it beats what we have: the Output topic must work for a user who has only this file.
+Proof: blader/humanizer v4.0.0 (MIT), from Wikipedia's "Signs of AI writing".
+
+### W3 · Output · Taste: one thing leads, colour has a job, the chart's title is its answer
+Source: sigmataste/SKILL.md and references/lenses (charts, type, colour, first-glance, rhythm, one-bold-place, spent-defaults, everyone, prose); DESIGN.md (read 2026-12-01)
+Idea: Look for one second and name the one thing seen; squint: two or three masses of clearly different size. A type scale with few decisive steps; body lines of 45 to 80 characters; tabular figures. Colour roles: surface, support, one accent with one meaning; meaning never by colour alone. A chart is titled with its finding, labels sit on the lines, the frame is muted, bars start at zero, the source and date are printed. A speaker deck holds one idea per slide; a reading deck holds self-contained detail; when content overflows, split, do not shrink. Judge only what was seen rendered.
+Why it beats what we have: gives the visual part tests a model can run, not adjectives.
+Proof: the lens files and their sources.
+
+### W3 · Output · What the scripts write
+Source: sigmafinanceman/scripts/finman.py, fin_report.py, fin_svg.py, fin_pptx.py, fin_xlsx.py; git show origin/main:sigmafinanceman/references/outputs.md (read 2026-12-01)
+Idea: One report structure (hero line, KPI row, tables, charts) feeds the page, the charts and the deck, so the three cannot disagree. `--formats xlsx,pptx,svg,html`, `--out DIR`; `audit FILE.xlsx` recalculates and compares the headline cells; `render FILE` makes PDF and PNG pages to look at. Charts: waterfall, bars, horizontal bars, football field, each drawn wide and narrow for a phone. Workbook: inputs blue with a source comment, links green, formulas black, a Checks sheet. Deck: title slide with the hero number, one slide per chart, 14 table rows a slide, a notes-and-sources slide. Negatives in brackets; green and red only for gain and loss.
+Why it beats what we have: the topic can name what exists and what to check.
+Proof: the code.
+
+### W3 · Output · What an equity research report holds
+Source: https://www.cfainstitute.org/sites/default/files/-/media/documents/support/research-challenge/challenge/rc-equity-research-report-essentials.pdf (CFA Institute, Equity Research Report Essentials, Sept 2020; opened 2026-12-01)
+Idea: "There is no industry standard when it comes to format", but thorough reports share elements: basic information (ticker, exchange, sector, recommendation, price, market value, target), business description, industry and competitive position, investment summary (why the security is mispriced and what will make the market re-price it), valuation with more than one model, financial analysis with a forecast, investment risks, governance.
+Why it beats what we have: a named professional body says the parts are common and the format is free: guidelines, no template.
+Proof: CFA Institute Research Challenge guide.
+
+### W3 · Output · Choose the chart from the message
+Source: https://www.perceptualedge.com/articles/misc/Graph_Selection_Matrix.pdf; https://www.perceptualedge.com/articles/ie/the_right_graph.pdf (Stephen Few, 2004; opened 2026-12-01)
+Idea: Seven kinds of message: time series (line), ranking (bars, sorted), part-to-whole (bars), deviation (bars or a line), distribution (histogram or strip plot), correlation (scatter plot), nominal comparison (bars). Position and length are the two attributes the eye reads accurately; lines show the shape of change, bars the single values, and a line is never used across categories with no order.
+Why it beats what we have: a rule from the message to the form, short enough to carry.
+Proof: Few, Show Me the Numbers, and the articles named.
