@@ -2065,3 +2065,65 @@ Proof: CFA Institute Standard V(B) calls for including factors important to the 
 23. Use the actual share count after the IPO
 24. Build a used-item comparable set from closes
 25. Name the single input with the largest decision impact
+
+## W3: third C, lap 1 (other investments)
+
+### W3 · other-investments · Long-run real returns by asset class, one file
+Source: https://pages.stern.nyu.edu/~adamodar/pc/datasets/histretSP.xlsx (sheet "Returns by year", dated 2026-01-01; opened 2026-12-01)
+Idea: US 1928-2025, compounded real return a year: S&P 500 6.78%, 10-year Treasury 1.45%, Baa corporate 3.49%, 3-month bill 0.33%, home prices 1.13% (price only, no rent), gold 2.50%. From the same yearly series, worst real fall on year-end data: gold -77% (1980 to 2001, back at the 1980 real level in 2011), shares -55% (1928 to 1931), home prices -35% (2005 to 2011). Use it as the first reference row for "the plain alternative".
+Why it beats what we have: the old noyield file had no measured fall for gold and no cross-asset table.
+Proof: Damodaran's data file; the falls were computed from its yearly returns and inflation column.
+
+### W3 · other-investments · Housing returned as much as shares with half the swing, and half of it was rent
+Source: https://www.frbsf.org/wp-content/uploads/sites/4/wp2017-25.pdf (Table 3 and Table 6; opened 2026-12-01)
+Idea: 16 rich countries, 1870-2015, real mean return a year: housing 7.05% (sd 9.98), equity 6.89% (sd 21.94), bonds 2.50%, bills 0.98%; compounded 6.61% and 4.64%. Nominal housing return 11.22% = rental income 5.49% + capital gain 5.72%. A national index with net rent and no loan: one house swings more, and price-only series (Damodaran's 1.1% real) show how little is left without the rent.
+Why it beats what we have: gives rent-or-buy and buy-to-let a sourced base rate and the reason rent must be counted.
+Proof: Jorda, Knoll, Kuvshinov, Schularick, Taylor, The Rate of Return on Everything, 1870-2015 (FRBSF WP 2017-25; QJE 2019).
+
+### W3 · other-investments · Default rates by rating, cumulative
+Source: https://maalot.co.il/Publications/FTS20250331162126.pdf (S&P Global Ratings, 2024 Annual Global Corporate Default And Rating Transition Study, 27 March 2025, Table 24; opened 2026-12-01)
+Idea: Global corporate average cumulative default rates 1981-2024, 5 years: BBB 1.36%, BB 5.75%, B 15.60%, CCC/C 46.53%, investment grade 0.77%, speculative grade 13.64%; 10 years: BBB 2.86%, BB 10.44%, B 22.02%. Turn the 5-year figure into a yearly rate (B: 3.3%) and multiply by 1 - recovery (Moody's 44.9 per 100 for senior unsecured, 1982-2004, verified in the BU-hosted PDF) to get the yield a bond loses to defaults.
+Why it beats what we have: the old file told the model to "take the default rate from the newest study" and gave none.
+Proof: S&P CreditPro data in the study.
+
+### W3 · other-investments · What EU retail funds cost and returned, by type
+Source: https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf (3 March 2026, "Essential statistics - UCITS"; opened 2026-12-01)
+Idea: 2020-2024, five-year horizon, costs a year: equity funds (non-ETF) 1.9% (ongoing 1.38, entry 0.51, exit 0.04), bond funds 1.3%, mixed funds 2.0%, equity ETFs 0.5% (ongoing 0.22). Net performance a year: 7.5%, 0.0%, 2.7% and 10.1%. EUR 10,000 in a stylised UCITS portfolio 2015-2024 became 15,530 net of ongoing costs, 11,927 after inflation.
+Why it beats what we have: an official European base rate for "is this bank fund worth its fee".
+Proof: ESMA market report, eighth edition.
+
+### W3 · other-investments · Post-money SAFE: what the cap is "post" of
+Source: https://www.ycombinator.com/documents (opened 2026-12-01)
+Idea: Ownership sold = investment / post-money cap. The cap is post all SAFE money and the option pool existing before the equity financing; it is not post the equity financing's money nor the pool increase adopted in it. YC's example: USD 1m at a 6.7m post-money cap is about 15%; 500k at 5.5m plus 500k at 8.3m is also about 15%.
+Why it beats what we have: adds the pool and new-money boundary to the earlier B entry, which the worked cap table needs.
+Proof: Y Combinator SAFE documents page.
+
+### W3 · other-investments · Bitcoin: measured swing and fall
+Source: sigmafinanceman/scripts/finman.py asset BTC-USD (Yahoo monthly closes Sep 2014 to Nov 2026, FRED CPIAUCSL; run 2026-12-01)
+Idea: Volatility 66.7% a year, worst real fall -76.0%, 35 months below a real peak, 12 years of history (two separate 5-year holds). Quote these instead of an unsourced "above 60%".
+Why it beats what we have: replaces a remembered number with a computed one and its dates.
+Proof: the model's output page.
+
+### W3 · buy-sell-plan · eBay US seller fees
+Source: https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822 (opened 2026-12-01; page undated, copyright 2026)
+Idea: Most categories: 13.6% of the total sale amount up to USD 7,500 per item, 2.35% above, plus USD 0.40 per order (0.30 for orders of USD 10 or less). Trading cards and coins 13.25%; watches 15% to USD 1,000, 6.5% to 7,500, 3% above. Country sites differ: look up the user's.
+Why it beats what we have: the old file said "about 13%".
+Proof: eBay fee page.
+
+### W3 · austria · Buying costs of property, official list
+Source: https://www.oesterreich.gv.at/de/themen/bauen_und_wohnen/wohnen/8/Seite.210150 (last updated 2026-08-01; opened 2026-12-01)
+Idea: Grunderwerbsteuer 3.5% of the price; Grundbuch entry 1.1% plus EUR 85 filing fee; Pfandrecht entry 1.2% of the lien; agent commission negotiable, up to 3% of the value above EUR 48,448.51 plus 20% VAT; notary or lawyer about 1 to 3% by chamber tariff. The page names no fee exemption.
+Why it beats what we have: one official page for every line of the buying-cost sum.
+Proof: oesterreich.gv.at.
+
+### W3 · other-investments · US withholding on income paid to foreign persons
+Source: https://www.irs.gov/individuals/international-taxpayers/nra-withholding (last reviewed 14 March 2026; opened 2026-12-01)
+Idea: "Most types of U.S. source income received by a foreign person are subject to U.S. tax of 30%"; a treaty with the holder's country may reduce it. For a fund, the fund's domicile decides what is lost inside it.
+Why it beats what we have: re-opened this run so the 30% carries a 2026 date.
+Proof: IRS page.
+
+### W3 · other-investments · Structured retail products: read the stress scenario
+Source: https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf (executive summary; opened 2026-12-01)
+Idea: For the median EU structured retail product of 2024, EUR 10,000 over five years gives 13,194 in the KID's moderate scenario, 13,765 favourable, 10,000 unfavourable and 1,519 under stress. Moderate and favourable hardly differ, so the stress row carries the information. The same report notes that distribution is 48% of UCITS total costs (ESMA, total costs of investing in UCITS and AIFs, November 2025).
+Why it beats what we have: we had nothing on structured notes or on who receives a fund's fee.
+Proof: ESMA market report, March 2026.
