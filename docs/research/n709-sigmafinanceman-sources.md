@@ -2497,3 +2497,35 @@ Source: Philip E. Tetlock & Dan Gardner, Superforecasting (Crown, 2015); Herzog 
 Idea: Triage questions into clocklike (tight rules, precise answers), Goldilocks (mixed skill and noise, worth real analysis), and cloud-like (pure noise beyond ~3-5 years, where EPJ's 284 experts over 28,000 forecasts performed near chance). Replace vague words ("serious possibility", interpreted from 20% to 80%) with explicit numeric odds scored over time by Brier score. Check scope sensitivity (does a 6-month probability exceed a 3-month probability by a sensible margin?), use Fermi decomposition for unknown inside-view variables, and apply "the crowd within" (assume your first estimate is wrong, explain why, and re-estimate; Herzog & Hertwig 2009 showed averaging both rivals consulting a second person).
 Why it beats what we have: provides exact mechanical tools for triaging research depth, catching horizon-blind probabilities, and debiasing single-analyst estimates.
 Proof: Tetlock EPJ (284 experts, ~28,000 forecasts) and Good Judgment Project (~500 questions, >1M forecasts), Herzog & Hertwig (2009), Kahneman & Frederick (2002).
+
+## W3: lap 2 reading for Stocks: the business
+
+### W3 · Stocks: the business · Acquirer returns, from the studies
+Source: https://mebfaber.com/wp-content/uploads/2019/08/article_capitalallocation.pdf (mirror of the 2022 edition, pp. 15-17, opened 2026-12-01); https://www.nber.org/system/files/working_papers/w10200/w10200.pdf (opened 2026-12-01); https://econpapers.repec.org/article/blajfinan/v_3a52_3ay_3a1997_3ai_3a5_3ap_3a1765-90.htm (abstract, opened 2026-12-01)
+Idea: In 1,267 deals from 1995 to 2018 the buyer's share price fell on the announcement 60% of the time, average -1.6% (study cited in Mauboussin and Callahan, Capital Allocation, 2022). The average deal premium 1985-2021 was 45%, near 30% for larger deals (same paper, Exhibit 17). In a McKinsey survey 36% of companies reached or exceeded their planned cost synergies and 17% exceeded their revenue synergies (Christofferson, McNish and Sias, McKinsey on Finance, 2004, as shown in the same paper, Exhibit 16). Acquirers lost 12 cents per dollar spent on acquisitions in 1998-2001, $240 billion in total, against 1.6 cents in the 1980s; a small number of deals by firms with very high valuations made the loss (Moeller, Schlingemann and Stulz, NBER Working Paper 10200, 2003). Over five years after 947 acquisitions in 1970-89, stock mergers earned -25.0% excess return and cash tender offers +61.7% (Loughran and Vijh, Journal of Finance, 1997). Reference classes that do better: cash deals, deals in the buyer's own line of business, lower premiums; management's EPS accretion says nothing (45 of 95 deals in 2015-2016 had positive EPS effect and a negative abnormal return).
+Why it beats what we have: the managers part rested on books; these are study-based rates a reader can hold a deal against.
+Proof: the papers named.
+
+### W3 · Stocks: the business · Buyback timing, from the studies
+Source: https://gattonweb.uky.edu/faculty/hankins/papers/JCF_16.pdf (opened 2026-12-01); https://econpapers.repec.org/RePEc:nbr:nberwo:4965 (abstract, opened 2026-12-01); the capital allocation paper above, p. 40-41
+Idea: 5,498 US firms that bought back stock, 1984-2010: the stock they actually bought returned 7.66% a year; the same money spent evenly over time would have returned 9.64%, a cost of about 2 points a year, larger where managers are entrenched or manage earnings (Bonaimé, Hankins and Jordan, Journal of Corporate Finance, 2016). After open-market buyback announcements in 1980-1990 the four-year abnormal return was 12.1%, and 45.3% for value stocks; glamour stocks showed no drift (Ikenberry, Lakonishok and Vermaelen, Journal of Financial Economics, 1995). Buybacks rose from 1.5% of sales in 1985 to 5.4% in 2021 and were nearly four times as volatile as dividends (Mauboussin and Callahan, 2022). So the announcement of a cheap firm's buyback is good news on average, while the timing of the actual purchases is worse than a fixed schedule: companies buy most when cash is plentiful and prices are high.
+Why it beats what we have: the text had the golden rule and no evidence on how companies time in practice.
+Proof: the papers named.
+
+### W3 · Stocks: the business · A filing defines a metric; it does not vouch for it
+Source: https://www.sec.gov/files/rules/interp/2020/33-10751.pdf (opened 2026-12-01); judge's notes on a lost line in this run
+Idea: SEC guidance on key performance indicators in MD&A (Release 33-10751, 2020) expects a metric to come with a clear definition and how it is calculated, why it is useful, how management uses it, and a note when the method changes. Operating metrics (users, retention, bookings, same-store sales) and non-GAAP figures sit outside the financial statements the audit opinion covers; quarterly statements are unaudited. An answer may say "as the company defines and reports it", never "accurate".
+Why it beats what we have: the topic told the reader to check definitions but not what a definition proves.
+Proof: SEC release; the judge marked "accurate" as a fault.
+
+### W3 · Stocks: the business · Where things sit in a 10-Q
+Source: https://www.sec.gov/files/form10-q.pdf (opened 2026-12-01)
+Idea: Part I: Item 1 financial statements, Item 2 MD&A, Item 3 market risk, Item 4 controls. Part II: Item 1 legal proceedings (new or materially changed), Item 1A material changes in risk factors since the 10-K, Item 2 sales of unregistered shares and the monthly table of share repurchases, Item 5 other information, Item 6 exhibits. A reader new to filings needs this map and three places to look first; a shell command answers a different question.
+Why it beats what we have: the topic mapped the 10-K only, and its quarterly paragraph led with a script.
+Proof: SEC Form 10-Q, general instructions and items.
+
+### W3 · Stocks: the business · History in ten minutes, or five lines from memory
+Source: the topic's own source list (Item 1, ten years of letters, proxy, 8-Ks) and the owner's complaint about a past report ("weak structure, no company history")
+Idea: The history part listed seven things to collect and six kinds of source, with no order for a short budget. A fixed order makes it doable: Item 1 and the selected ten-year figures; the first and the latest shareholder letter; the largest deal and the worst year. From memory the same five lines are possible when each carries its year and is marked as memory.
+Why it beats what we have: a model with ten minutes could not tell which of the sources to open.
+Proof: reading of the topic as a tired reader.
