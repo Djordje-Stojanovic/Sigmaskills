@@ -18,6 +18,13 @@ def sources_of(a):
     return [(F.LABELS.get(k, k), v["value"], v["source"]) for k, v in a.items()]
 
 
+def _filing_form(f, concept=None):
+    forms = f.get("concept_forms") or {}
+    if concept and concept in forms:
+        return forms.get(concept)
+    return f.get("annual_form")
+
+
 def dcf_report(f, a, r, grid):
     ws, gs, vals = grid
     v = lambda k: a[k]["value"]
@@ -59,8 +66,11 @@ def dcf_report(f, a, r, grid):
     y1, yn = rows[0], rows[-1]
     n = len(rows)
     mh = F.money_human
+    rev_form = _filing_form(f, "revenue")
+    ann_form = _filing_form(f)
+    latest_filing = f"Latest {ann_form}" if ann_form else "Latest SEC filing"
     steps = [
-        f"Start from what the company sold: revenue of {mh(v('revenue_base'))} in the last fiscal year (10-K).",
+        f"Start from what the company sold: revenue of {mh(v('revenue_base'))} in the last fiscal year ({rev_form or 'SEC filing'}).",
         f"Grow it: {F.pct(v('growth_y1'))} in year 1 ({a['growth_y1']['source']}), slowing each year to {F.pct(r['g'])} "
         f"by year {n}. Revenue in year {n}: {mh(yn['revenue'])}.",
         f"Keep the operating profit: an EBIT margin of {F.pct(v('ebit_margin'))} gives {mh(y1['ebit'])} in year 1; "
@@ -103,7 +113,7 @@ def dcf_report(f, a, r, grid):
     wf_steps.append(("Equity value", r["equity"], "total"))
     return {
         "kind": "dcf", "title": f"{f['name']} ({f['ticker']}) DCF",
-        "subtitle": f"Latest 10-K: fiscal year ended {f['fiscal_year_ends'][-1]} (filed {f.get('last_10k') or 'date not in the SEC facts'}). "
+        "subtitle": f"{latest_filing}: fiscal year ended {f['fiscal_year_ends'][-1]} (filed {f.get('last_10k') or 'date not in the SEC facts'}). "
                     f"Balance sheet of {bs_date}; valued on {price_date}. Tables in $ millions.",
         "hero": {"value": F.per_share(r["value_per_share"]), "label": "DCF fair value per share, base case",
                  "line": f"Bear to bull: {F.per_share(bear_v)} to {F.per_share(bull_v)} ({F.pct(r['upside'])} vs {F.per_share(v('price'))} price; "
@@ -233,8 +243,9 @@ def ratios_report(f, R):
     t = T("Ratios by fiscal year", ["Ratio"] + yrs, rows, ["text"] + ["auto"] * len(yrs))
     t["row_formats"] = {i: fm for i, (_, _, fm) in enumerate(keys)}
     last = R[-1]
+    ann_form = _filing_form(f)
     return {"kind": "ratios", "title": f"{f['name']} ({f['ticker']}) ratios",
-            "subtitle": f"Five fiscal years from the 10-K filings, latest year ended {f['fiscal_year_ends'][-1]}.",
+            "subtitle": f"Five fiscal years from the {ann_form + ' filings' if ann_form else 'SEC filings'}, latest year ended {f['fiscal_year_ends'][-1]}.",
             "hero": {"value": F.pct(last["roic"]), "label": "Return on invested capital, latest year",
                      "line": f"EBIT margin {F.pct(last['ebit_margin'])}, FCF margin {F.pct(last['fcf_margin'])}, debt {F.mult(last['debt_ebitda'])} EBITDA."},
             "kpis": [("Gross margin", F.pct(last["gross_margin"])), ("ROE", F.pct(last["roe"])), ("Current ratio", F.mult(last["current"])),
@@ -289,7 +300,7 @@ def analysis_report(f, R, flags, z, pf):
                                                   if R[-1]["cash_conversion"] is not None else f"Operating cash flow vs net income ({ends[0][:4]}-{ends[-1][:4]})"),
                         "labels": [e[:4] for e in ends],
                         "series": [("Net income", hist("net_income"), "part"), ("Operating cash flow", hist("cfo"), "total")]}],
-            "notes": ["A flag is a question for the notes of the 10-K, not a verdict.", "Altman Z: above 2.99 safe, 1.81-2.99 grey, below 1.81 distress."],
+            "notes": [f"A flag is a question for the notes of the {_filing_form(f) or 'SEC filing'}, not a verdict.", "Altman Z: above 2.99 safe, 1.81-2.99 grey, below 1.81 distress."],
             "sources": [f["source"]]}
 
 
@@ -319,7 +330,7 @@ def earnings_report(f, e):
     rev = e["lines"][0]
     q = e["rows"]
     return {"kind": "earnings", "title": f"{f['name']} ({f['ticker']}) earnings review",
-            "subtitle": f"Quarter ended {e['quarter_end']} from the SEC filings (a fiscal Q4 = the 10-K year minus three 10-Q quarters).",
+            "subtitle": f"Quarter ended {e['quarter_end']} from the SEC filings (a fiscal Q4 = the {_filing_form(f) or 'annual filing'} year minus three 10-Q quarters).",
             "hero": {"value": F.pct(rev["yoy"]), "label": "revenue growth vs the same quarter a year ago",
                      "line": f"Gross margin {F.pct(m['gross_now'])} (a year ago {F.pct(m['gross_year_ago'])}), operating margin {F.pct(m['op_now'])} "
                              f"(a year ago {F.pct(m['op_year_ago'])})."},

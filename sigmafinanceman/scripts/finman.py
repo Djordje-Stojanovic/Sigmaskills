@@ -176,14 +176,14 @@ def run_asset(cmd, args):
             data[k] = {"value": v, "source": "set by the user"}
         return A.property_report(data, A.property_model(data)), stem
     if cmd == "collectible":
-        ref = None
+        ref, live_cur = None, "USD"
         if data.get("pokemon"):
             cards, url = D.card_price(data["pokemon"])
             ref = [(f"{c['name']} {c['set']['name']} {k} {lab} ({c['tcgplayer'].get('updatedAt', '')})", v)
                    for c in cards for k, p in c.get("tcgplayer", {}).get("prices", {}).items()
                    for lab, v in p.items() if lab in ("low", "mid", "high", "market") and v]
-            data.setdefault("sources", []).append(url.split("&q=")[0] + " (TCGplayer prices)")
-        return A.collectible_report(data, A.collectible(data, ref)), stem
+            data.setdefault("sources", []).append(url.split("&q=")[0] + " (TCGplayer prices, USD)")
+        return A.collectible_report(data, A.collectible(data, ref, live_currency=live_cur)), stem
     if cmd == "bond":
         if data.get("treasury") is None:
             n = min((1, 2, 3, 5, 7, 10, 20, 30), key=lambda x: abs(x - data["years"]))

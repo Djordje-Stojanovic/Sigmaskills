@@ -175,7 +175,8 @@ def _days(a, b):
 
 def src(f, concept):
     tag = f["tags"].get(concept) or "n/a"
-    form = f.get("annual_form")
+    forms = f.get("concept_forms") or {}
+    form = forms.get(concept) if concept in forms else f.get("annual_form")
     origin = f"SEC {form} filing" if form else "SEC company facts"
     return f"{origin}, FY ended {f['fiscal_year_ends'][-1]} (us-gaap:{tag})"
 

@@ -162,23 +162,39 @@ def _pick(gaap, tag, kind):
     return out
 
 
-def series(gaap, concept, kind):
-    """{key: value} for a concept and the tags used. Each period takes the first tag in CONCEPTS order that has it, so a company
-    that moved to a new tag (MSFT interest, 2024) keeps every year. A tuple of tags is summed over the periods all its tags share."""
-    out, used = {}, []
+def _series_with_forms(gaap, concept, kind):
+    """({key: value}, tags_str_or_None, {key: form_or_empty}) for a concept. Each period takes the first tag in CONCEPTS order
+    that has it (MAX_OF: largest wins). A tuple of tags is summed over shared periods; its form is kept only when all tags agree."""
+    out, forms, used = {}, {}, []
     big = concept in MAX_OF
     for tag in CONCEPTS[concept]:
         if isinstance(tag, tuple):
             parts = [_pick(gaap, t, kind) for t in tag]
             keys = set(parts[0]).intersection(*parts[1:]) if all(parts) else set()
-            got, name = {k: sum(p[k][0] for p in parts) for k in keys}, "+".join(tag)
+            got = {k: sum(p[k][0] for p in parts) for k in keys}
+            got_f = {}
+            for k in keys:
+                pf = {p[k][2] for p in parts if p[k][2]}
+                got_f[k] = next(iter(pf)) if len(pf) == 1 else ""
+            name = "+".join(tag)
         else:
-            got, name = {k: v[0] for k, v in _pick(gaap, tag, kind).items()}, tag
+            picked = _pick(gaap, tag, kind)
+            got = {k: v[0] for k, v in picked.items()}
+            got_f = {k: v[2] for k, v in picked.items()}
+            name = tag
         new = {k: v for k, v in got.items() if k not in out or (big and v > out[k])}
         if new:
             out.update(new)
+            for k in new:
+                forms[k] = got_f.get(k, "")
             used.append(name)
-    return out, (", ".join(used) or None)
+    return out, (", ".join(used) or None), forms
+
+
+def series(gaap, concept, kind):
+    """{key: value} for a concept and the tags used. Each period takes the first tag in CONCEPTS order that has it, so a company
+    that moved to a new tag (MSFT interest, 2024) keeps every year. A tuple of tags is summed over the periods all its tags share."""
+    return _series_with_forms(gaap, concept, kind)[:2]
 
 
 DEBT_PARTS = ("debt_noncurrent", "debt_current", "short_borrowings", "commercial_paper", "debt_current_all", "debt_total")
@@ -221,14 +237,23 @@ def fundamentals(ticker, years=5, cik=None):
                           "has its 10-K history under the predecessor's CIK" if qs else "") + f". Pass that filer's number with --set cik=<CIK> "
                          f"(EDGAR company search lists it), or check the facts at {url}")
     ends = sorted(rev)[-years:]
-    annual, tags, quarters, ytd = {}, {}, {}, {}
+    annual, tags, quarters, ytd, concept_forms = {}, {}, {}, {}, {}
+    mixed_annual = False
     for c in CONCEPTS:
-        vals, tag = series(gaap, c, "bs" if c not in FLOWS else "fy")
+        vals, tag, forms = _series_with_forms(gaap, c, "bs" if c not in FLOWS else "fy")
         if c not in FLOWS:   # a balance-sheet value: the instant on each fiscal-year end
             annual[c] = {e: vals.get(e) for e in ends}
         else:
             annual[c] = {e: vals.get(e) for e in ends}
         tags[c] = tag
+        if ends[-1] in forms:
+            f_latest = forms[ends[-1]]
+            if f_latest:
+                concept_forms[c] = f_latest
+            else:
+                concept_forms[c] = None
+                if c in FLOWS:
+                    mixed_annual = True
         if c in FLOWS:
             quarters[c] = series(gaap, c, "q")[0]
             ytd[c] = series(gaap, c, "ytd")[0]
@@ -266,9 +291,10 @@ def fundamentals(ticker, years=5, cik=None):
     cover = max(so, key=lambda x: (x.get("filed", ""), x["end"])) if so else None
     if cover and 0 < cover["val"] < 1e5:
         cover = dict(cover, val=cover["val"] * 1e6)
-    tenk = [e for t in CONCEPTS["revenue"] for e in _entries(gaap, t) if e.get("form", "").startswith("10-K") and e["end"] == ends[-1]]
-    ann_forms = sorted({e.get("form", "").split("/")[0] for t in CONCEPTS["revenue"] for e in _entries(gaap, t)
-                        if e.get("form", "").startswith(("10-K", "20-F", "40-F")) and e["end"] == ends[-1]})
+    tenk = [e for t in CONCEPTS["revenue"] for e in _entries(gaap, t)
+            if e.get("form", "").startswith(("10-K", "20-F", "40-F")) and e["end"] == ends[-1]]
+    ann_forms = sorted({form for c, form in concept_forms.items()
+                        if form and (c in FLOWS or form.startswith(("10-K", "20-F", "40-F")))})
     bs_dates = sorted(set(quarters["assets"]) & set(quarters["liab_equity"])) or sorted(quarters["assets"])
     out = {"ticker": ticker.upper(), "name": title, "cik": cik, "source": url, "fiscal_year_ends": ends, "annual": annual, "tags": tags,
            "quarters": {c: {k: v for k, v in sorted(q.items())[-12:]} for c, q in quarters.items()},
@@ -276,7 +302,8 @@ def fundamentals(ticker, years=5, cik=None):
            "shares_cover": cover["val"] if cover else None, "shares_cover_date": cover["end"] if cover else None,
            "bs_date": max(bs_dates[-1], ends[-1]) if bs_dates else ends[-1],
            "last_10k": max((e.get("filed", "") for e in tenk), default=None),
-           "annual_form": ann_forms[0] if len(ann_forms) == 1 else None}
+           "concept_forms": concept_forms,
+           "annual_form": ann_forms[0] if not mixed_annual and len(ann_forms) == 1 else None}
     out["ltm"] = ltm(out)
     return out
 

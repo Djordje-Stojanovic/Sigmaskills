@@ -625,8 +625,9 @@ def visual_output_checks(out):
         f_20f = D.fundamentals("FCO")
     finally:
         D.company_facts = old_cf
-    f_20f["market"] = {"price": 25.0, "currency": "USD", "beta": 1.0, "beta_months": 60, "price_time": "2026-03-10"}
+    f_20f["market"] = {"price": 25.0, "currency": "USD", "beta": 1.0, "beta_months": 60, "price_time": "2026-03-10", "source": "fixture://mkt"}
     a_20f = F.dcf_inputs(f_20f)
+    rep_20f = RP.dcf_report(f_20f, a_20f, F.dcf(a_20f), F.dcf_grid(a_20f))
     f_noform = sample()
     f_noform["tags"]["revenue"] = "Revenues"
     a_noform = F.dcf_inputs(f_noform)
@@ -636,11 +637,89 @@ def visual_output_checks(out):
                 and "10-K" not in a_20f["revenue_base"]["source"]
                 and "(us-gaap:Revenues)" in a_20f["revenue_base"]["source"],
                 a_20f["revenue_base"]["source"])
+    ok &= check("20-F-only DCF subtitle and revenue step say 20-F (never 10-K)",
+                "Latest 20-F:" in rep_20f["subtitle"]
+                and "10-K" not in rep_20f["subtitle"]
+                and "(20-F)" in rep_20f["steps"][0]
+                and "10-K" not in rep_20f["steps"][0],
+                f"sub={rep_20f['subtitle']!r}; step0={rep_20f['steps'][0]!r}")
     ok &= check("Form-less normalized fixture reports SEC company facts (never 10-K) and retains (us-gaap:<tag>)",
                 "SEC company facts" in a_noform["revenue_base"]["source"]
                 and "10-K" not in a_noform["revenue_base"]["source"]
                 and "(us-gaap:Revenues)" in a_noform["revenue_base"]["source"],
                 a_noform["revenue_base"]["source"])
+    # 9. Mixed SEC forms across concepts: per-concept attribution, never misattributing EBIT to revenue's form
+    raw_mix = {
+        "facts": {
+            "us-gaap": {
+                "Revenues": {"units": {"USD": [
+                    {"start": "2024-01-01", "end": "2024-12-31", "val": 900e6, "form": "10-K", "filed": "2025-02-20"},
+                    {"start": "2025-01-01", "end": "2025-12-31", "val": 1000e6, "form": "10-K", "filed": "2026-02-20"},
+                ]}},
+                "OperatingIncomeLoss": {"units": {"USD": [
+                    {"start": "2025-01-01", "end": "2025-12-31", "val": 200e6, "form": "10-K/A", "filed": "2026-03-15"},
+                ]}},
+                "DepreciationDepletionAndAmortization": {"units": {"USD": [
+                    {"start": "2025-01-01", "end": "2025-12-31", "val": 40e6, "form": "20-F", "filed": "2026-03-20"},
+                ]}},
+                "WeightedAverageNumberOfDilutedSharesOutstanding": {"units": {"shares": [
+                    {"start": "2025-01-01", "end": "2025-12-31", "val": 100e6, "form": "10-K", "filed": "2026-02-20"},
+                ]}},
+                "Assets": {"units": {"USD": [{"end": "2025-12-31", "val": 1200e6, "form": "10-K", "filed": "2026-02-20"}]}},
+                "LiabilitiesAndStockholdersEquity": {"units": {"USD": [{"end": "2025-12-31", "val": 1200e6, "form": "10-K", "filed": "2026-02-20"}]}},
+                "CashAndCashEquivalentsAtCarryingValue": {"units": {"USD": [{"end": "2025-12-31", "val": 150e6, "form": "10-K", "filed": "2026-02-20"}]}},
+            },
+            "dei": {},
+        }
+    }
+    D.company_facts = lambda ticker, cik=None: (raw_mix, "fixture://mix", "0000000002", "Mixed Co")
+    try:
+        f_mix = D.fundamentals("MIX")
+    finally:
+        D.company_facts = old_cf
+    f_mix["market"] = {"price": 25.0, "currency": "USD", "beta": 1.0, "beta_months": 60, "price_time": "2026-03-25", "source": "fixture://mkt"}
+    a_mix = F.dcf_inputs(f_mix)
+    rep_mix = RP.dcf_report(f_mix, a_mix, F.dcf(a_mix), F.dcf_grid(a_mix))
+    ok &= check("Mixed-form fixture attributes each concept accurately and falls back to SEC company facts overall",
+                f_mix.get("annual_form") is None
+                and f_mix.get("concept_forms", {}).get("revenue") == "10-K"
+                and f_mix.get("concept_forms", {}).get("ebit") == "10-K/A"
+                and f_mix.get("concept_forms", {}).get("da") == "20-F"
+                and "SEC 10-K filing" in F.src(f_mix, "revenue")
+                and "SEC 10-K/A filing" in F.src(f_mix, "ebit")
+                and "SEC 10-K filing" not in F.src(f_mix, "ebit")
+                and "SEC 20-F filing" in F.src(f_mix, "da")
+                and "SEC company facts" in F.src(f_mix, "capex")
+                and "Latest SEC filing:" in rep_mix["subtitle"]
+                and "Latest 10-K" not in rep_mix["subtitle"],
+                f"ann={f_mix.get('annual_form')!r}; ebit={F.src(f_mix, 'ebit')!r}; sub={rep_mix['subtitle']!r}")
+    # 10. Live USD collectible quotes with currency=EUR never stamp EUR/€ onto unconverted USD prices
+    live_usd = [
+        ("Charizard Base holofoil low (2026-03-01)", 260.0),
+        ("Charizard Base holofoil mid (2026-03-01)", 300.0),
+        ("Charizard Base holofoil market (2026-03-01)", 340.0),
+    ]
+    eur_live_only = {"item": "Charizard Base Holo", "currency": "EUR", "buy_price": 250, "fees": {"sell_pct": 0.13, "shipping": 15}}
+    rep_live_only = A.collectible_report(eur_live_only, A.collectible(eur_live_only, live_usd))
+    html_live_only = S.page(rep_live_only)
+    ok &= check("Live-only USD collectible with EUR requested stays USD/$ (never stamps € onto unconverted USD)",
+                "€" not in rep_live_only["hero"]["value"]
+                and "$" in rep_live_only["hero"]["value"]
+                and S.chart_unit(rep_live_only["charts"][0]) == "USD"
+                and all(t.get("currency") == "USD" for t in rep_live_only["tables"])
+                and "€" not in html_live_only
+                and "not converted to EUR" in rep_live_only["subtitle"],
+                f"hero={rep_live_only['hero']['value']!r}; sub={rep_live_only['subtitle']!r}")
+    rep_eur_mixed = A.collectible_report(eur_col, A.collectible(eur_col, live_usd))
+    live_tbl = next(t for t in rep_eur_mixed["tables"] if t["title"].startswith("Live reference prices"))
+    sold_tbl = next(t for t in rep_eur_mixed["tables"] if t["title"].startswith("Sold comparables"))
+    ok &= check("EUR sold collectible with live USD reference keeps EUR for sold and USD for live table",
+                sold_tbl.get("currency") == "EUR"
+                and live_tbl.get("currency") == "USD"
+                and "(USD)" in live_tbl["title"]
+                and "(EUR)" not in live_tbl["title"]
+                and "not converted to EUR" in (live_tbl.get("note") or ""),
+                f"live_tbl={live_tbl['title']!r} cur={live_tbl.get('currency')!r}")
     return ok
 
 

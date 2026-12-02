@@ -291,8 +291,9 @@ def dividend_report(f, r):
         dps_title = f"Dividend per share fell {pct(-g5)}/yr over 5 years ({streak_txt(d)} without a cut)"
     else:
         dps_title = f"Dividend per share stayed flat over 5 years ({streak_txt(d)} without a cut)"
+    ann_form = f.get("annual_form")
     return {"kind": "dividend", "title": f"{f['name']} ({f['ticker']}) dividend and capital return",
-            "subtitle": f"Dividends from Yahoo chart events; cash flows from the 10-K for fiscal {f['fiscal_year_ends'][-1][:4]}.",
+            "subtitle": f"Dividends from Yahoo chart events; cash flows from the {ann_form or 'annual SEC filing'} for fiscal {f['fiscal_year_ends'][-1][:4]}.",
             "hero": {"value": cur(r["base"]), "label": "Dividend discount value per share, base case",
                      "line": (f"{pct(r['mos_ddm'])} margin of safety at {cur(v('price'))}" if (r["mos_ddm"] or 0) >= 0 else
                               f"the price of {cur(v('price'))} is {F.mult(v('price') / r['base'])} this value")
@@ -984,8 +985,10 @@ def no_yield_report(ticker, h, cpi_src, r, ratio_ticker=None, o=None):
 
 # ---------- 6. collectibles: sold comparables, grading premium, fees, liquidity, population ----------
 
-def collectible(data, live=None):
-    """data: see SKILL.md. live: optional [(label, price)] reference prices fetched from an API."""
+def collectible(data, live=None, live_currency="USD"):
+    """data: see SKILL.md. live: optional [(label, price)] reference prices fetched from an API (in live_currency, default USD)."""
+    user_cur = data.get("currency", "USD")
+    live_cur = data.get("live_currency") or live_currency
     fees = data.get("fees", {})
     sell_pct = fees.get("sell_pct", 0.13)
     ship = fees.get("shipping", 0)
@@ -1019,7 +1022,12 @@ def collectible(data, live=None):
     buy = data.get("buy_price")
     cases = [(n, net(key[q])) for n, q in (("Bear (25th percentile sale)", "q1"), ("Base (median sale)", "median"), ("Bull (75th percentile sale)", "q3"))] if key else []
     unavailable = f"Price unavailable: add sold comparables graded {data['grade']} to sales." if grades and not key else ""
+    cases_cur, buy_eff, ship_eff, net_eff = user_cur, buy, ship, net
     if not grades and live:   # no sold list: one variant's TCGplayer prices; low and mid are asks, market mixes conditions
+        cases_cur = live_cur
+        if user_cur != live_cur:   # never stamp requested currency onto raw unconverted live quotes or mix currencies in fees/buy
+            buy_eff, ship_eff = None, 0
+            net_eff = lambda x: x * (1 - sell_pct)
         variants = sorted({lab.rsplit(" (", 1)[0].rsplit(" ", 2)[-2] for lab, _ in live})
         pick = data.get("variant") or (variants[0] if len(variants) == 1 else None)
         if pick not in variants:
@@ -1028,17 +1036,21 @@ def collectible(data, live=None):
         first = lambda kind: next((p for lab, p in live if lab.rsplit(" (", 1)[0].endswith(kind)), None)
         mk, lo, mid = first("market"), first("low"), first("mid")
         if mid:   # an ask is what a seller hopes for; the market line mixes conditions, so it never sits above the asks as the base
-            cases = [("Bear (undercut the lowest ask)", net(lo or mid)), ("Base (sell at the middle ask)", net(min(mid, mk or mid))),
-                     ("Bull (TCGplayer market: recent sales, conditions mixed)", net(max(mid, mk or mid)))]
+            cases = [("Bear (undercut the lowest ask)", net_eff(lo or mid)), ("Base (sell at the middle ask)", net_eff(min(mid, mk or mid))),
+                     ("Bull (TCGplayer market: recent sales, conditions mixed)", net_eff(max(mid, mk or mid)))]
     pop = data.get("population") or {}
-    return {"unavailable": unavailable, "grades": grades, "key": key, "asks_only": bool(cases) and not grades, "cases": cases, "buy": buy, "grade_ev": grade_ev, "live": live or [], "pop": pop,
-            "pop_total": sum(pop.values()), "fees": {"sell_pct": sell_pct, "shipping": ship, **fees},
-            "mos": 1 - buy / cases[1][1] if buy and cases and cases[1][1] > 0 else None,
-            "hold": data.get("hold_years"), "net": net}
+    return {"unavailable": unavailable, "grades": grades, "key": key, "asks_only": bool(cases) and not grades, "cases": cases,
+            "buy": buy_eff, "grade_ev": grade_ev, "live": live or [], "pop": pop, "pop_total": sum(pop.values()),
+            "fees": {**fees, "sell_pct": sell_pct, "shipping": ship_eff},
+            "mos": 1 - buy_eff / cases[1][1] if buy_eff and cases and cases[1][1] > 0 else None,
+            "hold": data.get("hold_years"), "net": net_eff,
+            "currency": cases_cur, "live_currency": live_cur, "requested_currency": user_cur}
 
 
 def collectible_report(data, r):
-    c = data.get("currency", "USD")
+    c = r.get("currency") or data.get("currency", "USD")
+    live_cur = r.get("live_currency") or "USD"
+    req_cur = r.get("requested_currency") or data.get("currency", "USD")
     sym = F.cur_sym(c)
     ccur = lambda x: F.per_share(x, sym)
     tables = []
@@ -1054,9 +1066,10 @@ def collectible_report(data, r):
                         ["text", "int", "ps", "ps", "ps", "ps", "num1", "pct", "x"], note="Sold prices only; asking prices are what sellers hope for.",
                         currency=c))
     if r["live"]:
-        tables.append(T(f"Live reference prices ({c})", ["Source line", "Price"], [[k, v] for k, v in r["live"]], ["text", "ps"],
+        fx_note = f" Quoted in {live_cur} (not converted to {req_cur})." if live_cur != req_cur else ""
+        tables.append(T(f"Live reference prices ({live_cur})", ["Source line", "Price"], [[k, v] for k, v in r["live"]], ["text", "ps"],
                         note="TCGplayer via pokemontcg.io: 'market' is built from recent sales of any condition; low, mid and high are "
-                             "current asks.", currency=c))
+                             f"current asks.{fx_note}", currency=live_cur))
     if r["grade_ev"]:
         e = r["grade_ev"]
         tables.append(T(f"Grade it or sell it raw? ({c})", ["Line", "Value"],
@@ -1080,8 +1093,9 @@ def collectible_report(data, r):
              f"Margin of safety at your price of {ccur(r['buy'])}: {pct(r['mos'])}." if r["buy"] else "",
              "Before you pay: check the card (or watch, or print) is real, the grade matches the slab's certificate number, and the "
              "population report is not growing fast."]
+    fx_sub = f" Live TCGplayer quotes are in {live_cur} (not converted to {req_cur})." if r["live"] and live_cur != req_cur else ""
     return {"kind": "collectible", "title": f"{data.get('item', 'Collectible')}: sold comparables",
-            "subtitle": f"Prices in {c}. Sources: {', '.join(data.get('sources', ['the user']))}.",
+            "subtitle": f"Prices in {c}.{fx_sub} Sources: {', '.join(data.get('sources', ['the user']))}.",
             "hero": {"value": ccur(base), "label": "net to you if it sells at the middle ask, after fees (an ask, not a sale)" if r["asks_only"]
                      else "net to you in the base case, after fees",
                      "line": f"Range {ccur(r['cases'][0][1])} to {ccur(r['cases'][2][1])}"
