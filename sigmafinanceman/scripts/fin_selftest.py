@@ -419,11 +419,13 @@ def company_fixes(out, lo):
         {"name": "Needs", "amount": 1100, "bucket": "needs"}, {"name": "ETF", "amount": 200, "bucket": "savings"}]})
     ok &= check("Budget: 1,000 in, 1,100 needs, 200 ETF, 3,000 fund: cash is gone in month 10 (was 5,400 after a year)",
                 bd["path"][10] == 0 and bd["gap_month"] == 11 and bd["path"][12] == -600)
-    # the report bridge draws every step; the workbook follows the horizon and audit compares cells
-    rep = RP.dcf_report(f, a, base, F.dcf_grid(a))
+    # the report bridge draws every non-zero step (including minority when present); the workbook follows the horizon and audit compares cells
+    a_mi = {**a, "minority": {"value": 30.0, "source": ""}}
+    rep = RP.dcf_report(f, a_mi, F.dcf(a_mi), F.dcf_grid(a_mi))
     wf = rep["charts"][0]["steps"]
+    ev_i = next(i for i, (n_, _, _) in enumerate(wf) if n_ == "Enterprise value")
     ok &= check("Waterfall: the steps after EV (minority included) add up to the equity bar",
-                any(n_ == "Minority interest" for n_, _, _ in wf) and abs(wf[2][1] + sum(x for _, x, k in wf[3:-1]) - wf[-1][1]) < 1e-6)
+                any(n_ == "Minority interest" for n_, _, _ in wf) and abs(wf[ev_i][1] + sum(x for _, x, k in wf[ev_i + 1:-1]) - wf[-1][1]) < 1e-6)
     a3 = F.dcf_inputs(f, {"years": 3})
     p3 = out / "smpl-dcf-3y.xlsx"
     _, cells = X.dcf_book(f, a3, str(p3))
@@ -447,6 +449,74 @@ def company_fixes(out, lo):
 
 def check(name, ok, detail=""):
     print(f"{'PASS' if ok else 'FAIL'}  {name}{('  ' + detail) if detail else ''}")
+    return ok
+
+
+def visual_output_checks(out):
+    """Regression checks for the rendered HTML, SVG and PPTX visual/numeric fixes."""
+    import fin_assets as A
+    import fin_pptx
+    from pptx import Presentation
+    from pptx.util import Inches
+    ok = True
+    # 1. Negative property advantage: loss colour, signed currency, plain label, takeaway chart title, end-year values printed
+    pm = A.property_model({"price": 500000, "rent_monthly": 1500, "mortgage_rate": 0.065, "horizon_years": 10})
+    prep = A.property_report({"price": 500000, "rent_monthly": 1500, "mortgage_rate": 0.065, "horizon_years": 10}, pm)
+    phtml = S.page(prep)
+    ok &= check("Negative property hero uses loss colour, signed value and plain label",
+                pm["advantage"] < 0 and 'class="v loss"' in phtml and not prep["hero"]["value"].startswith("(")
+                and "owner's wealth minus renter's" not in phtml.lower() and "behind renting" in prep["hero"]["label"].lower())
+    ok &= check("Property bar chart uses takeaway title and prints final-year values",
+                "Wealth: owner against renter" not in phtml and "ahead after 10 years" in prep["charts"][0]["title"]
+                and F.money(pm["rows"][-1]["renter"]) in S.chart_svg(prep["charts"][0]))
+    # 2. Mega-cap DCF with date roll: human money scale, single Bear-to-Bull range, no zero waterfall bars, EV matches slide 1
+    mega = sample()
+    for c, series in mega["annual"].items():
+        if c not in ("eps", "shares_diluted"):
+            mega["annual"][c] = {k: v * 1500 for k, v in series.items()}
+    mega["shares_cover"] = 7500e6
+    mega["annual"]["shares_diluted"] = {e: 7500e6 for e in ENDS}
+    mega["bs_date"] = "2027-03-31"
+    mega["quarters"]["debt"] = {"2027-03-31": 200e6 * 1500}
+    mega["quarters"]["cash_all"] = {"2027-03-31": 200e6 * 1500}
+    mega["market"] = dict(mega["market"], price=350.0, price_time="2027-04-15")
+    ma = F.dcf_inputs(mega)
+    mr = F.dcf(ma)
+    mgrid = F.dcf_grid(ma)
+    mrep = RP.dcf_report(mega, ma, mr, mgrid)
+    mhtml = S.page(mrep)
+    ok &= check("Human money scale formats trillions/billions cleanly (no 6-digit millions)",
+                F.money_human(2_174_410) == "$2.17T" and F.money_human(245_100) == "$245.1B" and F.money_human(850) == "$850m"
+                and "T" in dict(mrep["kpis"])["Enterprise value"] and ",000m" not in mhtml)
+    ok &= check("DCF has one reconciled Bear-to-Bull range (no inner 3x3) and answer-first scenario columns",
+                "inner 3x3" not in mhtml.lower() and "Bear to bull" in dict(mrep["kpis"])
+                and mrep["tables"][1]["columns"][:3] == ["Case", "Value per share", "vs price"])
+    ok &= check("Mobile CSS keeps scenario tables compact without clipping at 390px",
+                "@media (max-width:600px)" in mhtml and "min-width:60px" in mhtml and "white-space:normal" in mhtml)
+    wf = mrep["charts"][0]
+    wf_map = {st[0]: st[1] for st in wf["steps"]}
+    ok &= check("DCF waterfall omits zero delta bars and Enterprise value matches slide 1 KPI",
+                all(abs(st[1]) >= 0.5 for st in wf["steps"] if st[2] == "delta")
+                and "Enterprise value" in wf_map and abs(wf_map["Enterprise value"] - mr["ev"]) < 1e-6
+                and "From cash flows to value per share" not in wf["title"])
+    # 3. PPTX: no table overflows the 7.5" slide foot, and loss hero uses loss colour
+    dp = out / "mega-dcf.pptx"
+    fin_pptx.deck(mrep, dp)
+    prs = Presentation(dp)
+    max_bottom = 0
+    for sl in prs.slides:
+        for sh in sl.shapes:
+            if sh.has_table:
+                bottom = sh.top + sum(r.height for r in sh.table.rows)
+                if bottom > max_bottom:
+                    max_bottom = bottom
+    ok &= check("PPTX tables stay strictly above the 7.5\" slide foot", max_bottom <= Inches(7.1),
+                f"max bottom {max_bottom / Inches(1):.2f}in")
+    pp = out / "neg-prop.pptx"
+    fin_pptx.deck(prep, pp)
+    pprs = Presentation(pp)
+    hero_rgb = pprs.slides[0].shapes[3].text_frame.paragraphs[0].runs[0].font.color.rgb
+    ok &= check("PPTX negative hero uses loss colour", hero_rgb == fin_pptx.RGB["loss"])
     return ok
 
 
@@ -542,6 +612,7 @@ def run():
     ok &= assets(out)
     ok &= asset_review_cases()
     ok &= company_fixes(out, lo)
+    ok &= visual_output_checks(out)
     page = (out / "smpl-dcf.html").read_text(encoding="utf-8")
     ok &= check("HTML leads with the answer", page.index('class="hero"') < page.index("<table"))
     ok &= check("HTML walks the method step by step before the tables",

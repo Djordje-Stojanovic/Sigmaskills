@@ -272,14 +272,13 @@ def dividend_report(f, r):
         "Turn it round: " + (f"the price is right if the dividend grows {pct(r['implied_g1'])} a year for {int(v('years'))} years."
                              if r["implied_g1"] is not None else "no growth rate in range gives the price."),
         f"Look past the dividend: owner earnings (what the owners could take out and keep the business as it is) are "
-        f"${money0(r['owner'])}m, a {pct(div(r['owner'], r['mcap']))} yield; buybacks add {pct(r['buyback_yield'])}.",
+        f"{F.money_human(r['owner'])}, a {pct(div(r['owner'], r['mcap']))} yield; buybacks add {pct(r['buyback_yield'])}.",
         f"Check the moat: {sum(q['pass'] for q in r['quality'])} of {len(r['quality'])} quality tests pass "
         f"(returns above the cost of capital, steady margins, cash that matches profit).",
         f"Compare: the DCF gives {cur(r['dcf_value'])}. The margin of safety is {pct(r['mos_ddm'])} on the dividend model "
         f"and {pct(r['mos_dcf'])} on the DCF; want 25 % or more.",
     ]
-    inner = [x for row in grid[1:4] for x in row[1:4] if x]
-    ff = [("Dividend model bear-bull", r["scen"][0][2], r["scen"][2][2]), ("Dividend model grid (inner 3x3)", min(inner), max(inner)),
+    ff = [("Dividend model (bear to bull)", r["scen"][0][2], r["scen"][2][2]),
           ("52-week range", f["market"]["low_52w"], f["market"]["high_52w"])]
     if r["dcf_value"] and r["dcf_value"] > 0:
         ff.append(("DCF base", r["dcf_value"], r["dcf_value"]))
@@ -291,14 +290,14 @@ def dividend_report(f, r):
                              + f"; yield {pct(r['yield'])}, the dividend {r['verdict']} ({r['passed']} of {len(r['safety'])} tests), "
                              f"{streak_txt(d)} without a cut."},
             "kpis": [("Yield", pct(r["yield"])), ("Shareholder yield", pct(r["shareholder_yield"])), ("FCF payout", pct(div(r["divs"], r["fcf"]))),
-                     ("5y dividend growth", pct(d["g5"])), ("Years without a cut", streak_txt(d)), ("Price implies growth", pct(r["implied_g1"]))],
+                     ("5y dividend growth", pct(d["g5"])), ("Years without a cut", streak_txt(d)), ("Implied dividend growth", pct(r["implied_g1"]))],
             "steps": steps,
             "tables": [tests_table("Dividend safety", r["safety"]), scen, rev, mos, owner, tests_table("Quality and moat", r["quality"]),
                        cap, sens, hist_t, sources_table(a)],
-            "charts": [{"kind": "football", "title": "Value per share against the price", "rows": ff, "marker": ("Price", v("price"))},
-                       {"kind": "bars", "title": "Dividend per share by year", "labels": [str(y) for y in ys],
+            "charts": [{"kind": "football", "title": f"Dividend value ({cur(r['base'])} base) vs {cur(v('price'))} price", "rows": ff, "marker": ("Price", v("price"))},
+                       {"kind": "bars", "title": f"Dividend per share grew {pct(d['g5'])}/yr over 5 years ({streak_txt(d)} without a cut)", "labels": [str(y) for y in ys],
                         "series": [("Dividend per share", [full[y] for y in ys], "total")], "fmt": "ps"},
-                       {"kind": "bars", "title": "Dividends and buybacks ($m)", "labels": [x[0] for x in r["cap_rows"]],
+                       {"kind": "bars", "title": f"Capital returned: {pct(r['shareholder_yield'])} shareholder yield", "labels": [x[0] for x in r["cap_rows"]],
                         "series": [("Dividends", [x[1] for x in r["cap_rows"]], "total"), ("Buybacks", [x[2] for x in r["cap_rows"]], "part")]}],
             "notes": ["The dividend model values only the cash paid out. Omitting future distributions through buybacks can understate "
                       "the payout value: read shareholder yield and the DCF beside it.",
@@ -591,10 +590,10 @@ def venture_report(data, r):
                      "line": f"At a {m(mid[0])} exit the founders take {m(sum(mid[1][k] for k in founders))} and the investors "
                              f"{m(sum(v for k, v in mid[1].items() if last[k]['invested']))}."},
             "kpis": kpis, "steps": steps, "tables": tables,
-            "charts": [{"kind": "hbars", "title": f"Who owns what after {last_label}",
+            "charts": [{"kind": "hbars", "title": f"Founders hold {pct(f_own)} fully diluted after {last_label}",
                         "rows": sorted([(k, div(h["shares"], sum(x["shares"] for x in last.values()))) for k, h in last.items()], key=lambda x: -x[1]),
                         "fmt": "pct"},
-                       {"kind": "bars", "title": f"Proceeds by exit value ({cur_})", "labels": [m(e) for e in r["exits"]],
+                       {"kind": "bars", "title": f"At {m(mid[0])} exit, founders take {m(sum(mid[1][k] for k in founders))} ({cur_})", "labels": [m(e) for e in r["exits"]],
                         "series": [("Founders", [sum(f[k] for k in founders) for _, f in r["falls"]], "total"),
                                    ("Investors", [sum(v for k, v in f.items() if last[k]["invested"]) for _, f in r["falls"]], "part")]}],
             "notes": ["Only granted options (options_granted) share in an exit, net of option_strike; the free pool is cancelled. The cap "
@@ -668,12 +667,16 @@ def purchase_report(p, r):
         opts.append([f"Lease ({cur(p['lease']['monthly'])} a month for {p['lease']['months']} months)", r["lease"]])
     tco = T(f"Total cost of the same use over {life_y} years ({c}, present value)", ["Option", "Cost"], opts, ["text", "money"],
             note=f"Discounted at {pct(val(p, 'discount_rate'))} a year. Lower is better.")
-    sc = T("Bear, base and bull", ["Case", f"Rent per {unit}", "Resale", "Buying beats renting by", "Yearly return of buying", "Payback (months)"],
-           [[n, x["rent_rate"], x["resale"], x["npv_buy_vs_rent"], x["irr"], x["payback_months"]] for n, x in scen],
-           ["text", "ps", "money", "money", "pct", "auto"],
+    sc = T("Bear, base and bull", ["Case", "Buy vs rent", "Yearly return", "Payback (mo)", f"Rent/{unit}", "Resale"],
+           [[n, x["npv_buy_vs_rent"], x["irr"], x["payback_months"], x["rent_rate"], x["resale"]] for n, x in scen],
+           ["text", "money", "pct", "auto", "ps", "money"],
            note="Bear: rent prices 30 % lower and half the resale value (a new generation arrives). Bull: rent 20 % higher, resale 30 % higher.")
     dep_t = T(f"Value over time (declining balance, {pct(rate)} a year)", ["Year", "Value"], [[str(y), v] for y, v in dep], ["text", "money"])
     best = min([("buy", r["buy"]), ("rent", r["rent"])] + ([("lease", r["lease"])] if r["lease"] is not None else []), key=lambda x: x[1])[0]
+    npv = r["npv_buy_vs_rent"]
+    pfx = "$" if c == "USD" else f"{c} "
+    hero_v = f"{'-' if npv < 0 else ''}{pfx}{money0(abs(npv))}"
+    hero_lab = "Saved by buying instead of renting (present value)" if npv >= 0 else "Extra cost of buying over renting (present value)"
     steps = [f"Price the purchase: {c} {money0(price)} today ({p['price']['source'] if isinstance(p['price'], dict) else 'the user'}).",
              f"Price the alternative: renting the same {unit} costs {cur(r['rent_rate'])} "
              f"({p['rent_per_use']['source'] if isinstance(p['rent_per_use'], dict) else 'the user'}).",
@@ -689,7 +692,7 @@ def purchase_report(p, r):
              "Renting costs less per use than running your own: buying never wins on use alone."]
     return {"kind": "purchase", "title": f"Buy, lease or rent: {p.get('item', 'the purchase')}",
             "subtitle": f"Same use in each option over {life_y} years. Money in {c}.",
-            "hero": {"value": money0(r["npv_buy_vs_rent"]), "label": f"{c} saved by buying instead of renting (present value)",
+            "hero": {"value": hero_v, "label": hero_lab, "tone": "gain" if npv >= 0 else "loss",
                      "line": f"{best.title()} is cheapest; "
                              + (f"the savings repay the price in {r['payback_months']} months" if r["payback_months"] else
                                 "the savings alone never repay the price: the resale value decides it")
@@ -698,9 +701,10 @@ def purchase_report(p, r):
                      ("Payback", f"{r['payback_months']} months" if r["payback_months"] else "not from savings"), ("Return of buying", pct(r["irr"])),
                      ("Break-even use", f"{(r['breakeven_uses'] or 0):,.0f}/month")],
             "steps": steps, "tables": [tco, sc, sens, dep_t, sources_table({k: v for k, v in p.items() if isinstance(v, dict)})],
-            "charts": [{"kind": "hbars", "title": f"Total cost over {life_y} years ({c}, present value)", "rows": [(o[0].split(" (")[0], o[1]) for o in opts],
-                        "highlight": best.title()},
-                       {"kind": "bars", "title": f"Value of the {p.get('item', 'item')} by year ({c})", "labels": [f"Y{y}" for y, _ in dep],
+            "charts": [{"kind": "hbars", "title": f"{best.title()} is cheapest over {life_y} years ({pfx}{money0(min(o[1] for o in opts))} PV)",
+                        "rows": [(o[0].split(" (")[0], o[1]) for o in opts], "highlight": best.title()},
+                       {"kind": "bars", "title": f"Resale value falls {pct(rate)}/yr to {pfx}{money0(dep[-1][1])} by year {life_y}",
+                        "labels": [f"Y{y}" for y, _ in dep],
                         "series": [("Value", [v for _, v in dep], "total")]}],
             "notes": ["Buy and rent deliver the same use; a rent price already includes the owner's power, upkeep and margin.",
                       "Tax (depreciation write-offs, VAT) is left out; add it with income_monthly or a lower price when it applies.",
@@ -774,8 +778,8 @@ def property_report(p, r):
              ["Price growth"] + [pct(x) for x in rg], [[pct(a)] + row for a, row in zip(ag, grid)], ["text"] + ["money"] * 5)
     sens["center"] = (2, 3)
     scen = [(n, property_model(p, r["appreciation"] + d)) for n, d in (("Bear", -0.03), ("Base", 0), ("Bull", 0.02))]
-    sc = T("Bear, base and bull", ["Case", "Price growth a year", "Buy minus rent at the end", "Rental IRR"],
-           [[n, x["appreciation"], x["advantage"], x["irr"]] for n, x in scen], ["text", "pct", "money", "pct"],
+    sc = T("Bear, base and bull", ["Case", "Buy vs rent", "Rental IRR", "Price growth"],
+           [[n, x["advantage"], x["irr"], x["appreciation"]] for n, x in scen], ["text", "money", "pct", "pct"],
            note="Bear: prices grow 3 points slower than the base case (flat or falling in most inputs). Bull: 2 points faster.")
     inv = T("As a rental", ["Measure", "Value", "Read it as"],
             [["Gross yield (rent x 12 / price)", r["gross_yield"], "before any cost"],
@@ -806,22 +810,31 @@ def property_report(p, r):
              + (f"buying wins from year {r['breakeven_year']}." if r["breakeven_year"] else "buying does not catch up within the horizon."),
              f"As a rental it yields a {pct(r['cap_rate'])} cap rate and {pct(r['coc'])} cash-on-cash; the 1 % rule reads "
              f"{pct(r['one_pct'], 2)}, a screen, not a verdict."]
+    adv = r["advantage"]
+    hz = int(v("horizon_years", 10))
+    pfx = "$" if c == "USD" else f"{c} "
+    hero_v = f"{'-' if adv < 0 else '+' if adv > 0 else ''}{pfx}{money0(abs(adv))}"
+    hero_lab = (f"Buying ahead of renting after {hz} years" if adv >= 0 else f"Buying behind renting after {hz} years")
+    winner = "Owner" if adv >= 0 else "Renter"
+    cf1 = r["noi"] - r["payment"] * 12
+    cf1_s = f"{'-' if cf1 < 0 else ''}{pfx}{money0(abs(cf1))}"
     return {"kind": "property", "title": f"Rent or buy: {p.get('item', 'the home')}",
-            "subtitle": f"Over {v('horizon_years', 10)} years. Money in {c}.",
-            "hero": {"value": money0(r["advantage"]), "label": f"{c}: owner's wealth minus renter's after {v('horizon_years', 10)} years",
+            "subtitle": f"Over {hz} years. Money in {c}.",
+            "hero": {"value": hero_v, "label": hero_lab, "tone": "gain" if adv >= 0 else "loss",
                      "line": (f"Buying wins from year {r['breakeven_year']}" if r["breakeven_year"] else "Buying never catches up in this horizon")
                              + f"; as a rental: cap rate {pct(r['cap_rate'])}, "
                              f"cash-on-cash {pct(r['coc'])}, IRR {pct(r['irr'])}."},
-            "kpis": [("Monthly payment", money0(r["payment"])), ("Cap rate", pct(r["cap_rate"])), ("Cash-on-cash", pct(r["coc"])),
+            "kpis": [("Monthly payment", f"{pfx}{money0(r['payment'])}"), ("Cap rate", pct(r["cap_rate"])), ("Cash-on-cash", pct(r["coc"])),
                      ("Debt cover", F.mult(r["dscr"])), ("1 % rule", pct(r["one_pct"], 2))],
             "steps": steps, "tables": [sc, inv, path, sens, am, sources_table({k: x for k, x in p.items() if isinstance(x, dict)})],
-            "charts": [{"kind": "bars", "title": f"Wealth: owner against renter ({c})", "labels": [f"Y{x['year']}" for x in r["rows"]],
+            "charts": [{"kind": "bars", "title": f"{winner} finishes {pfx}{money0(abs(adv))} ahead after {hz} years",
+                        "labels": [f"Y{x['year']}" for x in r["rows"]],
                         "series": [("Owner", [x["owner"] for x in r["rows"]], "total"), ("Renter", [x["renter"] for x in r["rows"]], "part")]},
-                       {"kind": "waterfall", "title": f"From rent to cash flow, year 1 ({c})",
+                       {"kind": "waterfall", "title": f"Year-1 rental cash flow is {cf1_s} after mortgage and costs",
                         "steps": [("Rent", v("rent_monthly") * 12, "total"),
                                   ("Vacancy and management", -v("rent_monthly") * 12 * (v("vacancy", 0.05) + v("management", 0.08)), "delta"),
                                   ("Tax, insurance, upkeep", -r["yearly_own"], "delta"), ("Net operating income", r["noi"], "total"),
-                                  ("Mortgage", -r["payment"] * 12, "delta"), ("Cash flow", r["noi"] - r["payment"] * 12, "total")]}],
+                                  ("Mortgage", -r["payment"] * 12, "delta"), ("Cash flow", cf1, "total")]}],
             "notes": ["Tax on rent and on the sale, and mortgage-interest deductions, depend on the country and are left out.",
                       "Price growth is the biggest assumption: read the grid before the hero number."] + ([r["irr_note"]] if r["irr_note"] else []),
             "sources": [x["source"] for x in p.values() if isinstance(x, dict) and "source" in x]}
@@ -911,7 +924,7 @@ def no_yield_report(ticker, h, cpi_src, r, ratio_ticker=None, o=None):
              if r["cases"] else f"The history has no complete {r['horizon']}-year hold."]
     kpis = [("Real return a year", pct(r["real_cagr"])), ("Volatility", pct(r["vol"])), ("Worst real fall", pct(r["max_dd_real"])),
             (f"{r['horizon']}y holds that made money", pct(r["share_positive"]))]
-    charts = [{"kind": "bars", "title": f"Real price by year ({cur_}, today's money)",
+    charts = [{"kind": "bars", "title": f"Real price ({cur_}) grew {pct(r['real_cagr'])}/yr with {pct(r['max_dd_real'])} worst fall",
                "labels": [m[:4] for m, _ in r["real"][::12]], "series": [("Real price", [c for _, c in r["real"][::12]], "total")]}]
     if r.get("ratio"):
         q = r["ratio"]
@@ -1045,7 +1058,7 @@ def collectible_report(data, r):
             "kpis": [("Median sale", cur(k["median"]) if k else "n/a"), ("Sales a month", f"{k['per_month']:.1f}" if k else "n/a"),
                      ("Selling fees", pct(r["fees"]["sell_pct"]))],
             "steps": [s for s in steps if s], "tables": tables,
-            "charts": [{"kind": "football", "title": f"Net to you after fees ({c})",
+            "charts": [{"kind": "football", "title": f"Net proceeds range after fees ({c}, base {cur(base)})",
                         "rows": [(g["grade"], r["net"](g["q1"]), r["net"](g["q3"])) for g in r["grades"]]
                         + ([("Live: lowest to middle ask", r["cases"][0][1], r["cases"][1][1])] if r["asks_only"] else []),
                         "marker": ("Your price" if r["buy"] else "Base", r["buy"] or base)}] if r["cases"] else [],
@@ -1144,13 +1157,15 @@ def fund_report(ticker, bench_t, h, r):
           note=r["unavailable"] or f"From {r['from']}, {r['years']:.1f} years of Yahoo adjusted closes (dividends reinvested).")
     d = T("What the fee costs on 10,000 at the benchmark's return", ["Years", "Cost of the fee"], [[f"{n} years", x] for n, x in r["drag"]], ["text", "money"])
     return {"kind": "fund", "title": f"{ticker} against {bench_t}", "subtitle": "Total return from Yahoo adjusted closes.",
-            "hero": {"value": pct(r["diff"], 2), "label": "tracking difference a year (fund minus benchmark)",
+            "hero": {"value": pct(r["diff"], 2), "label": ("Annual edge over benchmark" if (r["diff"] or 0) >= 0 else "Annual lag behind benchmark"),
+                     "tone": "loss" if (r["diff"] or 0) < 0 else "gain",
                      "line": f"Tracking error {pct(r['te'], 2)}; the {pct(r['fee'], 2)} fee costs {money0(r['drag'][2][1])} on 10,000 over 30 years."},
             "kpis": [("Fund return a year", pct(r["fund_cagr"])), ("Benchmark", pct(r["bench_cagr"])), ("Fee", pct(r["fee"], 2))],
             "steps": [f"The fund returned {pct(r['fund_cagr'])} a year and its benchmark {pct(r['bench_cagr'])}.",
                       f"The gap ({pct(r['diff'], 2)} a year) is what owning it cost: fees, cash drag, trading and tax on dividends.",
                       f"The monthly gap wobbles by {pct(r['te'], 2)} a year (tracking error): low means the fund does what it says.",
                       f"A {pct(r['fee'], 2)} fee looks small; compounded over 30 years it takes {money0(r['drag'][2][1])} of every 10,000."],
-            "tables": [t, d], "charts": [{"kind": "hbars", "title": "Cost of the fee on 10,000", "rows": [(f"{n} years", x) for n, x in r["drag"]]}],
+            "tables": [t, d], "charts": [{"kind": "hbars", "title": f"A {pct(r['fee'], 2)} fee takes {money0(r['drag'][-1][1])} per 10,000 over {r['drag'][-1][0]} years",
+                                          "rows": [(f"{n} years", x) for n, x in r["drag"]]}],
             "notes": ["Yahoo's chart data carries no expense ratio: pass the fee from the fund's fact sheet with --set fee=0.0003."],
             "sources": [h["source"]]}

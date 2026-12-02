@@ -113,9 +113,8 @@ def run_company(kind, f, args, peers=None, cache=None):
         return RP.lbo_report(f, a, F.lbo(a), F.lbo_grid(a)), lambda p: X.lbo_book(f, a, p)
     if kind == "comps":
         c = F.comps(f, peers)
-        g = cache["dcf"][2][2]
-        inner = [g[i][j] for i in (1, 2, 3) for j in (1, 2, 3) if g[i][j] is not None]
-        return RP.comps_report(c, (min(inner), max(inner))), lambda p: X.comps_book(c, p)
+        sc = F.scenarios(cache["dcf"][0])
+        return RP.comps_report(c, (sc[0]["value_per_share"], sc[2]["value_per_share"])), lambda p: X.comps_book(c, p)
     if kind == "three":
         a = F.three_inputs(f, {k: v for k, v in o.items() if k not in ("price", "beta", "rf")})   # market inputs: no part of this model
         m = F.three_statement(f, a)
