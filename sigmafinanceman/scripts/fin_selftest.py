@@ -227,6 +227,11 @@ def asset_review_cases():
     k = A.bond({"coupon": 0.06, "years": 5, "price": 98, "face": 1000})
     ok &= check("Face 1,000 quoted at 98: price per 100 reads 98, the yield equals face 100's",
                 near(k["price"], 98) and near(k["ytm"], A.bond({"coupon": 0.06, "years": 5, "price": 98})["ytm"]))
+    bl = A.bond({"coupon": 0.03, "years": 5, "price": 99, "treasury": 0.0222})
+    blr = A.bond_report({"coupon": 0.03, "years": 5, "price": 99, "treasury": 0.0222}, bl)
+    bl_txt = " ".join(blr["steps"] + blr["sources"])
+    ok &= check("Bond with supplied treasury and no treasury_source says 'supplied benchmark', never 'FRED'",
+                "supplied benchmark" in bl_txt and "FRED" not in bl_txt, bl_txt)
     # funds: calendar time; no adjusted closes stops
     fh = {"dates": ["2020-01-01", "2020-02-01", "2022-01-01"], "closes": [100, 100, 121], "adj": [100, 100, 121], "dividends": [], "source": "f"}
     ok &= check("Fund with prices in Jan 2020, Feb 2020 and Jan 2022 (100, 100, 121) earns 10 % a year", near(A.fund(fh, fh, 0)["fund_cagr"], 0.10))
@@ -419,11 +424,13 @@ def company_fixes(out, lo):
         {"name": "Needs", "amount": 1100, "bucket": "needs"}, {"name": "ETF", "amount": 200, "bucket": "savings"}]})
     ok &= check("Budget: 1,000 in, 1,100 needs, 200 ETF, 3,000 fund: cash is gone in month 10 (was 5,400 after a year)",
                 bd["path"][10] == 0 and bd["gap_month"] == 11 and bd["path"][12] == -600)
-    # the report bridge draws every step; the workbook follows the horizon and audit compares cells
-    rep = RP.dcf_report(f, a, base, F.dcf_grid(a))
+    # the report bridge draws every non-zero step (including minority when present); the workbook follows the horizon and audit compares cells
+    a_mi = {**a, "minority": {"value": 30.0, "source": ""}}
+    rep = RP.dcf_report(f, a_mi, F.dcf(a_mi), F.dcf_grid(a_mi))
     wf = rep["charts"][0]["steps"]
+    ev_i = next(i for i, (n_, _, _) in enumerate(wf) if n_ == "Enterprise value")
     ok &= check("Waterfall: the steps after EV (minority included) add up to the equity bar",
-                any(n_ == "Minority interest" for n_, _, _ in wf) and abs(wf[2][1] + sum(x for _, x, k in wf[3:-1]) - wf[-1][1]) < 1e-6)
+                any(n_ == "Minority interest" for n_, _, _ in wf) and abs(wf[ev_i][1] + sum(x for _, x, k in wf[ev_i + 1:-1]) - wf[-1][1]) < 1e-6)
     a3 = F.dcf_inputs(f, {"years": 3})
     p3 = out / "smpl-dcf-3y.xlsx"
     _, cells = X.dcf_book(f, a3, str(p3))
@@ -447,6 +454,665 @@ def company_fixes(out, lo):
 
 def check(name, ok, detail=""):
     print(f"{'PASS' if ok else 'FAIL'}  {name}{('  ' + detail) if detail else ''}")
+    return ok
+
+
+def visual_output_checks(out):
+    """Regression checks for the rendered HTML, SVG and PPTX visual/numeric fixes."""
+    import fin_assets as A
+    import fin_pptx
+    from pptx import Presentation
+    from pptx.util import Inches
+    ok = True
+    # 1. Negative property advantage: loss colour, signed currency, plain label, takeaway chart title, end-year values printed
+    pm = A.property_model({"price": 500000, "rent_monthly": 1500, "mortgage_rate": 0.065, "horizon_years": 10})
+    prep = A.property_report({"price": 500000, "rent_monthly": 1500, "mortgage_rate": 0.065, "horizon_years": 10}, pm)
+    phtml = S.page(prep)
+    ok &= check("Negative property hero uses loss colour, signed value and plain label",
+                pm["advantage"] < 0 and 'class="v loss"' in phtml and not prep["hero"]["value"].startswith("(")
+                and "owner's wealth minus renter's" not in phtml.lower() and "behind renting" in prep["hero"]["label"].lower())
+    ok &= check("Property bar chart uses takeaway title and prints final-year values",
+                "Wealth: owner against renter" not in phtml and "ahead after 10 years" in prep["charts"][0]["title"]
+                and F.money(pm["rows"][-1]["renter"]) in S.chart_svg(prep["charts"][0]))
+    # 2. Mega-cap DCF with date roll: human money scale, single Bear-to-Bull range, no zero waterfall bars, EV matches slide 1
+    mega = sample()
+    for c, series in mega["annual"].items():
+        if c not in ("eps", "shares_diluted"):
+            mega["annual"][c] = {k: v * 1500 for k, v in series.items()}
+    mega["shares_cover"] = 7500e6
+    mega["annual"]["shares_diluted"] = {e: 7500e6 for e in ENDS}
+    mega["bs_date"] = "2027-03-31"
+    mega["quarters"]["debt"] = {"2027-03-31": 200e6 * 1500}
+    mega["quarters"]["cash_all"] = {"2027-03-31": 200e6 * 1500}
+    mega["market"] = dict(mega["market"], price=350.0, price_time="2027-04-15")
+    ma = F.dcf_inputs(mega)
+    mr = F.dcf(ma)
+    mgrid = F.dcf_grid(ma)
+    mrep = RP.dcf_report(mega, ma, mr, mgrid)
+    mhtml = S.page(mrep)
+    ok &= check("Human money scale formats trillions/billions cleanly (no 6-digit millions)",
+                F.money_human(2_174_410) == "$2.17T" and F.money_human(245_100) == "$245.1B" and F.money_human(850) == "$850m"
+                and "T" in dict(mrep["kpis"])["Enterprise value"] and ",000m" not in mhtml)
+    ok &= check("DCF has one reconciled Bear-to-Bull range (no inner 3x3) and answer-first scenario columns",
+                "inner 3x3" not in mhtml.lower() and "Bear to bull" in dict(mrep["kpis"])
+                and mrep["tables"][1]["columns"][:3] == ["Case", "Value per share", "vs price"])
+    ok &= check("Mobile CSS keeps scenario tables compact without clipping at 390px",
+                "@media (max-width:600px)" in mhtml and "min-width:60px" in mhtml and "white-space:normal" in mhtml)
+    wf = mrep["charts"][0]
+    wf_map = {st[0]: st[1] for st in wf["steps"]}
+    ok &= check("DCF waterfall omits zero delta bars and Enterprise value matches slide 1 KPI",
+                all(abs(st[1]) >= 0.5 for st in wf["steps"] if st[2] == "delta")
+                and "Enterprise value" in wf_map and abs(wf_map["Enterprise value"] - mr["ev"]) < 1e-6
+                and "From cash flows to value per share" not in wf["title"])
+    # 3. PPTX: no table overflows the 7.5" slide foot, and loss hero uses loss colour
+    dp = out / "mega-dcf.pptx"
+    fin_pptx.deck(mrep, dp)
+    prs = Presentation(dp)
+    max_bottom = 0
+    for sl in prs.slides:
+        for sh in sl.shapes:
+            if sh.has_table:
+                bottom = sh.top + sum(r.height for r in sh.table.rows)
+                if bottom > max_bottom:
+                    max_bottom = bottom
+    ok &= check("PPTX tables stay strictly above the 7.5\" slide foot", max_bottom <= Inches(7.1),
+                f"max bottom {max_bottom / Inches(1):.2f}in")
+    pp = out / "neg-prop.pptx"
+    fin_pptx.deck(prep, pp)
+    pprs = Presentation(pp)
+    hero_rgb = pprs.slides[0].shapes[3].text_frame.paragraphs[0].runs[0].font.color.rgb
+    ok &= check("PPTX negative hero uses loss colour", hero_rgb == fin_pptx.RGB["loss"])
+    # 4. Chart units on company charts (three-statement, analysis, earnings, DCF) and SEC concept tag provenance in DCF
+    f3 = sample()
+    f3["tags"]["revenue"] = "Revenues"
+    f3["tags"]["debt"] = "LongTermDebt"
+    f3["tags"]["cash_all"] = "CashAndCashEquivalentsAtCarryingValue"
+    t3 = F.three_inputs(f3)
+    rep3 = RP.three_report(f3, t3, F.three_statement(f3, t3))
+    svg3_w, svg3_n = S.chart_svg(rep3["charts"][0]), S.chart_svg(rep3["charts"][0], narrow=True)
+    ok &= check("Three-statement chart SVGs retain explicit $m unit text", "$m" in svg3_w and "$m" in svg3_n)
+    an_rep = RP.analysis_report(f3, F.ratios(f3), F.red_flags(f3), F.altman_z(f3), F.piotroski(f3))
+    ea_rep = RP.earnings_report(f3, F.earnings(f3))
+    ok &= check("Analysis, earnings and DCF chart SVGs retain explicit $m unit text",
+                "$m" in S.chart_svg(an_rep["charts"][0]) and "$m" in S.chart_svg(ea_rep["charts"][0])
+                and "$m" in S.chart_svg(mrep["charts"][0]) and "$m" in S.chart_svg(mrep["charts"][1]))
+    a3_src = F.dcf_inputs(f3)
+    ok &= check("DCF source strings keep readable labels and exact SEC us-gaap concept tags",
+                "us-gaap:Revenues" in a3_src["revenue_base"]["source"]
+                and "us-gaap:LongTermDebt" in a3_src["debt"]["source"]
+                and "us-gaap:CashAndCashEquivalentsAtCarryingValue" in a3_src["cash"]["source"]
+                and "us-gaap:MinorityInterest" in a3_src["minority"]["source"])
+    # 5. bars() z-order (all bar rects before value labels) and tight-group collision guard
+    for narrow in (False, True):
+        psvg = S.chart_svg(prep["charts"][0], narrow=narrow)
+        doc = xml.dom.minidom.parseString(psvg)
+        elems = [n for n in doc.documentElement.childNodes if n.nodeType == n.ELEMENT_NODE]
+        # Skip background rect and legend rects (y=10, height=10)
+        bar_idx = [i for i, e in enumerate(elems) if e.tagName == "rect" and e.getAttribute("y") not in ("", "10.0")]
+        val_idx = [i for i, e in enumerate(elems) if e.tagName == "text" and e.getAttribute("paint-order") == "stroke"]
+        ok &= check(f"bars() draws all bar rects before value labels ({'narrow' if narrow else 'wide'})",
+                    bool(bar_idx) and bool(val_idx) and max(bar_idx) < min(val_idx))
+    tight_c = {"kind": "bars", "unit": "m", "title": "Tight group", "labels": ["Y1", "Y2", "Y3", "Y4", "Y5", "Y6", "Y7", "Y8", "Y9", "Y10"],
+               "series": [("Owner", [100000 + i * 25000 for i in range(10)], "total"),
+                          ("Renter", [102000 + i * 25000 for i in range(10)], "part")]}
+    tsvg = S.chart_svg(tight_c, narrow=True)
+    tdoc = xml.dom.minidom.parseString(tsvg)
+    vtexts = [e for e in tdoc.documentElement.childNodes if e.nodeType == e.ELEMENT_NODE and e.tagName == "text" and e.getAttribute("paint-order") == "stroke"]
+    ys_tight = sorted(float(e.getAttribute("y")) for e in vtexts)
+    ok &= check("bars() staggers tight-group value labels without vertical overlap",
+                len(ys_tight) == 2 and (ys_tight[1] - ys_tight[0]) >= 12.0, f"ys={ys_tight}")
+    # 6. Purchase resale headline handles rising (>0), falling (<0), and flat (==0) without double negatives
+    p_base = {"price": 10000, "life_years": 4, "uses_per_month": 20, "rent_per_use": 50, "discount_rate": 0.05}
+    p_rise = dict(p_base, resale_value=15000)
+    r_rise = A.purchase_report(p_rise, A.purchase(p_rise))
+    p_flat = dict(p_base, resale_value=10000)
+    r_flat = A.purchase_report(p_flat, A.purchase(p_flat))
+    p_fall = dict(p_base, resale_value=5000)
+    r_fall = A.purchase_report(p_fall, A.purchase(p_fall))
+    ok &= check("Purchase resale headline handles rising ($10k->$15k), flat ($10k->$10k), and falling ($10k->$5k)",
+                "Resale value rises 10.7%/yr" in r_rise["charts"][1]["title"]
+                and "falls -" not in r_rise["charts"][1]["title"]
+                and "loses about -" not in " ".join(r_rise["steps"])
+                and "stays flat" in r_flat["charts"][1]["title"]
+                and "Resale value falls" in r_fall["charts"][1]["title"],
+                f"rise={r_rise['charts'][1]['title']!r}; flat={r_flat['charts'][1]['title']!r}")
+    # 7. EUR collectible report + SVG + PPTX subtitle uses EUR and € (never "$ / share" or "$" prefix)
+    eur_col = {
+        "item": "Charizard Base Set Holo", "currency": "EUR", "buy_price": 1200, "sell_fee_pct": 0.13, "shipping": 25,
+        "sales": [
+            {"date": "2025-10-01", "grade": "PSA 8", "price": 1100}, {"date": "2025-10-15", "grade": "PSA 8", "price": 1250},
+            {"date": "2025-11-01", "grade": "PSA 8", "price": 1350}, {"date": "2025-11-15", "grade": "PSA 8", "price": 1500},
+            {"date": "2025-10-10", "grade": "PSA 9", "price": 2200}, {"date": "2025-11-10", "grade": "PSA 9", "price": 2600},
+        ],
+    }
+    crep = A.collectible_report(eur_col, A.collectible(eur_col))
+    chtml = S.page(crep)
+    csvg_w, csvg_n = S.chart_svg(crep["charts"][0]), S.chart_svg(crep["charts"][0], narrow=True)
+    cp = out / "eur-collectible.pptx"
+    fin_pptx.deck(crep, cp)
+    cprs = Presentation(cp)
+    slide_texts = [sh.text_frame.text for sl in cprs.slides for sh in sl.shapes if sh.has_text_frame]
+    ok &= check("EUR collectible HTML, SVG and PPTX use EUR/€ and never '$ / share' or '$'",
+                S.chart_unit(crep["charts"][0]) == "EUR"
+                and "$ / share" not in chtml and "$" not in chtml
+                and "€" in csvg_w and "EUR" in csvg_w and "$" not in csvg_w and "$" not in csvg_n
+                and any("Units: EUR" in t for t in slide_texts)
+                and not any("$ / share" in t or "$" in t for t in slide_texts),
+                f"unit={S.chart_unit(crep['charts'][0])!r}")
+    ok &= check("Stock football chart derives currency symbol per share",
+                S.chart_unit({"kind": "football", "currency": "EUR"}) == "€ / share"
+                and S.chart_unit({"kind": "football", "currency": "USD"}) == "$ / share")
+    # 8. SEC filing form provenance: 20-F-only fixture and form-less fixture never fabricate "SEC 10-K filing"
+    import fin_data as D
+    raw_20f = {
+        "facts": {
+            "us-gaap": {
+                "Revenues": {"units": {"USD": [
+                    {"start": "2024-01-01", "end": "2024-12-31", "val": 900e6, "form": "20-F", "filed": "2025-03-01"},
+                    {"start": "2025-01-01", "end": "2025-12-31", "val": 1000e6, "form": "20-F", "filed": "2026-03-01"},
+                ]}},
+                "OperatingIncomeLoss": {"units": {"USD": [
+                    {"start": "2025-01-01", "end": "2025-12-31", "val": 200e6, "form": "20-F", "filed": "2026-03-01"},
+                ]}},
+                "WeightedAverageNumberOfDilutedSharesOutstanding": {"units": {"shares": [
+                    {"start": "2025-01-01", "end": "2025-12-31", "val": 100e6, "form": "20-F", "filed": "2026-03-01"},
+                ]}},
+                "Assets": {"units": {"USD": [{"end": "2025-12-31", "val": 1200e6, "form": "20-F", "filed": "2026-03-01"}]}},
+                "LiabilitiesAndStockholdersEquity": {"units": {"USD": [{"end": "2025-12-31", "val": 1200e6, "form": "20-F", "filed": "2026-03-01"}]}},
+                "CashAndCashEquivalentsAtCarryingValue": {"units": {"USD": [{"end": "2025-12-31", "val": 150e6, "form": "20-F", "filed": "2026-03-01"}]}},
+            },
+            "dei": {},
+        }
+    }
+    old_cf = D.company_facts
+    D.company_facts = lambda ticker, cik=None: (raw_20f, "fixture://20f", "0000000001", "Foreign Co")
+    try:
+        f_20f = D.fundamentals("FCO")
+    finally:
+        D.company_facts = old_cf
+    f_20f["market"] = {"price": 25.0, "currency": "USD", "beta": 1.0, "beta_months": 60, "price_time": "2026-03-10", "source": "fixture://mkt"}
+    a_20f = F.dcf_inputs(f_20f)
+    rep_20f = RP.dcf_report(f_20f, a_20f, F.dcf(a_20f), F.dcf_grid(a_20f))
+    f_noform = sample()
+    f_noform["tags"]["revenue"] = "Revenues"
+    a_noform = F.dcf_inputs(f_noform)
+    ok &= check("20-F-only fixture reports SEC 20-F filing (never 10-K) and retains (us-gaap:<tag>)",
+                f_20f.get("annual_form") == "20-F"
+                and "SEC 20-F filing" in a_20f["revenue_base"]["source"]
+                and "10-K" not in a_20f["revenue_base"]["source"]
+                and "(us-gaap:Revenues)" in a_20f["revenue_base"]["source"],
+                a_20f["revenue_base"]["source"])
+    ok &= check("20-F-only DCF subtitle and revenue step say 20-F (never 10-K)",
+                "Latest 20-F:" in rep_20f["subtitle"]
+                and "10-K" not in rep_20f["subtitle"]
+                and "(20-F)" in rep_20f["steps"][0]
+                and "10-K" not in rep_20f["steps"][0],
+                f"sub={rep_20f['subtitle']!r}; step0={rep_20f['steps'][0]!r}")
+    ok &= check("Form-less normalized fixture reports SEC company facts (never 10-K) and retains (us-gaap:<tag>)",
+                "SEC company facts" in a_noform["revenue_base"]["source"]
+                and "10-K" not in a_noform["revenue_base"]["source"]
+                and "(us-gaap:Revenues)" in a_noform["revenue_base"]["source"],
+                a_noform["revenue_base"]["source"])
+    # 9. Mixed SEC forms across concepts: per-concept attribution, never misattributing EBIT to revenue's form
+    raw_mix = {
+        "facts": {
+            "us-gaap": {
+                "Revenues": {"units": {"USD": [
+                    {"start": "2024-01-01", "end": "2024-12-31", "val": 900e6, "form": "10-K", "filed": "2025-02-20"},
+                    {"start": "2025-01-01", "end": "2025-12-31", "val": 1000e6, "form": "10-K", "filed": "2026-02-20"},
+                ]}},
+                "OperatingIncomeLoss": {"units": {"USD": [
+                    {"start": "2025-01-01", "end": "2025-12-31", "val": 200e6, "form": "10-K/A", "filed": "2026-03-15"},
+                ]}},
+                "DepreciationDepletionAndAmortization": {"units": {"USD": [
+                    {"start": "2025-01-01", "end": "2025-12-31", "val": 40e6, "form": "20-F", "filed": "2026-03-20"},
+                ]}},
+                "WeightedAverageNumberOfDilutedSharesOutstanding": {"units": {"shares": [
+                    {"start": "2025-01-01", "end": "2025-12-31", "val": 100e6, "form": "10-K", "filed": "2026-02-20"},
+                ]}},
+                "Assets": {"units": {"USD": [{"end": "2025-12-31", "val": 1200e6, "form": "10-K", "filed": "2026-02-20"}]}},
+                "LiabilitiesAndStockholdersEquity": {"units": {"USD": [{"end": "2025-12-31", "val": 1200e6, "form": "10-K", "filed": "2026-02-20"}]}},
+                "CashAndCashEquivalentsAtCarryingValue": {"units": {"USD": [{"end": "2025-12-31", "val": 150e6, "form": "10-K", "filed": "2026-02-20"}]}},
+            },
+            "dei": {},
+        }
+    }
+    D.company_facts = lambda ticker, cik=None: (raw_mix, "fixture://mix", "0000000002", "Mixed Co")
+    try:
+        f_mix = D.fundamentals("MIX")
+    finally:
+        D.company_facts = old_cf
+    f_mix["market"] = {"price": 25.0, "currency": "USD", "beta": 1.0, "beta_months": 60, "price_time": "2026-03-25", "source": "fixture://mkt"}
+    a_mix = F.dcf_inputs(f_mix)
+    rep_mix = RP.dcf_report(f_mix, a_mix, F.dcf(a_mix), F.dcf_grid(a_mix))
+    ok &= check("Mixed-form fixture attributes each concept accurately and falls back to SEC company facts overall",
+                f_mix.get("annual_form") is None
+                and f_mix.get("concept_forms", {}).get("revenue") == "10-K"
+                and f_mix.get("concept_forms", {}).get("ebit") == "10-K/A"
+                and f_mix.get("concept_forms", {}).get("da") == "20-F"
+                and "SEC 10-K filing" in F.src(f_mix, "revenue")
+                and "SEC 10-K/A filing" in F.src(f_mix, "ebit")
+                and "SEC 10-K filing" not in F.src(f_mix, "ebit")
+                and "SEC 20-F filing" in F.src(f_mix, "da")
+                and "SEC company facts" in F.src(f_mix, "capex")
+                and "SEC company facts (mixed filings):" in rep_mix["subtitle"]
+                and "(filed " not in rep_mix["subtitle"]
+                and "2026-02-20" not in rep_mix["subtitle"]
+                and "Latest 10-K" not in rep_mix["subtitle"],
+                f"ann={f_mix.get('annual_form')!r}; ebit={F.src(f_mix, 'ebit')!r}; sub={rep_mix['subtitle']!r}")
+    # 9b. 20-F earnings subtitle says interim filings, never 10-Q
+    f_20f_e = sample()
+    f_20f_e["annual_form"] = "20-F"
+    ea_20f = RP.earnings_report(f_20f_e, F.earnings(f_20f_e))
+    ok &= check("20-F earnings subtitle says SEC 20-F + interim filings (never 10-Q)",
+                "SEC 20-F + interim filings" in ea_20f["subtitle"] and "10-Q" not in ea_20f["subtitle"],
+                ea_20f["subtitle"])
+    # 10. Live USD collectible quotes with currency=EUR (and even live_currency=EUR) stay USD/$ ($261.00, no EUR shipping subtracted)
+    live_usd = [
+        ("Charizard Base holofoil low (2026-03-01)", 260.0),
+        ("Charizard Base holofoil mid (2026-03-01)", 300.0),
+        ("Charizard Base holofoil market (2026-03-01)", 340.0),
+    ]
+    eur_live_only = {"item": "Charizard Base Holo", "currency": "EUR", "live_currency": "EUR", "buy_price": 250,
+                     "fees": {"sell_pct": 0.13, "shipping": 15}}
+    rep_live_only = A.collectible_report(eur_live_only, A.collectible(eur_live_only, live_usd))
+    html_live_only = S.page(rep_live_only)
+    ok &= check("Live-only USD collectible with currency=EUR and live_currency=EUR stays $261.00 USD (never stamps € or subtracts EUR shipping)",
+                rep_live_only["hero"]["value"] == "$261.00"
+                and "€" not in rep_live_only["hero"]["value"]
+                and S.chart_unit(rep_live_only["charts"][0]) == "USD"
+                and all(t.get("currency") == "USD" for t in rep_live_only["tables"])
+                and "€" not in html_live_only
+                and "not converted to EUR" in rep_live_only["subtitle"],
+                f"hero={rep_live_only['hero']['value']!r}; sub={rep_live_only['subtitle']!r}")
+    rep_eur_mixed = A.collectible_report(eur_col, A.collectible(eur_col, live_usd))
+    live_tbl = next(t for t in rep_eur_mixed["tables"] if t["title"].startswith("Live reference prices"))
+    sold_tbl = next(t for t in rep_eur_mixed["tables"] if t["title"].startswith("Sold comparables"))
+    ok &= check("EUR sold collectible with live USD reference keeps EUR for sold and USD for live table",
+                sold_tbl.get("currency") == "EUR"
+                and live_tbl.get("currency") == "USD"
+                and "(USD)" in live_tbl["title"]
+                and "(EUR)" not in live_tbl["title"]
+                and "not converted to EUR" in (live_tbl.get("note") or ""),
+                f"live_tbl={live_tbl['title']!r} cur={live_tbl.get('currency')!r}")
+    # 11. --set mortgage_rate applies before FRED check, so explicit --set never hits FRED
+    import finman
+    prop_path = out / "prop-set.json"
+    prop_path.write_text(json.dumps({"price": 500000, "rent_monthly": 2400, "down_pct": 0.2, "loan_years": 30, "horizon_years": 10}), encoding="utf-8")
+    old_fred = D.fred
+    fred_called = []
+    def _no_fred(*a, **kw):
+        fred_called.append((a, kw))
+        raise AssertionError("FRED should not be called when --set mortgage_rate is given")
+    D.fred = _no_fred
+    try:
+        prop_args = type("A", (), {"target": str(prop_path), "set": ["mortgage_rate=0.045"], "peers": None})()
+        prop_rep, _ = finman.run_asset("property", prop_args)
+    finally:
+        D.fred = old_fred
+    ok &= check("--set mortgage_rate skips FRED fetch in run_asset('property')",
+                not fred_called and prop_rep["kind"] == "property",
+                f"fred_called={fred_called!r}")
+    return ok
+
+
+def fetch_budget_checks(out):
+    """Mocked unit checks for fin_data._get() timeout, retry, payload cap, shared host cutoff, and 45s batch deadline."""
+    import fin_data as D
+    ok = True
+    old_cache, old_open, old_sleep, old_mono = D.CACHE, D.urllib.request.urlopen, D.time.sleep, D.time.monotonic
+    D.CACHE = out / "fetch-budget-cache"
+    D.time.sleep = lambda _s: None
+
+    class _Resp:
+        def __init__(self, payload, headers=None):
+            self._payload = payload
+            self.headers = headers or {}
+        def read(self, n=-1):
+            return self._payload if n is None or n < 0 else self._payload[:n]
+        def __enter__(self):
+            return self
+        def __exit__(self, *a):
+            return False
+
+    try:
+        # (a) default timeout <= 8s and (b) at most 2 attempts on failure/timeout
+        D.reset_fetch_budget(45.0)
+        calls = []
+        def _fail_open(req, timeout=None):
+            calls.append((req.full_url, timeout))
+            raise TimeoutError("simulated timeout")
+        D.urllib.request.urlopen = _fail_open
+        failed = False
+        try:
+            D._get("https://example.invalid/timeout-test", {"User-Agent": "test"})
+        except OSError:
+            failed = True
+        ok &= check("fin_data._get defaults to timeout <= 8s and drops host after 2 attempts",
+                    failed and len(calls) == 2 and all(t is not None and t <= 8 for _, t in calls),
+                    f"calls={calls!r}")
+
+        # (c) default max_bytes rejects >2 MB payload
+        D.reset_fetch_budget(45.0)
+        big_bytes = b"x" * (2_100_000)
+        D.urllib.request.urlopen = lambda req, timeout=None: _Resp(big_bytes)
+        rejected = False
+        try:
+            D._get("https://example.invalid/oversize-test", {"User-Agent": "test"})
+        except ValueError as exc:
+            rejected = "exceeds limit" in str(exc)
+        ok &= check("fin_data._get rejects >2 MB payload by default", rejected)
+
+        # (d) company_facts passes higher explicit max_bytes so a >2 MB SEC JSON still loads
+        D.reset_fetch_budget(45.0)
+        pad = " " * (2_100_000)
+        cf_bytes = ('{"facts":{"us-gaap":{}},"pad":"' + pad + '"}').encode("utf-8")
+        cf_timeouts = []
+        def _cf_open(req, timeout=None):
+            cf_timeouts.append(timeout)
+            return _Resp(cf_bytes)
+        D.urllib.request.urlopen = _cf_open
+        raw, _url, cik, _title = D.company_facts("MEGA", cik=320193)
+        ok &= check("fin_data.company_facts allows >2 MB SEC JSON within explicit cap and timeout <= 8s",
+                    isinstance(raw, dict) and "facts" in raw and cik == 320193
+                    and len(cf_timeouts) == 1 and cf_timeouts[0] <= 8,
+                    f"timeouts={cf_timeouts!r}")
+
+        # (e) shared per-host 2-failure cutoff across URLs in market() (Yahoo fails on calls 1 & 2 -> <= 2 calls;
+        #     and mixed call-1 fail, call-2 ok, call-3 fail -> stops immediately at 3 calls with 0 calls after 2nd failure)
+        D.reset_fetch_budget(45.0)
+        y_calls = []
+        def _y_fail_all(req, timeout=None):
+            y_calls.append(req.full_url)
+            raise TimeoutError("yahoo timeout")
+        D.urllib.request.urlopen = _y_fail_all
+        y_err = False
+        try:
+            D.market("YFAIL")
+        except (OSError, RuntimeError):
+            y_err = True
+        ok &= check("fin_data.market drops Yahoo after 2 failures across URLs (<= 2 calls total)",
+                    y_err and len(y_calls) == 2, f"calls={len(y_calls)}")
+
+        D.reset_fetch_budget(45.0)
+        ymix_calls = []
+        ymix_ok = json.dumps({"chart": {"result": [{
+            "meta": {"regularMarketPrice": 100.0, "currency": "USD", "regularMarketTime": 1700000000},
+            "timestamp": [1700000000], "indicators": {"quote": [{"close": [100.0], "low": [95.0], "high": [105.0]}]},
+        }]}}).encode("utf-8")
+        def _y_mixed(req, timeout=None):
+            ymix_calls.append(req.full_url)
+            if len(ymix_calls) in (1, 3):
+                raise TimeoutError("yahoo intermittent timeout")
+            return _Resp(ymix_ok)
+        D.urllib.request.urlopen = _y_mixed
+        ymix_err = False
+        try:
+            D.market("YMIX")
+        except (OSError, RuntimeError):
+            ymix_err = True
+        # A subsequent Yahoo call must immediately raise RuntimeError with 0 extra urlopen calls
+        ymix_dropped = False
+        try:
+            D.price_history("YMIX3")
+        except RuntimeError as exc:
+            ymix_dropped = "dropped after 2 failures" in str(exc)
+        ok &= check("fin_data.market stops immediately after 2nd Yahoo failure across URLs (3 calls, 0 after 2nd fail)",
+                    ymix_err and len(ymix_calls) == 3 and ymix_dropped,
+                    f"calls={len(ymix_calls)}, dropped={ymix_dropped}")
+
+        # (f) 6 serial mocked 7.9s requests stop cleanly at <= 45.0s simulated elapsed time and cap last timeout <= remaining
+        fake_now = [1000.0]
+        D.time.monotonic = lambda: fake_now[0]
+        D.reset_fetch_budget(45.0)
+        batch_timeouts = []
+        def _slow_open(req, timeout=None):
+            batch_timeouts.append(timeout)
+            if timeout is not None and 7.9 > timeout:
+                fake_now[0] += timeout
+                raise TimeoutError("capped by batch deadline")
+            fake_now[0] += 7.9
+            return _Resp(b"ok")
+        D.urllib.request.urlopen = _slow_open
+        hit_deadline = False
+        for i in range(6):
+            try:
+                D._get(f"https://batch{i}.invalid/data", {"User-Agent": "test"}, tries=1)
+            except TimeoutError:
+                hit_deadline = True
+                break
+        elapsed = fake_now[0] - 1000.0
+        post_deadline_blocked = False
+        calls_before = len(batch_timeouts)
+        try:
+            D._get("https://batch-extra.invalid/data", {"User-Agent": "test"}, tries=1)
+        except TimeoutError as exc:
+            post_deadline_blocked = "batch deadline" in str(exc)
+        ok &= check("fin_data 45s batch deadline caps last timeout <= remaining and blocks further fetches at <= 45.0s",
+                    hit_deadline and elapsed <= 45.0 + 1e-9
+                    and len(batch_timeouts) == calls_before
+                    and batch_timeouts[-1] <= 5.5 + 1e-9
+                    and post_deadline_blocked,
+                    f"elapsed={elapsed:.2f}s, timeouts={batch_timeouts!r}, blocked={post_deadline_blocked}")
+
+        # (g) Timeout-aware split open+read mock (5x7.9s + 3.95s open + 3.95s read) caps body at 1.55s and stops at <= 45.00s
+        import hashlib
+        fake_now[0] = 2000.0
+        D.reset_fetch_budget(45.0)
+        split_open_caps = []
+        split_body_caps = []
+        class _SplitResp:
+            def __init__(self, payload, read_cost):
+                self._payload, self._read_cost, self.headers = payload, read_cost, {}
+                self._timeout = None
+                self._done = False
+                self.fp = self
+            def settimeout(self, t):
+                self._timeout = t
+                split_body_caps.append(t)
+            def read1(self, n=-1):
+                if self._done:
+                    return b""
+                if self._timeout is not None and self._read_cost > self._timeout:
+                    fake_now[0] += self._timeout
+                    raise TimeoutError("body read capped by batch deadline")
+                fake_now[0] += self._read_cost
+                self._done = True
+                return self._payload if n is None or n < 0 else self._payload[:n]
+            def read(self, n=-1):
+                return self.read1(n)
+            def close(self):
+                pass
+            def __enter__(self):
+                return self
+            def __exit__(self, *a):
+                return False
+        split_i = [0]
+        def _split_open(req, timeout=None):
+            split_open_caps.append(timeout)
+            split_i[0] += 1
+            if split_i[0] <= 5:
+                fake_now[0] += 7.9
+                return _SplitResp(b"ok", 0.0)
+            fake_now[0] += 3.95
+            return _SplitResp(b"late-body", 3.95)
+        D.urllib.request.urlopen = _split_open
+        split_timed_out = False
+        split5_url = "https://split5.invalid/data"
+        for i in range(6):
+            try:
+                D._get(f"https://split{i}.invalid/data", {"User-Agent": "test"}, tries=1)
+            except TimeoutError as exc:
+                split_timed_out = "batch deadline" in str(exc) and i == 5
+                break
+        split_elapsed = fake_now[0] - 2000.0
+        split5_cache = D.CACHE / (hashlib.sha1(split5_url.encode()).hexdigest() + ".txt")
+        ok &= check("fin_data._get enforces 45s batch deadline across split open+body read (elapsed <= 45.00s, no cache)",
+                    split_timed_out and split_elapsed <= 45.0 + 1e-9
+                    and split_open_caps[-1] <= 5.5 + 1e-9
+                    and split_body_caps[-1] <= 1.55 + 1e-9
+                    and not split5_cache.exists(),
+                    f"i={split_i[0]}, elapsed={split_elapsed:.2f}s, open_cap={split_open_caps[-1]:.2f}s, body_cap={split_body_caps[-1]:.2f}s")
+
+        # (h) Real loopback slow-body HTTP server raises TimeoutError within a 0.4s budget
+        import http.server
+        import socket
+        import threading
+        D.urllib.request.urlopen, D.time.monotonic = old_open, old_mono
+        stop_evt = threading.Event()
+        class _SlowBodyHandler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/plain")
+                self.send_header("Content-Length", "10")
+                self.end_headers()
+                try:
+                    self.wfile.write(b"hello")
+                    self.wfile.flush()
+                    stop_evt.wait(2.0)
+                    self.wfile.write(b"world")
+                    self.wfile.flush()
+                except OSError:
+                    pass
+            def log_message(self, *a):
+                pass
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _SlowBodyHandler)
+        srv.daemon_threads = True
+        port = srv.server_address[1]
+        t_srv = threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
+        t_srv.start()
+        slow_url = f"http://127.0.0.1:{port}/slow"
+        t0 = old_mono()
+        loop_timed_out = False
+        try:
+            D.reset_fetch_budget(0.4)
+            try:
+                D._get(slow_url, {"User-Agent": "test"}, ttl=0, tries=1)
+            except TimeoutError as exc:
+                loop_timed_out = "batch deadline" in str(exc)
+            loop_dt = old_mono() - t0
+        finally:
+            stop_evt.set()
+            srv.shutdown()
+            srv.server_close()
+            t_srv.join(timeout=1.0)
+        slow_cache = D.CACHE / (hashlib.sha1(slow_url.encode()).hexdigest() + ".txt")
+        ok &= check("fin_data._get aborts real loopback slow-body HTTP response at batch deadline",
+                    loop_timed_out and loop_dt <= 0.50 and not slow_cache.exists(),
+                    f"timed_out={loop_timed_out}, dt={loop_dt:.3f}s")
+
+        def _run_raw_loopback(serve_conn, path, budget_s):
+            lsock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            lsock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            lsock.bind(("127.0.0.1", 0))
+            lsock.listen(4)
+            rport = lsock.getsockname()[1]
+            rstop = threading.Event()
+            def _accept():
+                lsock.settimeout(0.1)
+                while not rstop.is_set():
+                    try:
+                        conn, _ = lsock.accept()
+                    except OSError:
+                        continue
+                    threading.Thread(target=serve_conn, args=(conn, rstop), daemon=True).start()
+            rt = threading.Thread(target=_accept, daemon=True)
+            rt.start()
+            rurl = f"http://127.0.0.1:{rport}{path}"
+            rt0 = old_mono()
+            timed_out = False
+            try:
+                D.reset_fetch_budget(budget_s)
+                try:
+                    D._get(rurl, {"User-Agent": "test"}, ttl=0, tries=1)
+                except TimeoutError as exc:
+                    timed_out = "batch deadline" in str(exc)
+                rdt = old_mono() - rt0
+            finally:
+                rstop.set()
+                try:
+                    lsock.close()
+                except OSError:
+                    pass
+                rt.join(timeout=1.0)
+            rcache = D.CACHE / (hashlib.sha1(rurl.encode()).hexdigest() + ".txt")
+            return timed_out, rdt, rcache.exists()
+
+        # (h2) Real loopback slow-headers server (1 header line every 0.10s up to 1.5s) aborts in <= 0.68s on 0.60s budget
+        # and the server observes the client TCP socket close within <= 0.85s (never lingering to 1.2-1.3s)
+        sh_srv = {"t0": None, "closed_dt": None, "saw_close": False}
+        sh_srv_done = threading.Event()
+        def _slow_headers_conn(conn, _stop):
+            try:
+                conn.settimeout(1.0)
+                conn.recv(4096)
+                t0_srv = sh_srv["t0"] if sh_srv["t0"] is not None else old_mono()
+                conn.sendall(b"HTTP/1.1 200 OK\r\n")
+                for idx in range(15):
+                    old_sleep(0.10)
+                    conn.sendall(f"X-Slow-{idx}: pad\r\n".encode())
+                conn.sendall(b"Content-Length: 4\r\n\r\nlate")
+                sh_srv["closed_dt"] = old_mono() - t0_srv
+            except OSError:
+                t0_srv = sh_srv["t0"] if sh_srv["t0"] is not None else old_mono()
+                sh_srv["saw_close"] = True
+                sh_srv["closed_dt"] = old_mono() - t0_srv
+            finally:
+                try:
+                    conn.close()
+                except OSError:
+                    pass
+                sh_srv_done.set()
+        sh_srv["t0"] = old_mono()
+        sh_to, sh_dt, sh_cached = _run_raw_loopback(_slow_headers_conn, "/slow-headers", 0.60)
+        sh_srv_done.wait(timeout=2.0)
+        ok &= check("fin_data._get aborts real loopback slow-headers in <= 0.68s and closes socket on server in <= 0.85s",
+                    sh_to and sh_dt <= 0.68 and not sh_cached
+                    and sh_srv["saw_close"] and sh_srv["closed_dt"] is not None and sh_srv["closed_dt"] <= 0.85,
+                    f"timed_out={sh_to}, dt={sh_dt:.3f}s, srv_saw_close={sh_srv['saw_close']}, srv_dt={sh_srv['closed_dt']!r}, cached={sh_cached}")
+
+        # (h3) Real loopback chunked-body server (headers -> 0.35s -> chunk size -> 0.40s -> chunk data) aborts in <= 0.68s
+        def _chunked_body_conn(conn, stop):
+            try:
+                conn.settimeout(1.0)
+                conn.recv(4096)
+                conn.sendall(b"HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nTransfer-Encoding: chunked\r\n\r\n")
+                if stop.wait(0.35):
+                    return
+                conn.sendall(b"5\r\n")
+                if stop.wait(0.40):
+                    return
+                conn.sendall(b"hello\r\n0\r\n\r\n")
+            except OSError:
+                pass
+            finally:
+                try:
+                    conn.close()
+                except OSError:
+                    pass
+        cb_to, cb_dt, cb_cached = _run_raw_loopback(_chunked_body_conn, "/slow-chunked", 0.60)
+        ok &= check("fin_data._get aborts real loopback chunked-body response at <= 0.68s (0.60s budget, no cache)",
+                    cb_to and cb_dt <= 0.68 and not cb_cached,
+                    f"timed_out={cb_to}, dt={cb_dt:.3f}s, cached={cb_cached}")
+
+        # (i) finman.main() catches fetch-budget TimeoutError cleanly with concise stderr and zero Python traceback
+        import contextlib
+        import io
+        import finman
+        def _cli_timeout_open(req, timeout=None):
+            raise TimeoutError("query1.finance.yahoo.com: 45s fetch batch deadline reached")
+        D.urllib.request.urlopen = _cli_timeout_open
+        err_buf = io.StringIO()
+        with contextlib.redirect_stderr(err_buf):
+            rc = finman.main(["fetch", "MSFT"])
+        err_txt = err_buf.getvalue()
+        ok &= check("finman.main() handles fetch-budget TimeoutError cleanly with concise stderr and no traceback",
+                    rc == 1 and "live data unavailable" in err_txt and "batch deadline" in err_txt
+                    and "Traceback" not in err_txt,
+                    f"rc={rc}, stderr={err_txt!r}")
+    finally:
+        D.CACHE, D.urllib.request.urlopen, D.time.sleep, D.time.monotonic = old_cache, old_open, old_sleep, old_mono
+        D.reset_fetch_budget(None)
     return ok
 
 
@@ -542,6 +1208,8 @@ def run():
     ok &= assets(out)
     ok &= asset_review_cases()
     ok &= company_fixes(out, lo)
+    ok &= visual_output_checks(out)
+    ok &= fetch_budget_checks(out)
     page = (out / "smpl-dcf.html").read_text(encoding="utf-8")
     ok &= check("HTML leads with the answer", page.index('class="hero"') < page.index("<table"))
     ok &= check("HTML walks the method step by step before the tables",

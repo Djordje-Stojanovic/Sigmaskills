@@ -61,7 +61,7 @@ Each skill has one job. Say its name to start it.
 | `sigmatour` | A visual tour of any repo in one HTML page. On request it copies the repo first, isolated, and tours the copy. | Python 3, `git`, a browser |
 | `sigmaresearch` | Reads public sources (Reddit, X, Hacker News, GitHub, Stack Overflow, YouTube, arXiv, SEC EDGAR, other languages) and counts only those read in full. | Python 3 |
 | `sigmadeeplook` | Looks inside what an agent cannot read: video, audio, scans, hidden Excel sheets, SQLite, binaries. `--ask` gives one exact answer. | Python 3.10+; optional ffmpeg, tesseract and more (`look.py doctor`) |
-| `sigmafinanceman` | Values any investment (a stock, a startup, a purchase, a home, gold, a collectible, a bond, a budget) and answers any money question, trades, options and taxes included. Fetches free live data and runs the model, or works it by hand where no code runs. | Python 3.10+ with `openpyxl` and `python-pptx` for the files |
+| `sigmafinanceman` | Judges any money decision (a stock, a home, a startup stake, a loan, a purchase, a budget) from one file. Answers verdict first when facts suffice, asks 1-2 questions only when a missing fact flips the verdict, and works with or without tools. | None. Optional: Python 3.10+ with `openpyxl` and `python-pptx` for the calculator in `scripts/` |
 | `sigmagamemaster` | Designs, balances and diagnoses a game: units and factions, cost curves, counters, economy, randomness, difficulty. A small map loads only the knowledge files a task needs; the balance file is distilled from *Game Balance* (Schreiber and Romero). | |
 | `sigmawrite` | Plain technical English for every reply, until you turn it off. "humanize" rewrites a draft to read like a person wrote it, every fact kept ([blader/humanizer](https://github.com/blader/humanizer)); "easy talk" adds an interactive status board. | Python 3 for the optional fact check |
 | `sigmacourse` | Plans and builds a tutorial, guide or course of any size. It starts from what the learner can do at the end and derives the parts and the process from that. | |
@@ -142,6 +142,9 @@ A pack is a group of skills from one or more sources, downloaded at its pinned v
 | Three.js Games | `threejs-games` | Media | 9 | Playable browser games, routed by a director skill | [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) @ `8286774` |
 | pstack | `pstack` | Engineering | 59 | Lauren Tan's poteto-mode playbooks, principles and review skills | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) @ `b7b93c3` |
 | Karpathy Guidelines | `karpathy` | Engineering | 1 | Think first, keep it simple, change only what you must | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) @ `2c60614` |
+| ComfyUI Custom Nodes | `comfyui-nodes` | Engineering | 9 | Write ComfyUI custom nodes, V1 and V3 | [jtydhr88/comfyui-custom-node-skills](https://github.com/jtydhr88/comfyui-custom-node-skills) @ `afb2d78` |
+| Claude Plugins | `claude-plugins` | Engineering | 59 | The skills of Anthropic's official Claude Code plugins | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) @ `d9e78ca` |
+| Trading Skills | `trading` | Finance | 74 | Market breadth, screeners, earnings, options, backtests, trade plans | [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) @ `7dbb808` |
 
 `local` is a folder of your own skills (`SIGMA_LOCAL_SKILLS_DIR` or `~/.sigmaskills/packs.json`). When two packs ship the same skill name, the earlier pack in this table keeps it. `npx @djordje-stojanovic/sigmaskills packs` prints every pack with its skills.
 

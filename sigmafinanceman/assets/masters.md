@@ -1,6 +1,6 @@
 # The masters: quotes and principles
 
-Read this when a run weighs money, risk, capital, a bet or a sale and you want the investors' own words and rules behind your answer. Fourteen people, ten quotes each, then their principles. The method that merges them is in [strategy.md](strategy.md).
+Read this when a run weighs money, risk, capital, a bet or a sale and you want the investors' own words and rules behind your answer. Fourteen people, ten quotes each, then their principles.
 
 How to use it. Every quote is verbatim and carries a source you can open. A quote is evidence for a principle, not advice. Name the principles you applied in the reply with the tag below (for example `Buffett P1`, `Munger P2`). When a quote is the only support for a number or a claim, cite it by name and source.
 

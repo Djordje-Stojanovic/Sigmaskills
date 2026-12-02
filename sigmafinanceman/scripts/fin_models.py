@@ -54,8 +54,41 @@ def money(x, unit="m"):
     return f"({s})" if x < 0 else s
 
 
+def money_human(x, cur="$", unit="m"):
+    """Human-scaled currency from millions (e.g. 2_174_410 -> '$2.17T', 245_100 -> '$245.1B', 850 -> '$850m') or raw units."""
+    if x is None:
+        return "n/a"
+    sign = "-" if x < 0 else ""
+    ax = abs(x)
+    if unit == "m":
+        if ax >= 1e6:
+            return f"{sign}{cur}{ax / 1e6:,.2f}T"
+        if ax >= 1e3:
+            b = ax / 1e3
+            return f"{sign}{cur}{b:,.2f}B" if b < 10 else f"{sign}{cur}{b:,.1f}B"
+        return f"{sign}{cur}{ax:,.0f}m"
+    if ax >= 1e9:
+        return f"{sign}{cur}{ax / 1e9:,.2f}B"
+    if ax >= 1e6:
+        return f"{sign}{cur}{ax / 1e6:,.2f}M"
+    return f"{sign}{cur}{ax:,.0f}"
+
+
 def pct(x, nd=1):
     return "n/a" if x is None else f"{x * 100:.{nd}f}%"
+
+
+CUR_SYM = {"USD": "$", "EUR": "€", "GBP": "£", "JPY": "¥", "CHF": "CHF ", "CAD": "C$", "AUD": "A$"}
+
+
+def cur_sym(ccy="USD"):
+    if not ccy:
+        return "$"
+    s = str(ccy).strip()
+    if len(s) == 1 and not s.isalpha():
+        return s
+    u = s.upper()
+    return CUR_SYM.get(u, f"{u} ")
 
 
 def per_share(x, cur="$"):
@@ -141,7 +174,11 @@ def _days(a, b):
 
 
 def src(f, concept):
-    return f"SEC 10-K company facts, us-gaap:{f['tags'].get(concept) or 'n/a'}, FY end {f['fiscal_year_ends'][-1]}"
+    tag = f["tags"].get(concept) or "n/a"
+    forms = f.get("concept_forms") or {}
+    form = forms.get(concept) if concept in forms else f.get("annual_form")
+    origin = f"SEC {form} filing" if form else "SEC company facts"
+    return f"{origin}, FY ended {f['fiscal_year_ends'][-1]} (us-gaap:{tag})"
 
 
 # ---------- DCF ----------
@@ -194,14 +231,16 @@ def dcf_inputs(f, o=None):
         if beta is not None else (1.0, "unavailable (under 24 matched months); 1.0 used"),
         "erp": (0.05, "equity risk premium, market standard 5 %"),
         "kd": (clamp(kd_raw, rf, rf + 0.04) if kd_raw else rf + 0.01, "interest expense / debt, held between rf and rf + 4 %"),
-        "debt": (debt, f"total debt on the balance sheet of {date}: long-term + current + short-term borrowings, each balance once "
-                       f"(us-gaap {f['tags'].get('debt') or 'none filed'})"),
-        "cash": (cash, f"cash + short-term investments on the balance sheet of {date} (us-gaap {f['tags'].get('cash_all')})"),
-        "minority": (get("minority") or 0, (f"us-gaap:MinorityInterest on {date}" if get("minority") is not None else "no us-gaap:MinorityInterest filed, so 0")
-                     + "; the part of subsidiaries that outside owners hold"),
-        "preferred": (get("preferred") or 0, f"us-gaap:PreferredStockValue on {date} (book value)" if get("preferred") else "no preferred stock filed, so 0"),
-        "investments": (get("investments") or 0, f"us-gaap:EquityMethodInvestments on {date} at book value; their profit is not in EBIT. "
-                        "Listed stakes: use the market value from the 10-K note" if get("investments") else "no equity-method stakes filed, so 0"),
+        "debt": (debt, f"total debt on the balance sheet of {date}: long-term + current + short-term borrowings (us-gaap:{f['tags'].get('debt') or 'none filed'})"),
+        "cash": (cash, f"cash and short-term investments on the balance sheet of {date} (us-gaap:{f['tags'].get('cash_all') or 'n/a'})"),
+        "minority": (get("minority") or 0, (f"minority interest on {date} (us-gaap:{f['tags'].get('minority') or 'MinorityInterest'})"
+                                            if get("minority") is not None else "no us-gaap:MinorityInterest filed, so 0")
+                     + "; outside owners' share of subsidiaries"),
+        "preferred": (get("preferred") or 0, f"preferred stock on {date}, book value (us-gaap:{f['tags'].get('preferred') or 'PreferredStockValue'})"
+                      if get("preferred") else "no us-gaap:PreferredStockValue filed, so 0"),
+        "investments": (get("investments") or 0, f"equity-method stakes on {date} at book value (us-gaap:{f['tags'].get('investments') or 'EquityMethodInvestments'}); "
+                        "profit is outside EBIT. Listed stakes: use market value from the 10-K note"
+                        if get("investments") else "no us-gaap:EquityMethodInvestments filed, so 0"),
         "shares": (shares, shares_src),
         "price": (mkt.get("price") or 0, f"Yahoo chart price {mkt.get('price_time', '')}"),
         "terminal_g": (min(0.025, rf), "terminal growth 2.5 %, never above the risk-free rate"),

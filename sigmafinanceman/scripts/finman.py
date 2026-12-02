@@ -3,7 +3,7 @@
 
   python finman.py dcf MSFT [--set growth_y1=0.12 --set terminal_g=0.02] [--out DIR] [--formats xlsx,pptx,svg,html]
   python finman.py lbo CROX | comps MSFT --peers AAPL,GOOGL,META | three MSFT | ratios MSFT | analyze MSFT | score MSFT | earnings MSFT
-  python finman.py budget household.json           a personal monthly budget (format: references/budget.md)
+  python finman.py budget household.json           a personal monthly budget (format: SKILL.md)
   python finman.py dividend KO                     dividend discount model, dividend safety, owner earnings, buybacks, quality
   python finman.py venture deal.json               cap table with SAFEs, notes and pool; rounds; exit waterfall; VC method; power law
   python finman.py purchase gpu.json               buy vs lease vs rent, total cost, payback, NPV/IRR, depreciation (vast.ai rent live)
@@ -56,15 +56,15 @@ def parse_sets(items):
 
 
 def parse_principles(text):
-    """`--principles "Buffett P1,Munger P3"`: each tag must name a principle in references/masters.md."""
+    """`--principles "Buffett P1,Munger P3"`: each tag must name a principle in assets/masters.md."""
     tags = [t.strip() for t in (text or "").split(",") if t.strip()]
     if not tags:
         return tags
-    masters = (HERE.parent / "references" / "masters.md").read_text(encoding="utf-8")
+    masters = (HERE.parent / "assets" / "masters.md").read_text(encoding="utf-8")
     known = set(re.findall(r"^- (\w+ P\d+)\.", masters, re.M))
     bad = [t for t in tags if t not in known]
     if bad:
-        raise SystemExit(f"unknown principle: {', '.join(bad)} (tags are in references/masters.md, for example Buffett P1)")
+        raise SystemExit(f"unknown principle: {', '.join(bad)} (tags are in assets/masters.md, for example Buffett P1)")
     return tags
 
 
@@ -113,9 +113,8 @@ def run_company(kind, f, args, peers=None, cache=None):
         return RP.lbo_report(f, a, F.lbo(a), F.lbo_grid(a)), lambda p: X.lbo_book(f, a, p)
     if kind == "comps":
         c = F.comps(f, peers)
-        g = cache["dcf"][2][2]
-        inner = [g[i][j] for i in (1, 2, 3) for j in (1, 2, 3) if g[i][j] is not None]
-        return RP.comps_report(c, (min(inner), max(inner))), lambda p: X.comps_book(c, p)
+        sc = F.scenarios(cache["dcf"][0])
+        return RP.comps_report(c, (sc[0]["value_per_share"], sc[2]["value_per_share"])), lambda p: X.comps_book(c, p)
     if kind == "three":
         a = F.three_inputs(f, {k: v for k, v in o.items() if k not in ("price", "beta", "rf")})   # market inputs: no part of this model
         m = F.three_statement(f, a)
@@ -157,6 +156,8 @@ def run_asset(cmd, args):
     if cmd == "venture":
         return A.venture_report(data, A.venture(data)), stem
     if cmd == "purchase":
+        for k, v in o.items():
+            data[k] = {"value": v, "source": "set by the user"}
         if data.get("discount_rate") is None:
             rf, day, url = D.risk_free()
             data["discount_rate"] = {"value": rf, "source": f"US 10-year Treasury {day} ({url.split('&')[0]})"}
@@ -166,25 +167,24 @@ def run_asset(cmd, args):
                 raise SystemExit(f"vast.ai lists no {data['gpu']} offers: set rent_per_use in {args.target}")
             data["rent_per_use"] = {"value": A.pctile(prices, 0.5), "source": f"median of {len(prices)} live vast.ai offers for one "
                                     f"{data['gpu']}, $/GPU-hour ({url.split('?')[0]})"}
-        for k, v in o.items():
-            data[k] = {"value": v, "source": "set by the user"}
         return A.purchase_report(data, A.purchase(data)), stem
     if cmd == "property":
+        for k, v in o.items():
+            data[k] = {"value": v, "source": "set by the user"}
         if data.get("mortgage_rate") is None:
             rows, url = D.fred("MORTGAGE30US", "2025-01-01")
             data["mortgage_rate"] = {"value": rows[-1][1] / 100, "source": f"Freddie Mac 30-year fixed, FRED MORTGAGE30US {rows[-1][0]}"}
-        for k, v in o.items():
-            data[k] = {"value": v, "source": "set by the user"}
         return A.property_report(data, A.property_model(data)), stem
     if cmd == "collectible":
-        ref = None
+        ref, live_cur = None, None
         if data.get("pokemon"):
             cards, url = D.card_price(data["pokemon"])
             ref = [(f"{c['name']} {c['set']['name']} {k} {lab} ({c['tcgplayer'].get('updatedAt', '')})", v)
                    for c in cards for k, p in c.get("tcgplayer", {}).get("prices", {}).items()
                    for lab, v in p.items() if lab in ("low", "mid", "high", "market") and v]
-            data.setdefault("sources", []).append(url.split("&q=")[0] + " (TCGplayer prices)")
-        return A.collectible_report(data, A.collectible(data, ref)), stem
+            live_cur = "USD"
+            data.setdefault("sources", []).append(url.split("&q=")[0] + " (TCGplayer prices, USD)")
+        return A.collectible_report(data, A.collectible(data, ref, live_currency=live_cur)), stem
     if cmd == "bond":
         if data.get("treasury") is None:
             n = min((1, 2, 3, 5, 7, 10, 20, 30), key=lambda x: abs(x - data["years"]))
@@ -290,9 +290,11 @@ def main(argv=None):
     ap.add_argument("--out", default="finman-out")
     ap.add_argument("--formats", default="xlsx,pptx,svg,html")
     ap.add_argument("--years", type=int, default=5)
-    ap.add_argument("--principles", default="", help='principles this run applied (tags in references/masters.md), e.g. "Buffett P1,Munger P3"')
+    ap.add_argument("--principles", default="", help='principles this run applied (tags in assets/masters.md), e.g. "Buffett P1,Munger P3"')
     args = ap.parse_args(argv)
     PRINCIPLES[:] = parse_principles(args.principles)
+    import fin_data as D
+    D.reset_fetch_budget(45.0)
     import fin_xlsx
     fin_xlsx.PRINCIPLES[:] = PRINCIPLES
     out, formats = Path(args.out), set(args.formats.split(","))
@@ -313,39 +315,43 @@ def main(argv=None):
         files = write_outputs(RP.budget_report(b), "budget", out, formats, lambda p: X.budget_book(b, p))
         print("\n".join(files))
         return 0
-    if args.cmd in FILE_KINDS + TICKER_KINDS:
-        rep, stem = run_asset(args.cmd, args)
-        files = write_outputs(rep, re.sub(r"[^a-z0-9-]+", "-", stem.lower()).strip("-"), out, formats - {"xlsx"})
-        print(f"{args.cmd}: {rep['hero']['value']} {rep['hero']['label']}")
-        print("  " + "\n  ".join(files))
+    try:
+        if args.cmd in FILE_KINDS + TICKER_KINDS:
+            rep, stem = run_asset(args.cmd, args)
+            files = write_outputs(rep, re.sub(r"[^a-z0-9-]+", "-", stem.lower()).strip("-"), out, formats - {"xlsx"})
+            print(f"{args.cmd}: {rep['hero']['value']} {rep['hero']['label']}")
+            print("  " + "\n  ".join(files))
+            return 0
+        o = parse_sets(args.set)   # read before any fetch: a value the user set is never fetched, so an outage cannot stop the run
+        has_market = args.cmd not in ("fetch", "all", "comps") and {"price", "beta"} <= set(o)
+        f = D.company(args.target, args.years, with_market=not has_market, with_rf="rf" not in o, cik=int(o["cik"]) if "cik" in o else None)
+        if has_market:
+            f["market"] = {"price": o["price"], "beta": o["beta"], "currency": "USD", "price_time": __import__("datetime").date.today().isoformat(),
+                           "source": "set by the user", "beta_months": "set", "low_52w": None, "high_52w": None}
+        if "rf" in o:
+            f["rf"], f["rf_date"], f["rf_source"] = o["rf"], "set by the user", "set by the user"
+        if args.cmd == "fetch":
+            print(json.dumps(f, indent=1, default=str))
+            return 0
+        peers = [D.company(p, args.years) for p in args.peers.split(",") if p] if args.peers else []
+        kinds = KINDS if args.cmd == "all" else (args.cmd,)
+        if "comps" in kinds and not peers:
+            if args.cmd == "comps":
+                raise SystemExit("comps needs --peers A,B,C")
+            kinds = tuple(k for k in kinds if k != "comps")
+        if args.cmd == "all" and not F.view(f)[2]("dividends"):   # no dividend paid: nothing for the dividend model to value
+            kinds = tuple(k for k in kinds if k != "dividend")
+        cache = {}
+        for kind in kinds:
+            rep, xl = run_company(kind, f, args, peers, cache)
+            files = write_outputs(rep, f"{f['ticker'].lower()}-{kind}", out, formats, xl)
+            print(f"{kind}: {rep['hero']['value']} {rep['hero']['label']}")
+            print("  " + "\n  ".join(files))
         return 0
-    import fin_data as D
-    o = parse_sets(args.set)   # read before any fetch: a value the user set is never fetched, so an outage cannot stop the run
-    has_market = args.cmd not in ("fetch", "all", "comps") and {"price", "beta"} <= set(o)
-    f = D.company(args.target, args.years, with_market=not has_market, with_rf="rf" not in o, cik=int(o["cik"]) if "cik" in o else None)
-    if has_market:
-        f["market"] = {"price": o["price"], "beta": o["beta"], "currency": "USD", "price_time": __import__("datetime").date.today().isoformat(),
-                       "source": "set by the user", "beta_months": "set", "low_52w": None, "high_52w": None}
-    if "rf" in o:
-        f["rf"], f["rf_date"], f["rf_source"] = o["rf"], "set by the user", "set by the user"
-    if args.cmd == "fetch":
-        print(json.dumps(f, indent=1, default=str))
-        return 0
-    peers = [D.company(p, args.years) for p in args.peers.split(",") if p] if args.peers else []
-    kinds = KINDS if args.cmd == "all" else (args.cmd,)
-    if "comps" in kinds and not peers:
-        if args.cmd == "comps":
-            raise SystemExit("comps needs --peers A,B,C")
-        kinds = tuple(k for k in kinds if k != "comps")
-    if args.cmd == "all" and not F.view(f)[2]("dividends"):   # no dividend paid: nothing for the dividend model to value
-        kinds = tuple(k for k in kinds if k != "dividend")
-    cache = {}
-    for kind in kinds:
-        rep, xl = run_company(kind, f, args, peers, cache)
-        files = write_outputs(rep, f"{f['ticker'].lower()}-{kind}", out, formats, xl)
-        print(f"{kind}: {rep['hero']['value']} {rep['hero']['label']}")
-        print("  " + "\n  ".join(files))
-    return 0
+    except (TimeoutError, RuntimeError) as exc:
+        label = f"{args.cmd} {args.target}".strip() if args.target else args.cmd
+        print(f"finman: live data unavailable ({label}): {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":
