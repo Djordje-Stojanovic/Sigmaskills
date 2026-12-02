@@ -1,9 +1,9 @@
 interface:
   display_name: SigmaFinanceMan
-  short_description: Judges any money decision, verdict first, with or without tools
-  default_prompt: Use $sigmafinanceman to judge a money decision verdict first when facts suffice, ask 1-2 questions
-    only when a missing fact flips the verdict, and label every number with its source and date (primary sources where
-    live data is available; user inputs, assumptions, or dated memory when offline).
+  short_description: Judges any money decision — fast phone checks to Gear 2 dives
+  default_prompt: Use $sigmafinanceman to judge any money decision verdict first (Gear 1 fast for phone/everyday decisions;
+    Gear 2 deep for multi-stock funnels, 10-step stock dives, portfolio swaps, PE/VC, or long PDF reports), ask 1-2
+    questions only when a missing fact flips the verdict, and label every number with its source and date.
 policy:
   products:
   - chatgpt

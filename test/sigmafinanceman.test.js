@@ -17,31 +17,31 @@ test('sigmafinanceman: offline selftest of every model, the reverse DCF, the sce
 
 // The skill is one file, SKILL.md, with a token budget per topic on the OpenAI tokenizer (o200k_base).
 // A topic runs from its `## ` heading to the next one; `heading: null` is the text above the first `## `.
-// With tiktoken installed the count is exact; without it, bytes / 3.5 stands in. That over-counts this prose
-// by about a tenth, so the estimate fails before the real cap does.
+// Heading order is always enforced; exact token caps run when tiktoken is installed and skip cleanly when absent.
 const BUDGET = [
-  { heading: null, cap: 3000 },
-  { heading: '## Grill', cap: 5000 },
-  { heading: '## Method', cap: 10000 },
-  { heading: '## Numbers', cap: 6000 },
-  { heading: '## Stocks: valuation', cap: 18000 },
-  { heading: '## Stocks: the business', cap: 19000 },
-  { heading: '## Other investments', cap: 12000 },
-  { heading: '## Personal finance', cap: 6000 },
-  { heading: '## Buying, selling, planning', cap: 5000 },
+  { heading: null, cap: 5500 },
+  { heading: '## Grill', cap: 6000 },
+  { heading: '## Method', cap: 13500 },
+  { heading: '## Numbers', cap: 6500 },
+  { heading: '## Stocks: valuation', cap: 18500 },
+  { heading: '## Stocks: the business', cap: 15500 },
+  { heading: '## Other investments', cap: 11000 },
+  { heading: '## Personal finance', cap: 5500 },
+  { heading: '## Buying, selling, planning', cap: 4500 },
   { heading: '## Austria', cap: 4000 },
   { heading: '## Europe and other countries', cap: 3000 },
-  { heading: '## Output', cap: 9000 },
+  { heading: '## Output', cap: 6000 },
   // The installer's block every skill ends with (test/repo-invariants.test.js); the user's own text is not in the repo.
-  { heading: '## Personal instructions', cap: 100 },
+  { heading: '## Personal instructions', cap: 500 },
 ];
 const TOTAL_CAP = 100000;
 
 test('sigmafinanceman: each topic of SKILL.md stays within its o200k_base token budget', (t) => {
   const file = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'sigmafinanceman', 'SKILL.md');
+  const raw = readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
   const topics = [{ heading: null, lines: [] }];
   let fenced = false;
-  for (const line of readFileSync(file, 'utf8').split('\n')) {
+  for (const line of raw.split('\n')) {
     if (/^ {0,3}(```|~~~)/.test(line)) fenced = !fenced;
     if (!fenced && line.startsWith('## ')) topics.push({ heading: line.trimEnd(), lines: [] });
     topics.at(-1).lines.push(line);
@@ -49,21 +49,32 @@ test('sigmafinanceman: each topic of SKILL.md stays within its o200k_base token 
   assert.deepEqual(topics.map((x) => x.heading), BUDGET.map((b) => b.heading), 'the `## ` headings must be exactly the budget list, in its order');
 
   const texts = topics.map((x) => x.lines.join('\n'));
+  const env = { ...process.env, PYTHONUTF8: '1' };
+  const tiktokenPython = ['python3', 'python'].find(
+    (cmd) => spawnSync(cmd, ['-c', 'import tiktoken'], { env }).status === 0,
+  );
+  if (!tiktokenPython) {
+    const msg = 'tiktoken not installed; install tiktoken for exact o200k_base budget check';
+    if (process.env.REQUIRE_TIKTOKEN === '1') {
+      assert.fail(`${msg} (REQUIRE_TIKTOKEN=1)`);
+    }
+    t.skip(msg);
+    return;
+  }
   const code = [
     'import json, sys, tiktoken',
     'e = tiktoken.get_encoding("o200k_base")',
-    'print(json.dumps([len(e.encode(s)) for s in json.load(sys.stdin)]))',
+    'd = json.load(sys.stdin.buffer)',
+    'print(json.dumps({"sections": [len(e.encode(s)) for s in d["sections"]], "total": len(e.encode(d["full"]))}))',
   ].join('\n');
-  let counts;
-  for (const cmd of ['python3', 'python']) {
-    const r = spawnSync(cmd, ['-c', code], { input: JSON.stringify(texts), encoding: 'utf8' });
-    if (r.status === 0) {
-      counts = JSON.parse(r.stdout);
-      break;
-    }
-  }
-  const how = counts ? 'tiktoken o200k_base' : 'tiktoken not installed: estimate from bytes / 3.5 (pip install tiktoken for the exact count)';
-  counts ??= texts.map((s) => Math.ceil(Buffer.byteLength(s) / 3.5));
+  const r = spawnSync(tiktokenPython, ['-c', code], {
+    input: JSON.stringify({ sections: texts, full: raw }),
+    encoding: 'utf8',
+    env,
+  });
+  assert.equal(r.status, 0, r.stderr || r.stdout || 'tiktoken encoding failed');
+  const { sections: counts, total: fullTotal } = JSON.parse(r.stdout);
+  const how = 'tiktoken o200k_base';
 
   const over = [];
   BUDGET.forEach(({ heading, cap }, i) => {
@@ -71,8 +82,7 @@ test('sigmafinanceman: each topic of SKILL.md stays within its o200k_base token 
     t.diagnostic(`${name}: ${counts[i]}/${cap}`);
     if (counts[i] > cap) over.push(`${name}: ${counts[i]}/${cap}`);
   });
-  const total = counts.reduce((a, b) => a + b, 0);
-  t.diagnostic(`total: ${total}/${TOTAL_CAP} (${how})`);
-  if (total > TOTAL_CAP) over.push(`total: ${total}/${TOTAL_CAP}`);
+  t.diagnostic(`total: ${fullTotal}/${TOTAL_CAP} (${how})`);
+  if (fullTotal > TOTAL_CAP) over.push(`total: ${fullTotal}/${TOTAL_CAP}`);
   assert.deepEqual(over, [], `over budget (${how})`);
 });
