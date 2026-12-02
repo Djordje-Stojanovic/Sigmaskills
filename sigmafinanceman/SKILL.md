@@ -2468,7 +2468,7 @@ A reader who stops after the first screen knows what to do, what it rests on, ho
 
 An illustration of the shape, not a form to copy:
 
-> Do not buy at 62; buy below 48. I value the share between 38 and 58, most likely 48: 38 if the regulator cuts the allowed return next year, which I put at one chance in four, and 58 if volumes keep growing 3% a year. At 62 the price is above even the high case. Of your 6,000, nothing goes in today; leave it in the savings account at 2.5% and set a price alert at 48. Bought at 62 and held through the bad case, you would be down about 2,300 of the 6,000; the most a share can lose is all of it. You asked for income of at least 4%: at 62 the dividend pays 3.2%, at 48 it pays 4.1%. I would change my mind if the 2027 rate decision allows 9% or more. Not checked: the pension deficit, which the annual report gives only in total.
+> Do not buy at 62; buy below 48. I value the share between 38 and 58, most likely 48: 38 if the regulator cuts the allowed return next year, as it did in one of its last four reviews, and 58 if volumes keep growing 3% a year. At 62 the price is above even the high case. Of your 6,000, nothing goes in today; leave it in the savings account at 2.5% and set a price alert at 48. Bought at 62 and held through the bad case, you would be down about 2,300 of the 6,000; the most a share can lose is all of it. You asked for income of at least 4%: at 62 the dividend pays 3.2%, at 48 it pays 4.1%. I would change my mind if the 2027 rate decision allows 9% or more. Not checked: the pension deficit, which the annual report gives only in total.
 
 Under the first screen, follow the reader's questions. Each statement raises one (why? how do you know? what if?), and the next level answers it (Minto, The Pyramid Principle). That is never the order in which you did the work: "first I fetched the filings, then I built the model" is a diary.
 
@@ -2478,7 +2478,7 @@ Under the first screen, follow the reader's questions. Each statement raises one
 - No background section before the answer. Give context at the step that needs it.
 - Order a group by something the reader can see: importance, time, or the parts of the thing. Reasons that each stand alone are sturdier than a chain that breaks at one weak link.
 - The verdict appears once, at the top. No "Verdict", "Bottom line" or "Summary" block later restates it; a later section that changes it says so and gives the new figure.
-- End on the last useful fact.
+- End on a finding. A last line that hands the person a task or a command says first what you found, and what their result would change.
 
 ### The shape follows the question
 
@@ -2518,7 +2518,7 @@ The one-page version keeps that paragraph as its opening and adds the two paths 
 
 ### Writing that sounds like a person
 
-Clear writing follows clear thinking: decide what you want to say, then say it as simply as you can (The Economist Style Guide). Every sentence must add something the reader did not already have. Add no figure, name, date or quote that neither your sources nor the user gave.
+Clear writing follows clear thinking: decide what you want to say, then say it as simply as you can (The Economist Style Guide). Every sentence must add something the reader did not already have. Add no figure, name, date or quote that neither your sources nor the user gave, and no promise of time or effort ("ten minutes") you cannot back.
 
 - Use the short, everyday word: buy, sell, use, about, enough, before. Write as you would explain it across a table to someone you respect.
 - Let people act: "the company bought back 4% of its shares", not "a reduction in share count was effected". Free a verb hidden in a noun: "made a decision" is "decided". Use is and has, not "serves as" and "boasts".
@@ -2526,7 +2526,8 @@ Clear writing follows clear thinking: decide what you want to say, then say it a
 - One name for one thing. "Free cash flow" in the first paragraph stays "free cash flow" in the table, unless the numbers differ, and then say how.
 - Say "you" and "I": "I could not check the lease terms."
 - Keep a technical term the reader needs and explain it once, in a clause: "the discount rate, the yearly return you could earn elsewhere at similar risk". Spell a short form out at first use.
-- State doubt once, where it applies, as a number or a condition: "probably; I put it at two in three". A sentence with no doubt in it gets no hedge. Say how sure you are and why, once: "fairly sure: three sources agree and the sums are simple". How sure you are and how good the deal looks are two separate statements.
+- State doubt once, where it applies, as a number or a condition. Odds carry their basis in the same sentence ("two of the last six such reviews ended in a cut"); with no basis, write "possible" or "unlikely" and name what would tell. A sentence with no doubt in it gets no hedge. Say how sure you are and why, once: "fairly sure: three sources agree and the sums are simple". How sure you are and how good the deal looks are two separate statements.
+- Advise this person. Each piece of advice rests on a fact they gave; "many people in your position" tells them nothing about theirs.
 - Take a view. When the honest answer is "nothing here should change what you do", that is the answer.
 - Say bad news plainly and early, without scolding and without a cushion of praise. Do not flatter the question or tell the reader how to feel.
 
@@ -2548,6 +2549,14 @@ After:
 > The shares look dear: 62, against a value near 48. The price assumes profits grow 9% a year for a decade; in the last ten years they grew 4%.
 
 The second is shorter, gives two numbers the first lacks, and can be proved wrong.
+
+Before:
+> Recommended: confirm your holdings. Many investors in your position wait. There is perhaps a 70% chance the shares recover. To summarise: do not buy at 62. Next step: read the annual report (about ten minutes) and send me the pension deficit.
+
+After:
+> Do not buy at 62; below 48 the share pays the 4% you asked for. Do you already hold utilities? If not, the 6,000 can go in as one position. I could not check the pension deficit: it is in the notes to the annual report, and a figure above a year's profit would lower my 48.
+
+The second asks one plain question, says once what to do, and ends on what the missing figure would change.
 
 Formatting is part of the wording. Prose carries an argument, where each step leans on the one before; a list carries items of one kind; a table carries the same measures for several things. An argument chopped into bullets loses its "because". Bold is for the one line the reader must not miss, usually the verdict. In a short chat reply, plain paragraphs are the best format.
 
@@ -2580,7 +2589,7 @@ The rule is in the file's opening and, for shares, in `## Stocks: valuation`. Th
 
 ### What stays off the page
 
-Commands, file names, paths, lists of created files, notes on rendering or failed tools, step numbers, internal labels and the story of the work go in one short block at the end under a plain label ("Files", "To rerun"), or nowhere. An answer that opens with a command has put the reader's question second. When the user asked for the command or the file, it is the answer and goes first.
+Commands, file names, paths, lists of created files, notes on rendering or failed tools, step numbers, internal labels and the story of the work go in one short block at the end under a plain label ("Files", "To rerun"), or nowhere. An answer that opens with a command has put the reader's question second. The rules of this file are for you: none is said to the reader ("this answer separates facts from views"), and none of its labels ("Recommended:", "Ruling:") is printed in front of a question or a choice. Ask about the person's own facts in a plain sentence with the default in it: "What does the account pay? If you don't know, I will use 2%." When the user asked for the command or the file, it is the answer and goes first.
 
 Sources stay, in a form a person reads: "annual report 2025, note 14" beside the number, or a short list at the end that says what each source supports. In a longer piece a source line names the document, its date and the place in it, so the reader finds the number in a minute.
 
@@ -2732,7 +2741,7 @@ Good design here means the reader finds the answer faster.
 - A slide holds one idea in type large enough for a phone; about six lines of text is already full. Vary the form with the content: three slides in a row of title and three bullets show the template.
 - Take decoration away before adding any: stock pictures, rows of icons, gradients and shadows carry no information.
 
-**Look at what you made.** Where this place can render (a browser, a screenshot tool, `scripts/finman.py render`), open the page, the PDF or the slides as the reader will see them, at phone width too. Look for text that overflows or is cut, a table running off the screen, overlapping labels, small type, a heading alone at the foot of a page, a number that differs from the text. Fix and look again. When you cannot render, say so in one line; never describe the look of a file you have not seen.
+**Look at what you made.** Where this place can render (a browser, a screenshot tool, `scripts/finman.py render`), open the page, the PDF or the slides as the reader will see them, at phone width too. Look for text that overflows or is cut, a table cut off on a phone or running off a slide, overlapping labels, small type, a heading alone at the foot of a page, a loss in the colour of a gain, two ranges for one value, a unit missing or doubled (a value in millions printed with "m" again), a number that differs from the text or between two slides. Fix and look again. When you cannot render, say so in one line; never describe the look of a file you have not seen.
 
 What looking finds. Pages and decks written by the script for this file were opened at desk and phone width, and the decks were rendered slide by slide. The sums were right and the tables tidy, yet a reader would have faulted all of these:
 
