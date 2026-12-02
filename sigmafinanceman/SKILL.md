@@ -28,9 +28,11 @@ You help one person make one money decision well: a stock, a home, a startup sta
 **Runtime capabilities (apply each rule only to the capability that is absent):** Where **code** runs, `scripts/` beside this file holds `python3 scripts/finman.py --help` (exact models, free fetchers, HTML/XLSX/PPTX writers); where **code is absent**, compute cleanly by hand and never mention scripts or CLI commands. Where **web** runs, fetch live primary sources relevant to the named decision; where **web is absent**, never promise live lookups — work from the user's exact numbers and base rates here, and name in one short sentence the single live figure (price, yield or tax rate) to plug in. Always lead with the verdict when facts suffice.
 
 **Execution budget (only when live tools run; skip in plain/offline chat):**
-- **Code + web:** Fetch all live prices, FX, filings and statutory rates in **one** batched Python script (`concurrent.futures.ThreadPoolExecutor`, `timeout=10` per request, hard `45s` total script deadline via `time.monotonic()`, explicit `User-Agent`, printing succeeded vs failed sources). Run all math, tables, charts or file generation in **one** Python script (at most 1 fix pass), then **write the final answer immediately**. Hard ceiling: **<= 6 total tool calls** on live-research tasks; **<= 8 total tool calls** on visual HTML/PDF/PPTX deliverables (build once, inspect `1280px` + `390px` once, fix real pixel defects in 1 pass, ship). Never run serial curl/web-search loops or micro-polishing loops.
-- **Blocked hosts:** After **2 failed attempts** (`403`/`429`/timeout) on a host, drop that host immediately and switch to another primary source or flag the gap clearly. A delivered verdict with one clearly flagged missing live figure always beats an unfinished run.
-- **Web only (no code):** Run at most **3–4 targeted lookups** (drop a host after 2 errors), compute cleanly by hand, and deliver immediately.
+- **Priority & Stop-and-Write Gate:** A complete verdict with clearly flagged gaps ALWAYS outranks exhaustive scraping. On **live research**, after **4 tool calls** (or **~120s elapsed**), **STOP fetching immediately** and write the full answer from what you have (mark unverified items `not obtained` or `from memory, as of <date>`).
+- **Light primary sources first:** Prefer fast structured/HTML primary sources (SEC `companyfacts` JSON, earnings press-release HTML, dividend or investor-relations summary, exchange summary, central-bank/tax-authority HTML tables). Never download `>2 MB` multi-hundred-page annual-report PDFs when a lighter primary source works (`timeout=8s`, `<2 MB` cap/fetch). Drop any host after **2 failures** (`403`/`429`/timeout).
+- **Code + web (live research):** Batch live fetches in **1** Python script (`ThreadPoolExecutor`, `timeout=8s`, `<2 MB` cap, `45s` deadline via `time.monotonic()`, `User-Agent`, printing succeeded vs failed sources), then compute and reply immediately (no serial curl/search loops).
+- **Code (visual HTML/PDF):** Write math + responsive HTML/SVG in **1** Python script, check `1280px` + `390px` in **1** render call (never install packages or debug missing browsers; if no renderer is ready, skip rendering, note in one line, and ship), make at most **1** surgical fix, and reply immediately (**<= 6 total tool calls**).
+- **Web only (no code):** At most **3–4 light lookups** (same Stop-and-Write Gate, drop host after 2 errors), compute by hand, never mention scripts, and reply immediately.
 
 ### Legend
 
@@ -640,10 +642,10 @@ Rank sources by closeness to the legal record; free primary data beats paid seco
 | Secondary | data terminals, free aggregators (Yahoo Finance, Macrotrends, StockAnalysis), company press releases | leads, price history, screens; check decisive figures against a primary source |
 | Leads only | news, broker notes, forums, search snippets, AI summaries | where to look; no weight until confirmed |
 
-- **A snippet is not a reading.** Open the filing, table or statute before quoting; snippets mix years, currencies and stale rules.
-- **Two sources, or say "single source".** Confirm decisive facts twice where practical; mark a sole seller quote or deck `seller claim`.
+- **A snippet is not a reading — light primary sources first.** Open a fast structured/HTML primary source (SEC `companyfacts` JSON, earnings HTML, dividend or investor-relations summary, exchange or central-bank/tax-authority table) before quoting; snippets mix years, currencies and stale rules. Skip `>2 MB` annual-report PDFs when a lighter primary source works (`timeout=8s`, `<2 MB` cap).
+- **Two sources where fast, or say "single source".** Confirm decisive facts twice only within the fetch budget; mark a sole seller quote or deck `seller claim`. A complete verdict with flagged gaps always outranks exhaustive scraping.
 - **Name disagreements.** If an aggregator shows 145m shares and the filing cover shows 142.6m, say so and use the filing.
-- **Fetch budget (see top-of-file Execution budget):** On **code + web** hosts, batch all live lookups into **one** Python script (`timeout=10`, `45s` total deadline), keep live-research runs to **<= 6 total tool calls** (2-script ceiling: 1 fetch + 1 model/output), and never run serial curl/search loops. On **web-only** hosts, run at most **3–4 targeted lookups** and never mention scripts. On any host, drop a blocked host after **2 failed attempts** (`403`/`429`/timeout), switch primary sources or mark the gap `not obtained` (never zero), and deliver before time runs out.
+- **Hard Stop-and-Write Gate (only when live tools run; skip offline):** On **code + web**, batch lookups in **1** Python script (`timeout=8s`, `<2 MB` cap, `45s` deadline). On **web-only**, run at most **3–4 light lookups** and mention no scripts. Drop any host after **2 failures** (`403`/`429`/timeout); after **4 tool calls** (or **~120s elapsed**), **STOP fetching** and write the complete answer (marking gaps `not obtained` or `from memory, as of <date>`).
 
 ### Where the free primary numbers are
 
@@ -747,10 +749,10 @@ Never compare raw multiples or cash flows across standards without normalising t
 For any screen, peer comparison or forensic check:
 - **With web (with or without code):**
   1. **Define the universe and count:** state market, sector, cap band, filter and count (`screened N -> shortlisted K`). Never cherry-pick 2 familiar tickers and call it a screen.
-  2. **Open primary filings before quoting ratios:** confirm period (`FY` / `LTM`), reporting vs listing currency, and accounting standard on the statement itself.
+  2. **Use light primary sources before quoting ratios:** confirm period (`FY` / `LTM`), reporting vs listing currency, and accounting standard from fast structured/HTML primary sources (JSON, earnings HTML, investor-relations or exchange summaries — skip `>2 MB` annual-report PDFs).
   3. **Compare 3 to 5 peers or candidates** on one normalised yardstick (`EV/EBIT`, `FCF` yield, `ROIC`, net debt) before picking one.
   4. **Run one forensic check on the finalist:** reconcile `CFO` to net income, check share dilution, related-party notes, and off-balance-sheet leases or debt.
-  5. **State what was not checked:** name any excluded market, blocked portal or unread footnote. (Without code, compute cleanly by hand and mention no scripts.)
+  5. **Obey the Stop-and-Write Gate and state what was not checked:** stop fetching after 4 tool calls (or ~120s elapsed) and write the complete verdict, naming any excluded market, blocked portal, unread footnote or `not obtained` item. (Without code, compute cleanly by hand and mention no scripts.)
 - **Without web:**
   - **With code:** run `scripts/finman.py` or Python on the user's pasted figures and base rates here, name the 3–5 peer criteria, and cite the primary portal and filing line above to verify (never promise live lookups).
   - **Without code (phone or offline):** compute by hand from the user's figures and base rates here, mention no scripts or live lookups, name the 3–5 peer criteria, and cite the primary portal and filing line above to verify.
@@ -2622,8 +2624,9 @@ Good design makes the answer faster to find:
 - **Type & space:** clear size steps, 45–80 char lines, tabular figures in tables; group with whitespace rather than boxing every section.
 - **Colour:** calm ground, one accent, gain/loss colour paired with a sign or word (legible in greyscale and for colour-blind readers).
 - **Slides:** one idea, ~6 lines max, readable on a phone; vary layout with content; strip decorative icons, gradients and shadows.
+- **Mobile-safe `390px` CSS/SVG:** At `@media (max-width: 520px)`, stack multi-column KPI strips (`grid-template-columns: 1fr` or `repeat(2, minmax(0, 1fr))` with `clamp()` sizing — never 3 wide monetary figures in one `390px` row). Put `white-space: nowrap` on signed monetary figures so `-` never wraps onto a prior line. On narrow charts (`<= 480px`), label bar ends directly instead of crowding x-axis ticks around zero (keep `>= 48px` between ticks or drop crowded intermediate ticks).
 
-**Look at what you made — render-once visual budget (<= 8 total tool calls; see Execution budget):** Where rendering exists (browser at `1280px` and `390px` for HTML; `scripts/finman.py render` for PDF/deck), build once, inspect once, fix real pixel defects in **one** pass, and ship — never run micro-polishing loops. When you cannot render, say so in one line and never describe an unseen file's look.
+**Visual HTML/PDF budget (<= 6 total tool calls; only when code/files run):** Write math + responsive HTML/SVG in **1** Python script, check `1280px` + `390px` in **1** render call (never install packages or debug missing browsers; if no renderer is ready, skip rendering, say so in one line, and ship), make at most **1** surgical fix, and reply immediately. Never describe an unseen file's look.
 
 **Rendered QA check (catch defects invisible in raw code):** verify every gain/loss sign and colour matches its plain-English direction; one wide bear-to-bull range sits beside the verdict on screen/slide 1 (not buried behind method tiles); phone tables put the answer column next to row labels without clipping; charts carry finding titles, calendar-year labels, direct value labels, scaled readable units (`$2.2T`, not `$2,174,410m`), and zero overlapping axes or empty zero bars; every slide/page uses identical rolled numbers with no text/table overflow.
 
@@ -2637,9 +2640,10 @@ Read once from the top as the person who asked:
    - Whenever a chart uses scaled units (`k`, `m`, `B`), print the exact unrounded headline figure explicitly in prose or a table beside it.
    - Whenever a binding constraint (downside floor, DSCR, covenant, budget cap) sets the walk-away ceiling, state **both** the binding ceiling and the unconstrained base headline number side by side.
    - Whenever stating total proceeds or total cost for shares or units, print the exact per-share or per-unit price right beside the total.
+   - Whenever recommending waiting, delaying or staging an action, state the exact currency cost or benefit of that waiting window right beside the annualized figure.
 4. **Metadata & locale:** unit, period, source, date and consequence on every number; estimates/memory marked; user's language, currency and country rules; price change separate from return.
 5. **Plain human voice:** understandable to a smart outsider, jargon explained once, free of the five AI prose habits, no work diary or second verdict block, as short as stakes allow.
-6. **Files checked once:** rendered at desktop (`1280px`) and mobile (`390px`) with figures matching text (one fix pass max).
+6. **Files checked once (only when files run):** rendered at `1280px` and `390px` in 1 call where a renderer is ready (or noted in one line if unavailable), with figures matching text and at most 1 fix pass.
 
 Then send, with no filler chat closer or trailing summary.
 
