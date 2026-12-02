@@ -54,7 +54,11 @@ test('sigmafinanceman: each topic of SKILL.md stays within its o200k_base token 
     (cmd) => spawnSync(cmd, ['-c', 'import tiktoken'], { env }).status === 0,
   );
   if (!tiktokenPython) {
-    t.skip('tiktoken not installed; install tiktoken for exact o200k_base budget check');
+    const msg = 'tiktoken not installed; install tiktoken for exact o200k_base budget check';
+    if (process.env.REQUIRE_TIKTOKEN === '1') {
+      assert.fail(`${msg} (REQUIRE_TIKTOKEN=1)`);
+    }
+    t.skip(msg);
     return;
   }
   const code = [
