@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readdirSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -15,24 +15,64 @@ test('sigmafinanceman: offline selftest of every model, the reverse DCF, the sce
   assert.match(r.stdout, /PASS {2}Post-money SAFE owns amount \/ cap/);
 });
 
-// SKILL.md plus every reference file must stay at or under 50,000 tokens on the OpenAI tokenizer (o200k_base).
-// With tiktoken installed the count is exact; without it, bytes / 3.5 stands in: this prose runs about 3.9 bytes a token
-// (161,569 bytes for 41,424 tokens on 2026-11-18), so the estimate over-counts by about a tenth and fails before the real cap does.
-test('sigmafinanceman: SKILL.md and its references stay within 50,000 o200k_base tokens', (t) => {
-  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'sigmafinanceman');
-  const files = ['SKILL.md', ...readdirSync(path.join(dir, 'references')).filter((f) => f.endsWith('.md')).map((f) => path.join('references', f))];
-  const count = python && spawnSync(python, ['-c', [
-    'import sys, tiktoken',
-    'e = tiktoken.get_encoding("o200k_base")',
-    'print(sum(len(e.encode(open(f, encoding="utf-8").read())) for f in sys.argv[1:]))',
-  ].join('\n'), ...files], { cwd: dir, encoding: 'utf8' });
-  if (count && count.status === 0) {
-    const tokens = Number(count.stdout.trim());
-    t.diagnostic(`${tokens} tokens (tiktoken o200k_base)`);
-    assert.ok(tokens <= 50000, `${tokens} tokens, cap 50,000`);
-    return;
+// The skill is one file, SKILL.md, with a token budget per topic on the OpenAI tokenizer (o200k_base).
+// A topic runs from its `## ` heading to the next one; `heading: null` is the text above the first `## `.
+// With tiktoken installed the count is exact; without it, bytes / 3.5 stands in. That over-counts this prose
+// by about a tenth, so the estimate fails before the real cap does.
+const BUDGET = [
+  { heading: null, cap: 3000 },
+  { heading: '## Grill', cap: 5000 },
+  { heading: '## Method', cap: 10000 },
+  { heading: '## Numbers', cap: 6000 },
+  { heading: '## Stocks: valuation', cap: 18000 },
+  { heading: '## Stocks: the business', cap: 19000 },
+  { heading: '## Other investments', cap: 12000 },
+  { heading: '## Personal finance', cap: 6000 },
+  { heading: '## Buying, selling, planning', cap: 5000 },
+  { heading: '## Austria', cap: 4000 },
+  { heading: '## Europe and other countries', cap: 3000 },
+  { heading: '## Output', cap: 9000 },
+  // The installer's block every skill ends with (test/repo-invariants.test.js); the user's own text is not in the repo.
+  { heading: '## Personal instructions', cap: 100 },
+];
+const TOTAL_CAP = 100000;
+
+test('sigmafinanceman: each topic of SKILL.md stays within its o200k_base token budget', (t) => {
+  const file = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'sigmafinanceman', 'SKILL.md');
+  const topics = [{ heading: null, lines: [] }];
+  let fenced = false;
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    if (/^ {0,3}(```|~~~)/.test(line)) fenced = !fenced;
+    if (!fenced && line.startsWith('## ')) topics.push({ heading: line.trimEnd(), lines: [] });
+    topics.at(-1).lines.push(line);
   }
-  const bytes = files.reduce((n, f) => n + statSync(path.join(dir, f)).size, 0);
-  t.diagnostic(`tiktoken not installed: estimate ${Math.ceil(bytes / 3.5)} tokens from ${bytes} bytes (pip install tiktoken for the exact count)`);
-  assert.ok(bytes / 3.5 <= 50000, `${bytes} bytes estimate ${Math.ceil(bytes / 3.5)} tokens, cap 50,000`);
+  assert.deepEqual(topics.map((x) => x.heading), BUDGET.map((b) => b.heading), 'the `## ` headings must be exactly the budget list, in its order');
+
+  const texts = topics.map((x) => x.lines.join('\n'));
+  const code = [
+    'import json, sys, tiktoken',
+    'e = tiktoken.get_encoding("o200k_base")',
+    'print(json.dumps([len(e.encode(s)) for s in json.load(sys.stdin)]))',
+  ].join('\n');
+  let counts;
+  for (const cmd of ['python3', 'python']) {
+    const r = spawnSync(cmd, ['-c', code], { input: JSON.stringify(texts), encoding: 'utf8' });
+    if (r.status === 0) {
+      counts = JSON.parse(r.stdout);
+      break;
+    }
+  }
+  const how = counts ? 'tiktoken o200k_base' : 'tiktoken not installed: estimate from bytes / 3.5 (pip install tiktoken for the exact count)';
+  counts ??= texts.map((s) => Math.ceil(Buffer.byteLength(s) / 3.5));
+
+  const over = [];
+  BUDGET.forEach(({ heading, cap }, i) => {
+    const name = heading ?? '(above the first ##)';
+    t.diagnostic(`${name}: ${counts[i]}/${cap}`);
+    if (counts[i] > cap) over.push(`${name}: ${counts[i]}/${cap}`);
+  });
+  const total = counts.reduce((a, b) => a + b, 0);
+  t.diagnostic(`total: ${total}/${TOTAL_CAP} (${how})`);
+  if (total > TOTAL_CAP) over.push(`total: ${total}/${TOTAL_CAP}`);
+  assert.deepEqual(over, [], `over budget (${how})`);
 });

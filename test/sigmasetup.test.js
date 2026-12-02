@@ -115,6 +115,14 @@ test('sigmasetup has a setup guide for every installer pack and every Sigma skil
   }
 });
 
+test('sigmasetup asks where the review board is and stores it in docs/agents/issue-tracker.md, with a placeholder address', () => {
+  const skill = fs.readFileSync(join(root, 'sigmasetup', 'SKILL.md'), 'utf8');
+  const section = skill.split('\n## Review board\n')[1]?.split('\n## ')[0] ?? '';
+  assert.match(section, /where is this repo's review board/);
+  assert.match(section, /docs\/agents\/issue-tracker\.md/);
+  assert.deepEqual(section.match(/https?:\/\/[^\s`]+/g), ['https://review.example.com/<repo>']);
+});
+
 test('house files: check finds drift, apply syncs copies and sections in one go, undo puts everything back', async () => {
   const { personalLines, readConfig, plan, apply, undo } = await import('../sigmasetup/scripts/house.mjs');
   const tmp = fs.mkdtempSync(join(os.tmpdir(), 'sigmasetup-house-'));

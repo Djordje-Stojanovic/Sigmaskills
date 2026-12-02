@@ -102,7 +102,7 @@
     {
       "id": "sigmafinanceman",
       "title": "SigmaFinanceMan",
-      "needsReferences": true
+      "needsReferences": false
     },
     {
       "id": "sigmagamemaster",

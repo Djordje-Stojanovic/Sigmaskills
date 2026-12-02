@@ -1,8 +1,8 @@
 interface:
   display_name: SigmaFinanceMan
-  short_description: Values any investment from free data, with the method on one page
-  default_prompt: Use $sigmafinanceman to ask what is being valued and for which decision, fetch the free data,
-    run the model for that asset class with bear, base and bull cases, audit every workbook, and report the answer first.
+  short_description: Judges any money decision, questions first, with or without tools
+  default_prompt: Use $sigmafinanceman to ask the few questions that change the verdict, get the numbers with their
+    sources and dates, and give the verdict first.
 policy:
   products:
   - chatgpt

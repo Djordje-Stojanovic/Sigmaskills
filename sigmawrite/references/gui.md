@@ -26,7 +26,7 @@ Resolve [template.html](../template.html) relative to this installed skill's dir
 
 Read the copy's `DATA` block near the top and replace only `PAGE`, `DO`, `ANS`, and `FYI`. Preserve its style and script. Use generic project facts for the current task, not the sample content. Give each board a unique title; browser drafts are stored by title. Use a new title when reusing ids for different content. An update of the same board keeps its title and ids so the draft survives.
 
-If the host has an HTML Artifact or preview tool, follow that tool's required contract and publish or open the copy. For updates, reuse the same path when the tool supports it. If no such tool is available, provide a link to the saved HTML file and tell the user to open it in a browser. It needs no server, package, external asset, or lab-specific tool. If HTML cannot be delivered, put the same ids, groups, options, and prompts in chat and accept a plain-text reply; state that interactive controls are unavailable.
+If the host has an HTML Artifact or preview tool, follow that tool's required contract and publish or open the copy. For updates, reuse the same path when the tool supports it. If no such tool is available, provide a link to the saved HTML file and tell the user to open it in a browser. It needs no server, package, external asset, or lab-specific tool. A board that takes typed answers opens as its own page (a file or a hosted page): a host's inline frame can drop the page and the draft with it. The bar shows `saved <time>` after each change, or a warning when this page cannot save. If HTML cannot be delivered, put the same ids, groups, options, and prompts in chat and accept a plain-text reply; state that interactive controls are unavailable.
 
 ### Board data
 

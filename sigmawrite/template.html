@@ -56,7 +56,7 @@ kbd{font:11px ui-monospace,monospace;border:1px solid var(--line);border-radius:
 </style>
 <div class="wrap"><h1 id="h"></h1><p class="sub" id="s"></p><nav id="nav"></nav><div id="main"></div>
 <h2 id="x">General answers</h2><textarea id="any" style="min-height:80px" placeholder="Anything else: ideas, worries, orders, questions…"></textarea></div>
-<div class="bar"><span id="cnt" class="sub"></span><label class="sub"><input type="checkbox" id="hide"> hide read</label><span id="keys" class="sub"><kbd>j</kbd>/<kbd>k</kbd> move · <kbd>x</kbd> read · <kbd>1</kbd>–<kbd>9</kbd> pick · <kbd>e</kbd> write · <kbd>Esc</kbd> back · <kbd>g</kbd> general · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> copy</span><button class="go" id="copy">Copy my answers</button><textarea id="out" readonly></textarea></div>
+<div class="bar"><span id="cnt" class="sub"></span><b id="sv" class="sub"></b><label class="sub"><input type="checkbox" id="hide"> hide read</label><span id="keys" class="sub"><kbd>j</kbd>/<kbd>k</kbd> move · <kbd>x</kbd> read · <kbd>1</kbd>–<kbd>9</kbd> pick · <kbd>e</kbd> write · <kbd>Esc</kbd> back · <kbd>g</kbd> general · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> copy</span><button class="go" id="copy">Copy my answers</button><textarea id="out" readonly></textarea></div>
 <script>
 const STAT=["done","doing","not now"],$=s=>document.querySelector(s),KEY="sigmawritegui:"+PAGE.title;
 const G=[["Your action",DO],["Answers to your questions",ANS],["FYI",FYI]];
@@ -79,7 +79,9 @@ const cards=[...document.querySelectorAll(".card")],chk=c=>c.querySelector(".top
 function mark(c,on){if(on!==undefined)chk(c).checked=on;c.classList.toggle("read",chk(c).checked);}
 function upd(){$("#cnt").textContent=cards.filter(c=>c.classList.contains("read")).length+" of "+cards.length+" read";save();}
 function state(){const o={any:$("#any").value,c:{}};cards.forEach(c=>o.c[c.dataset.id]={r:chk(c).checked,t:c.querySelector("textarea").value,v:[...c.querySelectorAll("input[type=radio]:checked")].map(r=>r.name+"="+r.value)});return o;}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state()))}catch(e){}}
+// The draft is read back after every write: a host frame without storage must say so, never lose text in silence.
+function save(){let ok=false;try{const v=JSON.stringify(state());localStorage.setItem(KEY,v);ok=localStorage.getItem(KEY)===v}catch(e){}
+ const s=$("#sv");s.textContent=ok?"saved "+new Date().toLocaleTimeString():"NOT SAVED on this page: copy your answers before you leave it";s.className=ok?"sub":"warn";}
 try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o){$("#any").value=o.any||"";cards.forEach(c=>{const s=o.c[c.dataset.id];if(!s)return;mark(c,s.r);c.querySelector("textarea").value=s.t||"";c.querySelectorAll("input[type=radio]").forEach(r=>r.checked=s.v.includes(r.name+"="+r.value));});}}catch(e){}
 cards.forEach(c=>{chk(c).onchange=()=>{mark(c);upd();};c.oninput=e=>{if(e.target.type!=="checkbox"){mark(c,true);upd();}};});
 $("#any").oninput=save;$("#hide").onchange=e=>document.body.classList.toggle("hide",e.target.checked);upd();
