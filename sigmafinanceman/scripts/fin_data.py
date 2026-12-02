@@ -303,6 +303,7 @@ def fundamentals(ticker, years=5, cik=None):
            "bs_date": max(bs_dates[-1], ends[-1]) if bs_dates else ends[-1],
            "last_10k": max((e.get("filed", "") for e in tenk), default=None),
            "concept_forms": concept_forms,
+           "mixed_annual": mixed_annual or len(ann_forms) > 1,
            "annual_form": ann_forms[0] if not mixed_annual and len(ann_forms) == 1 else None}
     out["ltm"] = ltm(out)
     return out

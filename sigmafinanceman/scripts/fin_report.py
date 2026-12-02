@@ -71,7 +71,7 @@ def dcf_report(f, a, r, grid):
     if ann_form:
         filing_line = f"Latest {ann_form}: fiscal year ended {f['fiscal_year_ends'][-1]} (filed {f.get('last_10k') or 'date not in the SEC facts'})."
     else:
-        mixed = len({val for val in (f.get("concept_forms") or {}).values() if val}) > 1
+        mixed = bool(f.get("mixed_annual")) or len({val for val in (f.get("concept_forms") or {}).values() if val}) > 1
         filing_line = f"SEC company facts{' (mixed filings)' if mixed else ''}: fiscal year ended {f['fiscal_year_ends'][-1]}."
     steps = [
         f"Start from what the company sold: revenue of {mh(v('revenue_base'))} in the last fiscal year ({rev_form or 'SEC filing'}).",
