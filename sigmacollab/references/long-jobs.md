@@ -4,10 +4,22 @@ Seen in one run, 23 to 24 Nov 2026, on CPU High-RAM (0.26 units per hour; 1 h 45
 
 ## Files in
 
+- Download large footage, weights, or datasets directly on the runtime (`curl -L`, `wget`, `yt-dlp`, `hf download`) at datacenter speed instead of uploading 500 MB+ from a local machine. Upload only local-only inputs (scripts, configs, short clips, private bundles).
 - The target path of `colab upload` starts with `content/` (`colab upload -s NAME local.zip content/local.zip`); without it the file lands somewhere else.
 - `colab upload` can exit 0 and still print `Upload failed:`. Check the text, not only the exit code.
 - A 1.6 GB archive failed as one plain upload. Split into 16 MiB parts, it went up in parallel, each part retried on failure, then joined on the runtime.
 - A private repo goes up as a `git bundle`: no token reaches the runtime, so it cannot clone.
+
+## GPU fast path (no silent CPU fallbacks)
+
+- **CUDA libs for `faster-whisper` / `ctranslate2`:** pip wheels put `libcublas.so.12` and `libcudnn` under `site-packages/nvidia/*/lib`, which the loader misses unless exported (otherwise `ctranslate2` silently drops to CPU `int8`):
+
+```bash
+export LD_LIBRARY_PATH="$(python3 -c 'import glob, os, site; print(":".join(d for p in site.getsitepackages() for d in glob.glob(os.path.join(p, "nvidia", "*", "lib"))))'):/usr/local/cuda/lib64:${LD_LIBRARY_PATH:-}"
+```
+
+- **FFmpeg:** check `ffmpeg -hide_banner -encoders | grep h264_nvenc` and use `-c:v h264_nvenc` instead of CPU `libx264`.
+- **Headless Chromium / WebGL:** probe `nvidia-smi` and pass `--use-gl=angle --use-angle=vulkan` or `--use-gl=egl`, verifying the WebGL renderer is not software `SwiftShader`. If a job must run on CPU, use CPU High-RAM instead of a GPU runtime.
 
 ## Output back
 

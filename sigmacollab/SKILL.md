@@ -52,8 +52,10 @@ A long job never hangs on one open connection. A dropped socket can kill a block
 - **Detach.** Start the long work as a background process on the runtime, so it lives on when your connection drops. Each `exec` after that is short.
 - **Write the state to disk.** The job writes its log, its progress and, last, an exit marker with its exit code, to files on the runtime. A short status check reads them and knows at once: running, failed or done. Never trust an exit code of 0 from `exec` alone: it can be 0 when the code raised.
 - **Stop on its own step.** Teardown and the spend check are a separate step, tied to the unit and time cap, not to one command ending cleanly. When the marker says done or failed, or the cap is reached, download what is there and stop the runtime.
+- **Download big inputs on Colab.** Pull large footage, model weights, or datasets directly inside the runtime from their URL or HuggingFace repo at datacenter speed; never upload 500 MB+ from a local machine when the runtime can fetch them.
+- **No silent CPU fallbacks on a GPU runtime.** Add `nvidia/cublas/lib`, `nvidia/cudnn/lib`, and `/usr/local/cuda/lib64` to `LD_LIBRARY_PATH` so `ctranslate2`/`faster-whisper` runs on CUDA instead of CPU `int8`. Encode with FFmpeg `h264_nvenc` instead of `libx264`, and verify headless Chromium uses GPU/EGL instead of software SwiftShader. If the job is CPU-bound, rent CPU High-RAM instead of a GPU.
 
-- Big uploads, a detached job's output, a Windows program under Wine: [references/long-jobs.md](references/long-jobs.md).
+- Big uploads, GPU fast-path probes, a detached job's output, a Windows program under Wine: [references/long-jobs.md](references/long-jobs.md).
 - A crew of parallel workers gets one runtime each (`-s JOB-1`, `-s JOB-2`), so no two wait on one build lock; each sends its work back as a `git bundle`. Drive a runtime with `colab exec`: a runtime takes a limited number of SSH sessions, set by the plan, and answers `429` past it.
 - Name every runtime of the job; touch only those names. Other workers' runtimes are not yours: never `stop --all`.
 - Before a big card, stop your own idle runtimes: they burn units, and it may clear a 412.
