@@ -28,7 +28,7 @@ ffmpeg -loglevel error -f lavfi -i color=c=black:s=256x256:d=0.1 -frames:v 1 -c:
 - **Headless Chromium / WebGL:** `nvidia-smi` only proves the driver sees the GPU and Chrome flags (`--use-gl=angle --use-angle=vulkan` or `--use-gl=egl`) only request a backend. Print `UNMASKED_RENDERER_WEBGL` in headless mode to confirm NVIDIA/EGL rather than software `SwiftShader`:
 
 ```bash
-google-chrome --headless=new --no-sandbox --use-gl=egl --dump-dom 'data:text/html,<script>const g=document.createElement("canvas").getContext("webgl"),e=g&&g.getExtension("WEBGL_debug_renderer_info");document.body.textContent=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):"NO_WEBGL";</script>' | grep -iE 'NVIDIA|SwiftShader|NO_WEBGL'
+google-chrome --headless=new --no-sandbox --use-gl=egl --dump-dom 'data:text/html,<body><pre id=r></pre><script>const g=document.createElement("canvas").getContext("webgl"),e=g&&g.getExtension("WEBGL_debug_renderer_info");document.getElementById("r").textContent="WEBGL_"+"RENDERER="+(e&&g.getParameter(e.UNMASKED_RENDERER_WEBGL)||"NO_WEBGL");</script></body>' | grep -o 'WEBGL_RENDERER=[^<]*'
 ```
 
 If a job must run on CPU, use CPU High-RAM instead of a GPU runtime.
