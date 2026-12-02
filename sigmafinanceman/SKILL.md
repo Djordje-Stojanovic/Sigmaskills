@@ -56,6 +56,7 @@ CFO,"cash flow from operations; in a sentence about people, the chief financial 
 CFROI,cash flow return on investment
 CIK,Central Index Key: the SEC's number for a filer
 COE,cost of equity (the same as ke)
+COGS,cost of goods sold
 CPI,consumer price index (HICP: the EU's harmonised version)
 D&A,depreciation and amortisation
 D/E,debt-to-equity ratio
@@ -123,11 +124,13 @@ P/E / P/B,price to earnings / price to book value
 PEG,P/E divided by the growth rate
 PID,property income distribution (UK REIT dividend stream subject to 20% WHT)
 PPA,power purchase agreement
+PPE,"property, plant and equipment"
 PV,present value
 PVGO,present value of growth opportunities = price minus EPS / ke
 R&D,research and development
 REIT,real estate investment trust
 rf,risk-free rate
+ROA,return on assets
 ROC,return on capital
 ROE / ROIC,return on equity / on invested capital
 ROIIC,return on incremental invested capital
@@ -150,6 +153,7 @@ VAT,value added tax
 VIN,vehicle identification number
 WACC,weighted average cost of capital
 WHT,withholding tax
+YTM,yield to maturity
 ```
 
 ## Grill
@@ -218,7 +222,7 @@ Ask a question only if two likely answers lead to different verdicts, sizes, sea
 ### Natural openings (examples, not templates)
 
 - *Enough facts given:* "My savings account pays 1.8%; another bank offers 2.6% on €6,000. Worth switching?" Answer in Reply 1: €48 more interest a year before tax, check for any notice period or promo expiry, and switch if none. Zero questions needed.
-- *Phone chat, no web, unknown horizon:* "I can put €400 a month aside and don't know when I'll need it." Give a clear provisional split (keep a liquid reserve first, put only money you can leave 5+ years into broad equities) and ask in plain prose: do you already hold a cash reserve, and do you carry any debt above 5%? Mention no scripts or web lookups.
+- *Phone chat, no web, unknown horizon:* "I can put €400 a month aside and don't know when I'll need it." Give a clear provisional split (keep a liquid reserve first, put only money you can leave 5–10+ years—10+ for firm goals, 5–10 only if flexible—into broad equities) and ask in plain prose: do you already hold a cash reserve, and do you carry any debt above 5%? Mention no scripts or web lookups.
 - *Named amount with web/code:* "I want to put €5,000 into one tech stock." Fetch price and filings first, open with two lines of live facts, then ask only the 1–2 deciding questions (is the €5,000 spare after a reserve, and could you hold through a drop to €2,500?). Size the answer in euros.
 
 ### Partial or conflicting replies
@@ -1249,7 +1253,7 @@ Then decompose revenue the way the business works:
 - *Segments and regions.* The segment note in the annual report gives revenue and segment profit (note: the reported segment profit measure can differ from consolidated operating profit). A group's margin often hides one segment that earns all the profit and one that loses money.
 - *Recurring versus one-off.* Subscriptions, consumables and service contracts recur; equipment sales, projects and licences do not. Recurring revenue deserves more trust only when retention is reported and high.
 - *Customer concentration.* US GAAP requires disclosure of any single customer at **10% or more** of revenue (ASC 280). Ask what happens if it leaves or squeezes price.
-- *Cash cycle.* `DSO + DIO - DPO`, where DSO uses credit sales, DIO uses COGS, and DPO uses purchases (or a disclosed COGS proxy). A short or negative cycle means customers and suppliers fund growth; Gateway's cycle fell from 28 days in 1995 to minus 8 in 1999 (Mauboussin and Rappaport, Expectations Investing, ch. 6, table 6-2). Because the three ratios use different denominators, multiplying the mixed-denominator cash cycle by revenue growth does not establish cash tied up: compute `Δreceivables + Δinventory - Δpayables` on their distinct growth bases instead. Worked approximation (valid only if all three balances scale with the same revenue denominator): 46 + 60 - 40 = 66 days; revenue growth of 200 then ties up roughly `200 x 66 / 365 = 36` of cash.
+- *Cash cycle.* `DSO + DIO - DPO`, where DSO uses credit sales, DIO uses cost of goods sold (COGS), and DPO uses purchases (or a disclosed COGS proxy). A short or negative cycle means customers and suppliers fund growth; Gateway's cycle fell from 28 days in 1995 to minus 8 in 1999 (Mauboussin and Rappaport, Expectations Investing, ch. 6, table 6-2). Because the three ratios use different denominators, multiplying the mixed-denominator cash cycle by revenue growth does not establish cash tied up: compute `Δreceivables + Δinventory - Δpayables` on their distinct growth bases instead. Worked approximation (valid only if all three balances scale with the same revenue denominator): 46 + 60 - 40 = 66 days; revenue growth of 200 then ties up roughly `200 x 66 / 365 = 36` of cash.
 - *Operating leverage.* How much of the cost base is fixed. High fixed costs make profit rise faster than revenue on the way up and fall faster on the way down. Look at incremental margins: change in operating profit / change in revenue over two or three years. Worked: revenue rises from 2,000 to 2,400 and operating profit from 300 to 420; the incremental margin is 120 / 400 = 30%, against an average margin that rose from 15% to 17.5%. If the incremental margin stays above the average, margins keep rising; if it falls below, the expansion is ending.
 
 **Know which numbers drive this business.** Every industry has two or three operating numbers that lead the accounts. Track them from the filings and calls, check each definition (companies change them), and compare them with the leading rivals. A filing defines such a number; it does not vouch for it. Operating metrics and adjusted figures sit outside the audited statements, and the SEC expects only that each comes with its definition, its use and a note when the method changes (SEC Release 33-10751, 2020). Write "as the company defines and reports it" and give the definition; never call such a number accurate or verified.
@@ -1343,7 +1347,7 @@ Then place the industry in one of three cases (Greenwald and Kahn, Competition D
 - *One firm has an advantage:* it should defend and extend it; judge whether it does, and whether the barrier is weakening.
 - *A few firms share the advantages:* profit depends on how they treat each other. Stable prices, matched capacity and no price wars mean cooperation; one firm buying share with price means the cooperation is ending, and margins for all can fall.
 
-**The industry sheet.** One row per industry, for starting a report with or without the web. Find the company's row; ask for or look up the numbers in the third column first, from the company's own filings; then compare the company with the row and with its own ten-year record. The row is a starting point for questions, never the company: a firm far from its row needs a reason. Margins are pre-tax operating margins and returns after-tax returns on capital of US listed firms in January 2026, one year and not a cycle average (Damodaran, margins and EVA by industry, January 2026); for financial firms, return on equity against cost of equity. "Breaks: X" is paragraph X of Stocks: valuation, Where the standard model breaks; "Dividends" and "Unit economics" are parts with those names.
+**The industry sheet.** One row per industry, for starting a report with or without the web. Find the company's row; look up the numbers in the third column first from the company's own filings (without the web, answer conditionally from given facts and ask at most the 1–2 most decisive metrics per Grill); then compare the company with the row and with its own ten-year record. The row is a starting point for questions, never the company: a firm far from its row needs a reason. Margins are pre-tax operating margins and returns after-tax returns on capital of US listed firms in January 2026, one year and not a cycle average (Damodaran, margins and EVA by industry, January 2026); for financial firms, return on equity against cost of equity. "Breaks: X" is paragraph X of Stocks: valuation, Where the standard model breaks; "Dividends" and "Unit economics" are parts with those names.
 
 ```csv
 industry,makes money by,numbers to ask first,op margin / ROC (Damodaran US Jan 2026),what ends the moat or cycle,value with,misleads
@@ -1465,7 +1469,7 @@ Grade the numbers before you value them. Profit is an opinion; cash is closer to
 
 **The non-GAAP bridge.** List every adjustment between reported and "adjusted" profit for several years. Stock pay, restructuring that recurs and acquisition costs at a serial acquirer are real costs. EBITDA ignores the capital a business must spend; references to it should make you check capex first (Buffett, 2000 letter, in Cunningham). Worked from a filing: Uber's 2025 10-K bridges income from operations of $5,565 million to Adjusted EBITDA of $8,730 million. The add-backs include stock-based pay of $1,826 million (21% of the adjusted figure) and legal, tax and regulatory reserve changes of $564 million, after $1,123 million the year before: both recur. The bridge sits in MD&A under the non-GAAP heading, with the company's own list of the measure's limits.
 
-**Beneish M-score.** `M = -4.84 + 0.920 DSRI + 0.528 GMI + 0.404 AQI + 0.892 SGI + 0.115 DEPI - 0.172 SGAI + 4.679 TATA - 0.327 LVGI` (Beneish, Financial Analysts Journal, 1999; screen only—never proof of fraud—and not for banks/insurers). Define all eight inputs exactly (subscript `t` = current year, `t-1` = prior year): `DSRI = (Rec_t/Sales_t) / (Rec_{t-1}/Sales_{t-1})`; `GMI = GrossMargin_{t-1} / GrossMargin_t`; `AQI = [1 - (CA_t + NetPPE_t)/Assets_t] / [1 - (CA_{t-1} + NetPPE_{t-1})/Assets_{t-1}]` (non-current/non-PPE asset share); `SGI = Sales_t / Sales_{t-1}`; `DEPI = [Dep_{t-1}/(Dep_{t-1} + NetPPE_{t-1})] / [Dep_t/(Dep_t + NetPPE_t)]`; `SGAI = (SGA_t/Sales_t) / (SGA_{t-1}/Sales_{t-1})`; `LVGI = [(CL_t + LTD_t)/Assets_t] / [(CL_{t-1} + LTD_{t-1})/Assets_{t-1}]`; and **TATA is a current-period ratio, not a year-on-year index**: `(Income from continuing operations_t - CFO_t) / Assets_t` (state which published TATA variant is used and match its calibrated threshold; `-1.78` is the 8-variable screen cutoff). Worked with `DSRI 1.30, GMI 1.05, AQI 1.10, SGI 1.25, DEPI 1.00, SGAI 0.95, TATA 0.06, LVGI 1.05`: `1.196 + 0.554 + 0.444 + 1.115 + 0.115 - 0.163 + 0.281 - 0.343 = 3.199`, giving `M = -1.641` (`-1.64`, above `-1.78`). The largest terms say where to look first.
+**Beneish M-score.** `M = -4.84 + 0.920 DSRI + 0.528 GMI + 0.404 AQI + 0.892 SGI + 0.115 DEPI - 0.172 SGAI + 4.679 TATA - 0.327 LVGI` (Beneish, Financial Analysts Journal, 1999; screen only—never proof of fraud—and not for banks/insurers). Define all eight inputs from raw balance-sheet/expense fields (`Rec`=receivables, `CA`=current assets, `NetPPE`=net property, plant and equipment [PPE], `Dep`=depreciation, `SGA`=selling, general & administrative expense, `CL`=current liabilities, `LTD`=long-term debt; `t`=current, `t-1`=prior): `DSRI = (Rec_t/Sales_t) / (Rec_{t-1}/Sales_{t-1})`; `GMI = GrossMargin_{t-1} / GrossMargin_t`; `AQI = [1 - (CA_t + NetPPE_t)/Assets_t] / [1 - (CA_{t-1} + NetPPE_{t-1})/Assets_{t-1}]`; `SGI = Sales_t / Sales_{t-1}`; `DEPI = [Dep_{t-1}/(Dep_{t-1} + NetPPE_{t-1})] / [Dep_t/(Dep_t + NetPPE_t)]`; `SGAI = (SGA_t/Sales_t) / (SGA_{t-1}/Sales_{t-1})`; `LVGI = [(CL_t + LTD_t)/Assets_t] / [(CL_{t-1} + LTD_{t-1})/Assets_{t-1}]`; and **TATA is a current-period ratio, not a year-on-year index**: `(Income from continuing operations_t - CFO_t) / Assets_t` (`-1.78` is the stated screening choice, calibrated to Beneish's 1999 8-variable TATA variant; state your TATA definition). Worked with `DSRI 1.30, GMI 1.05, AQI 1.10, SGI 1.25, DEPI 1.00, SGAI 0.95, TATA 0.06, LVGI 1.05`: `1.196 + 0.554 + 0.444 + 1.115 + 0.115 - 0.163 + 0.281 - 0.343 = 3.199`, giving `M = -1.641` (`-1.64`, above `-1.78`). The largest terms say where to look first.
 
 **Items outside the headline numbers.**
 - *Leases, pensions and other debt-like items:* add them to debt when you compare leverage (how to treat them in value is in Stocks: valuation, A DCF that holds together).
@@ -1494,7 +1498,7 @@ Grade the numbers before you value them. Profit is an opinion; cash is closer to
 
 Worked grade: cash conversion of 60% for three years, receivables days from 46 to 66, and an M-score of -1.64 with a clear explanation for none of them make a C: the answer may value the company, but the action is "wait" until the receivables are explained. The same numbers with a new auditor and a delayed filing make a D.
 
-**With a shell:** `python3 scripts/finman.py ratios TICKER` prints the ratio history; `scripts/finman.py analyze TICKER` adds red flags, the Altman Z-score and the Piotroski F-score; `scripts/finman.py three TICKER` builds the three statements with a balance check. A flag from the script is a question for the notes, not a verdict. **By hand:** ask the user to paste the cash-flow statement and the receivables, inventory and deferred revenue lines for two years, and run the checks above.
+**With a shell:** `python3 scripts/finman.py ratios TICKER` prints the ratio history; `scripts/finman.py analyze TICKER` adds red flags, the Altman Z-score and the Piotroski F-score; `scripts/finman.py three TICKER` builds the three statements with a balance check. A flag from the script is a question for the notes, not a verdict. **By hand:** use given statement lines (if missing, give a conditional read and ask at most 1–2 decisive items per Grill, e.g. two-year CFO/net income and receivables) and run the checks above.
 
 ### Who really owns what: structures that change the case
 
@@ -1686,9 +1690,9 @@ A let property is a small business with one customer and a big loan. Value it on
 | DSCR | NOI / yearly loan payments | under 1: you pay in every month |
 | IRR | all cash out and in, with the sale at the end | the full return; it needs a price-growth guess, so show it with 0% growth too |
 
-Worked, assumed: price 300,000, buying costs 9% (27,000), rent 1,100 a month. Gross yield `13,200 / 300,000 = 4.4%`. Less 5% empty (660), 1% upkeep reserve (3,000), insurance and unrecovered costs (600): NOI `8,940`. Net yield `8,940 / 327,000 = 2.73%`. Loan `210,000` at `3.8%` over 25 years: `1,085/mo` (`13,025/yr`). `DSCR = 8,940 / 13,025 = 0.69`: the owner adds `340/mo` from salary before tax. Do not confuse cash burn with an economic loss: part of that payment repays principal, and year-1 `NOI - interest = 8,940 - 7,980 = +960/yr` before taxes, selling costs and appreciation. Run a zero-growth after-tax IRR modelling debt paydown and exit cash before claiming price growth is required. Because asset yield sits on `327,000` while appreciation applies to the `300,000` property, each 1% of yearly price growth adds `3,000 / 117,000 = 2.56 pts` to equity return (not `2.79`).
+Worked, assumed: price 300,000, buying costs 9% (27,000), rent 1,100 a month. Gross yield `13,200 / 300,000 = 4.4%`. Less 5% empty (660), 1% upkeep reserve (3,000), insurance and unrecovered costs (600): NOI `8,940`. Net yield `8,940 / 327,000 = 2.73%`. Loan `210,000` at `3.8%` over 25 years: `1,085/mo` (`13,025/yr`). `DSCR = 8,940 / 13,025 = 0.69`: the owner adds `340/mo` from salary before tax. Do not confuse cash burn with an economic loss: part repays principal—opening-balance approximation (`opening balance x APR = 7,980`) gives year-1 `NOI - interest ≈ +960/yr`; schedule year-1 interest is `7,891.20` (`NOI - interest = +1,048.80/yr`) before tax, exit costs and appreciation. Run a zero-growth after-tax IRR modelling debt paydown and exit cash before claiming price growth is required. Because asset yield sits on `327,000` while appreciation applies to the `300,000` property, each 1% of yearly price growth adds `3,000 / 117,000 = 2.56 pts` to equity return (not `2.79`).
 
-The loan's income effect in one line: `income ROE = y + (y - i) x loan / own money`, with `y` the net yield on total cost and `i` the loan rate. Here, before taxes and repayment: `2.73 + (2.73 - 3.80) x (210/117) = 0.81%`. Add capital growth separately on the property price (`+ price_growth x price / own_money = +2.56 pts` per 1% rise; `-20%` price fall costs `-51.3%` of own money).
+The loan's income effect in one line: `income ROE = y + (y - i) x loan / own money`, with `y` the net yield on total cost and `i` the loan rate. Here, before tax and repayment (unrounded `y = 8,940/327,000 = 2.7339%`): `2.7339% + (2.7339% - 3.80%) x (210/117) ≈ 0.82%`. Add capital growth separately on the property price (`+ price_growth x price / own_money = +2.56 pts` per 1% rise; `-20%` price fall costs `-51.3%` of own money).
 
 **Keep or sell a property already owned.** The purchase price is history. The money at stake is what a sale would put in the bank today: value less the loan, selling costs and tax. The return on it is (NOI - interest + expected price growth) / that sum. Worked, assumed: value 300,000, loan 150,000, costs and tax of a sale 15,000: 135,000 would be freed. NOI 8,940 less interest 5,700 leaves 3,240, or 2.4%; with 2% price growth (6,000) it is 6.8%. Set that against the plain alternative after tax, and say which part of the 6.8% is rent and which is hope. An inherited flat gets the same test: "would you buy it today with 135,000 of your own money?"
 
@@ -1713,7 +1717,7 @@ Size each adjustment from evidence and name it: the local price index for time, 
 
 Worked, adjustments assumed: a comparable sold 14 months ago at 5,000 per m2. Index +3% since: 5,150. It has no lift on the third floor, the subject has one: +4%, 5,356. It needed a new bathroom, the subject is renovated: +300, 5,656. Two more sales, adjusted the same way, give 5,400 and 5,800; they needed larger changes, so the first weighs half and each of the others a quarter: 0.5 x 5,656 + 0.25 x 5,400 + 0.25 x 5,800 = 5,628. For a 72 m2 flat: 389,000 to 418,000, likely 405,000. Asked 449,000: 11% over the likely value, so open with the evidence, not with a round discount.
 
-By hand, with no web: ask the user for three to five recent sales they know of (the agent must show comparables on request; neighbours and the building's manager know them) and do steps 3 to 5. Never produce a per-m2 value for a street from memory.
+By hand, with no web: if no recent sales were given, follow Grill (give a conditional framework and ask in one question for any recent local sold price/m2 from the agent, neighbours or manager) and run steps 3 to 5. Never produce a per-m2 value for a street from memory.
 
 Before signing, the facts a model cannot see: the land register extract (owner, liens, easements), the building permit against what was built, the association's last three minutes and accounts, the energy certificate, and for a house a survey by a builder. A seller slow to produce any of these is information.
 
@@ -1730,7 +1734,7 @@ A young company pays nothing for years and usually ends at zero. Value a stake b
 
 **Documents over stories:** an exact ownership or dilution calculation needs the cap table and term sheet (and last 24 months of cash/burn for investors). Following Grill, if they are missing, ask at most the 1–2 deciding terms (e.g. cap/discount or fully diluted share count) or show a conditional dilution table; never invent cap-table terms.
 
-**Round maths.** `Post-money = pre-money + new money`; `new investor share = new money / post-money`. Define "pre-money" as the agreed fully diluted denominator—including the option pool top-up and converting SAFEs/notes only as the term sheet specifies.
+**Round maths.** `Post-money = pre-money + new money`; `new investor share = new money / post-money`; `round share price = pre-money valuation / fully diluted pre-money shares`. Pre-money valuation is the **numerator**; the agreed fully diluted pre-money share count is the **denominator** (including any option pool top-up and converting SAFEs/notes only as the term sheet specifies).
 
 **Post-money SAFE** (Y Combinator standard form): `investment / cap` estimates the holder's share just before the priced round for cap-only conversions with the stated capitalization and new pool (Y Combinator, SAFE user guide, 2026). A priced round below or close to the cap can give the SAFE a larger share, and discount or most-favoured-nation terms can change it. Each SAFE dilutes founders rather than other SAFEs: add them up before signing the next.
 
@@ -1744,7 +1748,7 @@ Worked: founders hold 8,000,000 shares. SAFE 1: 500,000 at a 5m post-money cap =
 
 **The waterfall.** At a sale, each preferred holder takes the larger of its preference (usually 1x the money in, non-participating) and its share as common. Worked (Kupor, Secrets of Sand Hill Road): 10m bought 20%. Sale at 40m: the preference pays 10m, converting would pay 8m, so the investor takes 10m and common shares 30m. Above a 50m sale the investor converts. If the preferred were participating: 10m plus 20% of the other 30m = 16m, common gets 24m. Read the lowest plausible exit first; that is where the terms bite. Senior series are paid before junior ones; escrow of 10 to 15% of the price is commonly held back for 12 to 18 months (Kupor, 2019), and earn-outs pay only if targets are met: put each on its own date.
 
-**An option grant.** Run each exit through the waterfall first: `options x max(0, common's price per share at that exit - strike)`, then weight over exits, deduct tax, and compare against salary given up. Worked on the sale above: 10,000,000 fully diluted shares, investor holds 2,000,000, grant of 20,000 options at strike `1.00`. At `40m`, common gets `30m / 8,000,000 = 3.75/sh`, so the grant pays `20,000 x 2.75 = 55,000` pre-tax. At `15m`, the investor takes `10m`, common gets `0.625/sh`, below strike: zero. If key terms are missing, follow Grill (`<= 2` deciding questions—usually fully diluted share count/strike and preference stack—or show a conditional exit table; flag exercise-window and local exercise tax). Treat the grant as a lottery ticket priced at the pay cut over vesting.
+**An option grant.** Run each exit through the waterfall: `options x max(0, common price/sh - strike)`, deduct exercise/exit tax, **discount each dated after-tax payoff to the forgone-salary date**, then probability-weight across exits before comparing to after-tax salary given up (never compare undiscounted proceeds directly to salary). Worked on the sale above: 10,000,000 fully diluted shares, investor holds 2,000,000, grant of 20,000 options at strike `1.00`. At `40m`, common gets `30m / 8,000,000 = 3.75/sh`, paying `20,000 x 2.75 = 55,000` pre-tax at exit (deduct tax and discount back to the salary date before comparing). At `15m`, the investor takes `10m`, common gets `0.625/sh`, below strike: zero. If key terms are missing, follow Grill (`<= 2` deciding questions—usually fully diluted share count/strike and preference stack—or show a conditional exit table; flag exercise-window and local exercise tax). Treat the grant as a lottery ticket priced at the pay cut over vesting.
 
 **Terms that move money** (the normal column follows Kupor's sample term sheet). Check these before the valuation:
 
@@ -1782,7 +1786,7 @@ A fund's own numbers: DPI = cash paid back / cash paid in; TVPI adds the marked 
 
 **A profitable small firm or a partner's stake** is row 1 of the first table, with private-company corrections:
 
-- Separate **seller's discretionary earnings (SDE)** (profit + owner's pay/perks + non-cash charges, for an owner-operator) from **cash flow after a replacement manager's salary** (EBITDA/FCF minus market manager pay and maintenance capex), and match the transaction multiple to the exact cash-flow measure used.
+- Separate **seller's discretionary earnings (SDE)** (profit + owner's pay/perks + non-cash charges, for an owner-operator) from **cash flow after a replacement manager**: normalize existing owner/manager payroll and never double-deduct maintenance capex—start from **EBITDA** (less maintenance capex and incremental manager pay) **or** from **FCF after maintenance** (less incremental manager pay only; e.g. `100 - 30 = 70`). Match the multiple to that exact measure.
 - Value = that cash flow x the multiple firms of this size and trade sold for. In the US, the 2,117 small firms sold in Q2 2026 went for an average of 2.7 times cash flow and 0.7 times revenue, at a median price of 349,250 USD (BizBuySell Insight Report, Q2 2026, broker-reported). Check which earnings a published multiple uses before applying it, and look up the user's country and sector (broker reports, chamber of commerce). Small firms sell for far lower multiples than listed ones because the buyer cannot diversify, cannot sell quickly, and the customers may follow the seller.
 - **Equity bridge:** in a cash-free/debt-free deal that already includes delivery of normal working capital, adjust only for **delivered minus target working capital** (do not subtract normal working capital twice). Subtract debt and exceptional debt-like items (unpaid taxes, accrued holiday pay) only if not already captured in the deal or working-capital base. Ask what leaves with the seller: key customers, lease, licences, key staff.
 - A minority stake with no say and no exit is worth less than its share of the whole: ask for a shareholder agreement with dividend rules, tag-along and a buy-out formula before the price.
@@ -1805,7 +1809,7 @@ A bond is a loan with fixed payments, so the maths is exact; the questions are w
 - **Currency.** A higher yield in another currency is the market's pay for that currency's expected fall and its swings. The safe asset is in the currency the money will be spent in, priced off that country's government bonds.
 - **Deposits and government savings products:** compare net of tax at the same term, check what early withdrawal costs, and check whose deposit insurance covers it and up to what sum per bank: 100,000 EUR in the EU (`## Europe and other countries`), 250,000 USD per depositor, bank and ownership category in the US (FDIC, 2026), 120,000 GBP per person and bank in the UK since 1 December 2025 (FSCS, 2026).
 
-By hand: price, yield of a one- or two-payment bond, D x move, expected loss. With web: the government curve, the bond's prospectus and a dated quote, the newest default study. With a shell: `scripts/finman.py bond bond.json` (yield, duration, convexity, rate shocks, spread). **Script caveats:** `bond` defaults to a US Treasury curve and models conventional maturity valuation only (not callable schedules)—supply the local benchmark curve in `bond.json` and check callable yields separately.
+By hand: price, yield of a one- or two-payment bond, D x move, expected loss. With web: the government curve, the bond's prospectus and a dated quote, the newest default study. With a shell: `scripts/finman.py bond bond.json` (yield, duration, convexity, rate shocks, spread). **Script caveats:** `bond` defaults to a US Treasury fallback and models non-callable maturity only—pass maturity-matched decimal `treasury` (and optional `treasury_source`) in `bond.json` to override it (a curve alone leaves the US fallback active; the report still labels a supplied local reference "Treasury"); check callable yields separately.
 
 ### Funds
 
@@ -1872,7 +1876,7 @@ asset,bad case to plan with,basis
 gold,-77% real over 21 years,"1980-2001, table above"
 bitcoin,-76% so far; plan with more,"12 years of history, table above"
 one startup,-100%,65% of financings lose money
-a spread of 25 startup cheques,-50% to -100% stress loss over 10+ yr,"36% chance of no 10x (independent 4% odds; net of fees/carry)"
+a spread of 25 startup cheques,-50% to -100% net-of-fees/carry stress loss over 10+ yr,"36% chance of no 10x from gross 4% independent odds; fees/carry worsen net loss"
 a B-rated bond,-55% of the stake if it defaults,recovery 44.9
 let property with a loan,-(price fall x leverage),a 20% fall at 2.56x equity leverage is -51.3% of own money
 one collectible,-100% if fake; else the fees both ways,
@@ -1937,7 +1941,7 @@ When someone asks "what should I do with 300 a month" or "with 20,000", walk dow
 |---|---|---|
 | 1 | Pay every bill, minimum debt payment, and legally required or ruin-preventing insurance on time | Late fees, default interest, or an uninsured ruinous loss (liability, health, disability/term life with dependants) beat every return below |
 | 2 | A starter reserve: one month of essential spending | Without it the next car repair goes on the dearest credit |
-| 3 | Employer match or state bonus vs high-cost debt | Compare the user's **realized** bonus, vesting and withdrawal lock-up directly against the certain after-tax interest saved on debt above expected share returns; take the higher guaranteed net gain first |
+| 3 | Employer match or state bonus vs high-cost debt | Compare the **conditional** realized bonus (after vesting risk and lock-up) on a common date against **certain** after-tax interest saved on high-cost debt; only an immediately vested match is guaranteed—let the math set the order |
 | 4 | Clear remaining high-cost debt (rate above expected share return) | A certain, tax-free return at the debt's rate, beating risky equity expectations |
 | 5 | Fill the reserve to 3 to 6 months of essential spending | See "Reserve" |
 | 6 | Fund dated goals (<5 years: tax bill, deposit, car, renovation) in a separate safe bucket | Deposits or maturity-matched bonds; equities can halve before the date (`5–10 years` is conditional on goal flexibility and loss capacity) |
@@ -1945,7 +1949,7 @@ When someone asks "what should I do with 300 a month" or "with 20,000", walk dow
 | 8 | Debt between the safe rate and expected share return: split, or follow temperament | Expected equity gain is uncertain while debt payoff is certain; show the small cost of comfort and let the user choose |
 | 9 | Debt below the safe rate after tax: pay as agreed, invest the rest | Paying it early earns less than an insured deposit |
 
-The rungs turn on three rates, each looked up or asked, never guessed: the debt's effective rate (from the contract: ask); the safe rate (the best insured deposit or a one-year government bill in the user's currency, after tax); and the expected share return in money terms, about 4 to 5% after inflation (`## Other investments`, first table) plus the central bank's inflation target, less fund costs and tax. With a 2% target that is roughly 6 to 7% before costs and tax; recompute it when inflation differs. The order of the rungs holds in every country; only the rates and the names of the accounts change. Euro-area banks paid households 2.33% on new deposits of up to one year and charged 7.82% on new consumer loans and 3.62% on new home loans (ECB, bank interest rate statistics for September 2026): by those numbers a consumer loan is rung 4 and a home loan sits near rung 8 or 9. US card accounts that paid interest were charged 22.36% in August 2026 (Federal Reserve G.19): rung 4 anywhere.
+The rungs turn on three rates, each looked up or asked, never guessed: the debt's effective rate (from the contract: ask); the safe rate (the best insured deposit or a one-year government bill in the user's currency, after tax); and the expected share return in money terms, about 4 to 5% after inflation (`## Other investments`, first table) plus the central bank's inflation target, less fund costs and tax. With a 2% target that is roughly 6 to 7% before costs and tax; recompute it when inflation differs. The rung list is a starting order, not an unconditional rule in every country: local rates, tax, vesting, penalties and access set the order. Euro-area banks paid households 2.33% on new deposits of up to one year and charged 7.82% on new consumer loans and 3.62% on new home loans (ECB, bank interest rate statistics for September 2026): by those numbers a consumer loan is rung 4 and a home loan sits near rung 8 or 9. US card accounts that paid interest were charged 22.36% in August 2026 (Federal Reserve G.19): rung 4 anywhere.
 
 Name only the wrappers eligible in the user's country of tax residence: UK ISA (20,000 GBP/yr in 2026–27, gov.uk) and workplace/personal pensions; US 401(k) and IRA (irs.gov); Canada TFSA and RRSP (canada.ca); Austria in `## Austria`. Check access and home-country taxation per wrapper—for instance, HMRC allows a non-resident to retain and transfer an existing UK ISA and keep its UK tax relief while new contributions are generally restricted (verify home-country tax treatment). An account that deducts contributions and taxes payouts beats one that taxes now and frees payouts when today's tax rate exceeds the expected retirement rate.
 
@@ -2031,7 +2035,7 @@ nominal annual real rate (r/12),10 years,20 years,30 years,40 years
 4%,147,367,694,"1,182"
 ```
 
-5. **Check what they already do first.** Capital already saved grows by `(1 + r)^n`: `x1.81` over 30 years at 2%, `x3.24` at 4%. Add current monthly saving x the factor above. If that reaches the capital needed, the plan works: say so, and give the margin.
+5. **Check what they already do first (one compounding basis throughout).** Compound existing capital on the **same basis** as step 4 (never mix effective lump-sum growth with nominal monthly saving): **effective** annual `(1 + r)^n` (`x1.8114` at 2%/30y, `x3.2434` at 4%/30y) with effective monthly factors (`685.27` at 4%/30y); **nominal** monthly `(1 + r/12)^(12n)` (`x1.8212` at 2%, `x3.3135` at 4%) with the nominal table above. Add current monthly saving x the matching factor. If that reaches the target, say so and give the margin.
 
 Worked: wanted 2,400 a month, pensions 1,400, gap 1,000. Capital = `12,000 / 0.039 = 307,700` (state the withdrawal rate's conditions: 30-year US-data horizon, 90% success, fees, flexibility). At **4% effective real annual** over 30 years (`685.27`), required saving is **`449/month`** (under 4% nominal convertible monthly, `694`, it is `443/month`; 20 years needs `839`; 2% over 30 years needs `624`). The two levers that matter are when saving starts and what it costs; the return is not in the saver's hands.
 
@@ -2110,7 +2114,7 @@ Worked (anchored on steep early depreciation): new car 30,000 worth 15,000 after
 
 **Buying used from a private seller:**
 - **Never call asking prices "fair value":** anchor on completed sales (label active listings an asking-price ceiling only).
-- **Price the warranty gap accurately:** the EU consumer sales directive (EU 2019/771, Arts. 3, 10–11) governs trader-to-consumer contracts (2-year minimum legal guarantee, reducible to 1 year on used goods in some states, with a 1-year reversed burden of proof), but it does **not** erase domestic private-sale defect remedies (e.g. Austria's ABGB §922, Germany's BGB §437). Private sellers can validly limit or exclude liability under local law and contract terms—check the actual written exclusion before pricing the private-sale discount (Akerlof, 1970).
+- **Price the warranty gap accurately:** the EU consumer sales directive (EU 2019/771, Arts. 3, 10–11) governs trader-to-consumer contracts (2-year minimum legal guarantee, reducible to 1 year on used goods in some states, with a 1-year baseline defect presumption that Member States may extend to 2 years under Art. 11(2)—check local implementation), but it does **not** erase domestic private-sale defect remedies (e.g. Austria's ABGB §922, Germany's BGB §437). Private sellers can validly limit or exclude liability under local law and contract terms—check the actual written exclusion before pricing the private-sale discount (Akerlof, 1970).
 - **Hold back inspection and first-repair cash:** never spend 100% of the budget on sticker price for a used vehicle, machine, or home; budget upfront for an independent inspection and a first-year repair buffer.
 - **Verify identity before signing or matching any offer:** check serial/VIN, title, invoice, inspection reports, and repair records in daylight. German police estimate 1 in 3 used cars sold in Germany has a rolled-back odometer, inflating price by ~EUR 3,000 on average, and clean rollbacks evade basic readers (ADAC, 2026). Watch for dealers posing as private agents, pay traceably, and walk away from pressure or off-platform payment requests.
 
@@ -2148,7 +2152,7 @@ eBay.co.uk (UK),0% up to 300 listings/mo (ex vehicles),"£0.10 + 7% to £20 + 4%
 Kleinanzeigen (DE),0% listings & Sicher bezahlen escrow,small escrow fee (Adyen; 14-day release),private sales (Kleinanzeigen 2026)
 ```
 
-To clear `600` after eBay US fees (`13.6% + $0.40`) and `35` seller-paid shipping with **no buyer tax** needs `735` (net at `600` is `483`), which sold comps rule out. Note eBay US assesses fees on sales tax and buyer-paid shipping too—label those inputs and redo on the platform's basis (at `600 + 6%` sales tax = `636`, `13.6% + 0.40` fee and `35` shipping leave **`478.10`**). Buyer-side fees still cap bids, so check both sides locally. Instant car-buy portals offer a fast floor, yet ADAC tests show they pay below private sales and often cut online quotes on-site (ADAC, 2026). The dealer's `400` is the separate trade-in channel floor: private sale must beat it enough to pay for the hours.
+To clear `600` after eBay US fees (`13.6% + $0.40`) and `35` seller-paid shipping with **no buyer tax** needs `735.42` exact (`736` clears `>= 600`; `735` clears `599.64`; net at `600` is `483`), which sold comps rule out. Note eBay US assesses fees on sales tax and buyer-paid shipping too—label those inputs and redo on the platform's basis (at `600 + 6%` sales tax = `636`, `13.6% + 0.40` fee and `35` shipping leave **`478.10`**). Buyer-side fees still cap bids, so check both sides locally. Instant car-buy portals offer a fast floor, yet ADAC tests show they pay below private sales and often cut online quotes on-site (ADAC, 2026). The dealer's `400` is the separate trade-in channel floor: private sale must beat it enough to pay for the hours.
 
 Rules that follow:
 
@@ -2227,9 +2231,10 @@ Worked: `1,000` gain on a share sale: tax `275`, net `725`. Foreign dividend `10
 
 **Tariff option.** A person whose income is so low that the income tax bands (below) give less than 27.5% can ask for assessment at the tariff, but only for all capital income together (BMF, 2026). It pays for students, pensioners with small pensions, or a year without earnings. Compute both.
 
-**Moving a depot** counts as a sale at market value unless the tax claim stays traceable (BMF, Substanzgewinne, 2026):
+**Moving a depot** counts as a sale at market value unless the tax claim stays traceable (EStG §27(6)(2); BMF, Substanzgewinne, 2026):
 - *Austrian to Austrian (same owner):* instruct the outgoing broker to transmit purchase costs to the new broker (same bank: no tax).
-- *Cross-border (foreign to foreign, and from 1 July 2026 foreign to Austrian):* the owner notifies the Austrian tax office within one month.
+- *Austrian to foreign (same owner):* under EStG §27(6)(2), the owner can instruct the outgoing Austrian institution to notify the competent Finanzamt within one month to avoid a deemed sale.
+- *Other cross-border (foreign to foreign, and from 1 July 2026 foreign to Austrian):* the owner notifies the Austrian tax office within one month.
 - If the new bank gets no purchase prices, it takes market value less 0.5% for each month since purchase, never below half. Tax withheld on that guess is not final: the person files with the real prices.
 - A gift or inheritance is not a sale: show the bank the deed or the inheritance decision so it withholds nothing.
 
@@ -2287,7 +2292,7 @@ With an agent and an 80% loan, standard buying costs run roughly 10 to 12% of th
 
 **Selling (ImmoESt).** The gain on a sale is taxed at 30% (EStG §§30, 30a; USP, 2026). The notary or lawyer computes and pays it. Three cases change the bill:
 
-- **Main residence:** exempt only when the seller **gives up the main home** (`Hauptwohnsitzaufgabe`) after living there continuously for at least 2 years from purchase to sale, or for **5 continuous years** within the last 10 years; land up to 1,000 m2 included (BMF, 2026). Ask for registration dates, not impressions.
+- **Main residence:** exempt only when the seller **gives up the main home** (`Hauptwohnsitzaufgabe`) after living there continuously for at least 2 years from purchase (or completion of construction) to sale, or for **5 continuous years** within the last 10 years; land up to 1,000 m2 included (BMF, 2026). Ask for registration dates, not impressions.
 - **Old property** bought before 31 March 2002 (verify last purchase and rezoning facts first): standard flat `4.2%` of proceeds (`14%` deemed gain x `30%`). For qualifying old land rezoned after 1987, §30(4)(1) deems acquisition cost at `30%` of proceeds (`70%` base x `30%` ImmoESt = **`21%` of proceeds**). For a qualifying rezoning after 31 December 2024 (sold after 30 June 2025), the 30% rezoning surcharge increases positive income from rezoned land by 30% (subject to proceeds cap and application date), giving **`27.3%` of proceeds** in the simple all-land deemed-base case. Real gain can be elected if lower.
 - **Self-built house:** the building part is exempt if it earned no income in the last ten years; the land part is taxed.
 
@@ -2420,15 +2425,11 @@ Length cuts everything else — method, work diary, background, repeated verdict
 
 ### Who reads it
 
-Write to one person. Warren Buffett writes Berkshire's annual report to his sisters — "highly intelligent" yet "not experts in accounting or finance" — giving "the information I would wish them to supply me if our positions were reversed" (preface to the SEC's *A Plain English Handbook*, 1998). Assume that reader unless shown otherwise: sharp, busy, about to risk their own money, often on a phone.
-
-Match the user's level: someone who writes "FCF yield" needs no definition; someone asking if a share is "a good deal" does. When unsure, write for the outsider and put specialist detail lower down — plain words lose the expert nothing, and never delete complex facts.
-
-Use the user's language throughout, including headers and chart labels. Keep local form terms (tax or account names) in the original with a short gloss.
+Write to one sharp, busy reader risking their own money, often on a phone (Buffett's "intelligent non-expert" standard, SEC *A Plain English Handbook*, 1998). Match the user's level: skip definitions when they use terms like "FCF yield", otherwise write plainly and put specialist detail lower down without dropping facts. Use the user's language throughout (including headers and chart labels), keeping local tax/account names in the original with a short gloss.
 
 ### The first screen
 
-A reader who stops after the first screen gets all five items above in order: action and number; bear-to-bull range with rough odds; the 1–2 load-bearing reasons; full amount placed and goal check; what flips the view and what was not checked.
+A reader who stops after the first screen gets the relevant items above in order: action and number; bear-to-bull range with rough odds; 1–2 load-bearing reasons; full amount placed and goal check; what flips the view and what was not checked (skip forced blocks on a small arithmetic or filing lookup).
 
 Illustration of the shape (not a form):
 
@@ -2461,7 +2462,7 @@ In follow-ups, get shorter — name only what moved: "over 15 years in place of 
 
 ### How long
 
-Length follows stakes; the five items stay in every answer.
+Length follows stakes; the relevant items stay in every answer.
 
 ```csv
 the question,the answer,what it adds to the five items
@@ -2599,7 +2600,7 @@ spreadsheet,"inputs in one place, marked and sourced; formulas, not pasted value
 - **Slides read alone:** write sentence titles first so they tell the story ("The shares cost 62 and are worth about 48." "The price needs 9% growth; ten years gave 4%." "A rate cut next year is the main risk." "Wait for 48 or for the 2027 decision."), then add one proving chart/table per slide. Split overflowing slides instead of shrinking type.
 - **Spreadsheets:** blue typed inputs (sourced in notes, never hard-coded inside formulas), black formulas, green cross-sheet links, negatives in brackets, and name which cells to edit and where the answer sits.
 
-With a shell, `scripts/finman.py` writes shared-number outputs (`--formats xlsx,pptx,svg,html`). **Actual CLI limits:** `audit FILE.xlsx` requires LibreOffice and the `.meta.json` sidecar to recalculate and compare formulas against Python cells; `render FILE` converts supported files to PDF and writes page images only when `pdftoppm` is installed. Edit the draft before sending: sentence headline, full range + bear case beside it, finding slide titles, and cut unused tables.
+With a shell, `scripts/finman.py` writes shared-number outputs (`--formats xlsx,pptx,svg,html`). **Actual CLI limits:** `audit FILE.xlsx` runs LibreOffice formula checks even without a sidecar; with `<stem>.cells.json` present, it also compares recalculated values against Python cells. `render FILE` writes PDF and (when `pdftoppm` is installed) page images. Edit the draft before sending: sentence headline, full range + bear case beside it, finding slide titles, cut unused tables.
 
 Without the script (files available): write one self-contained offline HTML file (inline CSS, system font, ~70-char column, 16–18px body, 1.5 line-height, ragged right, largest type on verdict, tabular right-aligned scrolling tables, inline SVG charts with printed values, light/dark + print CSS). A PDF is that page printed to file with page breaks checked.
 
@@ -2630,7 +2631,7 @@ Good design makes the answer faster to find:
 
 Read once from the top as the person who asked:
 
-1. **Five items present:** verdict once with its number, whole amount placed, goal/fact check, bear case + max loss, what was not checked.
+1. **Relevant items present:** verdict once with its number, whole amount placed, goal/fact check, bear case + max loss, what was not checked (skip forced blocks on a small arithmetic or filing lookup).
 2. **One consistent set of numbers:** identical across text, tables, charts and files; one action and entry price following from value; redo key sums.
 3. **Explicit headline & bridge completeness:**
    - Whenever a chart uses scaled units (`k`, `m`, `B`), print the exact unrounded headline figure explicitly in prose or a table beside it.
