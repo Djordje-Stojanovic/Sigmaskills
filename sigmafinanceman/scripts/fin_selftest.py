@@ -227,6 +227,11 @@ def asset_review_cases():
     k = A.bond({"coupon": 0.06, "years": 5, "price": 98, "face": 1000})
     ok &= check("Face 1,000 quoted at 98: price per 100 reads 98, the yield equals face 100's",
                 near(k["price"], 98) and near(k["ytm"], A.bond({"coupon": 0.06, "years": 5, "price": 98})["ytm"]))
+    bl = A.bond({"coupon": 0.03, "years": 5, "price": 99, "treasury": 0.0222})
+    blr = A.bond_report({"coupon": 0.03, "years": 5, "price": 99, "treasury": 0.0222}, bl)
+    bl_txt = " ".join(blr["steps"] + blr["sources"])
+    ok &= check("Bond with supplied treasury and no treasury_source says 'supplied benchmark', never 'FRED'",
+                "supplied benchmark" in bl_txt and "FRED" not in bl_txt, bl_txt)
     # funds: calendar time; no adjusted closes stops
     fh = {"dates": ["2020-01-01", "2020-02-01", "2022-01-01"], "closes": [100, 100, 121], "adj": [100, 100, 121], "dividends": [], "source": "f"}
     ok &= check("Fund with prices in Jan 2020, Feb 2020 and Jan 2022 (100, 100, 121) earns 10 % a year", near(A.fund(fh, fh, 0)["fund_cagr"], 0.10))

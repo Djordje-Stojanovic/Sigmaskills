@@ -2,8 +2,8 @@ interface:
   display_name: SigmaFinanceMan
   short_description: Judges any money decision, verdict first, with or without tools
   default_prompt: Use $sigmafinanceman to judge a money decision verdict first when facts suffice, ask 1-2 questions
-    only when a missing fact flips the verdict, and back every number with its primary source and date, with or without
-    tools.
+    only when a missing fact flips the verdict, and label every number with its source and date (primary sources where
+    live data is available; user inputs, assumptions, or dated memory when offline).
 policy:
   products:
   - chatgpt

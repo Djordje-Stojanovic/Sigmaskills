@@ -1162,9 +1162,10 @@ def bond_report(b, r):
            ["Modified duration", r["modified"]], ["Convexity", r["convexity"]], ["Accrued interest paid to the seller (per 100 face)", r["accrued"]]],
           ["text", "auto"])
     m["row_formats"] = {0: "num", 1: "pct", 2: "pct", 3: "pct", 4: "num1", 5: "num1", 6: "num1", 7: "num"}
+    tsrc = b.get("treasury_source") or "supplied benchmark"
     steps = [f"The bond pays {pct(b['coupon'], 2)} a year on its face for {b['years']} years and costs {r['price']:.2f} per 100.",
              f"The one rate that makes the payments worth the price is the yield to maturity: {pct(r['ytm'], 2)}.",
-             (f"Against the Treasury of the same length ({pct(b['treasury'], 2)}, {b.get('treasury_source', 'FRED')}), that is "
+             (f"Against the Treasury of the same length ({pct(b['treasury'], 2)}, {tsrc}), that is "
               f"{pct(r['spread'], 2)} extra for the credit risk and the lower liquidity.") if r["spread"] is not None else "",
              f"Rate risk: a 1-point rise in yields cuts the price about {pct(-r['shocks'][3][1])} (modified duration {r['modified']:.1f}).",
              f"Held a year: {pct(r['one_year'][1][1])} if yields stay, {pct(r['one_year'][0][1])} if they rise a point (payments in the "
@@ -1175,7 +1176,7 @@ def bond_report(b, r):
             "kpis": [("Price", f"{r['price']:.2f}"), ("Current yield", pct(r["current_yield"])), ("Duration", f"{r['modified']:.1f}")],
             "steps": [s for s in steps if s], "tables": [m, sc, t], "charts": [],
             "notes": ["The yield assumes every payment arrives on time and is reinvested at the same yield; a default or a call breaks that."],
-            "sources": [b.get("source", "the user"), b.get("treasury_source", "")]}
+            "sources": [b.get("source", "the user"), tsrc if r["spread"] is not None else b.get("treasury_source", "")]}
 
 
 def fund(h, bench, fee):
