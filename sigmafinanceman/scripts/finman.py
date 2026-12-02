@@ -156,6 +156,8 @@ def run_asset(cmd, args):
     if cmd == "venture":
         return A.venture_report(data, A.venture(data)), stem
     if cmd == "purchase":
+        for k, v in o.items():
+            data[k] = {"value": v, "source": "set by the user"}
         if data.get("discount_rate") is None:
             rf, day, url = D.risk_free()
             data["discount_rate"] = {"value": rf, "source": f"US 10-year Treasury {day} ({url.split('&')[0]})"}
@@ -165,23 +167,22 @@ def run_asset(cmd, args):
                 raise SystemExit(f"vast.ai lists no {data['gpu']} offers: set rent_per_use in {args.target}")
             data["rent_per_use"] = {"value": A.pctile(prices, 0.5), "source": f"median of {len(prices)} live vast.ai offers for one "
                                     f"{data['gpu']}, $/GPU-hour ({url.split('?')[0]})"}
-        for k, v in o.items():
-            data[k] = {"value": v, "source": "set by the user"}
         return A.purchase_report(data, A.purchase(data)), stem
     if cmd == "property":
+        for k, v in o.items():
+            data[k] = {"value": v, "source": "set by the user"}
         if data.get("mortgage_rate") is None:
             rows, url = D.fred("MORTGAGE30US", "2025-01-01")
             data["mortgage_rate"] = {"value": rows[-1][1] / 100, "source": f"Freddie Mac 30-year fixed, FRED MORTGAGE30US {rows[-1][0]}"}
-        for k, v in o.items():
-            data[k] = {"value": v, "source": "set by the user"}
         return A.property_report(data, A.property_model(data)), stem
     if cmd == "collectible":
-        ref, live_cur = None, "USD"
+        ref, live_cur = None, None
         if data.get("pokemon"):
             cards, url = D.card_price(data["pokemon"])
             ref = [(f"{c['name']} {c['set']['name']} {k} {lab} ({c['tcgplayer'].get('updatedAt', '')})", v)
                    for c in cards for k, p in c.get("tcgplayer", {}).get("prices", {}).items()
                    for lab, v in p.items() if lab in ("low", "mid", "high", "market") and v]
+            live_cur = "USD"
             data.setdefault("sources", []).append(url.split("&q=")[0] + " (TCGplayer prices, USD)")
         return A.collectible_report(data, A.collectible(data, ref, live_currency=live_cur)), stem
     if cmd == "bond":

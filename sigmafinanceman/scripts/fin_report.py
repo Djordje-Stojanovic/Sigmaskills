@@ -68,7 +68,11 @@ def dcf_report(f, a, r, grid):
     mh = F.money_human
     rev_form = _filing_form(f, "revenue")
     ann_form = _filing_form(f)
-    latest_filing = f"Latest {ann_form}" if ann_form else "Latest SEC filing"
+    if ann_form:
+        filing_line = f"Latest {ann_form}: fiscal year ended {f['fiscal_year_ends'][-1]} (filed {f.get('last_10k') or 'date not in the SEC facts'})."
+    else:
+        mixed = len({val for val in (f.get("concept_forms") or {}).values() if val}) > 1
+        filing_line = f"SEC company facts{' (mixed filings)' if mixed else ''}: fiscal year ended {f['fiscal_year_ends'][-1]}."
     steps = [
         f"Start from what the company sold: revenue of {mh(v('revenue_base'))} in the last fiscal year ({rev_form or 'SEC filing'}).",
         f"Grow it: {F.pct(v('growth_y1'))} in year 1 ({a['growth_y1']['source']}), slowing each year to {F.pct(r['g'])} "
@@ -113,7 +117,7 @@ def dcf_report(f, a, r, grid):
     wf_steps.append(("Equity value", r["equity"], "total"))
     return {
         "kind": "dcf", "title": f"{f['name']} ({f['ticker']}) DCF",
-        "subtitle": f"{latest_filing}: fiscal year ended {f['fiscal_year_ends'][-1]} (filed {f.get('last_10k') or 'date not in the SEC facts'}). "
+        "subtitle": f"{filing_line} "
                     f"Balance sheet of {bs_date}; valued on {price_date}. Tables in $ millions.",
         "hero": {"value": F.per_share(r["value_per_share"]), "label": "DCF fair value per share, base case",
                  "line": f"Bear to bull: {F.per_share(bear_v)} to {F.per_share(bull_v)} ({F.pct(r['upside'])} vs {F.per_share(v('price'))} price; "
@@ -329,8 +333,12 @@ def earnings_report(f, e):
     m = e["margins"]
     rev = e["lines"][0]
     q = e["rows"]
+    ann_form = _filing_form(f)
+    sub = (f"Quarter ended {e['quarter_end']} from the SEC filings (a fiscal Q4 = the {ann_form} year minus three 10-Q quarters)."
+           if ann_form == "10-K" else
+           f"Quarter ended {e['quarter_end']} from SEC {ann_form or 'annual'} + interim filings (a fiscal Q4 = the {ann_form or 'annual filing'} year minus three interim quarters).")
     return {"kind": "earnings", "title": f"{f['name']} ({f['ticker']}) earnings review",
-            "subtitle": f"Quarter ended {e['quarter_end']} from the SEC filings (a fiscal Q4 = the {_filing_form(f) or 'annual filing'} year minus three 10-Q quarters).",
+            "subtitle": sub,
             "hero": {"value": F.pct(rev["yoy"]), "label": "revenue growth vs the same quarter a year ago",
                      "line": f"Gross margin {F.pct(m['gross_now'])} (a year ago {F.pct(m['gross_year_ago'])}), operating margin {F.pct(m['op_now'])} "
                              f"(a year ago {F.pct(m['op_year_ago'])})."},

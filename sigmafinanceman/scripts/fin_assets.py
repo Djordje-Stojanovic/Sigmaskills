@@ -988,7 +988,7 @@ def no_yield_report(ticker, h, cpi_src, r, ratio_ticker=None, o=None):
 def collectible(data, live=None, live_currency="USD"):
     """data: see SKILL.md. live: optional [(label, price)] reference prices fetched from an API (in live_currency, default USD)."""
     user_cur = data.get("currency", "USD")
-    live_cur = data.get("live_currency") or live_currency
+    live_cur = live_currency or data.get("live_currency") or "USD"
     fees = data.get("fees", {})
     sell_pct = fees.get("sell_pct", 0.13)
     ship = fees.get("shipping", 0)

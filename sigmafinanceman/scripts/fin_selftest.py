@@ -690,21 +690,31 @@ def visual_output_checks(out):
                 and "SEC 10-K filing" not in F.src(f_mix, "ebit")
                 and "SEC 20-F filing" in F.src(f_mix, "da")
                 and "SEC company facts" in F.src(f_mix, "capex")
-                and "Latest SEC filing:" in rep_mix["subtitle"]
+                and "SEC company facts (mixed filings):" in rep_mix["subtitle"]
+                and "(filed " not in rep_mix["subtitle"]
+                and "2026-02-20" not in rep_mix["subtitle"]
                 and "Latest 10-K" not in rep_mix["subtitle"],
                 f"ann={f_mix.get('annual_form')!r}; ebit={F.src(f_mix, 'ebit')!r}; sub={rep_mix['subtitle']!r}")
-    # 10. Live USD collectible quotes with currency=EUR never stamp EUR/€ onto unconverted USD prices
+    # 9b. 20-F earnings subtitle says interim filings, never 10-Q
+    f_20f_e = sample()
+    f_20f_e["annual_form"] = "20-F"
+    ea_20f = RP.earnings_report(f_20f_e, F.earnings(f_20f_e))
+    ok &= check("20-F earnings subtitle says SEC 20-F + interim filings (never 10-Q)",
+                "SEC 20-F + interim filings" in ea_20f["subtitle"] and "10-Q" not in ea_20f["subtitle"],
+                ea_20f["subtitle"])
+    # 10. Live USD collectible quotes with currency=EUR (and even live_currency=EUR) stay USD/$ ($261.00, no EUR shipping subtracted)
     live_usd = [
         ("Charizard Base holofoil low (2026-03-01)", 260.0),
         ("Charizard Base holofoil mid (2026-03-01)", 300.0),
         ("Charizard Base holofoil market (2026-03-01)", 340.0),
     ]
-    eur_live_only = {"item": "Charizard Base Holo", "currency": "EUR", "buy_price": 250, "fees": {"sell_pct": 0.13, "shipping": 15}}
+    eur_live_only = {"item": "Charizard Base Holo", "currency": "EUR", "live_currency": "EUR", "buy_price": 250,
+                     "fees": {"sell_pct": 0.13, "shipping": 15}}
     rep_live_only = A.collectible_report(eur_live_only, A.collectible(eur_live_only, live_usd))
     html_live_only = S.page(rep_live_only)
-    ok &= check("Live-only USD collectible with EUR requested stays USD/$ (never stamps € onto unconverted USD)",
-                "€" not in rep_live_only["hero"]["value"]
-                and "$" in rep_live_only["hero"]["value"]
+    ok &= check("Live-only USD collectible with currency=EUR and live_currency=EUR stays $261.00 USD (never stamps € or subtracts EUR shipping)",
+                rep_live_only["hero"]["value"] == "$261.00"
+                and "€" not in rep_live_only["hero"]["value"]
                 and S.chart_unit(rep_live_only["charts"][0]) == "USD"
                 and all(t.get("currency") == "USD" for t in rep_live_only["tables"])
                 and "€" not in html_live_only
@@ -720,6 +730,24 @@ def visual_output_checks(out):
                 and "(EUR)" not in live_tbl["title"]
                 and "not converted to EUR" in (live_tbl.get("note") or ""),
                 f"live_tbl={live_tbl['title']!r} cur={live_tbl.get('currency')!r}")
+    # 11. --set mortgage_rate applies before FRED check, so explicit --set never hits FRED
+    import finman
+    prop_path = out / "prop-set.json"
+    prop_path.write_text(json.dumps({"price": 500000, "rent_monthly": 2400, "down_pct": 0.2, "loan_years": 30, "horizon_years": 10}), encoding="utf-8")
+    old_fred = D.fred
+    fred_called = []
+    def _no_fred(*a, **kw):
+        fred_called.append((a, kw))
+        raise AssertionError("FRED should not be called when --set mortgage_rate is given")
+    D.fred = _no_fred
+    try:
+        prop_args = type("A", (), {"target": str(prop_path), "set": ["mortgage_rate=0.045"], "peers": None})()
+        prop_rep, _ = finman.run_asset("property", prop_args)
+    finally:
+        D.fred = old_fred
+    ok &= check("--set mortgage_rate skips FRED fetch in run_asset('property')",
+                not fred_called and prop_rep["kind"] == "property",
+                f"fred_called={fred_called!r}")
     return ok
 
 
