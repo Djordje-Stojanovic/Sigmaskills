@@ -39,9 +39,10 @@ const TOTAL_CAP = 100000;
 
 test('sigmafinanceman: each topic of SKILL.md stays within its o200k_base token budget', (t) => {
   const file = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'sigmafinanceman', 'SKILL.md');
+  const raw = readFileSync(file, 'utf8');
   const topics = [{ heading: null, lines: [] }];
   let fenced = false;
-  for (const line of readFileSync(file, 'utf8').split('\n')) {
+  for (const line of raw.split('\n')) {
     if (/^ {0,3}(```|~~~)/.test(line)) fenced = !fenced;
     if (!fenced && line.startsWith('## ')) topics.push({ heading: line.trimEnd(), lines: [] });
     topics.at(-1).lines.push(line);
@@ -52,18 +53,23 @@ test('sigmafinanceman: each topic of SKILL.md stays within its o200k_base token 
   const code = [
     'import json, sys, tiktoken',
     'e = tiktoken.get_encoding("o200k_base")',
-    'print(json.dumps([len(e.encode(s)) for s in json.load(sys.stdin)]))',
+    'd = json.load(sys.stdin)',
+    'print(json.dumps({"sections": [len(e.encode(s)) for s in d["sections"]], "total": len(e.encode(d["full"]))}))',
   ].join('\n');
   let counts;
+  let fullTotal;
   for (const cmd of ['python3', 'python']) {
-    const r = spawnSync(cmd, ['-c', code], { input: JSON.stringify(texts), encoding: 'utf8' });
+    const r = spawnSync(cmd, ['-c', code], { input: JSON.stringify({ sections: texts, full: raw }), encoding: 'utf8' });
     if (r.status === 0) {
-      counts = JSON.parse(r.stdout);
+      const parsed = JSON.parse(r.stdout);
+      counts = parsed.sections;
+      fullTotal = parsed.total;
       break;
     }
   }
   const how = counts ? 'tiktoken o200k_base' : 'tiktoken not installed: estimate from bytes / 3.5 (pip install tiktoken for the exact count)';
   counts ??= texts.map((s) => Math.ceil(Buffer.byteLength(s) / 3.5));
+  fullTotal ??= Math.ceil(Buffer.byteLength(raw) / 3.5);
 
   const over = [];
   BUDGET.forEach(({ heading, cap }, i) => {
@@ -71,8 +77,7 @@ test('sigmafinanceman: each topic of SKILL.md stays within its o200k_base token 
     t.diagnostic(`${name}: ${counts[i]}/${cap}`);
     if (counts[i] > cap) over.push(`${name}: ${counts[i]}/${cap}`);
   });
-  const total = counts.reduce((a, b) => a + b, 0);
-  t.diagnostic(`total: ${total}/${TOTAL_CAP} (${how})`);
-  if (total > TOTAL_CAP) over.push(`total: ${total}/${TOTAL_CAP}`);
+  t.diagnostic(`total: ${fullTotal}/${TOTAL_CAP} (${how})`);
+  if (fullTotal > TOTAL_CAP) over.push(`total: ${fullTotal}/${TOTAL_CAP}`);
   assert.deepEqual(over, [], `over budget (${how})`);
 });
