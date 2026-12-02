@@ -1327,7 +1327,62 @@ Grade the numbers before valuing:
 
 ### Who really owns what: structures that change the case
 
-Check legal structure first: dual-class voting/sunsets; European family control (related-party deals, minority blocks); holdco cash control; Chinese VIEs (offshore shell contracts, not equity; HFCAA 2-year PCAOB inspection delisting rule); SOEs (state goals > minorities); spin-off carve-out costs; depositary receipt ratios/fees/votes.
+Check legal structure first: dual-class voting/sunsets; European family control (related-party deals, minority blocks); holdco cash control; SOEs (state goals > minorities); spin-off carve-out costs; depositary receipt ratios/fees/votes.
+
+#### China, HKEX, ADR, VIE, and Emerging Markets playbook
+Emerging-market and China equities fail more often on governance, capital controls, and policy shocks than on income-statement multiples. Run every check below before valuing:
+- **VIE legal structure (China internet & restricted sectors):** Offshore Cayman/BVI shares own contractual claims over an onshore operating company, not direct equity. Check (1) whether core IP, customer contracts, and cash sit inside the wholly foreign-owned subsidiary (WFOE) or the founder-controlled onshore VIE; (2) any history of related-party carve-outs or unilateral asset transfers; (3) whether Chinese regulators have formally blessed or challenged the VIE filings (CSRC overseas listing rules).
+- **Listing venue, ADR conversion & HFCAA audit risk:** Check exact ADR-to-ordinary ratio (commonly `1:2` or `1:8`), annual ADR depositary fees (`$0.01–$0.05/sh`), currency mismatch (mainland issuers usually report in `CNY`, quote in `HKD` on HKEX or `USD` on NYSE/Nasdaq), and whether the company holds a liquid **HKEX dual-primary or secondary listing** fungible with the ADR. Under the US HFCAA (2 consecutive years without PCAOB audit inspection triggers trading ban), confirm current PCAOB inspection status and whether the user's broker settles HKEX shares directly if forced conversion occurs.
+- **Cash repatriation & capital controls (SAFE):** Onshore `CNY` cash balances do not equal freely distributable offshore `USD`/`HKD` cash. Verify offshore vs onshore cash split in the annual report footnotes, track multi-year history of actual offshore dividends/buybacks funded across SAFE approvals, and deduct the standard `10%` PRC dividend withholding tax (verify applicable double-tax treaty) plus any share-issuance offset when calculating net buyback yield.
+- **Policy, regulatory & export-control exposure:** Map dependence on Chinese policy directives (anti-monopoly, gaming hours/licenses, education/fintech rules, state "golden shares" with board vetoes) and US/EU export controls (BIS Entity List, advanced-chip/lithography restrictions, tariffs). Stress Bear case for abrupt margin or growth caps.
+- **Broader Emerging Markets governance & FX checklist (India, Korea, Taiwan, LatAm, SEA, MENA, Eastern Europe):**
+  - *Promoter / family / chaebol risk:* check **promoter share pledges** (India: `> 20%` pledged equity signals forced-margin-call collapse risk), related-party loans/guarantees to private family entities, and Korea chaebol holdco discounts / value-dilutive subsidiary spin-offs.
+  - *Share classes & tax wrinkles:* Brazil `ON` (voting) vs `PN` (non-voting preferred) liquidity/tag-along rights and `JCP` (interest on equity) tax treatment; Taiwan single-geography semiconductor/geopolitical concentration; Mexico/LatAm concession renewal risk; MENA Zakat vs corporate tax.
+  - *Hard-currency hurdle & country risk:* measure historical compounding and forward returns in the user's **hard spending currency** (`EUR`/`USD`/`CHF`), not high-inflation local currency (`TRY`, `ARS`, `BRL`, `INR`). Add Damodaran country risk premium weighted by **revenue geography**, never corporate domicile.
+  - *Primary local filing portals:* `hkexnews.hk` (HKEX), `cninfo.com.cn` (China A-shares), `bseindia.com` / `nseindia.com` (India SEBI), `rad.cvm.gov.br` (Brazil CVM), `dart.fss.or.kr` (Korea DART), `mops.twse.com.tw` (Taiwan MOPS).
+
+### High-risk and asymmetric stock basket construction
+
+When the user targets high-upside, early-stage public growth, frontier tech, turnarounds, or binary-catalyst equities where single-stock failure odds run `30–60%` (power-law payoff distribution), apply basket architecture instead of concentrated-compounder sizing:
+- **Sleeve & position limits:** cap the entire high-risk sleeve at **`10–20%`** of investable liquid net worth (zero reserve or near-term goal money). Hold **`8–15`** genuinely distinct bets at **`1.5–4.0%`** initial portfolio weight each so no single `-90%` wipeout harms life plans while one `5x–10x` winner meaningfully moves total net worth.
+- **Sizing & correlation guardrails:** size each entry to the tighter of **Loss-Budget Sizing** (assuming `-80% to -100%` Bear loss) and **Quarter-Kelly** (`<= 0.25 * f*`). Group positions sharing one macro, regulatory, or technical driver (e.g., AI capex, clinical oncology, China internet, gold miners) into one **correlation bucket** capped at `<= 25–30%` of the high-risk sleeve (`pairwise ρ <= 0.75`).
+- **Four mandatory underwriting gates per basket name:**
+  1. *Asymmetry floor:* minimum `3:1` to `5:1` Bull-to-Bear payoff ratio grounded in TAM/unit-economics math (not narrative multiples).
+  2. *Default-alive runway check:* compute exact months of cash runway at current burn (`Cash + undrawn non-callable credit / quarterly cash burn`); if `< 18 months`, model explicit equity dilution at a `20–40%` discount in Base and Bear.
+  3. *Dated Catalyst Calendar:* list 2–4 observable 6–24 month milestones (FDA readout, commercial plant ramp, breakeven quarter, regulatory license, debt refinancing) that prove or disprove the thesis on schedule.
+  4. *Binary Kill Triggers & No-Watering-Weeds rule:* pre-write exact exit triggers (cash `< 12m` with no non-dilutive path, primary milestone miss, accelerating churn, founder/CFO departure). Never average down mechanically on a falling binary stock — add capital ONLY after a fresh re-underwrite confirms a key milestone cleared (feed winners, freeze or exit broken theses).
+
+### Management scorecard, forensic quick-audit, and competitive side-by-side
+
+#### 10-point management & capital-allocation scorecard (score `0–1` each; flag `< 6/10`)
+1. **ROIC discipline:** 5–10y after-tax ROIC exceeds WACC with honest invested-capital math (no goodwill write-off masking).
+2. **Organic vs M&A clarity:** separates organic growth from acquired revenue; past M&A earned above WACC within 3 years.
+3. **Buyback timing:** average repurchase price sits below intrinsic value and net diluted share count actually declines after SBC.
+4. **Proxy pay alignment:** `> 60%` performance-linked compensation tied to per-share ROIC, FCF, or EVA rather than raw revenue or adjusted EBITDA.
+5. **Skin in the game:** CEO/founder holds meaningful equity (`>= 5x` annual base pay or `>= 1%` in mid/small caps) with recent open-market buys or zero aggressive opportunistic dumping.
+6. **SBC & dilution hygiene:** SBC `< 5%` of revenue (or fully offset in cash owner-earnings) and annual net share dilution `<= 1.5–2.0%`.
+7. **Guidance honesty:** 3–5 year audit of shareholder-letter promises vs actual delivered outcomes shows candor on misses.
+8. **Balance-sheet prudence:** permanent assets funded with long-term debt or equity, manageable 3y maturity wall, no callable margin/covenant cliffs.
+9. **Operational culture:** decentralized execution paired with centralized capital allocation (Thorndike / Mark Leonard standard) and stable CFO/auditor tenure.
+10. **Succession & governance:** clear internal bench, clean related-party disclosures, and independent board oversight.
+
+#### Schilit 7 Shenanigans & O'glove Differential Disclosure audit
+
+| Shenanigan / forensic vector | Where it hides in filings | Quantitative red flag |
+|---|---|---|
+| 1. Recording revenue too soon | Footnote 1 (Rev Rec), unbilled AR, bill-and-hold | DSO jumps `> 10–15` days YoY; unbilled AR grows faster than sales |
+| 2. Recording bogus / low-quality revenue | Related-party notes, vendor financing, round-trip deals | Gross vs net agent accounting switch; barter/rebate inflation |
+| 3. Boosting income with one-time gains | Other income, asset/investment sales, tax-rate drops | Operating profit flat while EPS rises via non-operating gains |
+| 4. Shifting current costs to future periods | Capitalized software/R&D, lengthened D&A lives, inventory | Capex/capitalized dev rises sharply vs sales; DIO expands while GM stays flat |
+| 5. Hiding liabilities / off-BS leverage | Leases, supplier finance (ASU 2022-04), sold AR, SPVs | Factored receivables + reverse factoring double true working-capital debt |
+| 6. Cookie-jar reserves / shifting income | Restructuring/warranty/litigation reserves | Sudden reserve releases conveniently hitting quarterly EPS consensus |
+| 7. Big-bath write-downs & non-GAAP abuse | Restructuring notes, Non-GAAP reconciliation table | "One-time" restructuring charges recur `3+` years; Adj EBITDA excludes cash-like SBC |
+| 8. Differential disclosure (O'glove) | Annual letter vs 10-K/20-F notes; book vs cash taxes | Glossy letter hides segment slowdown or cash tax >> book tax / deferred tax spike |
+
+#### Side-by-side rival comparison, challenger threat map & institutional delta log
+- **Side-by-side company comparison & explicit trade-off:** whenever evaluating a stock for purchase or swap, place it next to its **#1 closest rival** in one table (Revenue CAGR, Gross/EBIT Margin, Cash ROIC, FCF Conversion, Net Debt/EBITDA, Moat Trend, Accounting Grade, Reverse-DCF Implied Growth, Expected IRR) and finish with one explicit **Trade-Off Sentence**: *"Choosing A over B gains [specific advantage] and gives up [specific concession]."*
+- **Challenger & disruption landscape (4 tiers):** map (1) core incumbents, (2) Tier-1 scaled challengers, (3) Tier-2 niche/low-end disruptors (Christensen check: are incumbents ceding the ugly bottom tier?), and (4) adjacent platform giants that could bundle the product for free — plus Grove's 10X strategic-inflection check (is frontline dissonance contradicting executive optimism?).
+- **Institutional model-vs-consensus variance & earnings delta (for Gear 2 deep dives / updates):** present a 4-column variance table (`Line item | Consensus | Our Model | Why We Differ`) across Revenue, EBIT Margin, FCF, and EPS for the next 2–3 fiscal years, and on post-earnings updates log only `Prior estimate -> Reported -> Revised estimate -> Verdict impact` so every update stays sharp and auditable.
 
 ### Reading the annual report, the 10-K and the earnings call
 
