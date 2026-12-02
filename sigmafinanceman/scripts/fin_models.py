@@ -161,7 +161,8 @@ def _days(a, b):
 
 
 def src(f, concept):
-    return f"SEC 10-K filing, FY ended {f['fiscal_year_ends'][-1]}"
+    tag = f["tags"].get(concept) or "n/a"
+    return f"SEC 10-K filing, FY ended {f['fiscal_year_ends'][-1]} (us-gaap:{tag})"
 
 
 # ---------- DCF ----------
@@ -214,13 +215,16 @@ def dcf_inputs(f, o=None):
         if beta is not None else (1.0, "unavailable (under 24 matched months); 1.0 used"),
         "erp": (0.05, "equity risk premium, market standard 5 %"),
         "kd": (clamp(kd_raw, rf, rf + 0.04) if kd_raw else rf + 0.01, "interest expense / debt, held between rf and rf + 4 %"),
-        "debt": (debt, f"total debt on the balance sheet of {date}: long-term + current + short-term borrowings"),
-        "cash": (cash, f"cash and short-term investments on the balance sheet of {date}"),
-        "minority": (get("minority") or 0, (f"minority interest on {date}" if get("minority") is not None else "no minority interest filed, so 0")
+        "debt": (debt, f"total debt on the balance sheet of {date}: long-term + current + short-term borrowings (us-gaap:{f['tags'].get('debt') or 'none filed'})"),
+        "cash": (cash, f"cash and short-term investments on the balance sheet of {date} (us-gaap:{f['tags'].get('cash_all') or 'n/a'})"),
+        "minority": (get("minority") or 0, (f"minority interest on {date} (us-gaap:{f['tags'].get('minority') or 'MinorityInterest'})"
+                                            if get("minority") is not None else "no us-gaap:MinorityInterest filed, so 0")
                      + "; outside owners' share of subsidiaries"),
-        "preferred": (get("preferred") or 0, f"preferred stock on {date} (book value)" if get("preferred") else "no preferred stock filed, so 0"),
-        "investments": (get("investments") or 0, f"equity-method stakes on {date} at book value; profit is outside EBIT. "
-                        "Listed stakes: use market value from the 10-K note" if get("investments") else "no equity-method stakes filed, so 0"),
+        "preferred": (get("preferred") or 0, f"preferred stock on {date}, book value (us-gaap:{f['tags'].get('preferred') or 'PreferredStockValue'})"
+                      if get("preferred") else "no us-gaap:PreferredStockValue filed, so 0"),
+        "investments": (get("investments") or 0, f"equity-method stakes on {date} at book value (us-gaap:{f['tags'].get('investments') or 'EquityMethodInvestments'}); "
+                        "profit is outside EBIT. Listed stakes: use market value from the 10-K note"
+                        if get("investments") else "no us-gaap:EquityMethodInvestments filed, so 0"),
         "shares": (shares, shares_src),
         "price": (mkt.get("price") or 0, f"Yahoo chart price {mkt.get('price_time', '')}"),
         "terminal_g": (min(0.025, rf), "terminal growth 2.5 %, never above the risk-free rate"),

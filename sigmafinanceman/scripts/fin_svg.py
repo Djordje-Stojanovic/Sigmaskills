@@ -61,9 +61,25 @@ def _svg(w, h, body, title):
             f'style="font-family:{FONT};max-width:{w}px"><rect width="{w}" height="{h}" fill="{TOK["bg"]}"/>{body}</svg>')
 
 
-def _t(x, y, s, size=13, fill=None, anchor="start", weight="normal"):
+def _t(x, y, s, size=13, fill=None, anchor="start", weight="normal", extra=""):
+    ex = f" {extra}" if extra else ""
     return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill or TOK["ink"]}" text-anchor="{anchor}" '
-            f'font-weight="{weight}">{esc(s)}</text>')
+            f'font-weight="{weight}"{ex}>{esc(s)}</text>')
+
+
+def chart_unit(c, compact=False):
+    if c.get("unit_label"):
+        return str(c["unit_label"])
+    if c.get("unit") == "m":
+        return "$m (B/T scaled)" if compact else "$m"
+    fmt_kind = c.get("fmt")
+    if fmt_kind == "pct":
+        return "%"
+    if fmt_kind == "x":
+        return "x"
+    if fmt_kind == "ps" or c.get("kind") == "football":
+        return "$ / share"
+    return ""
 
 
 def _r(x, y, w, h, fill, extra=""):
@@ -74,7 +90,7 @@ def waterfall(c, w=720, narrow=False):
     steps = c["steps"]
     if narrow:   # a list of bars, label above, value at the end (no sideways scroll on a phone)
         return hbars({"title": c["title"], "rows": [(s[0], s[1]) for s in steps], "roles": [s[2] for s in steps],
-                      "fmt": c.get("fmt", "money"), "unit": c.get("unit")}, w=360, narrow=True)
+                      "fmt": c.get("fmt", "money"), "unit": c.get("unit"), "unit_label": c.get("unit_label")}, w=360, narrow=True)
     run, bars = 0.0, []
     for label, v, kind in steps:
         if kind == "total":
@@ -89,20 +105,24 @@ def waterfall(c, w=720, narrow=False):
     wrap_n = max(10, int(slot / 6.8))
     wrapped = [_wrap(b[0], wrap_n) for b in bars]
     max_lines = max((len(lines) for lines in wrapped), default=1)
-    top, bottom = 30, max(54, 24 + 14 * max_lines)
+    compact = c.get("unit") == "m" and c.get("fmt", "money") == "money" and max((abs(b[1]) for b in bars), default=0) >= 1e5
+    unit_txt = chart_unit(c, compact=compact)
+    top, bottom = (42 if unit_txt else 30), max(54, 24 + 14 * max_lines)
     h = 260 + top + bottom
     vmin, vmax = min(0.0, min(b[2] for b in bars)), max(b[3] for b in bars)
     y = lambda val: top + (vmax - val) / ((vmax - vmin) or 1) * (h - top - bottom)
-    compact = c.get("unit") == "m" and c.get("fmt", "money") == "money" and max((abs(b[1]) for b in bars), default=0) >= 1e5
     out = [f'<line x1="{left}" x2="{w - left}" y1="{y(0):.1f}" y2="{y(0):.1f}" stroke="{TOK["rule"]}"/>']
+    if unit_txt:
+        out.append(_t(w - left, 14, unit_txt, 11, TOK["muted"], "end"))
+    bar_rects, labels_out = [], []
     for i, (label, v, lo, hi, color) in enumerate(bars):
         x = left + i * slot + slot * 0.18
         bw = slot * 0.64
-        out.append(_r(x, y(hi), bw, y(lo) - y(hi), color))
-        out.append(_t(x + bw / 2, y(hi) - 6, fmt(v, c.get("fmt", "money"), compact=compact), 11 if len(bars) > 7 else 12, anchor="middle", weight="bold"))
+        bar_rects.append(_r(x, y(hi), bw, y(lo) - y(hi), color))
+        labels_out.append(_t(x + bw / 2, y(hi) - 6, fmt(v, c.get("fmt", "money"), compact=compact), 11 if len(bars) > 7 else 12, anchor="middle", weight="bold"))
         for k, part in enumerate(wrapped[i]):
-            out.append(_t(x + bw / 2, h - bottom + 18 + 14 * k, part, 11 if len(bars) > 7 else 12, TOK["muted"], "middle"))
-    return _svg(w, h, "".join(out), c["title"])
+            labels_out.append(_t(x + bw / 2, h - bottom + 18 + 14 * k, part, 11 if len(bars) > 7 else 12, TOK["muted"], "middle"))
+    return _svg(w, h, "".join(out + bar_rects + labels_out), c["title"])
 
 
 def _wrap(s, n):
@@ -120,33 +140,68 @@ def bars(c, w=720, narrow=False):
     labels, series = c["labels"], c["series"]
     if narrow:
         w = 360
-    h, top, bottom, left = (300 if narrow else 340), 40, 40, 12
     vals = [v for _, s, _ in series for v in s if v is not None]
     vmax, vmin = max(vals + [0]), min(vals + [0])
-    y = lambda val: top + (vmax - val) / ((vmax - vmin) or 1) * (h - top - bottom)
-    slot = (w - 2 * left) / len(labels)
-    bw = slot * 0.7 / len(series)
+    compact = c.get("unit") == "m" and c.get("fmt", "money") == "money" and max((abs(v) for v in vals), default=0) >= 1e5
+    unit_txt = chart_unit(c, compact=compact)
+    h, bottom, left = (312 if narrow else 352), 40, 12
     out = []
     lx = left
     for name, _, role in series:   # legend
         out.append(_r(lx, 10, 10, 10, ROLE.get(role, TOK["navy"])))
         out.append(_t(lx + 14, 19, name, 12, TOK["muted"]))
         lx += 24 + 7 * len(name)
+    legend_bottom = 22
+    if unit_txt:
+        uw = len(unit_txt) * 6.5 + 8
+        if lx + uw <= w - left:
+            out.append(_t(w - left, 19, unit_txt, 11, TOK["muted"], "end"))
+        else:
+            out.append(_t(w - left, 34, unit_txt, 11, TOK["muted"], "end"))
+            legend_bottom = 37
+    top = legend_bottom + (32 if len(series) > 1 else 22)
+    y = lambda val: top + (vmax - val) / ((vmax - vmin) or 1) * (h - top - bottom)
+    slot = (w - 2 * left) / len(labels)
+    bw = slot * 0.7 / len(series)
     out.append(f'<line x1="{left}" x2="{w - left}" y1="{y(0):.1f}" y2="{y(0):.1f}" stroke="{TOK["rule"]}"/>')
     show_vals = len(labels) * len(series) <= (7 if narrow else 13 if len(series) == 1 else 12)
-    compact = c.get("unit") == "m" and c.get("fmt", "money") == "money" and max((abs(v) for v in vals), default=0) >= 1e5
+    bar_rects, axis_labels, candidates = [], [], []
     for i, lab in enumerate(labels):
         for k, (name, s, role) in enumerate(series):
             v = s[i]
             if v is None:
                 continue
             x = left + i * slot + slot * 0.15 + k * bw
-            out.append(_r(x, min(y(v), y(0)), bw - 1, abs(y(v) - y(0)), ROLE.get(role, TOK["navy"])))
+            bar_rects.append(_r(x, min(y(v), y(0)), bw - 1, abs(y(v) - y(0)), ROLE.get(role, TOK["navy"])))
             if show_vals or i == len(labels) - 1:
-                out.append(_t(x + bw / 2, min(y(v), y(0)) - 4, fmt(v, c.get("fmt", "money"), compact=compact), 11 if narrow else 12, anchor="middle"))
+                candidates.append((x + (bw - 1) / 2, min(y(v), y(0)) - 5, fmt(v, c.get("fmt", "money"), compact=compact)))
         if not narrow or i % max(1, len(labels) // 7) == 0 or i == len(labels) - 1:
-            out.append(_t(left + i * slot + slot / 2, h - bottom + 18, lab, 12, TOK["muted"], "middle"))
-    return _svg(w, h, "".join(out), c["title"])
+            axis_labels.append(_t(left + i * slot + slot / 2, h - bottom + 18, lab, 12, TOK["muted"], "middle"))
+    # Draw all value labels after all bars, with halo and collision guard so tight groups never overlap.
+    font_sz = 11 if narrow else 12
+    char_w, pad_x = font_sz * 0.62, 3.0
+    halo = f'paint-order="stroke" stroke="{TOK["bg"]}" stroke-width="3.5" stroke-linejoin="round"'
+    placed, val_labels = [], []
+    # Place lower bars first so taller neighbours stagger cleanly upward into headroom.
+    for raw_cx, base_ly, txt in sorted(candidates, key=lambda item: (-item[1], item[0])):
+        tw = len(txt) * char_w
+        cx = min(max(raw_cx, left + tw / 2), w - left - tw / 2)
+        ly = base_ly
+        x0, x1 = cx - tw / 2 - pad_x, cx + tw / 2 + pad_x
+        fits = True
+        while True:
+            y0, y1 = ly - font_sz, ly + 2.0
+            overlaps = [p for p in placed if x0 < p[1] and x1 > p[0] and y0 < p[3] and y1 > p[2]]
+            if not overlaps:
+                break
+            ly = min(p[2] for p in overlaps) - 2.5
+            if ly - font_sz < legend_bottom + 2.0:
+                fits = False
+                break
+        if fits:
+            placed.append((x0, x1, ly - font_sz, ly + 2.0))
+            val_labels.append(_t(cx, ly, txt, font_sz, anchor="middle", extra=halo))
+    return _svg(w, h, "".join(out + bar_rects + axis_labels + val_labels), c["title"])
 
 
 def hbars(c, w=720, narrow=False):
@@ -157,13 +212,18 @@ def hbars(c, w=720, narrow=False):
         w = 360
     label_w = 0 if narrow else 220
     row_h = 44 if narrow else 30
-    h = 16 + row_h * len(rows)
     vals = [abs(v) for _, v in rows if v is not None]
     vmax = max(vals + [1e-9])
+    compact = c.get("unit") == "m" and c.get("fmt", "money") == "money" and vmax >= 1e5
+    unit_txt = "" if status else chart_unit(c, compact=compact)
+    top_pad = 18 if unit_txt else 0
+    h = 16 + top_pad + row_h * len(rows)
     span = w - label_w - 90
     out = []
+    if unit_txt:
+        out.append(_t(w - 6, 13, unit_txt, 11, TOK["muted"], "end"))
     for i, (lab, v) in enumerate(rows):
-        y0 = 10 + i * row_h
+        y0 = 10 + top_pad + i * row_h
         if status:
             color = TOK["gain"] if v else TOK["loss"]
         elif roles:
@@ -178,7 +238,6 @@ def hbars(c, w=720, narrow=False):
             out.append(_t(label_w - 10, y0 + 17, lab[:34], 12, TOK["muted"], "end"))
         bwid = (abs(v) / vmax * span) if v is not None else 0
         out.append(_r(label_w, by, max(bwid, 2 if status else 0), 18, color))
-        compact = c.get("unit") == "m" and c.get("fmt", "money") == "money" and vmax >= 1e5
         shown = ("pass" if v else "fail") if status else fmt(v, c.get("fmt", "money"), compact=compact)
         out.append(_t(label_w + bwid + 6, by + 14, shown, 12, weight="bold"))
     return _svg(w, h, "".join(out), c["title"])

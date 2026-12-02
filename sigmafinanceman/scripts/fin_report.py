@@ -275,7 +275,7 @@ def analysis_report(f, R, flags, z, pf):
             "kpis": [("Altman Z", f"{z:.2f}" if z else "n/a"), ("Piotroski F", f"{pf[0]} / 9"), ("Revenue growth", F.pct(R[-1]["revenue_growth"])),
                      ("Cash conversion", F.mult(R[-1]["cash_conversion"])), ("Stock pay / revenue", F.pct(R[-1]["sbc_pct"]))],
             "tables": [ft, common, common_bs, growth, pt],
-            "charts": [{"kind": "bars", "title": (f"Latest operating cash flow is {F.mult(R[-1]['cash_conversion'])} net income"
+            "charts": [{"kind": "bars", "unit": "m", "title": (f"Latest operating cash flow is {F.mult(R[-1]['cash_conversion'])} net income"
                                                   if R[-1]["cash_conversion"] is not None else f"Operating cash flow vs net income ({ends[0][:4]}-{ends[-1][:4]})"),
                         "labels": [e[:4] for e in ends],
                         "series": [("Net income", hist("net_income"), "part"), ("Operating cash flow", hist("cfo"), "total")]}],
@@ -315,7 +315,7 @@ def earnings_report(f, e):
                              f"(a year ago {F.pct(m['op_year_ago'])})."},
             "kpis": [(l["line"], F.money_human(l["now"]) if l["key"] != "eps" else F.per_share(l["now"])) for l in e["lines"][:5]],
             "tables": [t],
-            "charts": [{"kind": "bars", "title": f"Quarterly revenue {F.pct(rev['yoy'])} YoY; operating margin {F.pct(m['op_now'])}",
+            "charts": [{"kind": "bars", "unit": "m", "title": f"Quarterly revenue {F.pct(rev['yoy'])} YoY; operating margin {F.pct(m['op_now'])}",
                         "labels": [r["end"][:7] for r in q],
                         "series": [("Revenue", [r["revenue"] for r in q], "total"), ("Operating income", [r["ebit"] for r in q], "part")]}],
             "notes": ["No consensus estimates: free sources carry none, so the review compares against the company's own past.",
@@ -348,8 +348,8 @@ def budget_report(b):
                      ("Cash added per month", hero_val), ("Cash in 12 months", f"{F.money(b['path'][-1])} {cur}"),
                      ("Cash runs out", f"month {b['gap_month']}" if b["gap_month"] is not None else "not within 12 months")],
             "tables": [split, lines],
-            "charts": [{"kind": "waterfall", "title": wf_title, "steps": steps},
-                       {"kind": "bars", "title": fund_title, "labels": [f"M{m}" for m in range(13)],
+            "charts": [{"kind": "waterfall", "unit_label": cur, "title": wf_title, "steps": steps},
+                       {"kind": "bars", "unit_label": cur, "title": fund_title, "labels": [f"M{m}" for m in range(13)],
                         "series": [("Fund", b["path"], "total")]}],
             "notes": ["Savings lines leave the account (an ETF plan, extra repayments). The left-over, plus or minus, moves the emergency "
                       "cash in the 12-month path; a negative left-over spends it down."], "sources": ["the household's own numbers"]}
@@ -384,7 +384,7 @@ def three_report(f, a, m):
             "kpis": [("Revenue Y1", mh(p[0]["revenue"])), ("Net income Y1", mh(p[0]["net_income"])), ("Cash Y5", mh(p[-1]["cash"])),
                      ("Equity Y5", mh(p[-1]["equity"])), ("Balance check", "0 every year" if worst < 0.01 else f"off by {worst:.2f}")],
             "tables": [is_, bs, cf, inputs],
-            "charts": [{"kind": "bars", "title": f"Revenue reaches {mh(p[-1]['revenue'])} and net income {mh(p[-1]['net_income'])} by {p[-1]['year']}",
+            "charts": [{"kind": "bars", "unit": "m", "title": f"Revenue reaches {mh(p[-1]['revenue'])} and net income {mh(p[-1]['net_income'])} by {p[-1]['year']}",
                         "labels": yrs,
                         "series": [("Revenue", g("revenue"), "total"), ("Net income", g("net_income"), "part")]}],
             "notes": ["'Other' lines carry the filed totals the model does not split; they are held flat in the projection. Filed years "

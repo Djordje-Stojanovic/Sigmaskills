@@ -517,6 +517,45 @@ def visual_output_checks(out):
     pprs = Presentation(pp)
     hero_rgb = pprs.slides[0].shapes[3].text_frame.paragraphs[0].runs[0].font.color.rgb
     ok &= check("PPTX negative hero uses loss colour", hero_rgb == fin_pptx.RGB["loss"])
+    # 4. Chart units on company charts (three-statement, analysis, earnings, DCF) and SEC concept tag provenance in DCF
+    f3 = sample()
+    f3["tags"]["revenue"] = "Revenues"
+    f3["tags"]["debt"] = "LongTermDebt"
+    f3["tags"]["cash_all"] = "CashAndCashEquivalentsAtCarryingValue"
+    t3 = F.three_inputs(f3)
+    rep3 = RP.three_report(f3, t3, F.three_statement(f3, t3))
+    svg3_w, svg3_n = S.chart_svg(rep3["charts"][0]), S.chart_svg(rep3["charts"][0], narrow=True)
+    ok &= check("Three-statement chart SVGs retain explicit $m unit text", "$m" in svg3_w and "$m" in svg3_n)
+    an_rep = RP.analysis_report(f3, F.ratios(f3), F.red_flags(f3), F.altman_z(f3), F.piotroski(f3))
+    ea_rep = RP.earnings_report(f3, F.earnings(f3))
+    ok &= check("Analysis, earnings and DCF chart SVGs retain explicit $m unit text",
+                "$m" in S.chart_svg(an_rep["charts"][0]) and "$m" in S.chart_svg(ea_rep["charts"][0])
+                and "$m" in S.chart_svg(mrep["charts"][0]) and "$m" in S.chart_svg(mrep["charts"][1]))
+    a3_src = F.dcf_inputs(f3)
+    ok &= check("DCF source strings keep readable labels and exact SEC us-gaap concept tags",
+                "us-gaap:Revenues" in a3_src["revenue_base"]["source"]
+                and "us-gaap:LongTermDebt" in a3_src["debt"]["source"]
+                and "us-gaap:CashAndCashEquivalentsAtCarryingValue" in a3_src["cash"]["source"]
+                and "us-gaap:MinorityInterest" in a3_src["minority"]["source"])
+    # 5. bars() z-order (all bar rects before value labels) and tight-group collision guard
+    for narrow in (False, True):
+        psvg = S.chart_svg(prep["charts"][0], narrow=narrow)
+        doc = xml.dom.minidom.parseString(psvg)
+        elems = [n for n in doc.documentElement.childNodes if n.nodeType == n.ELEMENT_NODE]
+        # Skip background rect and legend rects (y=10, height=10)
+        bar_idx = [i for i, e in enumerate(elems) if e.tagName == "rect" and e.getAttribute("y") not in ("", "10.0")]
+        val_idx = [i for i, e in enumerate(elems) if e.tagName == "text" and e.getAttribute("paint-order") == "stroke"]
+        ok &= check(f"bars() draws all bar rects before value labels ({'narrow' if narrow else 'wide'})",
+                    bool(bar_idx) and bool(val_idx) and max(bar_idx) < min(val_idx))
+    tight_c = {"kind": "bars", "unit": "m", "title": "Tight group", "labels": ["Y1", "Y2", "Y3", "Y4", "Y5", "Y6", "Y7", "Y8", "Y9", "Y10"],
+               "series": [("Owner", [100000 + i * 25000 for i in range(10)], "total"),
+                          ("Renter", [102000 + i * 25000 for i in range(10)], "part")]}
+    tsvg = S.chart_svg(tight_c, narrow=True)
+    tdoc = xml.dom.minidom.parseString(tsvg)
+    vtexts = [e for e in tdoc.documentElement.childNodes if e.nodeType == e.ELEMENT_NODE and e.tagName == "text" and e.getAttribute("paint-order") == "stroke"]
+    ys_tight = sorted(float(e.getAttribute("y")) for e in vtexts)
+    ok &= check("bars() staggers tight-group value labels without vertical overlap",
+                len(ys_tight) == 2 and (ys_tight[1] - ys_tight[0]) >= 12.0, f"ys={ys_tight}")
     return ok
 
 

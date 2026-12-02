@@ -74,8 +74,9 @@ def _labels(series, fmt):
 
 def chart_slide(prs, c):
     s = prs.slides.add_slide(prs.slide_layouts[6])
-    _title(s, c["title"])
-    x, y, w, h = Inches(0.6), Inches(1.5), Inches(12.1), Inches(5.6)
+    unit_txt = "" if c.get("status") else S.chart_unit(c)
+    _title(s, c["title"], sub=f"Units: {unit_txt}" if unit_txt else None)
+    x, y, w, h = Inches(0.6), Inches(1.55 if unit_txt else 1.5), Inches(12.1), Inches(5.55 if unit_txt else 5.6)
     fmt = c.get("fmt", "money")
     if c["kind"] == "waterfall":
         run, base, vis, colors = 0.0, [], [], []
