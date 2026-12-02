@@ -11,6 +11,7 @@ import io
 import json
 import math
 import os
+import socket
 import threading
 import time
 import urllib.parse
@@ -109,7 +110,8 @@ def _host_of(url):
 
 
 def _check_budget(host, timeout):
-    """Enforce shared per-host 2-failure cutoff and 45s batch deadline before an HTTP attempt."""
+    """Enforce shared per-host 2-failure cutoff and 45s batch deadline before an HTTP attempt.
+    Returns (effective_timeout, budget_capped)."""
     global _BATCH_DEADLINE
     with _BUDGET_LOCK:
         if _HOST_FAILS.get(host, 0) >= MAX_HOST_FAILS:
@@ -120,7 +122,8 @@ def _check_budget(host, timeout):
         remaining = _BATCH_DEADLINE - now
         if remaining <= 0:
             raise TimeoutError(f"{host}: {int(DEFAULT_BATCH_DEADLINE)}s fetch batch deadline reached")
-        return min(timeout, remaining)
+        budget_capped = remaining <= timeout
+        return (remaining if budget_capped else timeout), budget_capped
 
 
 def _record_host_failure(host):
@@ -144,12 +147,31 @@ def _set_resp_timeout(resp, timeout):
         getattr(fp, "_sock", None),
         getattr(resp, "_sock", None),
         fp,
+        resp,
     ):
         setter = getattr(obj, "settimeout", None)
         if callable(setter):
             try:
                 setter(timeout)
                 return
+            except OSError:
+                pass
+
+
+def _abort_resp(resp):
+    """Non-blocking socket abort to interrupt a blocked read without blocking on BufferedReader locks."""
+    if resp is None:
+        return
+    fp = getattr(resp, "fp", None)
+    sock = (
+        getattr(getattr(fp, "raw", None), "_sock", None)
+        or getattr(fp, "_sock", None)
+        or getattr(resp, "_sock", None)
+    )
+    if sock is not None:
+        for fn in (lambda: sock.shutdown(socket.SHUT_RDWR), sock.close):
+            try:
+                fn()
             except OSError:
                 pass
 
@@ -190,18 +212,19 @@ def _read_bounded(resp, host, url, timeout, max_bytes):
     return b"".join(chunks)
 
 
-def _get(url, headers, ttl=86400, binary=False, timeout=DEFAULT_TIMEOUT, tries=DEFAULT_TRIES, max_bytes=DEFAULT_MAX_BYTES):
-    """GET with a 24 h file cache, bounded timeout/retries, shared host-failure & batch deadline, and a response-size cap."""
-    CACHE.mkdir(parents=True, exist_ok=True)
-    f = CACHE / (hashlib.sha1(url.encode()).hexdigest() + (".bin" if binary else ".txt"))
-    if f.exists() and time.time() - f.stat().st_mtime < ttl:
-        return f.read_bytes() if binary else f.read_text(encoding="utf-8")
-    host = _host_of(url)
-    req = urllib.request.Request(url, headers={**headers, "Accept-Encoding": "gzip"})
-    for attempt in range(tries):
-        eff_timeout = _check_budget(host, timeout)
+def _fetch_once(req, host, url, timeout, eff_timeout, budget_capped, max_bytes):
+    """Execute one HTTP exchange in a daemon worker bounded by an absolute wall-clock deadline."""
+    done = threading.Event()
+    state_lock = threading.Lock()
+    state = {"body": None, "err": None, "resp": None, "aborted": False}
+
+    def _worker():
         try:
             with urllib.request.urlopen(req, timeout=eff_timeout) as r:
+                with state_lock:
+                    if state["aborted"]:
+                        return
+                    state["resp"] = r
                 cl = r.headers.get("Content-Length") if hasattr(r, "headers") and r.headers else None
                 if max_bytes is not None and cl is not None:
                     try:
@@ -215,6 +238,52 @@ def _get(url, headers, ttl=86400, binary=False, timeout=DEFAULT_TIMEOUT, tries=D
                     body = gzip.decompress(body)
                     if max_bytes is not None and len(body) > max_bytes:
                         raise ValueError(f"{url}: decompressed response size exceeds limit {max_bytes} bytes")
+                with state_lock:
+                    if not state["aborted"]:
+                        state["body"] = body
+        except BaseException as exc:
+            with state_lock:
+                if not state["aborted"]:
+                    state["err"] = exc
+        finally:
+            with state_lock:
+                state["resp"] = None
+            done.set()
+
+    threading.Thread(target=_worker, daemon=True).start()
+    finished = done.wait(timeout=eff_timeout)
+    if not finished:
+        with state_lock:
+            if not done.is_set():
+                state["aborted"] = True
+                resp = state["resp"]
+            else:
+                finished = True
+                resp = None
+        if not finished:
+            _abort_resp(resp)
+            if budget_capped or _remaining_budget() <= 0:
+                raise TimeoutError(f"{host}: {int(DEFAULT_BATCH_DEADLINE)}s fetch batch deadline reached")
+            raise TimeoutError(f"{host}: request timed out after {eff_timeout:.2f}s")
+    if state["err"] is not None:
+        raise state["err"]
+    if _remaining_budget() <= 0:
+        raise TimeoutError(f"{host}: {int(DEFAULT_BATCH_DEADLINE)}s fetch batch deadline reached")
+    return state["body"]
+
+
+def _get(url, headers, ttl=86400, binary=False, timeout=DEFAULT_TIMEOUT, tries=DEFAULT_TRIES, max_bytes=DEFAULT_MAX_BYTES):
+    """GET with a 24 h file cache, bounded timeout/retries, shared host-failure & batch deadline, and a response-size cap."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    f = CACHE / (hashlib.sha1(url.encode()).hexdigest() + (".bin" if binary else ".txt"))
+    if f.exists() and time.time() - f.stat().st_mtime < ttl:
+        return f.read_bytes() if binary else f.read_text(encoding="utf-8")
+    host = _host_of(url)
+    req = urllib.request.Request(url, headers={**headers, "Accept-Encoding": "gzip"})
+    for attempt in range(tries):
+        eff_timeout, budget_capped = _check_budget(host, timeout)
+        try:
+            body = _fetch_once(req, host, url, timeout, eff_timeout, budget_capped, max_bytes)
             break
         except urllib.error.HTTPError as e:   # SEC answers 429 when a client goes over 10 requests a second
             fails = _record_host_failure(host)
@@ -234,6 +303,8 @@ def _get(url, headers, ttl=86400, binary=False, timeout=DEFAULT_TIMEOUT, tries=D
             if attempt == tries - 1 or fails >= MAX_HOST_FAILS:
                 raise
             time.sleep(min(2 + 3 * attempt, max(0.0, rem)))
+    if _remaining_budget() <= 0:
+        raise TimeoutError(f"{host}: {int(DEFAULT_BATCH_DEADLINE)}s fetch batch deadline reached")
     f.write_bytes(body)
     return body if binary else body.decode("utf-8")
 

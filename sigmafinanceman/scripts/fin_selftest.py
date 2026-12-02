@@ -895,21 +895,41 @@ def fetch_budget_checks(out):
                     and post_deadline_blocked,
                     f"elapsed={elapsed:.2f}s, timeouts={batch_timeouts!r}, blocked={post_deadline_blocked}")
 
-        # (g) Split open+read mock (5x7.9s + 3.95s open + 3.95s read) raises TimeoutError instead of succeeding at 47.40s
+        # (g) Timeout-aware split open+read mock (5x7.9s + 3.95s open + 3.95s read) caps body at 1.55s and stops at <= 45.00s
+        import hashlib
         fake_now[0] = 2000.0
         D.reset_fetch_budget(45.0)
+        split_open_caps = []
+        split_body_caps = []
         class _SplitResp:
             def __init__(self, payload, read_cost):
                 self._payload, self._read_cost, self.headers = payload, read_cost, {}
-            def read(self, n=-1):
+                self._timeout = None
+                self._done = False
+                self.fp = self
+            def settimeout(self, t):
+                self._timeout = t
+                split_body_caps.append(t)
+            def read1(self, n=-1):
+                if self._done:
+                    return b""
+                if self._timeout is not None and self._read_cost > self._timeout:
+                    fake_now[0] += self._timeout
+                    raise TimeoutError("body read capped by batch deadline")
                 fake_now[0] += self._read_cost
+                self._done = True
                 return self._payload if n is None or n < 0 else self._payload[:n]
+            def read(self, n=-1):
+                return self.read1(n)
+            def close(self):
+                pass
             def __enter__(self):
                 return self
             def __exit__(self, *a):
                 return False
         split_i = [0]
         def _split_open(req, timeout=None):
+            split_open_caps.append(timeout)
             split_i[0] += 1
             if split_i[0] <= 5:
                 fake_now[0] += 7.9
@@ -918,17 +938,25 @@ def fetch_budget_checks(out):
             return _SplitResp(b"late-body", 3.95)
         D.urllib.request.urlopen = _split_open
         split_timed_out = False
+        split5_url = "https://split5.invalid/data"
         for i in range(6):
             try:
                 D._get(f"https://split{i}.invalid/data", {"User-Agent": "test"}, tries=1)
             except TimeoutError as exc:
                 split_timed_out = "batch deadline" in str(exc) and i == 5
                 break
-        ok &= check("fin_data._get enforces 45s batch deadline across split open+body read (rejects 47.40s body)",
-                    split_timed_out, f"i={split_i[0]}, elapsed={fake_now[0] - 2000.0:.2f}s")
+        split_elapsed = fake_now[0] - 2000.0
+        split5_cache = D.CACHE / (hashlib.sha1(split5_url.encode()).hexdigest() + ".txt")
+        ok &= check("fin_data._get enforces 45s batch deadline across split open+body read (elapsed <= 45.00s, no cache)",
+                    split_timed_out and split_elapsed <= 45.0 + 1e-9
+                    and split_open_caps[-1] <= 5.5 + 1e-9
+                    and split_body_caps[-1] <= 1.55 + 1e-9
+                    and not split5_cache.exists(),
+                    f"i={split_i[0]}, elapsed={split_elapsed:.2f}s, open_cap={split_open_caps[-1]:.2f}s, body_cap={split_body_caps[-1]:.2f}s")
 
         # (h) Real loopback slow-body HTTP server raises TimeoutError within a 0.4s budget
         import http.server
+        import socket
         import threading
         D.urllib.request.urlopen, D.time.monotonic = old_open, old_mono
         stop_evt = threading.Event()
@@ -953,22 +981,110 @@ def fetch_budget_checks(out):
         port = srv.server_address[1]
         t_srv = threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
         t_srv.start()
+        slow_url = f"http://127.0.0.1:{port}/slow"
         t0 = old_mono()
         loop_timed_out = False
         try:
             D.reset_fetch_budget(0.4)
             try:
-                D._get(f"http://127.0.0.1:{port}/slow", {"User-Agent": "test"}, ttl=0, tries=1)
+                D._get(slow_url, {"User-Agent": "test"}, ttl=0, tries=1)
             except TimeoutError as exc:
                 loop_timed_out = "batch deadline" in str(exc)
+            loop_dt = old_mono() - t0
         finally:
             stop_evt.set()
             srv.shutdown()
             srv.server_close()
             t_srv.join(timeout=1.0)
-        loop_dt = old_mono() - t0
+        slow_cache = D.CACHE / (hashlib.sha1(slow_url.encode()).hexdigest() + ".txt")
         ok &= check("fin_data._get aborts real loopback slow-body HTTP response at batch deadline",
-                    loop_timed_out and loop_dt < 1.2, f"timed_out={loop_timed_out}, dt={loop_dt:.3f}s")
+                    loop_timed_out and loop_dt <= 0.50 and not slow_cache.exists(),
+                    f"timed_out={loop_timed_out}, dt={loop_dt:.3f}s")
+
+        def _run_raw_loopback(serve_conn, path, budget_s):
+            lsock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            lsock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            lsock.bind(("127.0.0.1", 0))
+            lsock.listen(4)
+            rport = lsock.getsockname()[1]
+            rstop = threading.Event()
+            def _accept():
+                lsock.settimeout(0.1)
+                while not rstop.is_set():
+                    try:
+                        conn, _ = lsock.accept()
+                    except OSError:
+                        continue
+                    threading.Thread(target=serve_conn, args=(conn, rstop), daemon=True).start()
+            rt = threading.Thread(target=_accept, daemon=True)
+            rt.start()
+            rurl = f"http://127.0.0.1:{rport}{path}"
+            rt0 = old_mono()
+            timed_out = False
+            try:
+                D.reset_fetch_budget(budget_s)
+                try:
+                    D._get(rurl, {"User-Agent": "test"}, ttl=0, tries=1)
+                except TimeoutError as exc:
+                    timed_out = "batch deadline" in str(exc)
+                rdt = old_mono() - rt0
+            finally:
+                rstop.set()
+                try:
+                    lsock.close()
+                except OSError:
+                    pass
+                rt.join(timeout=1.0)
+            rcache = D.CACHE / (hashlib.sha1(rurl.encode()).hexdigest() + ".txt")
+            return timed_out, rdt, rcache.exists()
+
+        # (h2) Real loopback slow-headers server (status line -> 0.35s -> headers -> 0.35s) aborts in <= 0.68s on 0.60s budget
+        def _slow_headers_conn(conn, stop):
+            try:
+                conn.settimeout(1.0)
+                conn.recv(4096)
+                conn.sendall(b"HTTP/1.1 200 OK\r\n")
+                if stop.wait(0.35):
+                    return
+                conn.sendall(b"Content-Type: text/plain\r\nContent-Length: 4\r\n")
+                if stop.wait(0.35):
+                    return
+                conn.sendall(b"\r\nlate")
+            except OSError:
+                pass
+            finally:
+                try:
+                    conn.close()
+                except OSError:
+                    pass
+        sh_to, sh_dt, sh_cached = _run_raw_loopback(_slow_headers_conn, "/slow-headers", 0.60)
+        ok &= check("fin_data._get aborts real loopback slow-headers response at <= 0.68s (0.60s budget, no cache)",
+                    sh_to and sh_dt <= 0.68 and not sh_cached,
+                    f"timed_out={sh_to}, dt={sh_dt:.3f}s, cached={sh_cached}")
+
+        # (h3) Real loopback chunked-body server (headers -> 0.35s -> chunk size -> 0.40s -> chunk data) aborts in <= 0.68s
+        def _chunked_body_conn(conn, stop):
+            try:
+                conn.settimeout(1.0)
+                conn.recv(4096)
+                conn.sendall(b"HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nTransfer-Encoding: chunked\r\n\r\n")
+                if stop.wait(0.35):
+                    return
+                conn.sendall(b"5\r\n")
+                if stop.wait(0.40):
+                    return
+                conn.sendall(b"hello\r\n0\r\n\r\n")
+            except OSError:
+                pass
+            finally:
+                try:
+                    conn.close()
+                except OSError:
+                    pass
+        cb_to, cb_dt, cb_cached = _run_raw_loopback(_chunked_body_conn, "/slow-chunked", 0.60)
+        ok &= check("fin_data._get aborts real loopback chunked-body response at <= 0.68s (0.60s budget, no cache)",
+                    cb_to and cb_dt <= 0.68 and not cb_cached,
+                    f"timed_out={cb_to}, dt={cb_dt:.3f}s, cached={cb_cached}")
 
         # (i) finman.main() catches fetch-budget TimeoutError cleanly with concise stderr and zero Python traceback
         import contextlib
