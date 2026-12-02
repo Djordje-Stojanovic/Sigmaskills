@@ -756,6 +756,69 @@ def visual_output_checks(out):
     return ok
 
 
+def fetch_budget_checks(out):
+    """Mocked unit checks for fin_data._get() timeout, retry, and payload-size limits."""
+    import fin_data as D
+    ok = True
+    old_cache, old_open, old_sleep = D.CACHE, D.urllib.request.urlopen, D.time.sleep
+    D.CACHE = out / "fetch-budget-cache"
+    D.time.sleep = lambda _s: None
+
+    class _Resp:
+        def __init__(self, payload, headers=None):
+            self._payload = payload
+            self.headers = headers or {}
+        def read(self, n=-1):
+            return self._payload if n is None or n < 0 else self._payload[:n]
+        def __enter__(self):
+            return self
+        def __exit__(self, *a):
+            return False
+
+    try:
+        # (a) default timeout <= 8s and (b) at most 2 attempts on failure/timeout
+        calls = []
+        def _fail_open(req, timeout=None):
+            calls.append((req.full_url, timeout))
+            raise TimeoutError("simulated timeout")
+        D.urllib.request.urlopen = _fail_open
+        failed = False
+        try:
+            D._get("https://example.invalid/timeout-test", {"User-Agent": "test"})
+        except OSError:
+            failed = True
+        ok &= check("fin_data._get defaults to timeout <= 8s and drops host after 2 attempts",
+                    failed and len(calls) == 2 and all(t is not None and t <= 8 for _, t in calls),
+                    f"calls={calls!r}")
+
+        # (c) default max_bytes rejects >2 MB payload
+        big_bytes = b"x" * (2_100_000)
+        D.urllib.request.urlopen = lambda req, timeout=None: _Resp(big_bytes)
+        rejected = False
+        try:
+            D._get("https://example.invalid/oversize-test", {"User-Agent": "test"})
+        except ValueError as exc:
+            rejected = "exceeds limit" in str(exc)
+        ok &= check("fin_data._get rejects >2 MB payload by default", rejected)
+
+        # (d) company_facts passes higher explicit max_bytes so a >2 MB SEC JSON still loads
+        pad = " " * (2_100_000)
+        cf_bytes = ('{"facts":{"us-gaap":{}},"pad":"' + pad + '"}').encode("utf-8")
+        cf_timeouts = []
+        def _cf_open(req, timeout=None):
+            cf_timeouts.append(timeout)
+            return _Resp(cf_bytes)
+        D.urllib.request.urlopen = _cf_open
+        raw, _url, cik, _title = D.company_facts("MEGA", cik=320193)
+        ok &= check("fin_data.company_facts allows >2 MB SEC JSON within explicit cap and timeout <= 8s",
+                    isinstance(raw, dict) and "facts" in raw and cik == 320193
+                    and len(cf_timeouts) == 1 and cf_timeouts[0] <= 8,
+                    f"timeouts={cf_timeouts!r}")
+    finally:
+        D.CACHE, D.urllib.request.urlopen, D.time.sleep = old_cache, old_open, old_sleep
+    return ok
+
+
 def run():
     ok = True
     # 1. DCF against a hand-computed answer: no growth, capex = D&A, no working capital
@@ -849,6 +912,7 @@ def run():
     ok &= asset_review_cases()
     ok &= company_fixes(out, lo)
     ok &= visual_output_checks(out)
+    ok &= fetch_budget_checks(out)
     page = (out / "smpl-dcf.html").read_text(encoding="utf-8")
     ok &= check("HTML leads with the answer", page.index('class="hero"') < page.index("<table"))
     ok &= check("HTML walks the method step by step before the tables",

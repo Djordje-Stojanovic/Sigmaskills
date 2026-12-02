@@ -81,8 +81,14 @@ MAX_OF = {"da"}                                   # MCD: DepreciationDepletionAn
 NOT_ADDITIVE = {"eps", "shares_diluted", "shares_basic"}   # averages and ratios: never summed or subtracted across periods
 
 
-def _get(url, headers, ttl=86400, binary=False, timeout=40, tries=3):
-    """GET with a 24 h file cache. Returns text (or bytes)."""
+DEFAULT_TIMEOUT = 8
+DEFAULT_TRIES = 2
+DEFAULT_MAX_BYTES = 2 * 1024 * 1024
+SEC_COMPANYFACTS_MAX_BYTES = 25 * 1024 * 1024
+
+
+def _get(url, headers, ttl=86400, binary=False, timeout=DEFAULT_TIMEOUT, tries=DEFAULT_TRIES, max_bytes=DEFAULT_MAX_BYTES):
+    """GET with a 24 h file cache, bounded timeout/retries, and a response-size cap. Returns text (or bytes)."""
     CACHE.mkdir(parents=True, exist_ok=True)
     f = CACHE / (hashlib.sha1(url.encode()).hexdigest() + (".bin" if binary else ".txt"))
     if f.exists() and time.time() - f.stat().st_mtime < ttl:
@@ -91,9 +97,21 @@ def _get(url, headers, ttl=86400, binary=False, timeout=40, tries=3):
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                body = r.read()
-                if r.headers.get("Content-Encoding") == "gzip":
+                cl = r.headers.get("Content-Length") if hasattr(r, "headers") and r.headers else None
+                if max_bytes is not None and cl is not None:
+                    try:
+                        if int(cl) > max_bytes:
+                            raise ValueError(f"{url}: response Content-Length {cl} exceeds limit {max_bytes} bytes")
+                    except ValueError as exc:
+                        if "exceeds limit" in str(exc):
+                            raise
+                body = r.read(max_bytes + 1) if max_bytes is not None else r.read()
+                if max_bytes is not None and len(body) > max_bytes:
+                    raise ValueError(f"{url}: response size exceeds limit {max_bytes} bytes")
+                if (r.headers.get("Content-Encoding") if hasattr(r, "headers") and r.headers else None) == "gzip":
                     body = gzip.decompress(body)
+                    if max_bytes is not None and len(body) > max_bytes:
+                        raise ValueError(f"{url}: decompressed response size exceeds limit {max_bytes} bytes")
             break
         except urllib.error.HTTPError as e:   # SEC answers 429 when a client goes over 10 requests a second
             if e.code not in (429, 503) or attempt == tries - 1:
@@ -118,7 +136,7 @@ def cik_of(ticker):
 def company_facts(ticker, cik=None):
     cik, title = (cik, ticker.upper()) if cik else cik_of(ticker)
     url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
-    return json.loads(_get(url, {"User-Agent": SEC_UA})), url, cik, title
+    return json.loads(_get(url, {"User-Agent": SEC_UA}, max_bytes=SEC_COMPANYFACTS_MAX_BYTES)), url, cik, title
 
 
 def _days(a, b):
@@ -379,7 +397,7 @@ def risk_free():
     """
     url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=" + (dt.date.today() - dt.timedelta(days=30)).isoformat()
     try:
-        rows = [r.split(",") for r in _get(url, {"User-Agent": FRED_UA}, ttl=6 * 3600, timeout=15, tries=1).strip().splitlines()[1:]]
+        rows = [r.split(",") for r in _get(url, {"User-Agent": FRED_UA}, ttl=6 * 3600, timeout=DEFAULT_TIMEOUT, tries=1).strip().splitlines()[1:]]
         rows = [r for r in rows if len(r) == 2 and r[1] not in (".", "")]
         if rows:
             return float(rows[-1][1]) / 100, rows[-1][0], url
@@ -425,7 +443,7 @@ def history(ticker, interval="1mo"):   # range=max thins the months; period1=0 r
 def fred(series_id, start="1900-01-01"):
     """One FRED series as [(date, value)]; FRED marks a missing day with '.'."""
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={start}"
-    rows = [r.split(",") for r in _get(url, {"User-Agent": FRED_UA}, ttl=6 * 3600, timeout=30).strip().splitlines()[1:]]
+    rows = [r.split(",") for r in _get(url, {"User-Agent": FRED_UA}, ttl=6 * 3600).strip().splitlines()[1:]]
     return [(r[0], float(r[1])) for r in rows if len(r) == 2 and r[1] not in (".", "")], url
 
 

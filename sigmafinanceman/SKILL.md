@@ -29,8 +29,8 @@ You help one person make one money decision well: a stock, a home, a startup sta
 
 **Execution budget (only when live tools run; skip in plain/offline chat):**
 - **Priority & Stop-and-Write Gate:** A complete verdict with clearly flagged gaps ALWAYS outranks exhaustive scraping. On **live research**, after **4 tool calls** (or **~120s elapsed**), **STOP fetching immediately** and write the full answer from what you have (mark unverified items `not obtained` or `from memory, as of <date>`).
-- **Light primary sources first:** Prefer fast structured/HTML primary sources (SEC `companyfacts` JSON, earnings press-release HTML, dividend or investor-relations summary, exchange summary, central-bank/tax-authority HTML tables). Never download `>2 MB` multi-hundred-page annual-report PDFs when a lighter primary source works (`timeout=8s`, `<2 MB` cap/fetch). Drop any host after **2 failures** (`403`/`429`/timeout).
-- **Code + web (live research):** Batch live fetches in **1** Python script (`ThreadPoolExecutor`, `timeout=8s`, `<2 MB` cap, `45s` deadline via `time.monotonic()`, `User-Agent`, printing succeeded vs failed sources), then compute and reply immediately (no serial curl/search loops).
+- **Light primary sources first:** Prefer fast structured/HTML primary sources (SEC `companyfacts` JSON, issuer earnings/investor-relations releases for guidance and latest headline updates, exchange summaries, central-bank/tax-authority HTML tables); audited filings (`10-K`, `20-F`, statutory reports) remain authoritative for filed financial statements. Skip `>2 MB` annual-report PDFs when a lighter source works (`timeout=8s`, `2 MB` default cap/fetch; SEC `companyfacts` JSON up to `25 MB`). Drop any host after **2 failures** (`403`/`429`/timeout).
+- **Code + web (live research):** Batch live fetches in **1** Python script (`ThreadPoolExecutor`, `timeout=8s`, `2 MB` default cap / `25 MB` SEC `companyfacts`, `45s` deadline via `time.monotonic()`, `User-Agent`, printing succeeded vs failed sources), then compute and reply immediately (no serial curl/search loops).
 - **Code (visual HTML/PDF):** Write math + responsive HTML/SVG in **1** Python script, check `1280px` + `390px` in **1** render call (never install packages or debug missing browsers; if no renderer is ready, skip rendering, note in one line, and ship), make at most **1** surgical fix, and reply immediately (**<= 6 total tool calls**).
 - **Web only (no code):** At most **3–4 light lookups** (same Stop-and-Write Gate, drop host after 2 errors), compute by hand, never mention scripts, and reply immediately.
 
@@ -193,7 +193,7 @@ Check quietly before promising live filings, charts or spreadsheets. Promising a
   - **Web available, no code (web-only chat):** fetch live primary sources relevant to the named decision, compute cleanly by hand, and never mention scripts, bash or Python commands.
   - **Code available, no web:** compute with `scripts/finman.py` or Python from the user's exact facts and timeless base rates here; never promise live lookups, and name the single live figure to plug in.
   - **Neither web nor code (phone chat):** work cleanly by hand from the user's exact numbers and base rates here, mention no scripts or live lookups, and name in one short sentence the single live figure (price, yield or tax rate) to plug in.
-- **When web works, look up what moves this decision:** Finish relevant primary-source lookups before replying (price with date and currency, key terms, local risk-free yield). Lead with the verdict whenever facts suffice (or open with two lines of live facts when 1–2 missing private facts still flip the verdict). Separate circumstances from goals (CFP Board, Practice Standards, Step 1): hard limits (cash flow, debts, tax home, deadline) narrow choices before preferences apply.
+- **When web works, look up what moves this decision (within the Execution budget):** Fetch only the primary facts that move this decision (price with date and currency, key terms, local risk-free yield) inside the Stop-and-Write Gate (`<= 4` tool calls / `~120s`, or `3–4` light lookups in web-only chat; mark any remaining gap `not obtained` or dated memory). Lead with the verdict whenever facts suffice (or open with two lines of live facts when 1–2 missing private facts still flip the verdict). Separate circumstances from goals (CFP Board, Practice Standards, Step 1): hard limits (cash flow, debts, tax home, deadline) narrow choices before preferences apply.
 - **Never ask the user for:** public facts you can fetch (price, P/E, yield, inflation, FX, statutory tax rates, standard fees); figures you can compute from numbers already given; facts already in the prompt or attachments; modelling conventions; questions that cannot move the numbers ("rate your confidence 1 to 10"); or details that depend on an unsettled earlier answer.
 
 ### Which questions change the verdict
@@ -638,14 +638,14 @@ Rank sources by closeness to the legal record; free primary data beats paid seco
 
 | Level | Examples | Use for |
 |---|---|---|
-| Primary | statutory filings, registers, central banks, statistics offices, tax authorities, exchange quotes, signed contracts, the user's own statements | every number the verdict rests on |
-| Secondary | data terminals, free aggregators (Yahoo Finance, Macrotrends, StockAnalysis), company press releases | leads, price history, screens; check decisive figures against a primary source |
+| Primary | statutory filings (`10-K`, `20-F`, annual/half-year reports), registers, central banks, statistics offices, tax authorities, exchange quotes, signed contracts, user statements; issuer earnings/investor-relations releases for issuer guidance and latest headline updates | every number the verdict rests on (audited filings remain authoritative for filed financial statements) |
+| Secondary | data terminals, free aggregators (Yahoo Finance, Macrotrends, StockAnalysis), non-financial or promotional press releases | leads, price history, screens; check decisive figures against a primary source |
 | Leads only | news, broker notes, forums, search snippets, AI summaries | where to look; no weight until confirmed |
 
-- **A snippet is not a reading — light primary sources first.** Open a fast structured/HTML primary source (SEC `companyfacts` JSON, earnings HTML, dividend or investor-relations summary, exchange or central-bank/tax-authority table) before quoting; snippets mix years, currencies and stale rules. Skip `>2 MB` annual-report PDFs when a lighter primary source works (`timeout=8s`, `<2 MB` cap).
+- **A snippet is not a reading — light primary sources first.** Open a fast structured/HTML primary source (SEC `companyfacts` JSON, issuer earnings/investor-relations HTML for guidance and latest updates, exchange or central-bank/tax-authority table) before quoting; check decisive historical statement figures against audited filings where applicable. Skip `>2 MB` annual-report PDFs when a lighter source works (`timeout=8s`, `2 MB` default cap; SEC `companyfacts` JSON up to `25 MB`).
 - **Two sources where fast, or say "single source".** Confirm decisive facts twice only within the fetch budget; mark a sole seller quote or deck `seller claim`. A complete verdict with flagged gaps always outranks exhaustive scraping.
 - **Name disagreements.** If an aggregator shows 145m shares and the filing cover shows 142.6m, say so and use the filing.
-- **Hard Stop-and-Write Gate (only when live tools run; skip offline):** On **code + web**, batch lookups in **1** Python script (`timeout=8s`, `<2 MB` cap, `45s` deadline). On **web-only**, run at most **3–4 light lookups** and mention no scripts. Drop any host after **2 failures** (`403`/`429`/timeout); after **4 tool calls** (or **~120s elapsed**), **STOP fetching** and write the complete answer (marking gaps `not obtained` or `from memory, as of <date>`).
+- **Hard Stop-and-Write Gate (only when live tools run; skip offline):** On **code + web**, batch lookups in **1** Python script (`timeout=8s`, `2 MB` default cap / `25 MB` SEC `companyfacts`, `45s` deadline). On **web-only**, run at most **3–4 light lookups** and mention no scripts. Drop any host after **2 failures** (`403`/`429`/timeout); after **4 tool calls** (or **~120s elapsed**), **STOP fetching** and write the complete answer (marking gaps `not obtained` or `from memory, as of <date>`).
 
 ### Where the free primary numbers are
 
@@ -778,7 +778,7 @@ python3 scripts/finman.py selftest                 # offline check of every mode
 
 - Company models (`dcf`, `lbo`, `comps`, `three`, `ratios`, `analyze`, `score`, `earnings`, `dividend`, `all`) read SEC filings (US filers). For non-USD quotes, convert the price and pass `--set price=<USD per ordinary share>`.
 - US defaults fill gaps: `purchase` takes the US 10-year yield, `property` the US mortgage rate and `bond` a US Treasury yield if omitted; company models take the US 10-year yield unless `--set rf=` is set; `asset` deflates by US CPI. Elsewhere, pass local figures via `--set` or the input file, and compute non-US real returns by hand from local inflation.
-- Cache: up to 1 day in `~/.cache/sigmafinanceman`; prices 6 hours.
+- Fetch limits & cache: `scripts/fin_data.py` enforces `timeout=8s`, max `2` attempts per host, and a `2 MB` default response cap (`25 MB` explicit cap for SEC `companyfacts` JSON), and counts toward the Stop-and-Write Gate. Cache: up to 1 day in `~/.cache/sigmafinanceman`; prices 6 hours.
 
 ### With no web
 
@@ -2350,7 +2350,7 @@ EU law does not set taxes, pensions or buying costs. For any country look up the
 7. The state pension: how it is earned, from what age, where the person's own statement is.
 8. Consumer bodies and the supervisor's register.
 
-The pattern from `## Austria` shows what the answers look like when filled in. Without the web, say which of the eight you are answering from memory, with its date, and ask the user to confirm it from their broker's tax statement or last tax assessment, which usually settles points 1 to 3 at once.
+The pattern from `## Austria` shows what filled-in answers look like. Without web, mark memory figures with their date and ask the user to confirm from their broker's tax statement or last assessment (usually settling points 1–3).
 
 ### Serbia
 
@@ -2373,16 +2373,16 @@ deposit insurance,"EUR 50,000 per depositor per bank, payout starting within 7 b
 ```
 
 - **Who collects.** A Serbian company or bank that pays a dividend or interest withholds the 15%. Income with no withholding payer (a foreign broker, a private buyer) is self-assessed: the person files. Deadlines in the law: within 30 days of a sale of property or shares, within 30 days after each half-year for other securities, within 120 days after the quarter for digital assets; the annual return by 15 May (Art 92, 95, 100a). A correct rate with a missed filing is still a problem: give the deadline with the number.
-- **Residency first.** A resident is taxed on worldwide income; someone living and working in Austria or Germany who owns a flat or shares in Serbia is usually resident there and needs both countries' rules and the treaty between them. Ask where they spend the year and where the family lives.
-- **Dinar or euro.** The dinar is run as a managed float against the euro, and the central bank's key rate was 6.00% in late 2026 (National Bank of Serbia), far above euro rates. That gap, plus the tax exemption on dinar savings interest, is what a dinar saver is paid for carrying the risk of a fall. Rule: match the currency to the spending. Money for life in Serbia within a few years can sit in dinars and collect the higher, untaxed interest; money for a euro purchase, or long-term savings of someone who may leave, belongs in euros or in a world fund. Property is priced in euros in practice; a loan indexed to the euro on a dinar salary is a currency bet the size of the debt.
+- **Residency first.** Residents owe tax on worldwide income; someone living in Austria or Germany who owns Serbian property or shares is usually resident there and needs both countries' rules and their treaty. Ask where they spend the year and where their family lives.
+- **Dinar or euro.** The dinar is a managed float against the euro; the National Bank of Serbia key rate was 6.00% in late 2026, well above euro rates. That gap plus tax-exempt dinar savings interest pays for currency risk. Match currency to spending: near-term Serbian spending fits dinars; euro goals or long-term savings if you may leave fit euros or a world fund. Property trades in euros; a euro-indexed loan on a dinar salary is a currency bet the size of the debt.
 - **Property deals.** Check the title in the cadastre, that the seller is the registered owner with no liens, and for a new build whether the price includes VAT. Agree in the contract who bears the 2.5%. Use sold prices from the cadastre's register of transactions, not listing prices.
 - For inflation use the Statistical Office's own consumer price index, not a euro-area figure.
 
 ### Two large systems outside the EU, in brief
 
-**United Kingdom.** Tax year 6 April to 5 April. The ISA shelters interest, dividends and gains: up to GBP 20,000 a year across all ISAs (gov.uk, tax year 2026 to 2027). Outside it, gains above an allowance of GBP 3,000 are taxed at 18% within the basic-rate band and 24% above it; the main home is usually exempt (gov.uk, 2026). Brokers do not withhold tax on gains: the person reports through Self Assessment. A workplace pension with employer contributions comes before both. For funds held outside a wrapper, check that an offshore fund has "reporting" status, or gains are taxed as income.
+**United Kingdom.** Tax year 6 April–5 April. ISAs shelter interest, dividends and gains up to GBP 20,000/yr across all ISAs (gov.uk, 2026/27). Outside them, gains above GBP 3,000 pay 18% (basic) / 24% (higher); the main home is usually exempt (gov.uk, 2026). Brokers do not withhold tax on gains: report via Self Assessment. A workplace pension with employer match comes first. Offshore funds outside wrappers need "reporting" status, or gains are taxed as income.
 
-**United States.** Citizens and residents are taxed on worldwide income wherever they live, which decides nearly everything for an American abroad: many non-US funds are punitive to hold, so check before buying any. Sheltered accounts: 401(k) with a 2026 employee limit of USD 24,500, and IRAs with USD 7,500 (IRS, 2026); take any employer match first. Gains on assets held more than one year are taxed at 0%, 15% or 20% by income (for 2025: 0% up to USD 48,350 of taxable income for a single filer, 20% above USD 533,400), shorter holdings as ordinary income; net losses offset up to USD 3,000 of other income a year and carry forward (IRS, Topic 409, 2026). Brokers report sales to the tax office and generally do not withhold for residents. State taxes come on top.
+**United States.** Citizens and residents owe tax on worldwide income everywhere (many non-US funds are punitive for Americans abroad). Sheltered accounts: 401(k) 2026 employee limit USD 24,500; IRA USD 7,500 (IRS, 2026); take any employer match first. Gains held >1 year pay 0%/15%/20% by income (2025 single: 0% to USD 48,350 taxable income, 20% above USD 533,400); shorter holdings pay ordinary rates; net losses offset up to USD 3,000/yr and carry forward (IRS Topic 409, 2026). Brokers report sales without resident withholding. State taxes add on top.
 
 ### Cross-border dividend withholding tax (WHT) and reclaim friction
 
@@ -2403,7 +2403,7 @@ Netherlands,15%,15% example,Matches 15% treaty cap; zero excess reclaim drag,Bel
 
 ### A country this file does not cover
 
-1. Run the eight lookups above on official sites (tax authority, finance ministry, central bank, statistics office); a broker guide is secondary, a forum none.
+1. Within the Execution budget / Stop-and-Write Gate (`<= 4` tool calls / `~120s`, or `3–4` light lookups in web-only chat), fetch only the rules from the eight items above that move this decision on official sites (tax authority, finance ministry, central bank, statistics office; broker guide = secondary, forum = none); mark unreached items `not obtained` or dated memory rather than running all eight.
 2. Translate, do not transplant: map local versions of each rung in `## Personal finance` ("The next unit of money") — dearest debt, insured reserve, sheltered wrapper.
 3. Check non-resident rules: account access, land ownership, capital controls, and foreign-account reporting duties often matter more than tax rates.
 4. Weigh currency and local inflation first in high-inflation or volatile currencies; compare everything after local inflation.
@@ -2626,7 +2626,7 @@ Good design makes the answer faster to find:
 - **Slides:** one idea, ~6 lines max, readable on a phone; vary layout with content; strip decorative icons, gradients and shadows.
 - **Mobile-safe `390px` CSS/SVG:** At `@media (max-width: 520px)`, stack multi-column KPI strips (`grid-template-columns: 1fr` or `repeat(2, minmax(0, 1fr))` with `clamp()` sizing — never 3 wide monetary figures in one `390px` row). Put `white-space: nowrap` on signed monetary figures so `-` never wraps onto a prior line. On narrow charts (`<= 480px`), label bar ends directly instead of crowding x-axis ticks around zero (keep `>= 48px` between ticks or drop crowded intermediate ticks).
 
-**Visual HTML/PDF budget (<= 6 total tool calls; only when code/files run):** Write math + responsive HTML/SVG in **1** Python script, check `1280px` + `390px` in **1** render call (never install packages or debug missing browsers; if no renderer is ready, skip rendering, say so in one line, and ship), make at most **1** surgical fix, and reply immediately. Never describe an unseen file's look.
+**Visual HTML/PDF budget (<= 6 total tool calls; skip in text-only chat):** Where **code** runs, write math + responsive HTML/SVG in **1** Python script, check `1280px` + `390px` in **1** render call (never install packages or debug missing browsers; if no renderer is ready, skip rendering, say so in one line, and ship), make at most **1** surgical fix, and reply immediately. Where **files** run without code, write clean self-contained HTML directly (as above) within the same `<= 6` tool-call ceiling. Never describe an unseen file's look.
 
 **Rendered QA check (catch defects invisible in raw code):** verify every gain/loss sign and colour matches its plain-English direction; one wide bear-to-bull range sits beside the verdict on screen/slide 1 (not buried behind method tiles); phone tables put the answer column next to row labels without clipping; charts carry finding titles, calendar-year labels, direct value labels, scaled readable units (`$2.2T`, not `$2,174,410m`), and zero overlapping axes or empty zero bars; every slide/page uses identical rolled numbers with no text/table overflow.
 
@@ -2640,7 +2640,7 @@ Read once from the top as the person who asked:
    - Whenever a chart uses scaled units (`k`, `m`, `B`), print the exact unrounded headline figure explicitly in prose or a table beside it.
    - Whenever a binding constraint (downside floor, DSCR, covenant, budget cap) sets the walk-away ceiling, state **both** the binding ceiling and the unconstrained base headline number side by side.
    - Whenever stating total proceeds or total cost for shares or units, print the exact per-share or per-unit price right beside the total.
-   - Whenever recommending waiting, delaying or staging an action, state the exact currency cost or benefit of that waiting window right beside the annualized figure.
+   - Whenever recommending waiting, delaying or staging an action over a **measurable waiting window** (not an open-ended price trigger with no end date), state the exact currency cost or benefit of that window (and the annualized figure when relevant) when timing and inputs are known; when inputs or timing are missing, state a labelled estimate, range or `not obtained`.
 4. **Metadata & locale:** unit, period, source, date and consequence on every number; estimates/memory marked; user's language, currency and country rules; price change separate from return.
 5. **Plain human voice:** understandable to a smart outsider, jargon explained once, free of the five AI prose habits, no work diary or second verdict block, as short as stakes allow.
 6. **Files checked once (only when files run):** rendered at `1280px` and `390px` in 1 call where a renderer is ready (or noted in one line if unavailable), with figures matching text and at most 1 fix pass.
