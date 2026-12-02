@@ -147,17 +147,24 @@ def lbo_report(f, a, r, grid):
     sens["center"] = (2, 3)
     inputs = T("Inputs and where they come from", ["Input", "Value", "Source"], [[k, val, s] for k, val, s in sources_of(a)], ["text", "auto", "text"])
     mh = F.money_human
+    end_debt = rows[-1]["debt"]
+    debt_title = (f"Debt falls from {mh(r['debt0'])} at entry to {mh(end_debt)} by {yrs[-1]}" if end_debt < r["debt0"] - 1e-6 else
+                  f"Debt rises from {mh(r['debt0'])} at entry to {mh(end_debt)} by {yrs[-1]}" if end_debt > r["debt0"] + 1e-6 else
+                  f"Debt stays flat at {mh(r['debt0'])} through {yrs[-1]}")
+    eq_title = (f"Sponsor equity grows from {mh(r['equity0'])} to {mh(r['exit_equity'])} ({F.mult(r['moic'])})" if r["exit_equity"] > r["equity0"] + 1e-6 else
+                f"Sponsor equity falls from {mh(r['equity0'])} to {mh(r['exit_equity'])} ({F.mult(r['moic'])})" if r["exit_equity"] < r["equity0"] - 1e-6 else
+                f"Sponsor equity stays flat at {mh(r['equity0'])} ({F.mult(r['moic'])})")
     return {
         "kind": "lbo", "title": f"{f['name']} ({f['ticker']}) LBO",
         "subtitle": f"Take-private at a {F.pct(a['premium']['value'], 0)} premium, {a['leverage']['value']:.1f}x senior debt, {int(a['years']['value'])}-year hold. Tables in $ millions.",
         "hero": {"value": F.pct(r["irr"]), "label": "Sponsor IRR, base case",
                  "line": f"{F.mult(r['moic'])} money multiple: {mh(r['equity0'])} in, {mh(r['exit_equity'])} out at {F.mult(r['exit'])} exit."},
         "kpis": [("Entry EV", mh(r["ev0"])), ("Entry multiple", F.mult(r["entry"])), ("Debt at entry", mh(r["debt0"])),
-                 ("Debt left at exit", mh(rows[-1]["debt"])), ("Exit EV", mh(r["exit_ev"]))],
+                 ("Debt left at exit", mh(end_debt)), ("Exit EV", mh(r["exit_ev"]))],
         "tables": [su, sched, sens, inputs],
-        "charts": [{"kind": "bars", "unit": "m", "title": f"Debt falls from {mh(r['debt0'])} at entry to {mh(rows[-1]['debt'])} by {yrs[-1]}", "labels": ["Entry"] + yrs,
+        "charts": [{"kind": "bars", "unit": "m", "title": debt_title, "labels": ["Entry"] + yrs,
                     "series": [("Debt", [r["debt0"]] + [x["debt"] for x in rows], "total")]},
-                   {"kind": "waterfall", "unit": "m", "title": f"Sponsor equity grows from {mh(r['equity0'])} to {mh(r['exit_equity'])} ({F.mult(r['moic'])})",
+                   {"kind": "waterfall", "unit": "m", "title": eq_title,
                     "steps": [("Equity in", r["equity0"], "total"), ("Value created", r["exit_equity"] - r["equity0"], "delta"),
                               ("Equity out", r["exit_equity"], "total")]}],
         "notes": ["Interest is charged on the opening debt of each year (no circular reference).",

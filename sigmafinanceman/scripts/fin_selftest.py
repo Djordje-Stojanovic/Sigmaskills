@@ -556,6 +556,21 @@ def visual_output_checks(out):
     ys_tight = sorted(float(e.getAttribute("y")) for e in vtexts)
     ok &= check("bars() staggers tight-group value labels without vertical overlap",
                 len(ys_tight) == 2 and (ys_tight[1] - ys_tight[0]) >= 12.0, f"ys={ys_tight}")
+    # 6. Purchase resale headline handles rising (>0), falling (<0), and flat (==0) without double negatives
+    p_base = {"price": 10000, "life_years": 4, "uses_per_month": 20, "rent_per_use": 50, "discount_rate": 0.05}
+    p_rise = dict(p_base, resale_value=15000)
+    r_rise = A.purchase_report(p_rise, A.purchase(p_rise))
+    p_flat = dict(p_base, resale_value=10000)
+    r_flat = A.purchase_report(p_flat, A.purchase(p_flat))
+    p_fall = dict(p_base, resale_value=5000)
+    r_fall = A.purchase_report(p_fall, A.purchase(p_fall))
+    ok &= check("Purchase resale headline handles rising ($10k->$15k), flat ($10k->$10k), and falling ($10k->$5k)",
+                "Resale value rises 10.7%/yr" in r_rise["charts"][1]["title"]
+                and "falls -" not in r_rise["charts"][1]["title"]
+                and "loses about -" not in " ".join(r_rise["steps"])
+                and "stays flat" in r_flat["charts"][1]["title"]
+                and "Resale value falls" in r_fall["charts"][1]["title"],
+                f"rise={r_rise['charts'][1]['title']!r}; flat={r_flat['charts'][1]['title']!r}")
     return ok
 
 

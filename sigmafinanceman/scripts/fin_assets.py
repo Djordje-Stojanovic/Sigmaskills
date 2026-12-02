@@ -282,6 +282,15 @@ def dividend_report(f, r):
           ("52-week range", f["market"]["low_52w"], f["market"]["high_52w"])]
     if r["dcf_value"] and r["dcf_value"] > 0:
         ff.append(("DCF base", r["dcf_value"], r["dcf_value"]))
+    g5 = d["g5"]
+    if g5 is None:
+        dps_title = f"Dividend per share history ({streak_txt(d)} without a cut)"
+    elif g5 > 1e-9:
+        dps_title = f"Dividend per share grew {pct(g5)}/yr over 5 years ({streak_txt(d)} without a cut)"
+    elif g5 < -1e-9:
+        dps_title = f"Dividend per share fell {pct(-g5)}/yr over 5 years ({streak_txt(d)} without a cut)"
+    else:
+        dps_title = f"Dividend per share stayed flat over 5 years ({streak_txt(d)} without a cut)"
     return {"kind": "dividend", "title": f"{f['name']} ({f['ticker']}) dividend and capital return",
             "subtitle": f"Dividends from Yahoo chart events; cash flows from the 10-K for fiscal {f['fiscal_year_ends'][-1][:4]}.",
             "hero": {"value": cur(r["base"]), "label": "Dividend discount value per share, base case",
@@ -295,7 +304,7 @@ def dividend_report(f, r):
             "tables": [tests_table("Dividend safety", r["safety"]), scen, rev, mos, owner, tests_table("Quality and moat", r["quality"]),
                        cap, sens, hist_t, sources_table(a)],
             "charts": [{"kind": "football", "title": f"Dividend value ({cur(r['base'])} base) vs {cur(v('price'))} price", "rows": ff, "marker": ("Price", v("price"))},
-                       {"kind": "bars", "title": f"Dividend per share grew {pct(d['g5'])}/yr over 5 years ({streak_txt(d)} without a cut)", "labels": [str(y) for y in ys],
+                       {"kind": "bars", "title": dps_title, "labels": [str(y) for y in ys],
                         "series": [("Dividend per share", [full[y] for y in ys], "total")], "fmt": "ps"},
                        {"kind": "bars", "unit": "m", "title": f"Capital returned: {pct(r['shareholder_yield'])} shareholder yield", "labels": [x[0] for x in r["cap_rows"]],
                         "series": [("Dividends", [x[1] for x in r["cap_rows"]], "total"), ("Buybacks", [x[2] for x in r["cap_rows"]], "part")]}],
@@ -671,10 +680,22 @@ def purchase_report(p, r):
            [[n, x["npv_buy_vs_rent"], x["irr"], x["payback_months"], x["rent_rate"], x["resale"]] for n, x in scen],
            ["text", "money", "pct", "auto", "ps", "money"],
            note="Bear: rent prices 30 % lower and half the resale value (a new generation arrives). Bull: rent 20 % higher, resale 30 % higher.")
-    dep_t = T(f"Value over time (declining balance, {pct(rate)} a year)", ["Year", "Value"], [[str(y), v] for y, v in dep], ["text", "money"])
+    pfx = "$" if c == "USD" else f"{c} "
+    if rate > 1e-9:
+        dep_note = f"declining balance, {pct(rate)} a year"
+        resale_step = f"it loses about {pct(rate)} of its value a year"
+        resale_title = f"Resale value falls {pct(rate)}/yr to {pfx}{money0(dep[-1][1])} by year {life_y}"
+    elif rate < -1e-9:
+        dep_note = f"appreciating {pct(-rate)} a year"
+        resale_step = f"it gains about {pct(-rate)} in value a year"
+        resale_title = f"Resale value rises {pct(-rate)}/yr to {pfx}{money0(dep[-1][1])} by year {life_y}"
+    else:
+        dep_note = "flat, 0.0% a year"
+        resale_step = "it holds its value (0.0% a year)"
+        resale_title = f"Resale value stays flat at {pfx}{money0(dep[-1][1])} through year {life_y}"
+    dep_t = T(f"Value over time ({dep_note})", ["Year", "Value"], [[str(y), v] for y, v in dep], ["text", "money"])
     best = min([("buy", r["buy"]), ("rent", r["rent"])] + ([("lease", r["lease"])] if r["lease"] is not None else []), key=lambda x: x[1])[0]
     npv = r["npv_buy_vs_rent"]
-    pfx = "$" if c == "USD" else f"{c} "
     hero_v = f"{'-' if npv < 0 else ''}{pfx}{money0(abs(npv))}"
     hero_lab = "Saved by buying instead of renting (present value)" if npv >= 0 else "Extra cost of buying over renting (present value)"
     steps = [f"Price the purchase: {c} {money0(price)} today ({p['price']['source'] if isinstance(p['price'], dict) else 'the user'}).",
@@ -682,7 +703,7 @@ def purchase_report(p, r):
              f"({p['rent_per_use']['source'] if isinstance(p['rent_per_use'], dict) else 'the user'}).",
              f"Count the use: {r['uses']:,.0f} {unit}s a month for {life_y} years. Owning also costs "
              f"{cur(val(p, 'running_per_use', 0) or 0)} per {unit} to run and {money0(val(p, 'fixed_monthly', 0) or 0)} a month fixed.",
-             f"Count what you get back: it loses about {pct(rate)} of its value a year and sells for {money0(val(p, 'resale_value'))} at the end.",
+             f"Count what you get back: {resale_step} and sells for {money0(val(p, 'resale_value'))} at the end.",
              f"Bring every cost to today at {pct(val(p, 'discount_rate'))} a year: buying costs {money0(r['buy'])}, renting {money0(r['rent'])}"
              + (f", leasing {money0(r['lease'])}." if r["lease"] is not None else "."),
              f"So {best} is cheapest. " + (f"The savings repay the price in {r['payback_months']} months" if r["payback_months"] else
@@ -703,7 +724,7 @@ def purchase_report(p, r):
             "steps": steps, "tables": [tco, sc, sens, dep_t, sources_table({k: v for k, v in p.items() if isinstance(v, dict)})],
             "charts": [{"kind": "hbars", "unit_label": c, "title": f"{best.title()} is cheapest over {life_y} years ({pfx}{money0(min(o[1] for o in opts))} PV)",
                         "rows": [(o[0].split(" (")[0], o[1]) for o in opts], "highlight": best.title()},
-                       {"kind": "bars", "unit_label": c, "title": f"Resale value falls {pct(rate)}/yr to {pfx}{money0(dep[-1][1])} by year {life_y}",
+                       {"kind": "bars", "unit_label": c, "title": resale_title,
                         "labels": [f"Y{y}" for y, _ in dep],
                         "series": [("Value", [v for _, v in dep], "total")]}],
             "notes": ["Buy and rent deliver the same use; a rent price already includes the owner's power, upkeep and margin.",
@@ -924,7 +945,11 @@ def no_yield_report(ticker, h, cpi_src, r, ratio_ticker=None, o=None):
              if r["cases"] else f"The history has no complete {r['horizon']}-year hold."]
     kpis = [("Real return a year", pct(r["real_cagr"])), ("Volatility", pct(r["vol"])), ("Worst real fall", pct(r["max_dd_real"])),
             (f"{r['horizon']}y holds that made money", pct(r["share_positive"]))]
-    charts = [{"kind": "bars", "unit_label": cur_, "title": f"Real price ({cur_}) grew {pct(r['real_cagr'])}/yr with {pct(r['max_dd_real'])} worst fall",
+    rc = r["real_cagr"]
+    real_title = (f"Real price ({cur_}) grew {pct(rc)}/yr with {pct(r['max_dd_real'])} worst fall" if rc > 1e-9 else
+                  f"Real price ({cur_}) fell {pct(-rc)}/yr with {pct(r['max_dd_real'])} worst fall" if rc < -1e-9 else
+                  f"Real price ({cur_}) stayed flat with {pct(r['max_dd_real'])} worst fall")
+    charts = [{"kind": "bars", "unit_label": cur_, "title": real_title,
                "labels": [m[:4] for m, _ in r["real"][::12]], "series": [("Real price", [c for _, c in r["real"][::12]], "total")]}]
     if r.get("ratio"):
         q = r["ratio"]
