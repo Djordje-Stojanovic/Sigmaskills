@@ -1130,13 +1130,13 @@ Anchor `SESSION_DATE` and lookback windows (`TTM`, `3y`, `5y`, `10y`). Pull live
 5. *Global unconstrained:* `10` non-REIT GICS sectors × `10` stocks (`2` per size tier across US, Europe, Asia = `100` stocks).
 
 **Stage 1 — Coarse quantitative screen (`N -> top 20–25`):**
-*Sector routing rule (apply before scoring):* score non-financial operating companies on the 13-point table below (`>= 7/13` to survive; break ties by higher `ROIC - WACC`, then higher TTM FCF margin). Route **banks, insurers, and equity REITs** into parallel sector gates instead of the industrial table so they are never auto-eliminated for missing industrial FCF or gross margin:
-- *Banks:* pass if `ROTCE > ke` and `CET1` sits comfortably above regulatory minimums with stable/improving NPL coverage; rank and break ties by `ROTCE - ke`, then `CET1` buffer.
-- *Insurers:* for **P&C insurers**, pass if multi-year combined ratio `< 100%` without chronic reserve releases and rank by `100% - combined ratio`, then ROE; for **life insurers**, pass on positive investment spread, adequate capital/reserve coverage, and ROE `> ke` (rank by ROE, then capital coverage).
-- *Equity REITs:* pass if `AFFO` covers the dividend, occupancy holds stable, and `Debt/EBITDA` stays within sector norms; rank and break ties by `AFFO yield + same-property NOI growth`, then lower `Debt/EBITDA`.
-Reserve proportional shortlist slots (or top 2–3 qualifiers per financial/REIT sub-sector in a global screen) to merge with the top operating survivors into Stage 2 (`<= 25` total).
+*Sector routing (apply before scoring):* score non-financial operating companies on the 13-point table below (`>= 7/13` to survive; tie-break by `ROIC - WACC`, then TTM FCF margin). Route **banks, insurers, and equity REITs** into parallel sector gates instead of the industrial table:
+- *Banks:* pass if `ROTCE > ke` and `CET1` sits safely above regulatory minimums with solid NPL coverage; rank by `ROTCE - ke`, then `CET1` buffer.
+- *Insurers:* **P&C** passes on multi-year combined ratio `< 100%` without chronic reserve releases (rank by `100% - combined ratio`, then ROE); **life** passes on positive investment spread, capital/reserve coverage, and `ROE > ke` (rank by ROE, then capital coverage).
+- *Equity REITs:* pass if `AFFO` covers the dividend, occupancy holds, and `Debt/EBITDA` fits sector norms; rank by `AFFO yield + SP-NOI growth`, then lower `Debt/EBITDA`.
+Reserve proportional shortlist slots (or top 2–3 qualifiers per sub-sector) to merge with operating survivors into Stage 2 (`<= 25` total).
 
-**Operating-company Stage 1 rubric (`13` points max, minimum `7/13` to survive):**
+**Operating-company Stage 1 rubric (`13` pts max, `>= 7/13` to survive):**
 
 | Metric | 3 pts | 2 pts | 1 pt | 0 pts / Auto-eliminate |
 |---|---|---|---|---|
@@ -1281,7 +1281,7 @@ Standard steady-state DCF breaks on five common real-world equity structures; ha
 
 ### Worked multi-stock funnel trace (Gear 2 research record)
 
-Keep stage counts in the research record (`28` listed EU gaming stocks >= €300m -> `9` cleared the 13-pt quant screen -> `5` survived regulatory and quick-return cuts -> full primary-filing DCF, reverse DCF, Beneish/Sloan forensics, and Austrian KESt/WHT drag on the `5` finalists -> 3-analyst debate and pairwise check). In the user-facing report, skip stage-label jargon and present how many stocks qualified, why the top `1–3` beat the rest and the plain ETF, and one ranked table showing DCF fair value, buy-below ceiling (`P_10%`/`P_15%`), net Austrian yield, position size, dated catalysts, and kill triggers.
+Keep stage counts in the research record (`28` listed EU gaming stocks `>= €300m` -> `9` cleared the 13-pt quant cut -> `5` survived regulatory and quick-return cuts -> full primary-filing DCF, reverse DCF, forensics, and Austrian KESt/WHT drag on the `5` finalists -> 3-analyst debate). In the report, state how many qualified, why the top `1–3` beat peers and the ETF, and one ranked table (DCF fair value, `P_10%`/`P_15%` buy ceiling, net yield, size, catalysts, kill triggers).
 
 ### Dividend-trap vs dividend-compounder check
 
