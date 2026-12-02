@@ -20,7 +20,7 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
-def fmt(v, kind="money"):
+def fmt(v, kind="money", compact=False):
     if v is None:
         return "n/a"
     if kind == "pct":
@@ -35,6 +35,8 @@ def fmt(v, kind="money"):
         return f"{v:,.1f}"
     if kind == "num":   # a plain number: up to 4 decimals, so $0.17 an hour and a beta of 0.60 read as they are
         return f"{v:,.0f}" if abs(v) >= 1000 else f"{v:,.4f}".rstrip("0").rstrip(".")
+    if compact:
+        return F.money_human(v, cur="")
     return F.money(v)
 
 
@@ -71,8 +73,8 @@ def _r(x, y, w, h, fill, extra=""):
 def waterfall(c, w=720, narrow=False):
     steps = c["steps"]
     if narrow:   # a list of bars, label above, value at the end (no sideways scroll on a phone)
-        return hbars({"title": c["title"], "rows": [(s[0], s[1]) for s in steps], "roles": [s[2] for s in steps]}, w=360, narrow=True)
-    h, top, bottom, left = 360, 30, 70, 20
+        return hbars({"title": c["title"], "rows": [(s[0], s[1]) for s in steps], "roles": [s[2] for s in steps],
+                      "fmt": c.get("fmt", "money"), "unit": c.get("unit")}, w=360, narrow=True)
     run, bars = 0.0, []
     for label, v, kind in steps:
         if kind == "total":
@@ -82,17 +84,24 @@ def waterfall(c, w=720, narrow=False):
             run += v
         color = ROLE["total"] if kind == "total" else ROLE["part"] if kind == "part" else (TOK["gain"] if v >= 0 else TOK["loss"])
         bars.append((label, v, lo, hi, color))
+    left = 20
+    slot = (w - 2 * left) / max(1, len(bars))
+    wrap_n = max(10, int(slot / 6.8))
+    wrapped = [_wrap(b[0], wrap_n) for b in bars]
+    max_lines = max((len(lines) for lines in wrapped), default=1)
+    top, bottom = 30, max(54, 24 + 14 * max_lines)
+    h = 260 + top + bottom
     vmin, vmax = min(0.0, min(b[2] for b in bars)), max(b[3] for b in bars)
     y = lambda val: top + (vmax - val) / ((vmax - vmin) or 1) * (h - top - bottom)
-    slot = (w - 2 * left) / len(bars)
+    compact = c.get("unit") == "m" and c.get("fmt", "money") == "money" and max((abs(b[1]) for b in bars), default=0) >= 1e5
     out = [f'<line x1="{left}" x2="{w - left}" y1="{y(0):.1f}" y2="{y(0):.1f}" stroke="{TOK["rule"]}"/>']
     for i, (label, v, lo, hi, color) in enumerate(bars):
         x = left + i * slot + slot * 0.18
         bw = slot * 0.64
         out.append(_r(x, y(hi), bw, y(lo) - y(hi), color))
-        out.append(_t(x + bw / 2, y(hi) - 6, fmt(v, c.get("fmt", "money")), 12, anchor="middle", weight="bold"))
-        for k, part in enumerate(_wrap(label, 14)):
-            out.append(_t(x + bw / 2, h - bottom + 18 + 14 * k, part, 12, TOK["muted"], "middle"))
+        out.append(_t(x + bw / 2, y(hi) - 6, fmt(v, c.get("fmt", "money"), compact=compact), 11 if len(bars) > 7 else 12, anchor="middle", weight="bold"))
+        for k, part in enumerate(wrapped[i]):
+            out.append(_t(x + bw / 2, h - bottom + 18 + 14 * k, part, 11 if len(bars) > 7 else 12, TOK["muted"], "middle"))
     return _svg(w, h, "".join(out), c["title"])
 
 
@@ -125,6 +134,7 @@ def bars(c, w=720, narrow=False):
         lx += 24 + 7 * len(name)
     out.append(f'<line x1="{left}" x2="{w - left}" y1="{y(0):.1f}" y2="{y(0):.1f}" stroke="{TOK["rule"]}"/>')
     show_vals = len(labels) * len(series) <= (7 if narrow else 13 if len(series) == 1 else 12)
+    compact = c.get("unit") == "m" and c.get("fmt", "money") == "money" and max((abs(v) for v in vals), default=0) >= 1e5
     for i, lab in enumerate(labels):
         for k, (name, s, role) in enumerate(series):
             v = s[i]
@@ -132,9 +142,9 @@ def bars(c, w=720, narrow=False):
                 continue
             x = left + i * slot + slot * 0.15 + k * bw
             out.append(_r(x, min(y(v), y(0)), bw - 1, abs(y(v) - y(0)), ROLE.get(role, TOK["navy"])))
-            if show_vals:
-                out.append(_t(x + bw / 2, min(y(v), y(0)) - 4, fmt(v, c.get("fmt", "money")), 11 if narrow else 12, anchor="middle"))
-        if not narrow or i % max(1, len(labels) // 7) == 0:
+            if show_vals or i == len(labels) - 1:
+                out.append(_t(x + bw / 2, min(y(v), y(0)) - 4, fmt(v, c.get("fmt", "money"), compact=compact), 11 if narrow else 12, anchor="middle"))
+        if not narrow or i % max(1, len(labels) // 7) == 0 or i == len(labels) - 1:
             out.append(_t(left + i * slot + slot / 2, h - bottom + 18, lab, 12, TOK["muted"], "middle"))
     return _svg(w, h, "".join(out), c["title"])
 
@@ -168,7 +178,8 @@ def hbars(c, w=720, narrow=False):
             out.append(_t(label_w - 10, y0 + 17, lab[:34], 12, TOK["muted"], "end"))
         bwid = (abs(v) / vmax * span) if v is not None else 0
         out.append(_r(label_w, by, max(bwid, 2 if status else 0), 18, color))
-        shown = ("pass" if v else "fail") if status else fmt(v, c.get("fmt", "money"))
+        compact = c.get("unit") == "m" and c.get("fmt", "money") == "money" and vmax >= 1e5
+        shown = ("pass" if v else "fail") if status else fmt(v, c.get("fmt", "money"), compact=compact)
         out.append(_t(label_w + bwid + 6, by + 14, shown, 12, weight="bold"))
     return _svg(w, h, "".join(out), c["title"])
 
@@ -276,24 +287,24 @@ main{max-width:1040px;margin:0 auto;padding:32px 16px 56px}
 header.top{border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:20px}
 h1{font-size:28px;font-weight:600;letter-spacing:-0.015em;line-height:1.25;margin:0 0 6px;color:var(--ink)}.sub{color:var(--muted);margin:0}
 .hero{margin:20px 0 8px}.hero .v{font-size:48px;font-weight:700;line-height:1.08;letter-spacing:-0.025em;color:var(--accent)}
-.hero .lab,.kpis div,h2,th{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted)}
+.hero .v.gain{color:var(--accent)}.hero .v.loss{color:var(--loss)}
+.hero .lab,.kpis div,th{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted)}
 .hero p{margin:8px 0 0;font-size:17px;color:var(--ink);max-width:65ch}
 .kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin:16px 0 24px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .kpis b{display:block;color:var(--ink);font-size:17px;letter-spacing:0;text-transform:none;margin-top:2px}
-h2{margin:0 0 8px}.sheet,figure,.steps{margin:0 0 24px}
+h2,figcaption{font-size:16px;font-weight:600;letter-spacing:-0.01em;color:var(--ink);margin:0 0 8px}.sheet,figure,.steps{margin:0 0 24px}
 .scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:12px}table{border-collapse:collapse;min-width:100%%}
 th,td{padding:6px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}th{background:var(--panel)}tbody tr:last-child td{border-bottom:0}
-th.l,td.l{text-align:left}th.n,td.n{text-align:right}td.l{white-space:normal;min-width:120px;overflow-wrap:anywhere}td.n{color:var(--ink)}
+th.l,td.l{text-align:left}th.n,td.n{text-align:right}td.l{white-space:normal;min-width:100px;overflow-wrap:break-word}td.n{color:var(--ink)}td.neg{color:var(--loss)}
 tbody tr td:first-child,thead tr th:first-child{position:sticky;left:0;z-index:1}tbody tr td:first-child{background:var(--surface)}
 .pad{visibility:hidden}
 tr.total td{font-weight:700;border-top:1px solid var(--muted)}tr.double td{border-bottom:3px double var(--muted);font-weight:700}
-td.center{background:var(--center);color:var(--accent);font-weight:700}td.ok{color:var(--gain);font-weight:700}td.bad{color:var(--loss);font-weight:700}
+td.center{background:var(--center);color:var(--accent);font-weight:700}td.center.neg{color:var(--loss)}td.ok{color:var(--gain);font-weight:700}td.bad{color:var(--loss);font-weight:700}
 figure > div{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:8px;overflow:hidden}
-figcaption{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:8px}
 .steps ol{margin:0;padding:12px 16px 12px 40px;background:var(--surface);border:1px solid var(--rule);border-radius:14px}
 .steps li{margin:6px 0;max-width:80ch}.steps li::marker{color:var(--accent);font-weight:700}
-.note,.notes{color:var(--muted);font-size:13px}.notes li{margin:2px 0;overflow-wrap:anywhere}
-.narrow{display:none}@media (max-width:600px){.wide{display:none}.narrow{display:block}.hero .v{font-size:36px}}
+.note,.notes{color:var(--muted);font-size:13px}.notes li{margin:2px 0;overflow-wrap:break-word}
+.narrow{display:none}@media (max-width:600px){.wide{display:none}.narrow{display:block}.hero .v{font-size:36px}table{font-size:13px}th,td{padding:6px 6px}th{white-space:normal;line-height:1.25}td.l{min-width:60px}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media print{.narrow{display:none}.wide{display:block}}
 """)
@@ -301,6 +312,8 @@ figcaption{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:8px}
 
 def page(rep):
     hero = rep["hero"]
+    tone = hero.get("tone") or ("loss" if str(hero["value"]).startswith(("-", "(")) else "")
+    v_cls = f"v {tone}".strip()
     kpis = "".join(f"<div>{esc(k)}<b>{esc(v)}</b></div>" for k, v in rep.get("kpis", []))
     figs = "".join(f'<figure><figcaption>{esc(c["title"])}</figcaption><div class="wide">{chart_svg(c)}</div>'
                    f'<div class="narrow">{chart_svg(c, True)}</div></figure>' for c in rep.get("charts", []))
@@ -313,6 +326,6 @@ def page(rep):
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{esc(rep["title"])}</title><style>{css}</style></head><body><main>'
             f'<header class="top"><h1>{esc(rep["title"])}</h1><p class="sub">{esc(rep["subtitle"])}</p></header>'
-            f'<div class="hero"><div class="v">{esc(hero["value"])}</div><div class="lab">{esc(hero["label"])}</div><p>{esc(hero["line"])}</p></div>'
-            f'<div class="kpis">{kpis}</div>{steps}{figs}{tables}'
+            f'<div class="hero"><div class="{v_cls}">{esc(hero["value"])}</div><div class="lab">{esc(hero["label"])}</div><p>{esc(hero["line"])}</p></div>'
+            f'<div class="kpis">{kpis}</div>{figs}{steps}{tables}'
             f'<section class="notes"><h2>Notes</h2><ul>{notes}</ul><h2>Sources</h2><ul>{srcs}</ul></section></main></body></html>')
