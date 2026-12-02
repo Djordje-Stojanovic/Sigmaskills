@@ -315,39 +315,43 @@ def main(argv=None):
         files = write_outputs(RP.budget_report(b), "budget", out, formats, lambda p: X.budget_book(b, p))
         print("\n".join(files))
         return 0
-    if args.cmd in FILE_KINDS + TICKER_KINDS:
-        rep, stem = run_asset(args.cmd, args)
-        files = write_outputs(rep, re.sub(r"[^a-z0-9-]+", "-", stem.lower()).strip("-"), out, formats - {"xlsx"})
-        print(f"{args.cmd}: {rep['hero']['value']} {rep['hero']['label']}")
-        print("  " + "\n  ".join(files))
+    try:
+        if args.cmd in FILE_KINDS + TICKER_KINDS:
+            rep, stem = run_asset(args.cmd, args)
+            files = write_outputs(rep, re.sub(r"[^a-z0-9-]+", "-", stem.lower()).strip("-"), out, formats - {"xlsx"})
+            print(f"{args.cmd}: {rep['hero']['value']} {rep['hero']['label']}")
+            print("  " + "\n  ".join(files))
+            return 0
+        o = parse_sets(args.set)   # read before any fetch: a value the user set is never fetched, so an outage cannot stop the run
+        has_market = args.cmd not in ("fetch", "all", "comps") and {"price", "beta"} <= set(o)
+        f = D.company(args.target, args.years, with_market=not has_market, with_rf="rf" not in o, cik=int(o["cik"]) if "cik" in o else None)
+        if has_market:
+            f["market"] = {"price": o["price"], "beta": o["beta"], "currency": "USD", "price_time": __import__("datetime").date.today().isoformat(),
+                           "source": "set by the user", "beta_months": "set", "low_52w": None, "high_52w": None}
+        if "rf" in o:
+            f["rf"], f["rf_date"], f["rf_source"] = o["rf"], "set by the user", "set by the user"
+        if args.cmd == "fetch":
+            print(json.dumps(f, indent=1, default=str))
+            return 0
+        peers = [D.company(p, args.years) for p in args.peers.split(",") if p] if args.peers else []
+        kinds = KINDS if args.cmd == "all" else (args.cmd,)
+        if "comps" in kinds and not peers:
+            if args.cmd == "comps":
+                raise SystemExit("comps needs --peers A,B,C")
+            kinds = tuple(k for k in kinds if k != "comps")
+        if args.cmd == "all" and not F.view(f)[2]("dividends"):   # no dividend paid: nothing for the dividend model to value
+            kinds = tuple(k for k in kinds if k != "dividend")
+        cache = {}
+        for kind in kinds:
+            rep, xl = run_company(kind, f, args, peers, cache)
+            files = write_outputs(rep, f"{f['ticker'].lower()}-{kind}", out, formats, xl)
+            print(f"{kind}: {rep['hero']['value']} {rep['hero']['label']}")
+            print("  " + "\n  ".join(files))
         return 0
-    import fin_data as D
-    o = parse_sets(args.set)   # read before any fetch: a value the user set is never fetched, so an outage cannot stop the run
-    has_market = args.cmd not in ("fetch", "all", "comps") and {"price", "beta"} <= set(o)
-    f = D.company(args.target, args.years, with_market=not has_market, with_rf="rf" not in o, cik=int(o["cik"]) if "cik" in o else None)
-    if has_market:
-        f["market"] = {"price": o["price"], "beta": o["beta"], "currency": "USD", "price_time": __import__("datetime").date.today().isoformat(),
-                       "source": "set by the user", "beta_months": "set", "low_52w": None, "high_52w": None}
-    if "rf" in o:
-        f["rf"], f["rf_date"], f["rf_source"] = o["rf"], "set by the user", "set by the user"
-    if args.cmd == "fetch":
-        print(json.dumps(f, indent=1, default=str))
-        return 0
-    peers = [D.company(p, args.years) for p in args.peers.split(",") if p] if args.peers else []
-    kinds = KINDS if args.cmd == "all" else (args.cmd,)
-    if "comps" in kinds and not peers:
-        if args.cmd == "comps":
-            raise SystemExit("comps needs --peers A,B,C")
-        kinds = tuple(k for k in kinds if k != "comps")
-    if args.cmd == "all" and not F.view(f)[2]("dividends"):   # no dividend paid: nothing for the dividend model to value
-        kinds = tuple(k for k in kinds if k != "dividend")
-    cache = {}
-    for kind in kinds:
-        rep, xl = run_company(kind, f, args, peers, cache)
-        files = write_outputs(rep, f"{f['ticker'].lower()}-{kind}", out, formats, xl)
-        print(f"{kind}: {rep['hero']['value']} {rep['hero']['label']}")
-        print("  " + "\n  ".join(files))
-    return 0
+    except (TimeoutError, RuntimeError) as exc:
+        label = f"{args.cmd} {args.target}".strip() if args.target else args.cmd
+        print(f"finman: live data unavailable ({label}): {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

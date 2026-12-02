@@ -7,6 +7,7 @@ source URL, so each number in a model can cite where it came from. SEC asks for 
 import datetime as dt
 import gzip
 import hashlib
+import io
 import json
 import math
 import os
@@ -88,6 +89,7 @@ DEFAULT_MAX_BYTES = 2 * 1024 * 1024
 SEC_COMPANYFACTS_MAX_BYTES = 25 * 1024 * 1024
 DEFAULT_BATCH_DEADLINE = 45.0
 MAX_HOST_FAILS = 2
+CHUNK_BYTES = 65536
 
 _BUDGET_LOCK = threading.Lock()
 _HOST_FAILS = {}
@@ -134,6 +136,60 @@ def _remaining_budget():
         return _BATCH_DEADLINE - time.monotonic()
 
 
+def _set_resp_timeout(resp, timeout):
+    """Best-effort update of the underlying socket timeout so slow body reads honor the batch deadline."""
+    fp = getattr(resp, "fp", None)
+    for obj in (
+        getattr(getattr(fp, "raw", None), "_sock", None),
+        getattr(fp, "_sock", None),
+        getattr(resp, "_sock", None),
+        fp,
+    ):
+        setter = getattr(obj, "settimeout", None)
+        if callable(setter):
+            try:
+                setter(timeout)
+                return
+            except OSError:
+                pass
+
+
+def _read_bounded(resp, host, url, timeout, max_bytes):
+    """Read response body while enforcing both max_bytes and the shared batch deadline."""
+    rem = _remaining_budget()
+    if rem <= 0:
+        raise TimeoutError(f"{host}: {int(DEFAULT_BATCH_DEADLINE)}s fetch batch deadline reached")
+    is_stream = isinstance(resp, io.IOBase) or callable(getattr(resp, "read1", None)) or hasattr(resp, "fp")
+    if not is_stream:
+        body = resp.read(max_bytes + 1) if max_bytes is not None else resp.read()
+        if _remaining_budget() <= 0:
+            raise TimeoutError(f"{host}: {int(DEFAULT_BATCH_DEADLINE)}s fetch batch deadline reached")
+        if max_bytes is not None and len(body) > max_bytes:
+            raise ValueError(f"{url}: response size exceeds limit {max_bytes} bytes")
+        return body
+    reader = getattr(resp, "read1", None)
+    if not callable(reader):
+        reader = resp.read
+    chunks = []
+    total = 0
+    while True:
+        rem = _remaining_budget()
+        if rem <= 0:
+            raise TimeoutError(f"{host}: {int(DEFAULT_BATCH_DEADLINE)}s fetch batch deadline reached")
+        _set_resp_timeout(resp, min(timeout, rem))
+        want = CHUNK_BYTES if max_bytes is None else min(CHUNK_BYTES, max_bytes + 1 - total)
+        chunk = reader(want)
+        if _remaining_budget() <= 0:
+            raise TimeoutError(f"{host}: {int(DEFAULT_BATCH_DEADLINE)}s fetch batch deadline reached")
+        if not chunk:
+            break
+        chunks.append(chunk)
+        total += len(chunk)
+        if max_bytes is not None and total > max_bytes:
+            raise ValueError(f"{url}: response size exceeds limit {max_bytes} bytes")
+    return b"".join(chunks)
+
+
 def _get(url, headers, ttl=86400, binary=False, timeout=DEFAULT_TIMEOUT, tries=DEFAULT_TRIES, max_bytes=DEFAULT_MAX_BYTES):
     """GET with a 24 h file cache, bounded timeout/retries, shared host-failure & batch deadline, and a response-size cap."""
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -154,9 +210,7 @@ def _get(url, headers, ttl=86400, binary=False, timeout=DEFAULT_TIMEOUT, tries=D
                     except ValueError as exc:
                         if "exceeds limit" in str(exc):
                             raise
-                body = r.read(max_bytes + 1) if max_bytes is not None else r.read()
-                if max_bytes is not None and len(body) > max_bytes:
-                    raise ValueError(f"{url}: response size exceeds limit {max_bytes} bytes")
+                body = _read_bounded(r, host, url, timeout, max_bytes)
                 if (r.headers.get("Content-Encoding") if hasattr(r, "headers") and r.headers else None) == "gzip":
                     body = gzip.decompress(body)
                     if max_bytes is not None and len(body) > max_bytes:
@@ -171,12 +225,14 @@ def _get(url, headers, ttl=86400, binary=False, timeout=DEFAULT_TIMEOUT, tries=D
                 raise TimeoutError(f"{host}: {int(DEFAULT_BATCH_DEADLINE)}s fetch batch deadline reached") from e
             time.sleep(min(2 + 3 * attempt, max(0.0, rem)))
         except OSError as e:                  # a reset connection (FRED does this now and then): try again
-            fails = _record_host_failure(host)
-            if attempt == tries - 1 or fails >= MAX_HOST_FAILS:
+            if isinstance(e, TimeoutError) and "batch deadline" in str(e):
                 raise
+            fails = _record_host_failure(host)
             rem = _remaining_budget()
             if rem <= 0:
                 raise TimeoutError(f"{host}: {int(DEFAULT_BATCH_DEADLINE)}s fetch batch deadline reached") from e
+            if attempt == tries - 1 or fails >= MAX_HOST_FAILS:
+                raise
             time.sleep(min(2 + 3 * attempt, max(0.0, rem)))
     f.write_bytes(body)
     return body if binary else body.decode("utf-8")

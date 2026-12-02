@@ -894,6 +894,97 @@ def fetch_budget_checks(out):
                     and batch_timeouts[-1] <= 5.5 + 1e-9
                     and post_deadline_blocked,
                     f"elapsed={elapsed:.2f}s, timeouts={batch_timeouts!r}, blocked={post_deadline_blocked}")
+
+        # (g) Split open+read mock (5x7.9s + 3.95s open + 3.95s read) raises TimeoutError instead of succeeding at 47.40s
+        fake_now[0] = 2000.0
+        D.reset_fetch_budget(45.0)
+        class _SplitResp:
+            def __init__(self, payload, read_cost):
+                self._payload, self._read_cost, self.headers = payload, read_cost, {}
+            def read(self, n=-1):
+                fake_now[0] += self._read_cost
+                return self._payload if n is None or n < 0 else self._payload[:n]
+            def __enter__(self):
+                return self
+            def __exit__(self, *a):
+                return False
+        split_i = [0]
+        def _split_open(req, timeout=None):
+            split_i[0] += 1
+            if split_i[0] <= 5:
+                fake_now[0] += 7.9
+                return _SplitResp(b"ok", 0.0)
+            fake_now[0] += 3.95
+            return _SplitResp(b"late-body", 3.95)
+        D.urllib.request.urlopen = _split_open
+        split_timed_out = False
+        for i in range(6):
+            try:
+                D._get(f"https://split{i}.invalid/data", {"User-Agent": "test"}, tries=1)
+            except TimeoutError as exc:
+                split_timed_out = "batch deadline" in str(exc) and i == 5
+                break
+        ok &= check("fin_data._get enforces 45s batch deadline across split open+body read (rejects 47.40s body)",
+                    split_timed_out, f"i={split_i[0]}, elapsed={fake_now[0] - 2000.0:.2f}s")
+
+        # (h) Real loopback slow-body HTTP server raises TimeoutError within a 0.4s budget
+        import http.server
+        import threading
+        D.urllib.request.urlopen, D.time.monotonic = old_open, old_mono
+        stop_evt = threading.Event()
+        class _SlowBodyHandler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/plain")
+                self.send_header("Content-Length", "10")
+                self.end_headers()
+                try:
+                    self.wfile.write(b"hello")
+                    self.wfile.flush()
+                    stop_evt.wait(2.0)
+                    self.wfile.write(b"world")
+                    self.wfile.flush()
+                except OSError:
+                    pass
+            def log_message(self, *a):
+                pass
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _SlowBodyHandler)
+        srv.daemon_threads = True
+        port = srv.server_address[1]
+        t_srv = threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
+        t_srv.start()
+        t0 = old_mono()
+        loop_timed_out = False
+        try:
+            D.reset_fetch_budget(0.4)
+            try:
+                D._get(f"http://127.0.0.1:{port}/slow", {"User-Agent": "test"}, ttl=0, tries=1)
+            except TimeoutError as exc:
+                loop_timed_out = "batch deadline" in str(exc)
+        finally:
+            stop_evt.set()
+            srv.shutdown()
+            srv.server_close()
+            t_srv.join(timeout=1.0)
+        loop_dt = old_mono() - t0
+        ok &= check("fin_data._get aborts real loopback slow-body HTTP response at batch deadline",
+                    loop_timed_out and loop_dt < 1.2, f"timed_out={loop_timed_out}, dt={loop_dt:.3f}s")
+
+        # (i) finman.main() catches fetch-budget TimeoutError cleanly with concise stderr and zero Python traceback
+        import contextlib
+        import io
+        import finman
+        def _cli_timeout_open(req, timeout=None):
+            raise TimeoutError("query1.finance.yahoo.com: 45s fetch batch deadline reached")
+        D.urllib.request.urlopen = _cli_timeout_open
+        err_buf = io.StringIO()
+        with contextlib.redirect_stderr(err_buf):
+            rc = finman.main(["fetch", "MSFT"])
+        err_txt = err_buf.getvalue()
+        ok &= check("finman.main() handles fetch-budget TimeoutError cleanly with concise stderr and no traceback",
+                    rc == 1 and "live data unavailable" in err_txt and "batch deadline" in err_txt
+                    and "Traceback" not in err_txt,
+                    f"rc={rc}, stderr={err_txt!r}")
     finally:
         D.CACHE, D.urllib.request.urlopen, D.time.sleep, D.time.monotonic = old_cache, old_open, old_sleep, old_mono
         D.reset_fetch_budget(None)

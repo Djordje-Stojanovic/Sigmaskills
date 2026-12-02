@@ -778,7 +778,7 @@ python3 scripts/finman.py selftest                 # offline check of every mode
 
 - Company models (`dcf`, `lbo`, `comps`, `three`, `ratios`, `analyze`, `score`, `earnings`, `dividend`, `all`) read SEC filings (US filers). For non-USD quotes, convert the price and pass `--set price=<USD per ordinary share>`.
 - US defaults fill gaps: `purchase` takes the US 10-year yield, `property` the US mortgage rate and `bond` a US Treasury yield if omitted; company models take the US 10-year yield unless `--set rf=` is set; `asset` deflates by US CPI. Elsewhere, pass local figures via `--set` or the input file, and compute non-US real returns by hand from local inflation.
-- Fetch limits & cache: `scripts/fin_data.py` enforces `timeout=8s`, max `2` attempts per host, and a `2 MB` default response cap (`25 MB` explicit cap for SEC `companyfacts` JSON), and counts toward the Stop-and-Write Gate. Cache: up to 1 day in `~/.cache/sigmafinanceman`; prices 6 hours.
+- Fetch limits & cache: `scripts/fin_data.py` enforces `timeout=8s`, max `2` failures per host, and a `2 MB` default response cap (`25 MB` explicit cap for SEC `companyfacts` JSON), and counts toward the Stop-and-Write Gate. Cache: up to 1 day in `~/.cache/sigmafinanceman`; prices 6 hours.
 
 ### With no web
 
@@ -2624,7 +2624,7 @@ Good design makes the answer faster to find:
 - **Type & space:** clear size steps, 45–80 char lines, tabular figures in tables; group with whitespace rather than boxing every section.
 - **Colour:** calm ground, one accent, gain/loss colour paired with a sign or word (legible in greyscale and for colour-blind readers).
 - **Slides:** one idea, ~6 lines max, readable on a phone; vary layout with content; strip decorative icons, gradients and shadows.
-- **Mobile-safe `390px` CSS/SVG:** At `@media (max-width: 520px)`, stack multi-column KPI strips (`grid-template-columns: 1fr` or `repeat(2, minmax(0, 1fr))` with `clamp()` sizing — never 3 wide monetary figures in one `390px` row). Put `white-space: nowrap` on signed monetary figures so `-` never wraps onto a prior line. On narrow charts (`<= 480px`), label bar ends directly instead of crowding x-axis ticks around zero (keep `>= 48px` between ticks or drop crowded intermediate ticks).
+- **Mobile-safe `390px` CSS/SVG:** At `@media (max-width: 520px)`, stack multi-column KPI strips (`grid-template-columns: 1fr` or `repeat(2, minmax(0, 1fr))` with `clamp()` sizing — never 3 wide monetary figures in one `390px` row). Put `white-space: nowrap` on signed monetary figures so `-` never wraps onto a prior line. On narrow charts (`<= 480px`), label bar ends directly instead of crowding x-axis ticks around zero (keep `>= 48px` between ticks or drop crowded intermediate ticks). Never place text labels inside narrow vertical stacked bars at `390px` (put totals outside/above bars with a legend so labels never clip).
 
 **Visual HTML/PDF budget (<= 6 total tool calls; skip in text-only chat):** Where **code** runs, write math + responsive HTML/SVG in **1** Python script, check `1280px` + `390px` in **1** render call (never install packages or debug missing browsers; if no renderer is ready, skip rendering, say so in one line, and ship), make at most **1** surgical fix, and reply immediately. Where **files** run without code, write clean self-contained HTML directly (as above) within the same `<= 6` tool-call ceiling. Never describe an unseen file's look.
 
