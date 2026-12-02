@@ -53,13 +53,17 @@ test('sigmafinanceman: each topic of SKILL.md stays within its o200k_base token 
   const code = [
     'import json, sys, tiktoken',
     'e = tiktoken.get_encoding("o200k_base")',
-    'd = json.load(sys.stdin)',
+    'd = json.load(sys.stdin.buffer)',
     'print(json.dumps({"sections": [len(e.encode(s)) for s in d["sections"]], "total": len(e.encode(d["full"]))}))',
   ].join('\n');
   let counts;
   let fullTotal;
   for (const cmd of ['python3', 'python']) {
-    const r = spawnSync(cmd, ['-c', code], { input: JSON.stringify({ sections: texts, full: raw }), encoding: 'utf8' });
+    const r = spawnSync(cmd, ['-c', code], {
+      input: JSON.stringify({ sections: texts, full: raw }),
+      encoding: 'utf8',
+      env: { ...process.env, PYTHONUTF8: '1' },
+    });
     if (r.status === 0) {
       const parsed = JSON.parse(r.stdout);
       counts = parsed.sections;
@@ -67,9 +71,11 @@ test('sigmafinanceman: each topic of SKILL.md stays within its o200k_base token 
       break;
     }
   }
-  const how = counts ? 'tiktoken o200k_base' : 'tiktoken not installed: estimate from bytes / 3.5 (pip install tiktoken for the exact count)';
-  counts ??= texts.map((s) => Math.ceil(Buffer.byteLength(s) / 3.5));
-  fullTotal ??= Math.ceil(Buffer.byteLength(raw) / 3.5);
+  if (!counts) {
+    t.skip('tiktoken not installed; install tiktoken for exact o200k_base budget check');
+    return;
+  }
+  const how = 'tiktoken o200k_base';
 
   const over = [];
   BUDGET.forEach(({ heading, cap }, i) => {

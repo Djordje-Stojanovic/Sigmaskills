@@ -276,7 +276,7 @@ Check capabilities quietly in your head before promising live filings, charts, m
    - *Serious stock / deal / property:* chat memo + optional interactive HTML or Excel model if files are supported.
    - *Technical entry timing or price-regime question (with local quant stack):* add `mplfinance` OHLC + drawdown/volume chart (and local `Kronos` probabilistic horizon fan if installed) strictly beside fundamental fair value.
    - *Multi-dimensional sensitivity or portfolio geometry (user asks for interactive explorer):* embed `Three.js` WebGL surface in HTML while keeping PDF/print charts crisp 2D.
-   - *Executive briefing or video request (with `hyperframes` installed):* generate a 3-slide PPTX (`fin_pptx.py`) or scripted video explainer from the verified data-bank JSON.
+   - *Executive briefing or video request (with `hyperframes` installed):* use `fin_pptx.py` for a general multi-slide report deck, build a custom 3-slide `python-pptx` assembly for a strict 3-slide executive brief, or generate a scripted video explainer from the verified data-bank JSON.
 
 - **Separate `no code` from `no web` — apply missing-tool rules only to capabilities you actually lack:**
   - **Web available, no code (web-only chat):** fetch live primary sources relevant to the named decision, compute cleanly by hand, and omit mentions of scripts, bash, or Python commands.
@@ -313,8 +313,8 @@ Ask a question only if two likely answers lead to different verdicts, sizes, sea
 ### Natural openings (examples, not templates)
 
 - *Enough facts given:* User asks: "My savings account pays 1.8%; another bank offers 2.6% on €6,000. Worth switching?" Open directly: *"Switch if there is no notice period or introductory rate. On €6,000, the higher rate pays €48 more a year before tax."*
-- *Phone chat, no web, unknown horizon:* User asks: "I can put €400 a month aside and don't know when I'll need it." Open with a provisional split (liquid reserve first; broad equities only for money you can leave 5–10+ years) and ask plainly whether they already hold a cash reserve or carry debt above 5%. Mention no scripts or web lookups.
-- *Named amount with web/code:* User asks: "I want to put €5,000 into one tech stock." Fetch price and filings first, open with two lines of live facts, then ask only the 1–2 deciding questions (is the €5,000 spare after a reserve, and could you hold through a drop to €2,500?). Size the answer in euros.
+- *Phone chat, no web, unknown horizon:* User asks: "I can put €400 a month aside and don't know when I'll need it." Open directly: *"Keep the €400/month in insured cash until your reserve is full; put only money you can leave 5–10+ years into a broad stock index. Do you already hold an emergency reserve, and do you carry any debt above 5%?"*
+- *Named amount with web/code:* User asks: "I want to put €5,000 into one tech stock." Fetch price and filings first, then open directly: *"Microsoft trades at $420 (28× forward earnings, $75B trailing FCF as of today). Before I size €5,000: is this spare cash after your reserve, and could you hold if it dropped to €2,500?"*
 
 ### Partial or conflicting replies
 
@@ -524,7 +524,7 @@ band,meaning
 20% to 30%,plausible bear or bull world with precedent
 40% to 60%,central base world; likeliest single path
 70% to 85%,strong base case with contractual or structural backing
-90%+,near-certain mechanical outcome only (fixed rate, statute)
+90%+,"near-certain mechanical outcome only (fixed rate, statute)"
 ```
 
 Compute: (1) **Expected value** `sum(p_i * value_i)`, (2) **Payoff asymmetry** `(bull - price) / (price - bear)` (and Base/Bear), (3) **Break-even bear odds** `p_bear` where EV = price.
@@ -562,7 +562,7 @@ Freeze entry thesis in a log and review **outcome-blind** before checking P&L (D
 
 ```csv
 field,what_to_freeze_at_entry
-decision_and_date,exact action, currency amount, horizon, date
+decision_and_date,"exact action, currency amount, horizon, date"
 baseline,plain alternative or dearest debt hurdle at entry
 base_rate,reference class and shrinkage weight used
 scenarios_and_odds,Bear / Base / Bull values and probabilities summing to 100%
@@ -1129,6 +1129,7 @@ Anchor `SESSION_DATE` and lookback windows (`TTM`, `3y`, `5y`, `10y`). Pull live
 5. *Global unconstrained:* `10` non-REIT GICS sectors × `10` stocks (`2` per size tier across US, Europe, Asia = `100` stocks).
 
 **Stage 1 — Coarse quantitative screen (`N -> top 20–25`, `13` points max, minimum `7/13` pts to survive):**
+*Sector routing rule (apply before scoring):* score non-financial operating companies on the industrial table below; route **banks, insurers, and equity REITs** through their GICS sector metrics (`## Stocks: the business`) — banks on `ROTCE`, `CET1`, efficiency ratio, and NPL coverage; insurers on combined ratio `< 100%`, reserve adequacy, and ROE; REITs on `AFFO` yield, occupancy, same-property NOI, and `Debt/EBITDA` — so financials are never auto-eliminated for missing industrial FCF or gross margin.
 
 | Metric | 3 pts | 2 pts | 1 pt | 0 pts / Auto-eliminate |
 |---|---|---|---|---|
@@ -1253,7 +1254,7 @@ Standard steady-state DCF breaks on five common real-world equity structures; ha
 1. **High-growth / negative-FCF inflection companies:** never extrapolate today's negative FCF or slap a high terminal multiple on Year 3 revenue. Model explicitly out to **steady-state operating margin** (usually `7–10` years), anchor terminal margin on mature peer medians adjusted for unit economics (gross margin minus steady-state R&D/S&M/G&A), explicitly fund **interim cash burn plus working-capital/capex bridge** (adding future equity dilution to share count if cash runway < cumulative burn before breakeven!), and discount back at a higher early-stage WACC that steps down once self-funding.
 2. **Convertible bonds, warrants, RSUs & dilution-at-price:** basic share count understates economic ownership whenever equity is cheap or volatile.
    - *Options/warrants:* apply the **Treasury Stock Method** (`net_new_shares = options × max(0, 1 - strike / valuation_price)`) evaluated at your **modeled fair value** (not just today's depressed spot price!).
-   - *Convertible debt:* test **"if-converted"** (`conversion_value = conv_shares × valuation_price` vs debt par value). If `conversion_value > par`, drop the convertible from net debt, add back after-tax interest, and add `conv_shares` to diluted shares; if out-of-the-money at fair value, treat as straight debt plus embedded call option value.
+   - *Convertible debt:* test **"if-converted"** (`conversion_value = conv_shares × valuation_price` vs debt par value). If `conversion_value > par`, remove converted principal from net debt in the equity bridge and add `conv_shares` to diluted shares — add back after-tax interest **only** in an equity earnings / FCFE model that deducted interest (in an FCFF model, interest is already excluded). If out-of-the-money at fair value, treat as straight debt plus embedded call value.
    - *Unvested RSUs:* count 100% of granted unvested RSUs into diluted shares (strike = `0`) while ensuring ongoing future SBC grants are already expensed inside Owner Earnings (`FCF - SBC`) so you count granted overhang once and future grants once — zero double-counting.
 3. **Net Operating Losses (NOLs) & tax-loss carryforwards:** never subtract full nominal `NOL × statutory_tax_rate` as cash. Schedule the exact years when projected taxable profit absorbs the NOL (respecting local annual caps — e.g., US `80%` of taxable income post-TCJA, Austrian `75%` minimum-taxation offset cap on corporate loss carryforwards, and ownership-change haircut rules like US IRC §382), then add only the **present value of actual cash tax saved** discounted at WACC.
 4. **Multi-currency conglomerates & parent-subsidiary holdco discounts:** translate each operating segment's cash flows in its **functional currency** at local risk-free/inflation-consistent WACC, then convert present value at today's spot FX rate (avoids currency-mismatch bias). For holding companies (e.g., Naspers/Prosus, Exor, Investor AB, Asian chaebols), run Sum-of-the-Parts (`SOTP = listed stakes at market + unlisted ops via DCF/comps - net holdco debt - PV of capitalized holdco overhead - leakage/capital-gains tax on potential distribution`). Apply a **realistic structural holdco discount (`15–35%`)** unless an explicit catalyst (spin-off, tender offer, buyback-to-NAV arbitrage, governance reform) is closing the gap.
@@ -1261,7 +1262,7 @@ Standard steady-state DCF breaks on five common real-world equity structures; ha
 
 ### Expectations investing (market-implied CAP) & quality-tiered margin-of-safety ladder
 
-- **Market-Implied Competitive Advantage Period (CAP, Mauboussin):** instead of guessing a 10-year forecast first, solve how many years the company must sustain `ROIC > WACC` at its current reinvestment rate to justify today's share price (`PVGO = Price - Steady_State_NOPAT / WACC`). A stock pricing in `25+ years` of `25%` ROIC in a fast-moving tech niche carries steep multiple-compression risk even if the business executes well; a boring oligopoly pricing in `4 years` of CAP while historically defending `18%` ROIC for `20 years` offers genuine variant perception.
+- **Market-Implied Competitive Advantage Period (CAP, Mauboussin):** instead of guessing a 10-year forecast first, solve how many years the company must sustain `ROIC > WACC` at its current reinvestment rate to justify today's enterprise value (`EV-basis PVGO = EV - Steady_State_NOPAT / WACC`, same currency and scale; equity per-share equivalent `Price - Steady_State_EPS / ke`). A stock pricing in `25+ years` of `25%` ROIC in a fast-moving tech niche carries steep multiple-compression risk even if the business executes well; a boring oligopoly pricing in `4 years` of CAP while historically defending `18%` ROIC for `20 years` offers genuine variant perception.
 - **Quality-tiered Margin-of-Safety & sizing ladder (ties business durability directly to required discount):**
 
 | Quality tier | Moat & balance-sheet profile | Min Margin of Safety to Base FV | Max single-stock weight | Tranching rule |
@@ -1282,7 +1283,7 @@ A high headline yield often signals a coming cut rather than a bargain. Check fi
 2. **Net debt & refinancing wall:** verify `Net Debt / EBITDA` stayed flat or fell over 5 years and no large debt maturity forces a dividend cut when rates reset.
 3. **5-year dividend CAGR vs local inflation:** a `2.5%` yield growing `9%/yr` with `45%` FCF payout compounds income faster than a stagnant `6%` yield shrinking in real terms.
 4. **Recession coverage:** check whether the company held or grew its dividend during the last industry downturn without issuing equity.
-5. **After-tax home-country cash yield:** deduct source-country WHT, unrecoverable excess above treaty credit, and home dividend tax (`## Austria`, `## Europe and other countries`) before comparing against local bonds or an accumulating ETF.
+5. **After-tax home-country cash yield:** compute net cash with `net_cash = gross - source_WHT + reclaim - home_tax_after_allowable_credit` (`## Austria`, `## Europe and other countries`), and report any unrecoverable foreign withholding drag separately rather than subtracting it twice.
 
 ### Final valuation checks
 
@@ -1610,7 +1611,7 @@ In Gear 2 sector books and deep dives, test every headline TAM or "secular tailw
 
 1. **Estimate the addressable market (Top-Down vs Bottom-Up):**
    - *Top-Down:* global industry spend narrowed by geography, regulation, and category boundary.
-   - *Bottom-Up:* `TAM = eligible customers × annual category spend` (addressable market), then apply assumed adoption % (`SAM`) and attainable share (`SOM`) to build the company's sales forecast.
+   - *Bottom-Up:* `TAM = eligible customers × annual category spend` (addressable market), narrow to `SAM` (the segment your product and geography can serve), then apply assumed adoption % and attainable share (`SOM`) to build the sales forecast.
    - Reconcile both (`SOM <= SAM <= TAM`). Question any forecast where industry TAM grows faster than **`3×` nominal GDP** for 5+ years without replacing a larger legacy spend pool, and strip out non-addressable segments (captive in-house production, price-capped state buyers, sanctioned geographies).
 2. **Test whether growth is structural or cyclical:** score the driver across four tests — **Irreversibility** (persists in a downturn), **Technology Dependency** (durable cost/performance step-change), **Regulatory Lock-In** (embedded by statute/standards), and **Behavioral Anchoring** (permanent customer shift). Count `>= 3/4` as **Structural**; `<= 2/4` as **Cyclical** (price on mid-cycle margins, never extrapolate peak growth).
 3. **Check technology readiness, second-order effects & reflexivity:**
@@ -1648,7 +1649,7 @@ Before awarding a company a "wide moat" or premium multiple, prove its advantage
 
 ### Delivering the business judgment
 
-Lead with the verdict (worth owning? accounting grade? does evidence back the priced-in expectations?), then only decision-relevant parts (5–8 line history, money paragraph, moat/direction, capital count, accounting flags, pillars/kill criteria, gaps). Shell: `scripts/finman.py all TICKER` (verify flags in notes). Guardrails: no moat from brand/size alone; no unbridged adjusted profit; bear case != worst case (equity worst = zero); good business != buy above fair value.
+Lead with the verdict (worth owning? accounting grade? does evidence back the priced-in expectations?), then include only decision-relevant parts (brief company history, how it makes money, moat direction, capital allocation, accounting flags, what must go right and what breaks the case, and gaps). Shell: `scripts/finman.py all TICKER` (verify flags in notes). Guardrails: no moat from brand/size alone; no unbridged adjusted profit; bear case != worst case (equity worst = zero); good business != buy above fair value.
 
 ## Other investments
 
@@ -1953,7 +1954,8 @@ A `+€5,000/yr` base raise compounds across future raises, bonuses, severance (
    - *Guaranteed cash:* base salary (many Austrian jobs pay `14` instalments where the applicable collective agreement or contract provides `13th`/`14th` pay, vs `12` elsewhere — confirm in the contract), guaranteed allowances, employer pension/severance contributions (`1.53%` BMSVG in Austria, employer 401(k)/pension match).
    - *Variable cash:* target bonus multiplied by realistic historical payout % (not headline max), sign-on cash (check clawback window, usually 12–24 months).
    - *Equity (RSUs, options, VSOP):* **public RSUs** = `shares × current price × (1 - marginal tax/social rate)` at vest (taxed as wage income in Austria/Germany/US — keep unvested RSUs out of monthly rent budgets). **Private options / VSOP:** value via `## Other investments` waterfall (probability-weighted common proceeds minus strike minus ordinary-income tax at exercise/payout; classic VSOP cash payouts are usually taxed as wages).
-   - *Austrian Startup-Mitarbeiterbeteiligung (`EStG §67a`):* tax on qualifying shares is deferred past grant, **but leaving employment (`§67a(3)(2)`) triggers tax before cash is received** unless the employer declares continued deferral on qualifying shares (such as non-voting FlexCo *Unternehmenswert-Anteile*) on the wage statement (*Lohnkonto*), moving tax to later statutory triggers including actual sale. On the **75% taxed at 27.5% / 25% at progressive tariff** break: ordinary departure (`§67a(3)(2)`) can qualify after **2 years of employment**, whereas the **3-year clock from initial grant** applies to events under items 1 and 3–5 (such as sale or transfer), and **death waives both clocks**. Always verify current RIS `§67a`, grant eligibility, and the exact plan contract.
+   - *Austrian Startup-Mitarbeiterbeteiligung (`EStG §67a`) — deferral & triggers:* the employer records the initial election and participation on the **Lohnkonto**, deferring tax past grant. Leaving employment (`§67a(3)(2)`) triggers tax before cash is received unless the employer declares continued deferral on qualifying shares on the **Lohnzettel** (moving tax to later statutory triggers including sale; a transfer back to the employer can count as a sale).
+   - *Austrian `EStG §67a` — preferential 75%/25% rate test:* **75% taxed at 27.5% and 25% at the progressive tariff** requires **2 years of employment** for an ordinary departure (`§67a(3)(2)`), and **both 2 years of employment and 3 years from initial grant** for events under items 1 and 3–5 (such as sale or transfer); **death waives both clocks**. Always verify current RIS `§67a`, grant eligibility, and the plan contract.
    - *Non-cash & time cost:* remote days saved (commute euros + hours), overtime rules (**Austrian All-In contract**: overtime is covered inside the *Überzahlung* above the stated collective-agreement **Grundgehalt**; check whether actual hours stay covered by that *Überzahlung* under applicable overtime premiums, because any uncovered shortfall must be paid on top — compute effective hourly pay at realistic peak hours), vacation days, training budget, relocation.
 
 2. **Austrian Kollektivvertrag (KV), 14 salaries, and Überzahlung:**
@@ -2047,7 +2049,7 @@ Peer-to-peer marketplaces (Willhaben, Kleinanzeigen, Facebook Marketplace, Ricar
 
 ### Car ownership comparison, renovations & vendor negotiation
 
-- **Car ownership (4-year exact FV wealth cost at `3.0%` effective cash rate):** compound every outflow to Month 48, subtract `€19,000` yr-4 resale, and include identical `€250/mo` running costs (`€100/mo` fuel + `€150/mo` insurance/tax/maintenance) across Cash, Loan, and Operating Lease (`€36,000` car; lease pays `€800` wear at Month 48):
+- **Car ownership (4-year exact FV wealth cost at `3.0%` effective cash rate):** compound every outflow to Month 48, subtract `€19,000` yr-4 resale for **Cash Buy and Bank Loan only** (lease and Auto-Abo return the car with `€0` resale), and include identical `€250/mo` running costs (`€100/mo` fuel + `€150/mo` insurance/tax/maintenance) across Cash, Loan, and Operating Lease (`€36,000` car; lease pays `€800` wear at Month 48):
 
 | Option | Terms | Yr-4 wealth cost (FV) | PV | Spread vs Cash | When it wins |
 |---|---|---|---|---|---|
@@ -2182,7 +2184,7 @@ protection,what it gives,source
 deposit guarantee,"EUR 100,000 per depositor per bank; accounts at one bank are added together","Your Europe, bank accounts, 2026"
 basic payment account,any legal EU resident may open one in any member state,same
 KID for packaged products,"at most 3 pages before you sign: risk on a scale of 1 to 7, four performance scenarios, costs over time in money and in percent","Your Europe, investment products, 2026"
-consumer credit (EUR 200 to 75,000),"one comparable yearly cost figure (APR), a standard information form before signing, withdrawal within 14 calendar days without a reason, early repayment with compensation capped at the interest the lender loses","Your Europe, consumer credit, 2026"
+"consumer credit (EUR 200 to 75,000)","one comparable yearly cost figure (APR), a standard information form before signing, withdrawal within 14 calendar days without a reason, early repayment with compensation capped at the interest the lender loses","Your Europe, consumer credit, 2026"
 mortgage,"a standard information sheet (ESIS) with the yearly cost figure, at least 7 days to reflect or withdraw, a creditworthiness check, examples of exchange-rate effect for a foreign-currency loan, no forced purchase of the lender's own insurance","Your Europe, mortgages, 2026"
 ```
 
@@ -2403,7 +2405,7 @@ PDF,"fixed print pages (@page margins/footers, page numbers, break-inside: avoid
 spreadsheet,"inputs in one place (blue), formulas (black), cross-sheet links (green), negatives in brackets; one row per item, one column per period; units in headers; tie-out checks area; answer cell prominent"
 ```
 
-When the user explicitly asks for a command or file and runtime supports it, lead with it; otherwise state the relevant five items first.
+When the user explicitly asks for a command or file and runtime supports it, lead with it; otherwise open directly with the decision, the amount, and the reason it matters.
 - **Shell (`scripts/finman.py`):** `--formats xlsx,pptx,svg,html` (`fin_pptx.py` exports general report decks: opening, charts, tables, sources; for a strict **3-slide exec deck**, assemble 3 custom `python-pptx` slides: Decision & Economics, Evidence & Sensitivity, Sizing/Risks/Triggers). `audit FILE.xlsx` runs LibreOffice checks (and compares Python cells when `<stem>.cells.json` exists). `render FILE` writes PDF and page images (`pdftoppm`). Edit drafts to sentence headlines, full range + bear case, and finding titles.
 - **File-only HTML:** one offline HTML (inline CSS, system font, ~70-char column, tabular scrolling tables, inline SVG with values, light/dark + print CSS).
 - **100-Page Institutional PDF Pipeline (Gear 2 subagents):**
