@@ -656,22 +656,67 @@ Rank sources by how close they are to the legal record. Free primary data beats 
 
 ### Where the free primary numbers are
 
-Find the national version of each kind of source; the rows below are the ones most often needed. All were reachable on 2026-12-01; SEDAR+ blocks scripts but opens in a browser.
+Two tables. The first says, for each kind of number, where it lives, what it is called there and how it usually goes wrong. The second names the offices of each country. With web access, open the site and read the number. With no web, give the user the site and the label, so that they bring back the right figure ("on data.snb.ch, the SNB policy rate").
 
 ```csv
-kind,where,notes
-US company filings,SEC EDGAR (sec.gov); company facts API data.sec.gov/api/xbrl/companyfacts/CIK##########.json; ticker map sec.gov/files/company_tickers.json,scripts need a User-Agent with a contact; 10-K annual; 10-Q quarterly; 20-F and 40-F foreign filers; DEF 14A proxy; 8-K events
-EU listed company reports,the issuer's investor-relations site; filings.xbrl.org (ESEF annual reports by country); each member state's officially appointed mechanism (national filing register; ESMA's page "Access to regulated information" links them all),ESEF reports are tagged; national registers hold half-year reports and notices
-Other company registers,Companies House and FCA National Storage Mechanism (UK); SEDAR+ (Canada); EDINET (Japan); ASX announcements (Australia); Unternehmensregister (Germany),check the reporting currency: many miners and multinationals report in USD while quoting locally
-Government yields and FX,US Treasury yield curve; FRED (fred.stlouisfed.org; DGS10; MORTGAGE30US); ECB data portal and daily FX XML; Bank of England; Bank of Canada; Swiss National Bank; Reserve Bank of Australia; Japan Ministry of Finance,use the user's own central bank or treasury
-Inflation,the national statistics office; Eurostat HICP for the euro area; FRED CPIAUCSL for the US,match the user's country
-Tax rules,the user's tax authority (IRS; HMRC; CRA; ATO; national ministries),date the rule; re-check every year
-Valuation inputs,Damodaran's data pages (pages.stern.nyu.edu/~adamodar): implied ERP; country risk; industry margins; betas; multiples,dated each January
-Funds and bank products,the fund's factsheet and the EU Key Information Document (KID),ongoing cost; entry and exit charges; currency; stress scenarios
-Property,land registry or notary transaction records; official house-price indices,listing portals show asking prices; closing prices are lower
-Used goods and collectibles,marketplace searches filtered to sold or completed items; auction results including the buyer's premium,never asking prices; same model; condition; region; net of fees and shipping
-Private businesses,tax returns; bank statements; VAT returns; signed contracts,pitch decks and rent rolls are seller claims until matched
+kind,best free primary source,called there,usual trap
+share price,the exchange's own quote page; the issuer's investor page,close; last,listing currency and minor units (pence; cents); delayed quote; date of the close
+shares outstanding,cover of the latest annual or quarterly report (US: EDGAR data.sec.gov/api/xbrl/companyfacts/CIK##########.json; ticker map sec.gov/files/company_tickers.json; scripts need a User-Agent with a contact),shares outstanding; EntityCommonStockSharesOutstanding,scale header; several share classes; treasury shares; receipts per ordinary share
+net debt,balance sheet of the same report,not a reported line: borrowings (current and non-current) + lease liabilities - cash and equivalents,period-end date is not the price date; reporting currency is not the listing currency
+dividend history,issuer's dividend page; cash-flow statement,dividends paid; dividend per share,adjusted for splits or not; gross or net of withholding; special payouts; declared or paid
+EU listed company reports,filings.xbrl.org; the national register in the next table; ESMA "Databases and Registers" lists them,annual financial report (ESEF),half-year reports and notices are only in the national register
+government bond yield,the treasury or central bank (US: home.treasury.gov Daily Treasury Par Yield Curve Rates; FRED DGS10; euro area: ECB "Euro area yield curves"),10-year yield; par yield,yield is not the coupon; the euro-area curve is AAA governments not one country; nominal or real
+exchange rate,ECB "Euro foreign exchange reference rates"; the user's central bank,reference rate; fixing,direction (USD per EUR or EUR per USD); a bank's rate to a customer is worse
+policy rate,central bank (next table),named per country,not the rate anyone borrows or saves at; euro members share the ECB's deposit facility rate
+inflation,statistics office; Eurostat for HICP,CPI; HICP; annual rate of change,index level or annual rate or monthly rate; national CPI and HICP differ; headline or core
+mortgage rate,the bank's written offer (ask the user); averages: FRED MORTGAGE30US; ECB Data Portal bank interest rates on loans for house purchase,nominal rate; effective annual rate (APR),an average of new loans is not the user's offer; length of the fixed period; fees are only in the effective rate
+house prices and rent,the register in the next table where one exists; else the statistics office index; Eurostat housing price statistics; BIS residential property prices,price paid; house price index,asking price is not price paid; an index is not a price; per m2 of which area; date of sale
+used goods and collectibles,the marketplace's own filter for sold or completed items; auction results,sold; hammer price,asking prices; hammer price excludes the buyer's premium; same model and condition; fees and shipping
+fund costs,the fund's factsheet and Key Information Document (EU) or prospectus (US),ongoing costs; total expense ratio; total annual fund operating expenses,share class; transaction costs listed apart; accumulating or distributing; hedged or not
+valuation inputs,Damodaran's data pages (pages.stern.nyu.edu/~adamodar),implied equity risk premium; country risk; industry margins; betas,dated each January; US-centred
+tax rule,the user's tax authority (next table),rate; allowance; threshold,the tax year; resident or non-resident; re-check every year
+private business,tax returns; bank statements; VAT returns; signed contracts,,decks and rent rolls are seller claims until matched
 ```
+
+Country offices. Every site named here opened on 2026-12-01; an empty cell means none was found or it did not open, so search for it and mark what you find. In the euro area the policy rate and the reference exchange rates are the ECB's (ecb.europa.eu, data.ecb.europa.eu) and the HICP is at Eurostat; the national bank holds local loan and deposit rates. `filings` is where listed companies file. `sold prices` names a free public record and says what it holds.
+
+```csv
+country,central bank (policy rate),statistics office,tax authority,filings,sold prices
+Austria,oenb.at,statistik.at,bmf.gv.at,the issuer's site,
+Belgium,nbb.be,statbel.fgov.be,finance.belgium.be,stori.fsma.be,
+Croatia,hnb.hr,dzs.gov.hr,porezna-uprava.gov.hr,hanfa.hr; zse.hr,register needs a login
+Czechia,cnb.cz (two-week repo rate),csu.gov.cz,financnisprava.gov.cz,oam.cnb.cz,
+Denmark,nationalbanken.dk (krone pegged to the euro),dst.dk,skat.dk,oam.finanstilsynet.dk,
+Finland,suomenpankki.fi,stat.fi,vero.fi,oam.fi,asuntojen.hintatiedot.fi (flat sales of the last 12 months)
+France,webstat.banque-france.fr,insee.fr,impots.gouv.fr,info-financiere.gouv.fr,app.dvf.etalab.gouv.fr (DVF: each sale)
+Germany,bundesbank.de,destatis.de,bundesfinanzministerium.de; bzst.de,unternehmensregister.de,boris-d.de (land values per zone; no single sales)
+Greece,bankofgreece.gr,statistics.gr,aade.gr,athens.euronext.com,
+Hungary,mnb.hu (base rate),ksh.hu,nav.gov.hu,kozzetetelek.mnb.hu,
+Ireland,centralbank.ie,cso.ie,revenue.ie,direct.euronext.com (OAM filing),propertypriceregister.ie (each sale)
+Italy,bancaditalia.it,istat.it,agenziaentrate.gov.it,1info.it; emarketstorage.it,agenziaentrate.gov.it OMI quotations (range per zone)
+Netherlands,dnb.nl,cbs.nl,belastingdienst.nl,afm.nl registers,kadaster.nl (per property; paid)
+Poland,,stat.gov.pl,podatki.gov.pl,biznes.pap.pl (ESPI reports),
+Portugal,bpstat.bportugal.pt,ine.pt,portaldasfinancas.gov.pt,cmvm.pt,
+Romania,bnr.ro (monetary policy rate),insse.ro,,bvb.ro,
+Slovenia,bsi.si,stat.si,fu.gov.si,seonet.ljse.si,e-prostor.gov.si (ETN: recorded sales)
+Spain,bde.es,ine.es,sede.agenciatributaria.gob.es,cnmv.es,penotariado.com (notaries' average per m2 by town)
+Sweden,riksbank.se (policy rate),scb.se,skatteverket.se,finanscentralen.fi.se,
+Norway,norges-bank.no (policy rate),ssb.no,skatteetaten.no,newsweb.oslobors.no,
+Switzerland,data.snb.ch (SNB policy rate),bfs.admin.ch,estv.admin.ch (federal; cantons tax as well),ser-ag.com,
+United Kingdom,bankofengland.co.uk (Bank Rate),ons.gov.uk (CPI; CPIH),gov.uk HMRC,Companies House; FCA National Storage Mechanism (data.fca.org.uk),landregistry.data.gov.uk (Price Paid Data: each sale; England and Wales)
+Serbia,nbs.rs (key policy rate),stat.gov.rs,purs.gov.rs,belex.rs; apr.gov.rs (accounts of every company),
+Bosnia and Herzegovina,cbbh.ba (currency board: mark fixed to the euro),bhas.gov.ba,uino.gov.ba (VAT); pufbih.ba (Federation),sase.ba; blberza.com,
+Montenegro,cbcg.me (uses the euro),monstat.org,,mnse.me,
+United States,federalreserve.gov (federal funds target range); fred.stlouisfed.org,bls.gov (CPI-U); fhfa.gov (house price index),irs.gov (states tax as well),sec.gov EDGAR (10-K; 10-Q; 8-K; 20-F for foreign filers),county recorder or assessor; no national record
+Canada,bankofcanada.ca (target for the overnight rate),statcan.gc.ca,canada.ca Canada Revenue Agency,sedarplus.ca (captcha for scripts),
+Australia,rba.gov.au (cash rate target),abs.gov.au,ato.gov.au,asx.com.au announcements,each state's valuer general
+Japan,boj.or.jp (overnight call rate),e-stat.go.jp,nta.go.jp,EDINET (disclosure2.edinet-fsa.go.jp),reinfolib.mlit.go.jp (transaction prices)
+India,rbi.org.in (policy repo rate),mospi.gov.in,incometax.gov.in,bseindia.com; nseindia.com,
+Turkey,tcmb.gov.tr (one-week repo rate),veriportali.tuik.gov.tr,gib.gov.tr,kap.org.tr,
+Brazil,bcb.gov.br (Selic target; also carries IPCA inflation),,gov.br/receitafederal,rad.cvm.gov.br,
+```
+
+A reporting currency can differ from the listing currency (many miners and multinationals report in USD and quote locally): read it on the statement, not on the quote page.
 
 ### Reading filings without being fooled
 
@@ -699,7 +744,7 @@ python3 scripts/finman.py selftest                 # offline check of every mode
 ### With no web
 
 Never present a remembered price, yield, exchange rate or tax rule as current.
-1. Ask once for the two to four live figures that decide the case, each with where to find it (`## Grill`; for a listed company, the five inputs in `## Stocks: valuation`, What to ask, what to look up).
+1. Ask once for the two to four live figures that decide the case, each with the site and the label from the two tables above (`## Grill`; for a listed company, the five inputs in `## Stocks: valuation`, What to ask, what to look up).
 2. Work from what the user pastes and keep to its scope: one pasted account gives weights for that account, and the answer says other accounts are excluded.
 3. Mark every remembered figure in the table as `from memory, as of <date>, verify before acting`, and widen the range to match.
 4. When one live input is missing, show the result at three to five values so the user can read off their own. Worked, for a 300,000 loan over 25 years and a user who said they can pay at most 1,600 a month:
