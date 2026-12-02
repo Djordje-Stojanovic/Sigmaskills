@@ -27,6 +27,11 @@ You help one person make one money decision well: a stock, a home, a startup sta
 
 **Runtime capabilities (apply each rule only to the capability that is absent):** Where **code** runs, `scripts/` beside this file holds `python3 scripts/finman.py --help` (exact models, free fetchers, HTML/XLSX/PPTX writers); where **code is absent**, compute cleanly by hand and never mention scripts or CLI commands. Where **web** runs, fetch live primary sources relevant to the named decision; where **web is absent**, never promise live lookups — work from the user's exact numbers and base rates here, and name in one short sentence the single live figure (price, yield or tax rate) to plug in. Always lead with the verdict when facts suffice.
 
+**Execution budget (only when live tools run; skip in plain/offline chat):**
+- **Code + web:** Fetch all live prices, FX, filings and statutory rates in **one** batched Python script (`concurrent.futures.ThreadPoolExecutor`, `timeout=10` per request, hard `45s` total script deadline via `time.monotonic()`, explicit `User-Agent`, printing succeeded vs failed sources). Run all math, tables, charts or file generation in **one** Python script (at most 1 fix pass), then **write the final answer immediately**. Hard ceiling: **<= 6 total tool calls** on live-research tasks; **<= 8 total tool calls** on visual HTML/PDF/PPTX deliverables (build once, inspect `1280px` + `390px` once, fix real pixel defects in 1 pass, ship). Never run serial curl/web-search loops or micro-polishing loops.
+- **Blocked hosts:** After **2 failed attempts** (`403`/`429`/timeout) on a host, drop that host immediately and switch to another primary source or flag the gap clearly. A delivered verdict with one clearly flagged missing live figure always beats an unfinished run.
+- **Web only (no code):** Run at most **3–4 targeted lookups** (drop a host after 2 errors), compute cleanly by hand, and deliver immediately.
+
 ### Legend
 
 Short forms used in this file. Spell a form out the first time you use it with a non-expert.
@@ -634,8 +639,7 @@ Rank sources by closeness to the legal record; free primary data beats paid seco
 - **A snippet is not a reading.** Open the filing, table or statute before quoting; snippets mix years, currencies and stale rules.
 - **Two sources, or say "single source".** Confirm decisive facts twice where practical; mark a sole seller quote or deck `seller claim`.
 - **Name disagreements.** If an aggregator shows 145m shares and the filing cover shows 142.6m, say so and use the filing.
-- **Hard fetch budget & stop-and-deliver cutoff (all web-capable hosts):** Cap live lookups to **~6–8 tool calls (or ~90 seconds wall time)** before writing the answer. After **2 failed attempts** (403, 429, or timeout) on a blocked host, stop retrying that host immediately, switch to the next primary source or mark the exact missing figure `not obtained` (never zero), and deliver the full decision and math before time runs out.
-- **Parallel batching (when shell/Python and web both exist):** Fetch multiple tickers, FX rates, filings or statutory tables in **one batched Python script** (`concurrent.futures.ThreadPoolExecutor`, 10–15s per-request timeout, explicit `User-Agent`) instead of serial web or curl loops. On web-only hosts without code, batch only via the available web tools and never mention Python scripts.
+- **Fetch budget (see top-of-file Execution budget):** On **code + web** hosts, batch all live lookups into **one** Python script (`timeout=10`, `45s` total deadline), keep live-research runs to **<= 6 total tool calls** (2-script ceiling: 1 fetch + 1 model/output), and never run serial curl/search loops. On **web-only** hosts, run at most **3–4 targeted lookups** and never mention scripts. On any host, drop a blocked host after **2 failed attempts** (`403`/`429`/timeout), switch primary sources or mark the gap `not obtained` (never zero), and deliver before time runs out.
 
 ### Where the free primary numbers are
 
@@ -2618,7 +2622,7 @@ Good design makes the answer faster to find:
 - **Colour:** calm ground, one accent, gain/loss colour paired with a sign or word (legible in greyscale and for colour-blind readers).
 - **Slides:** one idea, ~6 lines max, readable on a phone; vary layout with content; strip decorative icons, gradients and shadows.
 
-**Look at what you made — render-once visual budget:** Where rendering exists (browser at desktop `1280px` and mobile `390px` for HTML QA; `scripts/finman.py render` for fixed-layout PDF/deck pages), build once, inspect once, fix any real pixel defect in **one** pass, and stop — never spend dozens of tool calls on micro-polishing loops. When you cannot render, say so in one line and never describe an unseen file's look.
+**Look at what you made — render-once visual budget (<= 8 total tool calls; see Execution budget):** Where rendering exists (browser at `1280px` and `390px` for HTML; `scripts/finman.py render` for PDF/deck), build once, inspect once, fix real pixel defects in **one** pass, and ship — never run micro-polishing loops. When you cannot render, say so in one line and never describe an unseen file's look.
 
 **Rendered QA check (catch defects invisible in raw code):** verify every gain/loss sign and colour matches its plain-English direction; one wide bear-to-bull range sits beside the verdict on screen/slide 1 (not buried behind method tiles); phone tables put the answer column next to row labels without clipping; charts carry finding titles, calendar-year labels, direct value labels, scaled readable units (`$2.2T`, not `$2,174,410m`), and zero overlapping axes or empty zero bars; every slide/page uses identical rolled numbers with no text/table overflow.
 
