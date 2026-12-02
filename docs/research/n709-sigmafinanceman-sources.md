@@ -2989,3 +2989,27 @@ Source: Owner's stock research protocols; Rappaport and Mauboussin, *Expectation
 Idea: Enforce quote freshness for live orders (price older than last close or >5 trading days without web must be refreshed or expressed as a conditional limit price tied to fair value); derive every share count explicitly from `(target money - current holding money) / live price` with tax on cost basis for trims; stress-test every call through three lenses (Growth, Value, Skeptic/Pre-Mortem + CEO replacement test) with two-sided dated conviction-up and kill-criteria triggers.
 Why it beats what we have: Directly closes the valuation answer failures (unexplained share counts, stale quotes on live orders, sizes disconnected from current holdings, unchallenged single-lens theses) using concrete formulas instead of prose prohibitions.
 Proof: Trim calculation verified in Python (`€50,000` portfolio, `120 sh @ €100` -> `70 sh` trimmed, `50 sh` kept, `€770` tax at 27.5% on `€60` basis, `€6,230` net cash).
+
+## Provenance summary: source to rule (counted 2026-12-03)
+
+### W4 · core-method · Exact source counts behind the skill (corrects the "92 books, 49 allocators" heading)
+Source: `VC-Masterclass-Investing/books/` (book files numbered 01-91; number 69 is absent) and `VC-Masterclass-Investing/personas/` (one folder with `profile.json` per person); `sigmafinanceman/SKILL.md` at this commit; the sections of this file.
+Idea: The library holds **90 books** and **45 persona profiles**. SKILL.md names the author of **55** of the 90 books and **35** of the 45 profiled people; the other 35 books and 10 profiles (Andrew Tate, Florian Homm, John Doerr, Marc Andreessen, Mark Zuckerberg, Masayoshi Son, Michael Moritz, Sam Altman, Shaun Maguire, Tim Schaefer) are not named in the skill text. The SKILL.md heading said "92 books and 49 master allocators"; it now says 90 and 45.
+Why it beats what we have: the counts were inflated; these are counted by script, not estimated.
+Proof: counted by script over the two folders; an author counts as named when the surname appears in SKILL.md (ambiguous surnames such as Graham, Smith or Marks need the first name too). Two false matches were removed by hand: "Block" (a verb and a field name, not book 82) and "Knight" (Frank Knight, 1921, not book 63). Where one author wrote several books (Chancellor 42, 51, 91; Mauboussin 35, 36; Damodaran 23, 50; Porter 85, 86; Grove 13, 76; Smil 56, 59; Yergin 55, 57), the text names the author, not the title.
+
+| SKILL.md rule block | Books (library number) | Persona profiles |
+|---|---|---|
+| Method §1 competence, inversion, checklists, cloning | Graham & Dodd 84 | Buffett, Munger, Pabrai, Spier, Paul Graham |
+| Method §2 moats, disruption, inflection points | Helmer 10; Thiel 11; Grove 13, 76; Christensen 14; Moore 15, 16; Shapiro & Varian 75; Wu 77; Porter 85, 86; Greenwald & Kahn 87 | Nick Sleep, Peter Thiel |
+| Method §3 compounding, capital allocation, multi-baggers | Fisher 07; Phelps 08; Mayer 09; Thorndike 18; Lynch 53; Womack, Jones & Roos 64; Walton 65 | Mark Leonard, Peter Lynch, Philip Fisher, Terry Smith |
+| Method §4 cycles, reflexivity, bubbles, power laws | Kupor 01; Mallaby 03; Perez 22; Kindleberger & Aliber 41; Chancellor 42, 51, 91; King 71; Ahamed 72; Sorkin 73; Marks 90 | Alfred Lin, Bill Gurley, Don Valentine, Doug Leone, George Soros, Howard Marks, James Anderson, Jim Simons, Roelof Botha, Stan Druckenmiller, Vinod Khosla |
+| Method §5 governance, forensics, physical limits | Horowitz 12; Damodaran 23, 50; Schilit 24; Yergin 55, 57; Smil 56, 59; Conway 58; Levinson 60; Robison 62; Carreyrou 70; Miller 74; Bakke 80; O'Glove 88 | Aswath Damodaran, Ben Horowitz |
+| Method allocator matrix | adds Mauboussin & Rappaport 02; Mauboussin 35, 36; Klarman 89 | adds Michael Mauboussin |
+| Method §6 barbell, debt cycles, founder-operators | Zell 83 | Arthur Rock, Bill Ackman, Brad Gerstner, Elon Musk, Geoff Rehnert, Jeff Bezos, Jensen Huang, Keith Rabois, Reid Hoffman, Steve Jobs |
+| Method §7 aphorisms, plus judgment traps and Bayesian updating elsewhere in Method | Housel 47; Lynch 53; Marks 90; Tetlock & Gardner 21; Duke 37 | Buffett, Pabrai, Druckenmiller, Valentine |
+| Grill (two people, opposite answers) | Housel 47 | none |
+| Stocks: valuation and the business | Damodaran 23, 50; Mauboussin 02, 35, 36; Graham & Dodd 84; Greenwald & Kahn 87; Chancellor 42, 51, 91; Marks 90; Helmer 10; Grove 13, 76; Christensen 14; Fisher 07; Thorndike 18; Schilit 24; O'Glove 88; Porter 85, 86 | Damodaran, Mauboussin, Buffett, Marks, Soros, Fisher |
+| Other investments (VC, PE) | Kupor 01; Ramsinghani 06; Damodaran 23, 50 | Damodaran |
+
+Distilled finance skills and prompt sources, by entries in this file: Anthropic financial-services pack **127** (batch 1: 45, batch 2: 82); rollingSirius equity-research-skill **98**; Sigma skills in this repo **68**; model makers' prompting docs **20**. Agent reading laps (W1, W2, W3) add the rest: **477** entries in all before this one.

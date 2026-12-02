@@ -15,7 +15,8 @@ Host: <host>. Shape: <S | M | L>. Stop line: <done command and its text, and/or 
 What can be undone runs and is logged; what cannot (deleting a repo, publishing a key) waits for the owner. Pre-authorised for this whole run: <list>. When no rule decides, take the option that keeps work moving and can be undone, and log `Ruling: <what> - <why> - <cost if wrong>`.
 Speed metric: <accepted output per hour and per token, in the user's unit>. Drafted output that is not accepted counts as zero; when accepted output falls while drafting rises, stop drafting and land.
 Owner's words: <path>. Every turn, copy each new message of his into it verbatim, one per numbered line, before anything else. Then rewrite the sections of this file it changes: his message wins. Cite a line as `W<n>`.
-Needs the owner (play, pay, sign in, a call only he can make): one question at <owner page or chat>, with A, B, C, your pick first and what happens with no answer. Skip that item and take the next; nothing waits on him. A technical obstacle is work: never a question, never a park.
+Review board: <URL | none>. With a URL, every owner question, card and proof goes to that board and the chat gets only its link; with `none`, all of it goes to the chat.
+Needs the owner (play, pay, sign in, a call only he can make): one question on the Review board, with A, B, C, your pick first and what happens with no answer. Skip that item and take the next; nothing waits on him. A technical obstacle is work: never a question, never a park.
 
 ## Answers
 <The user's reply to the question round, verbatim. Then one `Ruling:` line per default taken.>

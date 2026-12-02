@@ -116,6 +116,7 @@ The crew:
 4. Wait on a child's result or status file, not its thread: `t3_thread_read` starts at the first message and costs a lot (ran).
 5. `t3_thread_launch` makes a new top-level thread: only when the owner asks for one.
 6. Landing: the worker opens the pull request; the parent watches it. Write the merge permission in the loop file: some models will not merge without it. A question to the owner goes through the harness's question tool, or the thread looks finished.
+7. A `delegate_task(isolation:"worktree")` child leaves its worktree and local branch on disk when it ends: after merging each child, the parent runs `git worktree remove <path>` and `git branch -D <branch>`.
 
 Antigravity threads (managed CLI 1.5.12+ recommended; 1.5.16+ fixes ACP sub-agent stalls): native `/goal`, `schedule` and the T3 tools (`mcp_t3-code_*`) work (ran). A T3 tool missing from the list: [harnesses.md](harnesses.md#t3-code), items 5 and 6. Even in Full access Antigravity may still send native approval prompts or fixed-choice questions (doc).
 
