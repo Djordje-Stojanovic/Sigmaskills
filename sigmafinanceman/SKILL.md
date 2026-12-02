@@ -158,6 +158,7 @@ NIM,net interest margin
 NOI,net operating income of a property: rent less empty months and running costs
 NOL,net operating loss carryforward
 NOPAT,net operating profit after tax
+NPL,non-performing loan
 NPV,net present value
 NRR,net revenue retention
 OE,owner earnings (free cash flow less stock-based compensation)
@@ -1146,7 +1147,7 @@ Reserve proportional shortlist slots (or top 2–3 qualifiers per sub-sector) to
 | 5y Gross margin trend | — | Expanding `>= +100 bps` | Stable (`-100 to <+100 bps`) | Contracting `> 100 bps` or 4+ qtrs -> **AUTO-ELIMINATE** |
 | Leverage (`Net Debt / FCF` or `ND/EBITDA`) | — | `< 3.0x` (incl. net cash) | `3.0x to <= 5.0x` | `> 5.0x` (`0` pts, or `-1` pt in Risk-Off); `Debt/FCF > 8x` or `ND/EBITDA > 5x` with falling EBITDA -> **AUTO-ELIMINATE** |
 
-**Missing-data & tie-breaking rules:** score any unobtained metric `0` and tag `[MISSING]` (never silently pass); if `> 25` stocks clear `7/13`, rank by total score, breaking ties by higher `ROIC - WACC` spread then higher TTM FCF margin, and advance the top `20–25`. Log one line per dropped ticker (`TICKER: eliminated — <metric/reason>`).
+**Operating-company missing-data & tie-breaks:** score missing metrics `0` (`[MISSING]`); if qualifiers exceed remaining Stage 2 slots (after reserved bank/insurer/REIT slots), rank by score, breaking ties by `ROIC - WACC` then TTM FCF margin, keeping Stage 2 `<= 25`. Log each drop (`TICKER: eliminated — <reason>`).
 
 **Stage 2 — Priced-in, consensus & quick return filter (`20–25 -> top 10`):**
 For every Stage 1 survivor:

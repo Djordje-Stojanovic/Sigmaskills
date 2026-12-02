@@ -17,8 +17,7 @@ test('sigmafinanceman: offline selftest of every model, the reverse DCF, the sce
 
 // The skill is one file, SKILL.md, with a token budget per topic on the OpenAI tokenizer (o200k_base).
 // A topic runs from its `## ` heading to the next one; `heading: null` is the text above the first `## `.
-// With tiktoken installed the count is exact; without it, bytes / 3.5 stands in. That over-counts this prose
-// by about a tenth, so the estimate fails before the real cap does.
+// Heading order is always enforced; exact token caps run when tiktoken is installed and skip cleanly when absent.
 const BUDGET = [
   { heading: null, cap: 5500 },
   { heading: '## Grill', cap: 6000 },
