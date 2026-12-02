@@ -276,7 +276,8 @@ Check capabilities quietly in your head before promising live filings, charts, m
    - *Serious stock / deal / property:* chat memo + optional interactive HTML or Excel model if files are supported.
    - *Technical entry timing or price-regime question (with local quant stack):* add `mplfinance` OHLC + drawdown/volume chart (and local `Kronos` probabilistic horizon fan if installed) strictly beside fundamental fair value.
    - *Multi-dimensional sensitivity or portfolio geometry (user asks for interactive explorer):* embed `Three.js` WebGL surface in HTML while keeping PDF/print charts crisp 2D.
-   - *Executive briefing or video request (with `hyperframes` installed):* use `fin_pptx.py` for a general multi-slide report deck, build a custom 3-slide `python-pptx` assembly for a strict 3-slide executive brief, or generate a scripted video explainer from the verified data-bank JSON.
+   - *Executive slides:* use `fin_pptx.py` for a general multi-slide report deck, or build a custom 3-slide `python-pptx` deck for a strict 3-slide executive brief.
+   - *Video briefing (only when requested and `hyperframes` is installed):* generate a scripted video explainer from the verified data-bank JSON.
 
 - **Separate `no code` from `no web` — apply missing-tool rules only to capabilities you actually lack:**
   - **Web available, no code (web-only chat):** fetch live primary sources relevant to the named decision, compute cleanly by hand, and omit mentions of scripts, bash, or Python commands.
@@ -1128,8 +1129,14 @@ Anchor `SESSION_DATE` and lookback windows (`TTM`, `3y`, `5y`, `10y`). Pull live
 4. *Theme / megatrend:* build two lists — `>= 30` **pure plays** + `>= 30` **second-order beneficiaries** (suppliers, picks-and-shovels, infrastructure — weight second-order heavily because variant perception hides where consensus has not crowded).
 5. *Global unconstrained:* `10` non-REIT GICS sectors × `10` stocks (`2` per size tier across US, Europe, Asia = `100` stocks).
 
-**Stage 1 — Coarse quantitative screen (`N -> top 20–25`, `13` points max, minimum `7/13` pts to survive):**
-*Sector routing rule (apply before scoring):* score non-financial operating companies on the industrial table below; route **banks, insurers, and equity REITs** through their GICS sector metrics (`## Stocks: the business`) — banks on `ROTCE`, `CET1`, efficiency ratio, and NPL coverage; insurers on combined ratio `< 100%`, reserve adequacy, and ROE; REITs on `AFFO` yield, occupancy, same-property NOI, and `Debt/EBITDA` — so financials are never auto-eliminated for missing industrial FCF or gross margin.
+**Stage 1 — Coarse quantitative screen (`N -> top 20–25`):**
+*Sector routing rule (apply before scoring):* score non-financial operating companies on the 13-point table below (`>= 7/13` to survive; break ties by higher `ROIC - WACC`, then higher TTM FCF margin). Route **banks, insurers, and equity REITs** into parallel sector gates instead of the industrial table so they are never auto-eliminated for missing industrial FCF or gross margin:
+- *Banks:* pass if `ROTCE > ke` and `CET1` sits comfortably above regulatory minimums with stable/improving NPL coverage; rank and break ties by `ROTCE - ke`, then `CET1` buffer.
+- *Insurers:* for **P&C insurers**, pass if multi-year combined ratio `< 100%` without chronic reserve releases and rank by `100% - combined ratio`, then ROE; for **life insurers**, pass on positive investment spread, adequate capital/reserve coverage, and ROE `> ke` (rank by ROE, then capital coverage).
+- *Equity REITs:* pass if `AFFO` covers the dividend, occupancy holds stable, and `Debt/EBITDA` stays within sector norms; rank and break ties by `AFFO yield + same-property NOI growth`, then lower `Debt/EBITDA`.
+Reserve proportional shortlist slots (or top 2–3 qualifiers per financial/REIT sub-sector in a global screen) to merge with the top operating survivors into Stage 2 (`<= 25` total).
+
+**Operating-company Stage 1 rubric (`13` points max, minimum `7/13` to survive):**
 
 | Metric | 3 pts | 2 pts | 1 pt | 0 pts / Auto-eliminate |
 |---|---|---|---|---|
@@ -1954,7 +1961,7 @@ A `+€5,000/yr` base raise compounds across future raises, bonuses, severance (
    - *Guaranteed cash:* base salary (many Austrian jobs pay `14` instalments where the applicable collective agreement or contract provides `13th`/`14th` pay, vs `12` elsewhere — confirm in the contract), guaranteed allowances, employer pension/severance contributions (`1.53%` BMSVG in Austria, employer 401(k)/pension match).
    - *Variable cash:* target bonus multiplied by realistic historical payout % (not headline max), sign-on cash (check clawback window, usually 12–24 months).
    - *Equity (RSUs, options, VSOP):* **public RSUs** = `shares × current price × (1 - marginal tax/social rate)` at vest (taxed as wage income in Austria/Germany/US — keep unvested RSUs out of monthly rent budgets). **Private options / VSOP:** value via `## Other investments` waterfall (probability-weighted common proceeds minus strike minus ordinary-income tax at exercise/payout; classic VSOP cash payouts are usually taxed as wages).
-   - *Austrian Startup-Mitarbeiterbeteiligung (`EStG §67a`) — deferral & triggers:* the employer records the initial election and participation on the **Lohnkonto**, deferring tax past grant. Leaving employment (`§67a(3)(2)`) triggers tax before cash is received unless the employer declares continued deferral on qualifying shares on the **Lohnzettel** (moving tax to later statutory triggers including sale; a transfer back to the employer can count as a sale).
+   - *Austrian Startup-Mitarbeiterbeteiligung (`EStG §67a`) — deferral & triggers:* the employee elects in writing on receipt and the employer records the election and stake size on the **Lohnkonto**, deferring tax past grant. Leaving employment (`§67a(3)(2)`) triggers tax before cash is received unless the employer declares continued deferral on qualifying shares on the **Lohnzettel** (moving tax to later statutory triggers including sale; a transfer back to the employer counts as a sale under `§67a(3)(1)`).
    - *Austrian `EStG §67a` — preferential 75%/25% rate test:* **75% taxed at 27.5% and 25% at the progressive tariff** requires **2 years of employment** for an ordinary departure (`§67a(3)(2)`), and **both 2 years of employment and 3 years from initial grant** for events under items 1 and 3–5 (such as sale or transfer); **death waives both clocks**. Always verify current RIS `§67a`, grant eligibility, and the plan contract.
    - *Non-cash & time cost:* remote days saved (commute euros + hours), overtime rules (**Austrian All-In contract**: overtime is covered inside the *Überzahlung* above the stated collective-agreement **Grundgehalt**; check whether actual hours stay covered by that *Überzahlung* under applicable overtime premiums, because any uncovered shortfall must be paid on top — compute effective hourly pay at realistic peak hours), vacation days, training budget, relocation.
 

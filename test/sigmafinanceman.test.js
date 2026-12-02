@@ -50,31 +50,27 @@ test('sigmafinanceman: each topic of SKILL.md stays within its o200k_base token 
   assert.deepEqual(topics.map((x) => x.heading), BUDGET.map((b) => b.heading), 'the `## ` headings must be exactly the budget list, in its order');
 
   const texts = topics.map((x) => x.lines.join('\n'));
+  const env = { ...process.env, PYTHONUTF8: '1' };
+  const tiktokenPython = ['python3', 'python'].find(
+    (cmd) => spawnSync(cmd, ['-c', 'import tiktoken'], { env }).status === 0,
+  );
+  if (!tiktokenPython) {
+    t.skip('tiktoken not installed; install tiktoken for exact o200k_base budget check');
+    return;
+  }
   const code = [
     'import json, sys, tiktoken',
     'e = tiktoken.get_encoding("o200k_base")',
     'd = json.load(sys.stdin.buffer)',
     'print(json.dumps({"sections": [len(e.encode(s)) for s in d["sections"]], "total": len(e.encode(d["full"]))}))',
   ].join('\n');
-  let counts;
-  let fullTotal;
-  for (const cmd of ['python3', 'python']) {
-    const r = spawnSync(cmd, ['-c', code], {
-      input: JSON.stringify({ sections: texts, full: raw }),
-      encoding: 'utf8',
-      env: { ...process.env, PYTHONUTF8: '1' },
-    });
-    if (r.status === 0) {
-      const parsed = JSON.parse(r.stdout);
-      counts = parsed.sections;
-      fullTotal = parsed.total;
-      break;
-    }
-  }
-  if (!counts) {
-    t.skip('tiktoken not installed; install tiktoken for exact o200k_base budget check');
-    return;
-  }
+  const r = spawnSync(tiktokenPython, ['-c', code], {
+    input: JSON.stringify({ sections: texts, full: raw }),
+    encoding: 'utf8',
+    env,
+  });
+  assert.equal(r.status, 0, r.stderr || r.stdout || 'tiktoken encoding failed');
+  const { sections: counts, total: fullTotal } = JSON.parse(r.stdout);
   const how = 'tiktoken o200k_base';
 
   const over = [];
