@@ -2339,7 +2339,7 @@ How to use them:
 
 ### What differs by country, and where to find it
 
-EU law does not set taxes, pensions or buying costs. For any country look up these eight things, in this order, on the tax authority's and the government portal's own pages (search the site in the local language; add the current year):
+EU law does not set taxes, pensions or buying costs. Within the Execution budget / Stop-and-Write Gate, pick only the checks this decision needs from these eight (in this priority order) on the tax authority's and the government portal's own pages (search the site in the local language; add the current year):
 
 1. Tax on dividends, interest and gains: rate, allowance, whether a holding period changes it.
 2. Who collects it: withheld by a domestic broker, or declared by the person; how a foreign broker changes that.
@@ -2380,9 +2380,9 @@ deposit insurance,"EUR 50,000 per depositor per bank, payout starting within 7 b
 
 ### Two large systems outside the EU, in brief
 
-**United Kingdom.** Tax year 6 April–5 April. ISAs shelter interest, dividends and gains up to GBP 20,000/yr across all ISAs (gov.uk, 2026/27). Outside them, gains above GBP 3,000 pay 18% (basic) / 24% (higher); the main home is usually exempt (gov.uk, 2026). Brokers do not withhold tax on gains: report via Self Assessment. A workplace pension with employer match comes first. Offshore funds outside wrappers need "reporting" status, or gains are taxed as income.
+**United Kingdom.** Tax year 6 April–5 April. ISAs shelter interest, dividends and gains (annual contribution cap GBP 20,000 across all ISAs; gov.uk, 2026/27). Outside them, gains above GBP 3,000 pay 18% (basic) / 24% (higher); the main home is usually exempt (gov.uk, 2026). Brokers do not withhold tax on gains: report via Self Assessment. A workplace pension with employer contributions comes before both. Offshore funds outside wrappers need "reporting" status, or gains are taxed as income.
 
-**United States.** Citizens and residents owe tax on worldwide income everywhere (many non-US funds are punitive for Americans abroad). Sheltered accounts: 401(k) 2026 employee limit USD 24,500; IRA USD 7,500 (IRS, 2026); take any employer match first. Gains held >1 year pay 0%/15%/20% by income (2025 single: 0% to USD 48,350 taxable income, 20% above USD 533,400); shorter holdings pay ordinary rates; net losses offset up to USD 3,000/yr and carry forward (IRS Topic 409, 2026). Brokers report sales without resident withholding. State taxes add on top.
+**United States.** Citizens and residents owe tax on worldwide income everywhere (many non-US funds are punitive for Americans abroad). Sheltered accounts: 401(k) 2026 employee limit USD 24,500; IRA USD 7,500 (IRS, 2026); take any employer match first. Gains held >1 year pay 0%/15%/20% by income (2025 single: 0% to USD 48,350 taxable income, 20% above USD 533,400); shorter holdings pay ordinary rates; net losses offset up to USD 3,000 of other income a year and carry forward (IRS Topic 409, 2026). Brokers report sales to the tax office and generally do not withhold for residents. State taxes add on top.
 
 ### Cross-border dividend withholding tax (WHT) and reclaim friction
 

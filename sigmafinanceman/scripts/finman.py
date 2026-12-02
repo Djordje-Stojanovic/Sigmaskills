@@ -293,6 +293,8 @@ def main(argv=None):
     ap.add_argument("--principles", default="", help='principles this run applied (tags in assets/masters.md), e.g. "Buffett P1,Munger P3"')
     args = ap.parse_args(argv)
     PRINCIPLES[:] = parse_principles(args.principles)
+    import fin_data as D
+    D.reset_fetch_budget(45.0)
     import fin_xlsx
     fin_xlsx.PRINCIPLES[:] = PRINCIPLES
     out, formats = Path(args.out), set(args.formats.split(","))

@@ -10,6 +10,7 @@ import hashlib
 import json
 import math
 import os
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -85,18 +86,66 @@ DEFAULT_TIMEOUT = 8
 DEFAULT_TRIES = 2
 DEFAULT_MAX_BYTES = 2 * 1024 * 1024
 SEC_COMPANYFACTS_MAX_BYTES = 25 * 1024 * 1024
+DEFAULT_BATCH_DEADLINE = 45.0
+MAX_HOST_FAILS = 2
+
+_BUDGET_LOCK = threading.Lock()
+_HOST_FAILS = {}
+_BATCH_DEADLINE = None
+
+
+def reset_fetch_budget(deadline_s=DEFAULT_BATCH_DEADLINE):
+    """Reset shared per-host failure counts and set a fresh batch wall-clock deadline."""
+    global _BATCH_DEADLINE
+    with _BUDGET_LOCK:
+        _HOST_FAILS.clear()
+        _BATCH_DEADLINE = (time.monotonic() + float(deadline_s)) if deadline_s is not None else None
+
+
+def _host_of(url):
+    return urllib.parse.urlparse(url).netloc.lower()
+
+
+def _check_budget(host, timeout):
+    """Enforce shared per-host 2-failure cutoff and 45s batch deadline before an HTTP attempt."""
+    global _BATCH_DEADLINE
+    with _BUDGET_LOCK:
+        if _HOST_FAILS.get(host, 0) >= MAX_HOST_FAILS:
+            raise RuntimeError(f"{host}: host dropped after {MAX_HOST_FAILS} failures")
+        now = time.monotonic()
+        if _BATCH_DEADLINE is None:
+            _BATCH_DEADLINE = now + DEFAULT_BATCH_DEADLINE
+        remaining = _BATCH_DEADLINE - now
+        if remaining <= 0:
+            raise TimeoutError(f"{host}: {int(DEFAULT_BATCH_DEADLINE)}s fetch batch deadline reached")
+        return min(timeout, remaining)
+
+
+def _record_host_failure(host):
+    with _BUDGET_LOCK:
+        _HOST_FAILS[host] = _HOST_FAILS.get(host, 0) + 1
+        return _HOST_FAILS[host]
+
+
+def _remaining_budget():
+    with _BUDGET_LOCK:
+        if _BATCH_DEADLINE is None:
+            return DEFAULT_BATCH_DEADLINE
+        return _BATCH_DEADLINE - time.monotonic()
 
 
 def _get(url, headers, ttl=86400, binary=False, timeout=DEFAULT_TIMEOUT, tries=DEFAULT_TRIES, max_bytes=DEFAULT_MAX_BYTES):
-    """GET with a 24 h file cache, bounded timeout/retries, and a response-size cap. Returns text (or bytes)."""
+    """GET with a 24 h file cache, bounded timeout/retries, shared host-failure & batch deadline, and a response-size cap."""
     CACHE.mkdir(parents=True, exist_ok=True)
     f = CACHE / (hashlib.sha1(url.encode()).hexdigest() + (".bin" if binary else ".txt"))
     if f.exists() and time.time() - f.stat().st_mtime < ttl:
         return f.read_bytes() if binary else f.read_text(encoding="utf-8")
+    host = _host_of(url)
     req = urllib.request.Request(url, headers={**headers, "Accept-Encoding": "gzip"})
     for attempt in range(tries):
+        eff_timeout = _check_budget(host, timeout)
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with urllib.request.urlopen(req, timeout=eff_timeout) as r:
                 cl = r.headers.get("Content-Length") if hasattr(r, "headers") and r.headers else None
                 if max_bytes is not None and cl is not None:
                     try:
@@ -114,13 +163,21 @@ def _get(url, headers, ttl=86400, binary=False, timeout=DEFAULT_TIMEOUT, tries=D
                         raise ValueError(f"{url}: decompressed response size exceeds limit {max_bytes} bytes")
             break
         except urllib.error.HTTPError as e:   # SEC answers 429 when a client goes over 10 requests a second
-            if e.code not in (429, 503) or attempt == tries - 1:
+            fails = _record_host_failure(host)
+            if e.code not in (429, 503) or attempt == tries - 1 or fails >= MAX_HOST_FAILS:
                 raise
-            time.sleep(2 + 3 * attempt)
-        except OSError:                       # a reset connection (FRED does this now and then): try again
-            if attempt == tries - 1:
+            rem = _remaining_budget()
+            if rem <= 0:
+                raise TimeoutError(f"{host}: {int(DEFAULT_BATCH_DEADLINE)}s fetch batch deadline reached") from e
+            time.sleep(min(2 + 3 * attempt, max(0.0, rem)))
+        except OSError as e:                  # a reset connection (FRED does this now and then): try again
+            fails = _record_host_failure(host)
+            if attempt == tries - 1 or fails >= MAX_HOST_FAILS:
                 raise
-            time.sleep(2 + 3 * attempt)
+            rem = _remaining_budget()
+            if rem <= 0:
+                raise TimeoutError(f"{host}: {int(DEFAULT_BATCH_DEADLINE)}s fetch batch deadline reached") from e
+            time.sleep(min(2 + 3 * attempt, max(0.0, rem)))
     f.write_bytes(body)
     return body if binary else body.decode("utf-8")
 
@@ -401,7 +458,10 @@ def risk_free():
         rows = [r for r in rows if len(r) == 2 and r[1] not in (".", "")]
         if rows:
             return float(rows[-1][1]) / 100, rows[-1][0], url
-    except OSError:
+    except TimeoutError as e:
+        if "batch deadline" in str(e):
+            raise
+    except (OSError, RuntimeError):
         pass
     url = "https://query1.finance.yahoo.com/v8/finance/chart/%5ETNX?range=5d&interval=1d"
     meta = json.loads(_get(url, {"User-Agent": WEB_UA}, ttl=6 * 3600))["chart"]["result"][0]["meta"]

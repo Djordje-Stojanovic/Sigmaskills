@@ -757,10 +757,10 @@ def visual_output_checks(out):
 
 
 def fetch_budget_checks(out):
-    """Mocked unit checks for fin_data._get() timeout, retry, and payload-size limits."""
+    """Mocked unit checks for fin_data._get() timeout, retry, payload cap, shared host cutoff, and 45s batch deadline."""
     import fin_data as D
     ok = True
-    old_cache, old_open, old_sleep = D.CACHE, D.urllib.request.urlopen, D.time.sleep
+    old_cache, old_open, old_sleep, old_mono = D.CACHE, D.urllib.request.urlopen, D.time.sleep, D.time.monotonic
     D.CACHE = out / "fetch-budget-cache"
     D.time.sleep = lambda _s: None
 
@@ -777,6 +777,7 @@ def fetch_budget_checks(out):
 
     try:
         # (a) default timeout <= 8s and (b) at most 2 attempts on failure/timeout
+        D.reset_fetch_budget(45.0)
         calls = []
         def _fail_open(req, timeout=None):
             calls.append((req.full_url, timeout))
@@ -792,6 +793,7 @@ def fetch_budget_checks(out):
                     f"calls={calls!r}")
 
         # (c) default max_bytes rejects >2 MB payload
+        D.reset_fetch_budget(45.0)
         big_bytes = b"x" * (2_100_000)
         D.urllib.request.urlopen = lambda req, timeout=None: _Resp(big_bytes)
         rejected = False
@@ -802,6 +804,7 @@ def fetch_budget_checks(out):
         ok &= check("fin_data._get rejects >2 MB payload by default", rejected)
 
         # (d) company_facts passes higher explicit max_bytes so a >2 MB SEC JSON still loads
+        D.reset_fetch_budget(45.0)
         pad = " " * (2_100_000)
         cf_bytes = ('{"facts":{"us-gaap":{}},"pad":"' + pad + '"}').encode("utf-8")
         cf_timeouts = []
@@ -814,8 +817,86 @@ def fetch_budget_checks(out):
                     isinstance(raw, dict) and "facts" in raw and cik == 320193
                     and len(cf_timeouts) == 1 and cf_timeouts[0] <= 8,
                     f"timeouts={cf_timeouts!r}")
+
+        # (e) shared per-host 2-failure cutoff across URLs in market() (Yahoo fails on calls 1 & 2 -> <= 2 calls;
+        #     and mixed call-1 fail, call-2 ok, call-3 fail -> stops immediately at 3 calls with 0 calls after 2nd failure)
+        D.reset_fetch_budget(45.0)
+        y_calls = []
+        def _y_fail_all(req, timeout=None):
+            y_calls.append(req.full_url)
+            raise TimeoutError("yahoo timeout")
+        D.urllib.request.urlopen = _y_fail_all
+        y_err = False
+        try:
+            D.market("YFAIL")
+        except (OSError, RuntimeError):
+            y_err = True
+        ok &= check("fin_data.market drops Yahoo after 2 failures across URLs (<= 2 calls total)",
+                    y_err and len(y_calls) == 2, f"calls={len(y_calls)}")
+
+        D.reset_fetch_budget(45.0)
+        ymix_calls = []
+        ymix_ok = json.dumps({"chart": {"result": [{
+            "meta": {"regularMarketPrice": 100.0, "currency": "USD", "regularMarketTime": 1700000000},
+            "timestamp": [1700000000], "indicators": {"quote": [{"close": [100.0], "low": [95.0], "high": [105.0]}]},
+        }]}}).encode("utf-8")
+        def _y_mixed(req, timeout=None):
+            ymix_calls.append(req.full_url)
+            if len(ymix_calls) in (1, 3):
+                raise TimeoutError("yahoo intermittent timeout")
+            return _Resp(ymix_ok)
+        D.urllib.request.urlopen = _y_mixed
+        ymix_err = False
+        try:
+            D.market("YMIX")
+        except (OSError, RuntimeError):
+            ymix_err = True
+        # A subsequent Yahoo call must immediately raise RuntimeError with 0 extra urlopen calls
+        ymix_dropped = False
+        try:
+            D.price_history("YMIX3")
+        except RuntimeError as exc:
+            ymix_dropped = "dropped after 2 failures" in str(exc)
+        ok &= check("fin_data.market stops immediately after 2nd Yahoo failure across URLs (3 calls, 0 after 2nd fail)",
+                    ymix_err and len(ymix_calls) == 3 and ymix_dropped,
+                    f"calls={len(ymix_calls)}, dropped={ymix_dropped}")
+
+        # (f) 6 serial mocked 7.9s requests stop cleanly at <= 45.0s simulated elapsed time and cap last timeout <= remaining
+        fake_now = [1000.0]
+        D.time.monotonic = lambda: fake_now[0]
+        D.reset_fetch_budget(45.0)
+        batch_timeouts = []
+        def _slow_open(req, timeout=None):
+            batch_timeouts.append(timeout)
+            if timeout is not None and 7.9 > timeout:
+                fake_now[0] += timeout
+                raise TimeoutError("capped by batch deadline")
+            fake_now[0] += 7.9
+            return _Resp(b"ok")
+        D.urllib.request.urlopen = _slow_open
+        hit_deadline = False
+        for i in range(6):
+            try:
+                D._get(f"https://batch{i}.invalid/data", {"User-Agent": "test"}, tries=1)
+            except TimeoutError:
+                hit_deadline = True
+                break
+        elapsed = fake_now[0] - 1000.0
+        post_deadline_blocked = False
+        calls_before = len(batch_timeouts)
+        try:
+            D._get("https://batch-extra.invalid/data", {"User-Agent": "test"}, tries=1)
+        except TimeoutError as exc:
+            post_deadline_blocked = "batch deadline" in str(exc)
+        ok &= check("fin_data 45s batch deadline caps last timeout <= remaining and blocks further fetches at <= 45.0s",
+                    hit_deadline and elapsed <= 45.0 + 1e-9
+                    and len(batch_timeouts) == calls_before
+                    and batch_timeouts[-1] <= 5.5 + 1e-9
+                    and post_deadline_blocked,
+                    f"elapsed={elapsed:.2f}s, timeouts={batch_timeouts!r}, blocked={post_deadline_blocked}")
     finally:
-        D.CACHE, D.urllib.request.urlopen, D.time.sleep = old_cache, old_open, old_sleep
+        D.CACHE, D.urllib.request.urlopen, D.time.sleep, D.time.monotonic = old_cache, old_open, old_sleep, old_mono
+        D.reset_fetch_budget(None)
     return ok
 
 
