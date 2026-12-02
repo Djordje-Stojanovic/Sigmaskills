@@ -20,20 +20,20 @@ test('sigmafinanceman: offline selftest of every model, the reverse DCF, the sce
 // With tiktoken installed the count is exact; without it, bytes / 3.5 stands in. That over-counts this prose
 // by about a tenth, so the estimate fails before the real cap does.
 const BUDGET = [
-  { heading: null, cap: 3000 },
-  { heading: '## Grill', cap: 5000 },
-  { heading: '## Method', cap: 10000 },
-  { heading: '## Numbers', cap: 6000 },
-  { heading: '## Stocks: valuation', cap: 18000 },
-  { heading: '## Stocks: the business', cap: 19000 },
-  { heading: '## Other investments', cap: 12000 },
-  { heading: '## Personal finance', cap: 6000 },
-  { heading: '## Buying, selling, planning', cap: 5000 },
+  { heading: null, cap: 5500 },
+  { heading: '## Grill', cap: 6000 },
+  { heading: '## Method', cap: 13500 },
+  { heading: '## Numbers', cap: 6500 },
+  { heading: '## Stocks: valuation', cap: 18500 },
+  { heading: '## Stocks: the business', cap: 15500 },
+  { heading: '## Other investments', cap: 11000 },
+  { heading: '## Personal finance', cap: 5500 },
+  { heading: '## Buying, selling, planning', cap: 4500 },
   { heading: '## Austria', cap: 4000 },
   { heading: '## Europe and other countries', cap: 3000 },
-  { heading: '## Output', cap: 9000 },
+  { heading: '## Output', cap: 6000 },
   // The installer's block every skill ends with (test/repo-invariants.test.js); the user's own text is not in the repo.
-  { heading: '## Personal instructions', cap: 100 },
+  { heading: '## Personal instructions', cap: 500 },
 ];
 const TOTAL_CAP = 100000;
 
