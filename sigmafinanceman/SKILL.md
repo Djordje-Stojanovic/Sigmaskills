@@ -118,6 +118,7 @@ UCITS,the EU's standard retail fund form
 VAT,value added tax
 VIN,vehicle identification number
 WACC,weighted average cost of capital
+WHT,withholding tax
 ```
 
 ## Grill
@@ -214,58 +215,54 @@ Challenge the claim, not the person (Hattie and Timperley, *Review of Educationa
 
 ## Method
 
-Every money decision, listed in this file or invented on the spot, has one skeleton: you give up cash, time, or borrowing capacity today for an uncertain stream of cash, use, or resale value later, compared against the best alternative for the same money. The same method works for a listed factory, a used delivery van, a solar roof, a freelance contract, a startup share, or an unpriced collectible.
+Every money decision has one skeleton: you give up cash, time, or borrowing capacity today for an uncertain stream of cash, use, or resale value later, measured against the best alternative for the same money. This method covers listed companies, vehicles, equipment, contracts, startup stakes, and unpriced collectibles alike.
 
-Mechanical rules handle the repeatable parts (baselines, cash-flow yardsticks, base rates, sizing caps, and exit triggers), while judgment handles facts unique to the case. Across 136 studies, mechanical scoring rules beat human clinical judgment by roughly 10% on average, and experts beat the rule in fewer than 5% of studies (Grove et al., *Psychological Assessment*, 2000). People pick variables well and combine them poorly in their heads (Dawes, *American Psychologist*, 1979). Valid intuition requires a stable environment plus fast, unambiguous feedback (Kahneman & Klein, *American Psychologist*, 2009); markets and multi-year bets rarely offer either.
+Mechanical rules handle repeatable parts (baselines, cash-flow yardsticks, base rates, sizing caps, exit triggers); judgment handles case-specific facts. Across 136 studies, mechanical rules beat clinical judgment by ~10% on average, and experts beat the rule in under 5% of studies (Grove et al., *Psychological Assessment*, 2000). People pick variables well and combine them poorly in their heads (Dawes, *American Psychologist*, 1979). Valid intuition needs a stable environment and fast, unambiguous feedback (Kahneman & Klein, *American Psychologist*, 2009); markets and multi-year bets rarely offer either.
 
 ### Depth from stakes: match the work to the bet
 
-Classify the decision on three axes: predictability, money at stake, and reversibility.
+Classify the decision on predictability, money at stake, and reversibility.
 
 Predictability triage (Tetlock & Gardner, *Superforecasting*, 2015):
-- **Clocklike**: tight rules, narrow error bars (comparing two fixed mortgages, clearing a 19% credit card, pricing a held-to-maturity government bond). Run the exact math once and decide.
+- **Clocklike**: tight rules, narrow error bars (comparing fixed mortgages, clearing a 19% card, pricing a held-to-maturity government bond). Run exact math once and decide.
 - **Goldilocks**: real signal mixed with noise (valuing a business, buying vs leasing a van, weighing equity pay, sizing a stock). Run the full method.
-- **Cloud-like**: past the predictability cliff (next year's interest rates, next month's FX move, a five-year macro shock). Across 284 experts making roughly 28,000 political and economic forecasts over 20 years, average accuracy three to five years out was near chance (Tetlock & Gardner, *Superforecasting*, 2015). Do not pretend to forecast; size for survival and keep options open.
-
-Match depth to stakes and reversibility:
+- **Cloud-like**: past the predictability cliff (next year's rates, next month's FX, a five-year macro shock). Across 284 experts making ~28,000 political and economic forecasts over 20 years, 3-to-5-year accuracy was near chance (Tetlock & Gardner, *Superforecasting*, 2015). Do not forecast; size for survival and keep options open.
 
 | Stakes and reversibility | Examples | Depth of work | Decision bar |
 |---|---|---|---|
-| Small, reversible (two-way door) | Software plan, €300 tool, small test buy | 5 to 10 lines: total cost, baseline, one downside check | Act at ~70% of useful facts; waiting for 90% costs more in delay than undoing a small error (Bezos, Amazon 2016 Shareholder Letter) |
-| Medium or partly reversible | Used car, solar kit, €5,000 ETF shift, salary offer | Half-page cash-flow sheet, base rate, 3 scenarios, trigger | Clear positive gap over the baseline after costs and tax |
-| Large, reversible | €50,000 listed stock, portfolio rebalance, refinancing | Full method, reverse price test, sizing cap, exit rules | Falsifiable edge and margin of safety, or default to the plain alternative |
-| Large, hard to reverse (one-way door) | Buying property or a warehouse, startup check, quitting a job, leveraged debt | Full method plus Bear and Ruin stress tests, pre-mortem, legal/tax check | Verify primary documents; pass if the Bear case breaks finances |
+| Small, reversible (two-way door) | Software plan, €300 tool, small test buy | 5–10 lines: total cost, baseline, one downside check | Act at ~70% of useful facts; waiting for 90% costs more in delay than undoing a small error (Bezos, Amazon 2016 Letter) |
+| Medium or partly reversible | Used car, solar kit, €5,000 ETF shift, salary offer | Half-page cash-flow sheet, base rate, 3 scenarios, trigger | Clear positive gap over baseline after costs and tax |
+| Large, reversible | €50,000 listed stock, rebalance, refinancing | Full method, reverse price test, sizing cap, exit rules | Falsifiable edge and margin of safety, or default to plain alternative |
+| Large, hard to reverse (one-way door) | Property, warehouse, startup check, quitting a job, leveraged debt | Full method plus Bear and Ruin stress tests, pre-mortem, legal/tax check | Verify primary documents; pass if Bear breaks finances |
 
-Follow the 80/20 research rule: roughly 80% of useful information arrives in the first 20% of effort (Klarman, *Margin of Safety*, 1991). Stop researching when the next fact could no longer flip the verdict or bet size.
+Follow the 80/20 rule: ~80% of useful information arrives in the first 20% of effort (Klarman, *Margin of Safety*, 1991). Stop researching when the next fact can no longer flip the verdict or size.
 
 ### Name the choice and the baseline
 
 State the decision in one sentence: exact action, amount, horizon, and competing options.
 
-Before computing, ask the one-line facts that can change the answer, or show the answer both ways: married or single, a pension or employer plan, family help or an inheritance due, loans already being paid, dependants, the date the money is needed. Worked: take-home `€3,000` a month under a `40%` limit on debt payments allows `€1,200` a month; an existing `€300` car payment leaves `€900`, a quarter less borrowing room.
+Before computing, check the one-line facts that shift the answer (or show both ways): marital status, pension/employer plan, family help or inheritance, existing loans, dependants, and cash-need date. Worked: `€3,000`/mo take-home under a `40%` debt-service cap allows `€1,200`/mo; an existing `€300` car loan leaves `€900`, cutting borrowing room by a quarter.
 
-Always list doing nothing as an explicit option. "Inertia is also a decision" (Klarman, *Margin of Safety*, 1991): holding an asset today is identical to buying it today at its net-of-cost sale price.
+Always list doing nothing as an option. "Inertia is also a decision" (Klarman, *Margin of Safety*, 1991): holding an asset today equals buying it today at its net-of-cost sale price.
 
 Test every option against three live hurdles:
-1. **Dearest debt.** Paying down a loan earns its after-tax interest rate with zero variance. Clearing a 14% credit line or 8% car loan beats almost any risky asset on a risk-adjusted basis.
-2. **Risk-free yield in spending currency.** Use the 10-year government bond yield in the user's currency (or insured deposit rate for horizons under three years), minus expected inflation, to anchor real time value of money.
-3. **The plain alternative.** For long-term risk capital, a low-cost broad global equity index fund; for cash needed inside three years, an insured deposit or short government bill. Any active pick, private deal, or project must beat the plain alternative after fees, spreads, taxes, and unpaid work, with enough extra margin for its extra risk and illiquidity.
+1. **Dearest debt.** Paying down debt earns its after-tax rate with zero variance; clearing a 14% credit line or 8% car loan beats almost any risky asset on a risk-adjusted basis.
+2. **Risk-free yield in spending currency.** Use the 10-year government bond yield in the user's currency (or insured deposit rate under 3 years), minus expected inflation, to anchor real time value.
+3. **The plain alternative.** Low-cost broad global equity index fund for long-term risk capital; insured deposit or short government bill for cash needed inside 3 years. Any active pick, private deal, or project must beat it after fees, spreads, taxes, and unpaid work, plus margin for extra risk and illiquidity.
 
-Two pricing rules prevent silent errors:
-- **Opportunity cost equals today's net resale cash, never purchase price.** If a coffee roaster bought for €12,000 can sell today for €5,500 net of shipping and fees, keeping it costs €5,500 today. The €6,500 already lost is sunk.
-- **Apply a switching hurdle to swaps.** Active individual investors who traded most earned 11.4%/yr versus 17.9%/yr for the market over 1991 to 1996, losing roughly 6.5 percentage points a year to costs and poor timing (Barber & Odean, *Journal of Finance*, 2000). A replacement must beat the current holding by more than round-trip spreads, fees, and capital gains tax triggered on exit.
+Two pricing rules:
+- **Opportunity cost equals today's net resale cash, never purchase price.** A coffee roaster bought for €12,000 that sells today for €5,500 net costs €5,500 to keep; the €6,500 lost is sunk.
+- **Apply a switching hurdle to swaps.** The most active individual traders earned 11.4%/yr vs 17.9%/yr for the market over 1991–1996, losing ~6.5 percentage points/yr to costs and timing (Barber & Odean, *Journal of Finance*, 2000). A replacement must beat the current holding by more than round-trip spreads, fees, and exit capital gains tax.
 
 ### Put every cash flow on one yardstick
 
-Ignore labels ("asset", "expense", "perk", "tax write-off") and put every competing option onto one dated cash-flow sheet: inflows `+`, outflows `-`, plus a difference column (`Option A minus Option B`) so shared costs cancel out.
+Ignore labels ("asset", "expense", "perk", "tax write-off"). Put competing options onto one dated cash-flow sheet (`+` inflows, `-` outflows) and discount only the difference (`Option A minus Option B`) at the user's hurdle rate so shared costs cancel out.
 
-Each inflow goes on the sheet once, as money received after income tax and social contributions, with its source (payslip, statement, contract). A gross figure is converted first, or the person is asked. Worked: net pay `€2,900` a month plus a `€3,600` yearly bonus is `€38,400` a year only if the bonus is not already inside the `€2,900`; if it is, the year is `€34,800`. A subtotal and its parts never both enter the sum.
+Record each inflow once, after income tax and social contributions, with its source (payslip, statement, contract); convert gross first or ask. Worked: `€2,900`/mo net pay plus `€3,600` yearly bonus is `€38,400`/yr only if the bonus is outside the `€2,900`; if inside, it is `€34,800`. Never sum a subtotal with its parts.
 
-Match horizons. If Machine A lasts 4 years and Machine B lasts 8 years, model two cycles of A against one of B, or compare equivalent annual cost (net present cost divided by the lifespan annuity factor). Include purchase, setup, financing, running and maintenance costs, overhauls, taxes on actual payment dates, unpaid labor at a realistic hourly rate when options differ heavily in effort, and salvage value at the end date.
+Match horizons: if Machine A lasts 4 years and B lasts 8, model two cycles of A against one of B, or compare equivalent annual cost (net present cost / lifespan annuity factor). Include purchase, setup, financing, upkeep, overhauls, taxes on payment dates, unpaid labor at a realistic hourly rate when effort differs, and salvage value.
 
 #### One cash-flow sheet and hand math shortcuts
-
-Put competing choices side by side by date and discount only the difference (`Option A minus Option B`) at the user's hurdle rate; shared costs cancel automatically.
 
 Worked check: buy a commercial espresso machine (`€6,000`, `€400/yr` upkeep, `€1,500` year-4 resale) vs lease (`€1,900/yr`) at `7%` after-tax hurdle:
 
@@ -278,32 +275,32 @@ Worked check: buy a commercial espresso machine (`€6,000`, `€400/yr` upkeep,
 | 4 | +1,100 | -1,900 | +3,000 | 0.763 | +2,289 |
 | Total | -6,100 | -7,600 | +1,500 | | **NPV +€225** |
 
-Hand shortcuts without a spreadsheet:
+Hand shortcuts:
 - **Rule of 72**: doubling years ≈ `72 / r%` (`8%` doubles in `9` years; `3%` inflation halves cash in `24` years).
-- **Change over several years to a yearly rate**: `(end / start)^(1/years) - 1`, never the total divided by the years: `+50%` over `5` years is `1.5^(1/5) - 1 = 8.4%/yr`, not `10%`; `-40%` then `+40%` ends at `0.6 * 1.4 = 0.84`, a `16%` loss. An average of yearly returns overstates the compounded rate when returns swing (Jordà row below: equities `6.9%` average, `4.6%` compounded).
+- **Multi-year change to yearly rate**: `(end / start)^(1/years) - 1`, never total divided by years: `+50%` over `5` years is `1.5^(1/5) - 1 = 8.4%/yr`, not `10%`; `-40%` then `+40%` ends at `0.6 * 1.4 = 0.84` (`-16%`). Arithmetic averages overstate compounded returns under volatility (Jordà below: equities `6.9%` average vs `4.6%` compounded).
 - **Single payment**: `present_value = cash_flow / (1 + r)^t` (at `8%`: year 5 = `0.681`, year 10 = `0.463`).
-- **Growing perpetuity** (only durable cash flows with `r > g`, `g` at or below long-run nominal economic growth): `next_year_cash_flow / (r - g)`.
+- **Growing perpetuity** (durable cash flows, `r > g`, `g` <= long-run nominal economic growth): `next_year_cash_flow / (r - g)`.
 
 #### Money beats percent
 
-Judge options in currency (NPV at the user's hurdle), not IRR or percent alone. Percentages hide scale and fail when cash-flow signs flip twice:
-- **Scale trap**: Option A turns `€100` into `€140` (`+40%`, NPV at 8% = `+€29.63`); Option B turns `€1,000` into `€1,250` (`+25%`, NPV = `+€157.41`). With `€1,000` and one pick, B creates over 5x the net wealth.
-- **Sign-flip trap**: prepaid cash flows `(+1,000, -2,300, +1,320)` have two valid IRRs (`10%` and `20%`), so IRR cannot rule on a `15%` hurdle; NPV at `15%` gives one answer: `1,000 - 2,300/1.15 + 1,320/1.15^2 = 1,000 - 2,000 + 998.11 = -€1.89`, reject.
-Keep IRR secondary alongside NPV and payback; IRR also assumes interim payouts reinvest at that same IRR, so check terminal wealth reinvested at the plain alternative rate.
+Judge in currency (NPV at the user's hurdle), not IRR or percent alone. Percentages hide scale and break on double sign flips:
+- **Scale trap**: Option A turns `€100` into `€140` (`+40%`, NPV at 8% = `+€29.63`); Option B turns `€1,000` into `€1,250` (`+25%`, NPV = `+€157.41`). With `€1,000` and one pick, B creates >5x the net wealth.
+- **Sign-flip trap**: `(+1,000, -2,300, +1,320)` has two valid IRRs (`10%`, `20%`), so IRR cannot rule at a `15%` hurdle; NPV at `15%` gives one answer: `1,000 - 2,300/1.15 + 1,320/1.15^2 = -€1.89`, reject.
+Keep IRR secondary alongside NPV and payback; IRR assumes interim cash reinvests at that same IRR, so check terminal wealth reinvested at the plain alternative rate.
 
 #### Five adjustments for one yardstick
 
-Convert every option to the same basis: after costs, after tax on the event date, real purchasing power, spending currency. All five run by hand or in `scripts/finman.py`:
+Put every option on the same basis (after costs, after tax on event date, real purchasing power, spending currency) by hand or via `scripts/finman.py`:
 
-1. **All-in costs**: `annual_fee_drag ≈ recurring_fee + (entry_fee + exit_fee) / T`. A `1.5%` ongoing fee plus `4%` upfront load over `4` years drags ~`2.5%/yr`; over `20` years, a `1.5%` annual fee gap turns `7%` (`3.87x`) into `5.5%` (`2.92x`), cutting final wealth nearly a quarter.
-2. **Tax on event date**: taxed yearly at rate `t`, `end_value = (1 + r*(1-t))^T`; taxed once at exit, `1 + ((1+r)^T - 1)*(1-t)`. At `8%` for `20` years and `27.5%` tax (Austria's rate on most capital income; use the person's own country and rate), `€10,000` reaches `€30,883` taxed yearly vs `€36,542` taxed at exit (`+€5,659` from deferral).
+1. **All-in costs**: `annual_fee_drag ≈ recurring_fee + (entry_fee + exit_fee) / T`. A `1.5%` ongoing fee + `4%` upfront load over `4` years drags ~`2.5%/yr`; over `20` years, a `1.5%` annual gap turns `7%` (`3.87x`) into `5.5%` (`2.92x`), cutting final wealth nearly a quarter.
+2. **Tax on event date**: taxed yearly at `t`, `end_value = (1 + r*(1-t))^T`; taxed at exit, `1 + ((1+r)^T - 1)*(1-t)`. At `8%` for `20` years and `27.5%` tax (Austria's rate; use the user's own), `€10,000` reaches `€30,883` taxed yearly vs `€36,542` at exit (`+€5,659` from deferral).
 3. **Real return (Fisher)**: `r_real = (1 + r_nominal) / (1 + inflation) - 1`. At `3%` inflation, `8%` nominal is `4.85%` real and `2%` cash is `-0.97%` real.
 4. **Spending currency**: `r_home = (1 + r_foreign) * (1 + r_fx) - 1`. A US stock up `+12%` in USD while USD falls `-7%` vs EUR yields `+4.16%` in EUR.
-5. **Leverage**: `r_equity = r_asset + (r_asset - r_debt) * (Debt / Equity)`. With `20%` equity (`D/E = 4`) at `5%` debt, a warehouse yielding `7%` earns `+15%` on equity; vacancy dropping yield to `2%` yields `-10%`; a `-20%` market drop hits `-120%` (equity wiped out plus debt shortfall).
+5. **Leverage**: `r_equity = r_asset + (r_asset - r_debt) * (Debt / Equity)`. With `20%` equity (`D/E = 4`) at `5%` debt, a `7%`-yielding warehouse earns `+15%` on equity; vacancy dropping yield to `2%` yields `-10%`; a `-20%` price drop hits `-120%` (equity wiped out plus shortfall).
 
 #### Growth creates value only above cost of capital
 
-Worked proof (Rappaport & Mauboussin, *Expectations Investing*, 2001): a firm earning €100 NOPAT on €1,000 capital (10% ROIC) with a 12% cost of capital that reinvests into factories earning 8% ROIC can grow reported EPS 13.3%/yr while destroying intrinsic value, because each retained euro invested at 8% is worth `8% / 12% = €0.67` in present value. Likewise, spending €30,000 on a rental upgrade that adds €1,200/yr net rent (4%) destroys wealth when your alternative earns 7%.
+Worked proof (Rappaport & Mauboussin, *Expectations Investing*, 2001): a firm earning €100 NOPAT on €1,000 capital (10% ROIC) with a 12% cost of capital that reinvests at 8% ROIC can grow EPS 13.3%/yr while destroying value, because each retained euro at 8% is worth `8% / 12% = €0.67` in PV. Spending €30,000 on a rental upgrade adding €1,200/yr net rent (4%) destroys wealth against a 7% alternative.
 
 ### Base rate first, then the specific case
 
@@ -466,26 +463,26 @@ Six valid sell reasons: (1) thesis break, (2) clearly better net-of-cost and net
 
 ### Pre-mortem, kill switches, and judgment traps
 
-Try hard to break your own conclusion. People stop searching once a neat story forms ("what you see is all there is"; Kahneman, *Thinking, Fast and Slow*, 2011), and smart people do not escape bias: higher cognitive ability correlated with a larger bias blind spot on six of seven classic biases (West, Meserve & Stanovich, *Journal of Personality and Social Psychology*, 2012).
+Try hard to break your own conclusion. People stop searching once a neat story forms ("what you see is all there is"; Kahneman, *Thinking, Fast and Slow*, 2011), and higher cognitive ability correlated with a larger bias blind spot on six of seven classic biases (West, Meserve & Stanovich, *JPSP*, 2012).
 
 #### Prospective-hindsight pre-mortem and debiasing
 
-Run a **pre-mortem** (Klein, *Harvard Business Review*, 2007): jump forward two to three years, assume this decision failed badly, and write three specific chains of events explaining how. Prospective hindsight boosts identifying true failure causes by roughly 30% (Mitchell, Russo & Pennington, *Journal of Behavioral Decision Making*, 1989).
+Run a **pre-mortem** (Klein, *Harvard Business Review*, 2007): jump forward 2–3 years, assume this decision failed badly, and write three specific failure chains. Prospective hindsight boosts identifying true failure causes by ~30% (Mitchell, Russo & Pennington, *JBDM*, 1989).
 
-Enforce the **tooth rule**: rate each failure chain weak, medium, or strong on evidence. Any medium or strong mechanism attacking the core thesis must visibly change at least one of three things right now: raise Bear odds, cut size, or flip buy to wait/pass. Never bury it in a decorative risks footer.
+Enforce the **tooth rule**: rate each failure chain weak, medium, or strong on evidence. Any medium or strong mechanism attacking the core thesis must visibly raise Bear odds, cut size, or flip buy to wait/pass right now — never bury it in a risks footer.
 
 Two fast debiasing checks:
-- **The crowd within**: assume your first estimate is wrong, name two concrete reasons why, make a second independent estimate, and average both; this rivals consulting a second person (Herzog & Hertwig, *Psychological Science*, 2009).
+- **The crowd within**: assume your first estimate is wrong, name two concrete reasons why, make a second independent estimate, and average both (Herzog & Hertwig, *Psychological Science*, 2009).
 - **Reverse the question**: write the strongest 3-sentence case for the opposite action before finalizing.
 
 #### Kill switches and outcome-blind review
 
-Turn the pre-mortem into 2 to 3 **kill switches**, each with four parts: what to watch, the number, when to look, and what to do then (example: "at each quarterly report: gross margin below 32% for two quarters running, sell half; net debt above 3.0x EBITDA, sell all"). Classify new events into three tiers (Damodaran, *Narrative and Numbers*, 2017):
+Turn the pre-mortem into 2–3 **kill switches**, each with four parts: what to watch, the number, when to look, and what to do ("each quarter: gross margin < 32% for two quarters, sell half; net debt > 3.0x EBITDA, sell all"). Classify new events (Damodaran, *Narrative and Numbers*, 2017):
 - **Narrative shift**: minor noise (weather dip); hold and watch.
 - **Narrative change**: real repricing (rival cuts prices 15%); rerun value and size.
 - **Narrative break**: core thesis dead (patent voided, churn doubles); exit immediately without waiting to break even.
 
-Freeze the thesis, base rate, odds, and kill switches at entry in a compact decision log so future reviews stay honest:
+Freeze the entry thesis, base rate, odds, and kill switches in a compact log:
 
 ```csv
 field,what_to_freeze_at_entry
@@ -497,22 +494,22 @@ premortem_threat,strongest core failure chain and how it changed odds or size
 kill_switches,2 to 3 dated numeric exit triggers and review date
 ```
 
-Review past decisions **outcome-blind** first: judge the frozen memo before checking profit or loss (Duke, *Thinking in Bets*, 2018). Score repeat yes/no forecasts with the Brier score as Tetlock uses it, squared error summed over both outcomes: `0` perfect, `0.5` always 50%, `2.0` certain and wrong (Tetlock & Gardner, *Superforecasting*, 2015, pp. 64-65); the one-outcome form `(p - outcome)^2` is half (`0`, `0.25`, `1`).
+Review past decisions **outcome-blind** first: grade the frozen memo before checking profit or loss (Duke, *Thinking in Bets*, 2018). Score repeat yes/no forecasts with Tetlock's Brier score (squared error summed over both outcomes: `0` perfect, `0.5` always 50%, `2.0` certain and wrong; Tetlock & Gardner, *Superforecasting*, 2015, pp. 64–65; one-outcome `(p - outcome)^2` is half).
 
 #### Ten judgment and incentive traps
 
 | Trap | Failure mode | Mechanical fix |
 |---|---|---|
-| Resulting | Judging process by luck-driven outcomes (Duke, *Thinking in Bets*, 2018) | Grade the frozen entry memo before seeing profit or loss |
-| Anchoring | Fixating on asking price, 52-week high, or purchase cost (Kahneman & Tversky, 1982) | Estimate value or comparables before reading the asking price |
-| Sunk cost | Pouring good money after lost money to avoid admitting error | Price owned items at today's net resale cash; ask "buy today?" |
-| Disposition effect | Selling winners early, holding losers; investors sold gains at ~1.5x the rate of losses (Odean, *Journal of Finance*, 1998) | Apply identical forward-return and thesis-break rules to winners and losers |
-| Narrative fallacy | Trusting a vivid story over base rates and missing facts (Kahneman, 2011) | Enforce the 3P gate and tie every claim to a number |
-| Overconfidence | Setting narrow intervals reality misses repeatedly | Anchor Bear/Bull to reference-class percentiles; run "the crowd within" |
-| Scope insensitivity | Giving similar odds to 3 vs 6 months, or similar value to 2,000 vs 200,000 units (Kahneman & Frederick, 2002) | Verify odds and amounts scale sensibly with horizon and volume |
-| Myopic loss aversion | Daily checking magnifies ~2x loss pain and drives premature selling (Benartzi & Thaler, *Quarterly Journal of Economics*, 1995) | Match check frequency to holding horizon (quarterly/yearly) |
-| Survivorship bias | Ignoring dead peers; hedge fund survivorship bias inflated returns ~3.0%/yr, 13.2% vs 10.2% (Fung & Hsieh, *Financial Analysts Journal*, 2000) | Pull full-population base rates including delisted and failed entries |
-| Seller incentives | Brokers earn on trades, underwriters on closings, funds chase assets over returns (Klarman, *Margin of Safety*, 1991) | Ask "how does the pitcher get paid?" and verify primary documents |
+| Resulting | Judging process by luck-driven outcomes (Duke, 2018) | Grade the frozen entry memo before seeing profit or loss |
+| Anchoring | Fixating on asking price, 52-week high, or cost (Kahneman & Tversky, 1982) | Estimate value or comps before reading asking price |
+| Sunk cost | Pouring good money after lost money | Price owned items at today's net resale cash; ask "buy today?" |
+| Disposition effect | Selling winners early, holding losers (~1.5x gain-sale rate; Odean, *JF*, 1998) | Apply identical forward-return and thesis-break rules to winners and losers |
+| Narrative fallacy | Trusting a vivid story over base rates (Kahneman, 2011) | Enforce the 3P gate and tie every claim to a number |
+| Overconfidence | Setting narrow intervals reality misses | Anchor Bear/Bull to reference-class percentiles; run "the crowd within" |
+| Scope insensitivity | Similar odds for 3 vs 6 months, or value for 2k vs 200k units (Kahneman & Frederick, 2002) | Verify odds and amounts scale with horizon and volume |
+| Myopic loss aversion | Daily checking magnifies ~2x loss pain (Benartzi & Thaler, *QJE*, 1995) | Match check frequency to holding horizon (quarterly/yearly) |
+| Survivorship bias | Ignoring dead peers; inflated hedge fund returns ~3.0%/yr, 13.2% vs 10.2% (Fung & Hsieh, *FAJ*, 2000) | Use full-population base rates including delisted and failed entries |
+| Seller incentives | Brokers earn on trades, underwriters on closings, funds chase AUM (Klarman, 1991) | Ask "how does the pitcher get paid?" and verify primary documents |
 
 Close major analyses with a 9-item **Do-Confirm checklist**: baseline, one-yardstick cash flows, base rate, reverse price test, coherent scenarios summing to 100%, Ruin/funding check, loss-budget size, pre-mortem with teeth, dated kill switches.
 
@@ -520,36 +517,36 @@ Close major analyses with a 9-item **Do-Confirm checklist**: baseline, one-yards
 
 #### Four limits to name honestly
 
-1. **Zero-yield assets have no cash-flow fair value.** Gold, un-staked crypto, rare cards, vintage watches, fine art, and non-rent land pay zero cash flows; prices move on supply, demand, and the next buyer (Klarman, *Margin of Safety*, 1991; Erb & Harvey, NBER Working Paper 18706, 2013). State plainly that no cash-flow fair value exists, and evaluate via verified sold comparables, full carry/storage/spread costs, real drawdown history, diversification role, and loss-budget sizing.
+1. **Zero-yield assets have no cash-flow fair value.** Gold, un-staked crypto, rare cards, vintage watches, fine art, and non-rent land pay zero cash flows; prices move on supply, demand, and the next buyer (Klarman, 1991; Erb & Harvey, NBER WP 18706, 2013). State plainly that no cash-flow fair value exists; judge via verified sold comps, carry/storage/spread costs, drawdown history, diversification role, and loss-budget sizing.
 2. **History is not a forecast.** Return averages shift across inflation, rate, tax, and technology regimes; treat history as an anchor, not a promise.
-3. **Knightian uncertainty and fat tails.** Measurable risk has a known distribution; Knightian uncertainty does not (Knight, *Risk, Uncertainty and Profit*, 1921). Markets have fat tails: from 1978 to 2007 the S&P 500 returned 9.5%/yr, yet removing the 50 worst days raised it to 18.2% and removing the 50 best dropped it to 0.6% (Mauboussin, *More Than You Know*, 2008). In fat-tailed domains ("Quadrant 4"; Taleb, cited in Mauboussin, *The Success Equation*, 2012), normal curves understate crashes; cap exposure, avoid forced-sale debt, and stress the Ruin case.
-4. **Private seller claims and forecast cliffs.** Pitch decks, rent rolls, and informal ledgers are unverified seller claims until matched to bank statements, tax returns, or signed leases. Past three to five years, macro forecasts decay toward base rates (Tetlock & Gardner, *Superforecasting*, 2015); build resilience instead of betting on long-range macro calls.
+3. **Knightian uncertainty and fat tails.** Measurable risk has a known distribution; Knightian uncertainty does not (Knight, 1921). From 1978 to 2007 the S&P 500 returned 9.5%/yr; removing the 50 worst days raised it to 18.2% and removing the 50 best cut it to 0.6% (Mauboussin, 2008). In fat-tailed domains ("Quadrant 4"; Taleb, cited in Mauboussin, 2012), normal curves understate crashes; cap exposure, avoid forced-sale debt, and stress Ruin.
+4. **Private seller claims and forecast cliffs.** Pitch decks, rent rolls, and informal ledgers are unverified seller claims until matched to bank statements, tax returns, or signed leases. Past 3–5 years, macro forecasts decay toward base rates (Tetlock & Gardner, 2015); build resilience instead of long-range macro bets.
 
 #### Separate Value, Path, and Action
 
-Keep three calls separate so good advice never gets muddled:
-- **Value verdict**: Bear / Base / Bull worth versus today's price and margin of safety.
-- **Path and timing verdict**: near-term catalysts, rate resets, lock-ups, or personal cash dates that favor acting now, tranching, or waiting.
+Keep three calls separate:
+- **Value verdict**: Bear / Base / Bull worth vs today's price and margin of safety.
+- **Path and timing verdict**: catalysts, rate resets, lock-ups, or cash dates favoring acting now, tranching, or waiting.
 - **Action verdict**: one concrete choice (`Buy`, `Buy in tranches`, `Wait for trigger price`, `Hold`, `Trim`, `Sell / Exit`, `Pay debt first`, `Pass`, or `Renegotiate`) with exact size and exit rules.
 
 | Price vs Base value | Uncertainty | Default action |
 |---|---|---|
 | >25% below Base (above Bear floor) | Low to moderate | Buy up to loss-budget size; pre-write kill switches |
-| >25% below Base | High (wide range or industry trough) | Half-size starter or tranche over time; tight cap |
+| >25% below Base | High (wide range or trough) | Half-size starter or tranche; tight cap |
 | Within ~15% of Base | Any | Hold if owned and thesis intact; else pass/wait unless plain alternative is weaker |
-| Above Base value | Low to moderate | Do not buy; hold only if compounder and exit tax exceeds overvaluation gap; else trim |
+| Above Base value | Low to moderate | Do not buy; hold only if compounder and exit tax exceeds gap; else trim |
 | Above Bull value | Any | Sell or trim sharply; downside dominates |
 | Any price, Ruin breaks finances | Any | Pass or shrink size until Ruin is survivable |
 
 #### The actionable verdict block
 
-End every analysis with six crisp lines a busy person can act on directly:
+End every analysis with six crisp lines:
 1. **Verdict and baseline**: exact action ("Buy up to €4,000", "Pass and keep in the plain alternative", "Pay off the 11% loan first") and the alternative it beats.
 2. **Range and expected value**: Bear / Base / Bull with numeric odds, expected value, and the main assumption baked into today's price.
-3. **Bear case and the most that can be lost**: the Bear-case loss in currency, the most that can be lost (the whole stake, more with debt or guarantees), and proof the user's reserve and life plan survive both.
-4. **Size and staging**: exact currency amount, percent of liquid net worth, and lump sum versus tranches.
-5. **Goal check**: the person's stated target beside what the plan reaches by their date; if it falls short, by how much and what closes the gap. Worked: `€300` a month at `5%` a year for `10` years reaches about `€46,600`; a `€60,000` target needs about `€386` a month, or a later date, or a smaller target.
-6. **What changes our mind**: two to three triggers, each with what to watch, the number, the date, and the action it fires.
+3. **Bear case and max loss**: Bear-case loss in currency, max possible loss (whole stake, more with debt/guarantees), and proof the reserve and life plan survive both.
+4. **Size and staging**: exact currency amount, % of liquid net worth, and lump sum vs tranches.
+5. **Goal check**: stated target beside what the plan reaches by their date; if short, by how much and what closes the gap. Worked: `€300`/mo at `5%`/yr for `10` years reaches ~`€46,600`; a `€60,000` target needs ~`€386`/mo, a later date, or a smaller target.
+6. **What changes our mind**: 2–3 triggers, each with what to watch, number, date, and action.
 
 #### Worked walkthrough on an unlisted decision
 
@@ -673,6 +670,50 @@ Brazil,bcb.gov.br (Selic target; also carries IPCA inflation),,gov.br/receitafed
 ```
 
 A reporting currency can differ from the listing currency (many miners and multinationals report in USD and quote locally): read it on the statement, not on the quote page.
+
+### Global primary filing directory
+
+Official issuer disclosure portals across every major continent, with local accounting standard and common traps:
+
+```csv
+market,primary_portal,accounting_standard,key_filings_and_traps
+United States,sec.gov (EDGAR),US GAAP (or IFRS on 20-F),10-K / 10-Q / 8-K / 20-F; XBRL JSON API needs a User-Agent header
+European Union,filings.xbrl.org + national OAMs (above),IFRS (EU-endorsed),ESEF annual reports; half-year reports and ad-hoc notices live in national OAMs
+United Kingdom,Companies House + data.fca.org.uk (FCA NSM / RNS),UK-adopted IFRS,Annual Report and RNS announcements; LSE quotes in pence (GBp = GBP / 100)
+Japan,disclosure2.edinet-fsa.go.jp (EDINET),J-GAAP / IFRS / US GAAP,Yuho (annual securities report) and Tanshin (flash); 1 oku = 100m; March FY common
+Canada,sedarplus.ca (SEDAR+),IFRS (US GAAP for US cross-listed),AIF / MD&A / audited statements; captcha blocks automated scripts
+India,bseindia.com / nseindia.com (SEBI filings),Ind AS (IFRS-converged),Annual Report and quarterly results; 1 crore = 10m; 1 lakh = 0.1m; March FY
+Brazil,rad.cvm.gov.br (CVM),IFRS (BR-GAAP / CPC),DFP (annual) / ITR (quarterly) / Formulario de Referencia; Portuguese primary text
+Singapore,sgx.com/securities/company-announcements (SGXNet),SFRS(I) (IFRS-aligned),Annual Report and SGXNet filings; check SGD vs USD reporting currency
+Australia,asx.com.au (ASX announcements),AASB (IFRS-aligned),Appendix 4E (full-year) and 4D (half-year); June FY common; check franking %
+Hong Kong,hkexnews.hk (HKEXnews),HKFRS / IFRS,Annual and Interim Results; mainland issuers often report in CNY while quoting in HKD
+South Africa,clientportal.jse.co.za (JSE SENS),IFRS,Integrated Report and SENS notices; JSE quotes in cents (ZAc = ZAR / 100)
+MENA,saudiexchange.sa (Tadawul Efsah) / dfm.ae (DFM),IFRS,Quarterly and annual disclosures; check Zakat vs corporate tax on Saudi issuers
+```
+
+### Cross-standard accounting traps (US GAAP vs IFRS vs J-GAAP)
+
+Never compare raw multiples or cash flows across standards without normalising these six lines:
+
+| Line | US GAAP vs IFRS vs J-GAAP difference | Normalisation fix for peer comps |
+|---|---|---|
+| Operating leases | US GAAP (ASC 842) keeps lease expense in CFO and EBIT; IFRS 16 splits depreciation + interest and puts principal repayments in financing cash flow, inflating IFRS CFO and EBITDA | Compare EBITDAR, or deduct lease principal repayments from IFRS FCF |
+| R&D costs | US GAAP expenses nearly all R&D; IFRS (IAS 38) capitalises qualifying development into capex, lifting IFRS CFO and EBITDA | Compare FCF (which deducts capex) or re-expense capitalised development |
+| Interest paid / received | US GAAP puts both in CFO; IFRS allows interest paid in financing and interest received in investing cash flow | Reclassify interest paid back into CFO before comparing CFO or FCF |
+| SBC | Non-cash add-back in CFO under all three standards, yet a real economic dilution cost | Deduct SBC from FCF (owner earnings, OE) or model diluted share count |
+| Goodwill | US GAAP and IFRS test for impairment only; J-GAAP amortises goodwill over up to 20 years, depressing J-GAAP EBIT and EPS | Add back J-GAAP goodwill amortisation when comparing operating margins or P/E |
+| Banks and insurers | EBITDA and EV are meaningless (debt is raw material); US GAAP CECL books lifetime loan losses upfront vs IFRS 9 12-month Stage 1 | Compare CET1 / solvency ratios, loan-loss reserves, ROE and P/B on aligned standards |
+
+### Research depth discipline
+
+For any screen, peer comparison, or forensic check:
+- **With web or code:**
+  1. **Define the universe and count:** state the exact market, sector, cap band and filter, and report how many candidates were screened (`screened N -> shortlisted K`). Never cherry-pick 2 familiar tickers and call it a screen.
+  2. **Open primary filings before quoting ratios:** confirm fiscal period (`FY` / `LTM`), reporting vs listing currency, and accounting standard on the statement itself — never rely on aggregator snippets alone.
+  3. **Compare at least 3 to 5 peers or candidates** on one normalised yardstick (`EV/EBIT`, `FCF` yield, `ROIC`, net debt) before recommending one.
+  4. **Run one forensic check on the finalist:** reconcile `CFO` to net income, check share-count dilution, related-party notes, and off-balance-sheet leases or debt.
+  5. **State what was not checked:** name any excluded market, blocked portal, or unread footnote plainly.
+- **Without web or code (phone or offline):** work cleanly by hand from the user's stated numbers and base rates here, name the exact 3–5 peer criteria to screen, and give the exact primary portal and filing line from the directory above to verify before acting.
 
 ### Reading filings without being fooled
 
@@ -2342,7 +2383,7 @@ the law itself,ris.bka.gv.at (EStG; InvFG; version valid on a date)
 
 ## Europe and other countries
 
-Money advice is local in four places: tax, the wrappers that shelter tax, what the state already provides, and the rules that protect a consumer. Everything else in this file (what an asset is worth, how a loan works, how to price a sale) travels. So for any country, change those four and keep the rest. First establish where the person is tax resident, where the asset or account sits, and which currency they earn and spend in; a person with ties to two countries needs both checked, and the tax treaty between them.
+Money advice is local in four places: tax, tax-sheltered wrappers, state provision, and consumer protection. Everything else (valuation, loans, pricing a sale) travels. First establish tax residency, where the asset or account sits, and earning/spending currency; dual ties need both countries and their tax treaty checked.
 
 ### What EU law fixes in every member state
 
@@ -2357,12 +2398,11 @@ mortgage,"a standard information sheet (ESIS) with the yearly cost figure, at le
 
 How to use them:
 
-- **Count deposits per bank licence, not per app or brand.** Two savings brands of one bank share one limit; a fintech often places the money with a partner bank, and that bank's scheme and country decide. Spread sums above the limit. The guarantee covers deposits, not funds or shares: those are held apart from the broker's own assets, and a separate investor-compensation scheme with a much lower limit covers a broker's failure to return them.
-- **UCITS** is the EU's standard retail fund form: diversification rules, assets held by a separate depositary, redemption on request, sale across borders. It makes funds comparable; it does not make one good. What a fund of that form costs and returned: `## Other investments` ("Funds").
-- **The KID is why most US-domiciled ETFs cannot be sold to EU retail clients:** they publish none. Use the UCITS version of the same index. Read the KID's cost table and its unfavourable and stress rows; its scenarios are a prescribed format, not a forecast.
-- **A firm that advises or sells investments must show all costs** before the deal and in a yearly statement, in money and in percent, including what the seller receives from the product maker. Ask for that statement: it is the fastest way to learn what a "free" adviser costs.
-- **Check the licence** of any broker, bank, insurer or crypto provider in the register of the national supervisor and in ESMA's public register before sending money. An offer from a firm in no register is not an investment question.
-- A cross-border dispute with a financial firm goes to the FIN-NET network of ombudsmen, free of charge.
+- **Count deposits per bank licence, not per app or brand.** Two brands of one bank share one limit; fintechs often use a partner bank whose scheme and country decide. Spread sums above the limit. The guarantee covers deposits, not funds or shares (held apart from the broker's assets, with a much lower investor-compensation scheme for broker failure).
+- **UCITS** is the EU's standard retail fund form: diversification rules, separate depositary, redemption on request, cross-border sale. It makes funds comparable, not good (`## Other investments`, "Funds").
+- **The KID is why most US-domiciled ETFs cannot be sold to EU retail clients:** they publish none. Use the UCITS equivalent. Read the KID cost table and unfavourable/stress rows; scenarios are a prescribed format, not a forecast.
+- **Advisers and sellers must show all costs** pre-trade and yearly, in money and percent, including inducements from product makers — ask for that statement to see what a "free" adviser costs.
+- **Check the licence** of any broker, bank, insurer or crypto provider in the national supervisor's and ESMA's public register before sending money; an unregistered firm is not an investment question. Cross-border disputes go free to FIN-NET.
 
 ### What differs by country, and where to find it
 
@@ -2411,13 +2451,30 @@ deposit insurance,"EUR 50,000 per depositor per bank, payout starting within 7 b
 
 **United States.** Citizens and residents are taxed on worldwide income wherever they live, which decides nearly everything for an American abroad: many non-US funds are punitive to hold, so check before buying any. Sheltered accounts: 401(k) with a 2026 employee limit of USD 24,500, and IRAs with USD 7,500 (IRS, 2026); take any employer match first. Gains on assets held more than one year are taxed at 0%, 15% or 20% by income (for 2025: 0% up to USD 48,350 of taxable income for a single filer, 20% above USD 533,400), shorter holdings as ordinary income; net losses offset up to USD 3,000 of other income a year and carry forward (IRS, Topic 409, 2026). Brokers report sales to the tax office and generally do not withhold for residents. State taxes come on top.
 
+### Cross-border dividend withholding tax (WHT) and reclaim friction
+
+Source-country WHT hits dividends before home tax. Excess WHT above treaty caps is not creditable at home, and tax-exempt wrappers (UK ISA, pensions) often cannot reclaim foreign WHT, creating permanent drag (`net_yield = gross_yield * (1 - effective_wht_after_credit)`).
+
+```csv
+country,statutory,treaty,reclaim_friction_and_drag,source
+US,30%,15% (W-8BEN),Irish UCITS ETFs pay 15% US WHT (US-Ireland treaty) + 0% Irish WHT vs 30% non-treaty (saves ~0.30%/yr on 2% yield),IRS / Revenue.ie 2026
+UK,0% (REIT PID 20%),0%,No ordinary share dividend WHT; zero drag,HMRC / PwC 2026
+Switzerland,35%,15%,20% excess withheld; manual ESTV refund often uneconomic for small stakes (~0.60%/yr drag on 3% yield),ESTV / PwC 2026
+Germany,26.375% (25%+soli),15%,11.375% excess; slow BZSt reclaim rarely pays on small retail holdings,BZSt / PwC 2026
+France,25% corp / 12.8% indiv (CGI 187),15% (or 12.8%),Custodians often default to 25%; reclaim fees erode small dividends,impots.gouv.fr / PwC 2026
+Japan,15.315% listed (<3%) / 20.42% other,10%–15%,Listed shares usually withheld at 15.315% (2.1% surtax to 2037); tiny excess rarely reclaimed,NTA / PwC 2026
+Canada,25%,15%,Relief at source common via broker form NR301; confirm broker setup,CRA / PwC 2026
+Australia,0% franked / 30% unfranked,15% unfranked,Fully franked dividends pay 0% WHT; check franking % first,ATO / PwC 2026
+Netherlands,15%,15%,Matches 15% treaty cap; zero excess reclaim drag,Belastingdienst / PwC 2026
+```
+
 ### A country this file does not cover
 
-1. Run the eight lookups above on official sites. Prefer the tax authority, the finance ministry, the central bank and the statistics office; a bank's or broker's guide is a second source, a forum none.
-2. Translate, do not transplant: find the local version of each rung in `## Personal finance` ("The next unit of money"). Every country has a dearest debt, some insured place for a reserve, and usually one sheltered wrapper; names and limits differ.
-3. Check what a foreigner or non-resident may do: open accounts, buy land, move money out. Capital controls and reporting duties for foreign accounts change the plan more than tax rates do.
-4. Weigh currency and inflation. In a high-inflation or unstable currency, real returns and the currency of each asset come before any product choice; compare everything after local inflation.
-5. State the country, the year and the source beside every local number, and say plainly which points you could not verify. For a large decision, name the local professional the law requires (a notary, a registered tax adviser) and what to ask them.
+1. Run the eight lookups above on official sites (tax authority, finance ministry, central bank, statistics office); a broker guide is secondary, a forum none.
+2. Translate, do not transplant: map local versions of each rung in `## Personal finance` ("The next unit of money") — dearest debt, insured reserve, sheltered wrapper.
+3. Check non-resident rules: account access, land ownership, capital controls, and foreign-account reporting duties often matter more than tax rates.
+4. Weigh currency and local inflation first in high-inflation or volatile currencies; compare everything after local inflation.
+5. Tag every local number with country, year, and source, state what was unverified, and name any legally required local professional (notary, registered tax adviser) and what to ask them.
 
 ## Output
 
