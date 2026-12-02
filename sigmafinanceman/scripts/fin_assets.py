@@ -303,9 +303,11 @@ def dividend_report(f, r):
             "steps": steps,
             "tables": [tests_table("Dividend safety", r["safety"]), scen, rev, mos, owner, tests_table("Quality and moat", r["quality"]),
                        cap, sens, hist_t, sources_table(a)],
-            "charts": [{"kind": "football", "title": f"Dividend value ({cur(r['base'])} base) vs {cur(v('price'))} price", "rows": ff, "marker": ("Price", v("price"))},
+            "charts": [{"kind": "football", "title": f"Dividend value ({cur(r['base'])} base) vs {cur(v('price'))} price",
+                        "rows": ff, "marker": ("Price", v("price")), "currency": f.get("market", {}).get("currency", "USD")},
                        {"kind": "bars", "title": dps_title, "labels": [str(y) for y in ys],
-                        "series": [("Dividend per share", [full[y] for y in ys], "total")], "fmt": "ps"},
+                        "series": [("Dividend per share", [full[y] for y in ys], "total")], "fmt": "ps",
+                        "currency": f.get("market", {}).get("currency", "USD")},
                        {"kind": "bars", "unit": "m", "title": f"Capital returned: {pct(r['shareholder_yield'])} shareholder yield", "labels": [x[0] for x in r["cap_rows"]],
                         "series": [("Dividends", [x[1] for x in r["cap_rows"]], "total"), ("Buybacks", [x[2] for x in r["cap_rows"]], "part")]}],
             "notes": ["The dividend model values only the cash paid out. Omitting future distributions through buybacks can understate "
@@ -1037,56 +1039,61 @@ def collectible(data, live=None):
 
 def collectible_report(data, r):
     c = data.get("currency", "USD")
+    sym = F.cur_sym(c)
+    ccur = lambda x: F.per_share(x, sym)
     tables = []
     if r["cases"]:
         tables.append(T(f"What you would get after fees ({c})", ["Case", "Net to you", "vs your price"],
                         [[n, x, (x / r["buy"] - 1) if r["buy"] else None] for n, x in r["cases"]], ["text", "ps", "pct"],
-                        note=f"Net = sale price x (1 - {pct(r['fees']['sell_pct'])} selling fees) - {cur(r['fees']['shipping'])} shipping."))
+                        note=f"Net = sale price x (1 - {pct(r['fees']['sell_pct'])} selling fees) - {ccur(r['fees']['shipping'])} shipping.",
+                        currency=c))
     if r["grades"]:
         tables.append(T(f"Sold comparables by grade ({c})", ["Grade", "Sales", "25th", "Median", "75th", "Trimmed mean", "Sales a month",
                                                               "Trend (newer vs older half)", "Premium vs raw"],
                         [[g["grade"], g["n"], g["q1"], g["median"], g["q3"], g["trimmed"], g["per_month"], g["trend"], g["premium"]] for g in r["grades"]],
-                        ["text", "int", "ps", "ps", "ps", "ps", "num1", "pct", "x"], note="Sold prices only; asking prices are what sellers hope for."))
+                        ["text", "int", "ps", "ps", "ps", "ps", "num1", "pct", "x"], note="Sold prices only; asking prices are what sellers hope for.",
+                        currency=c))
     if r["live"]:
         tables.append(T(f"Live reference prices ({c})", ["Source line", "Price"], [[k, v] for k, v in r["live"]], ["text", "ps"],
                         note="TCGplayer via pokemontcg.io: 'market' is built from recent sales of any condition; low, mid and high are "
-                             "current asks."))
+                             "current asks.", currency=c))
     if r["grade_ev"]:
         e = r["grade_ev"]
         tables.append(T(f"Grade it or sell it raw? ({c})", ["Line", "Value"],
                         [["Expected net after grading (by the odds given)", e["expected_net"]], ["Grading and shipping cost", -e["cost"]],
-                         ["Net if sold raw", -e["raw_net"]], ["Gain from grading", e["gain"]]], ["text", "ps"], totals=[3]))
+                         ["Net if sold raw", -e["raw_net"]], ["Gain from grading", e["gain"]]], ["text", "ps"], totals=[3], currency=c))
     if r["pop"]:
         tables.append(T("Population report", ["Grade", "Graded copies", "Share"], [[k, n, n / r["pop_total"]] for k, n in r["pop"].items()],
                         ["text", "int", "pct"], note="A grade's price rests on how few exist; a rising population count pushes it down."))
     k = r["key"]
     base = r["cases"][1][1] if r["cases"] else None
     steps = [f"Find what it sells for, not what it is listed at: {k['n']} sold {k['grade']} copies from {k['first']} to {k['last']}, median "
-             f"{cur(k['median'])}." if k else r["unavailable"] if r["unavailable"] else
+             f"{ccur(k['median'])}." if k else r["unavailable"] if r["unavailable"] else
              "No sold list was given, so one variant's TCGplayer asks stand in: what sellers ask, not what buyers paid. Add sold "
              "listings for your condition to price it.",
-             f"Take off the cost of selling: {pct(r['fees']['sell_pct'])} in fees and {cur(r['fees']['shipping'])} shipping leave {cur(base)} in the base case.",
-             (f"Read the spread: the middle half of sales runs from {cur(r['cases'][0][1])} to {cur(r['cases'][2][1])} net." if k else
-              f"Read the spread: from {cur(r['cases'][0][1])} (if you undercut the lowest ask) to {cur(r['cases'][2][1])} net; no bid "
+             f"Take off the cost of selling: {pct(r['fees']['sell_pct'])} in fees and {ccur(r['fees']['shipping'])} shipping leave {ccur(base)} in the base case.",
+             (f"Read the spread: the middle half of sales runs from {ccur(r['cases'][0][1])} to {ccur(r['cases'][2][1])} net." if k else
+              f"Read the spread: from {ccur(r['cases'][0][1])} (if you undercut the lowest ask) to {ccur(r['cases'][2][1])} net; no bid "
               "is known, so a quick sale may fetch less.")
              if r["cases"] else "",
              f"Liquidity: about {k['per_month']:.1f} sales a month; a thin market means a wide spread and a long wait." if k else "",
-             f"Margin of safety at your price of {cur(r['buy'])}: {pct(r['mos'])}." if r["buy"] else "",
+             f"Margin of safety at your price of {ccur(r['buy'])}: {pct(r['mos'])}." if r["buy"] else "",
              "Before you pay: check the card (or watch, or print) is real, the grade matches the slab's certificate number, and the "
              "population report is not growing fast."]
     return {"kind": "collectible", "title": f"{data.get('item', 'Collectible')}: sold comparables",
             "subtitle": f"Prices in {c}. Sources: {', '.join(data.get('sources', ['the user']))}.",
-            "hero": {"value": cur(base), "label": "net to you if it sells at the middle ask, after fees (an ask, not a sale)" if r["asks_only"]
+            "hero": {"value": ccur(base), "label": "net to you if it sells at the middle ask, after fees (an ask, not a sale)" if r["asks_only"]
                      else "net to you in the base case, after fees",
-                     "line": f"Range {cur(r['cases'][0][1])} to {cur(r['cases'][2][1])}"
-                             + (f"; margin of safety {pct(r['mos'])} at {cur(r['buy'])}." if r["buy"] else ".") if r["cases"] else r["unavailable"]},
-            "kpis": [("Median sale", cur(k["median"]) if k else "n/a"), ("Sales a month", f"{k['per_month']:.1f}" if k else "n/a"),
+                     "line": f"Range {ccur(r['cases'][0][1])} to {ccur(r['cases'][2][1])}"
+                             + (f"; margin of safety {pct(r['mos'])} at {ccur(r['buy'])}." if r["buy"] else ".") if r["cases"] else r["unavailable"]},
+            "kpis": [("Median sale", ccur(k["median"]) if k else "n/a"), ("Sales a month", f"{k['per_month']:.1f}" if k else "n/a"),
                      ("Selling fees", pct(r["fees"]["sell_pct"]))],
             "steps": [s for s in steps if s], "tables": tables,
-            "charts": [{"kind": "football", "title": f"Net proceeds range after fees ({c}, base {cur(base)})",
+            "charts": [{"kind": "football", "title": f"Net proceeds range after fees ({c}, base {ccur(base)})",
                         "rows": [(g["grade"], r["net"](g["q1"]), r["net"](g["q3"])) for g in r["grades"]]
                         + ([("Live: lowest to middle ask", r["cases"][0][1], r["cases"][1][1])] if r["asks_only"] else []),
-                        "marker": ("Your price" if r["buy"] else "Base", r["buy"] or base)}] if r["cases"] else [],
+                        "marker": ("Your price" if r["buy"] else "Base", r["buy"] or base),
+                        "currency": c, "unit_label": c}] if r["cases"] else [],
             "notes": ["Collectibles pay nothing while held: the return is the next buyer's price less fees, storage and insurance.",
                       "One record sale is not a market: use the median and the spread, and drop outliers (the trimmed mean drops the top and bottom 10 %)."],
             "sources": data.get("sources", ["the user's sold listings"])}

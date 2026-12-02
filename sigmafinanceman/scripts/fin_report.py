@@ -7,8 +7,11 @@ Chart kinds: waterfall (steps), bars (series over labels), hbars (label, value),
 import fin_models as F
 
 
-def T(title, columns, rows, formats, totals=(), note=None, double=()):
-    return {"title": title, "columns": columns, "rows": rows, "formats": formats, "totals": list(totals), "double": list(double), "note": note}
+def T(title, columns, rows, formats, totals=(), note=None, double=(), currency=None):
+    out = {"title": title, "columns": columns, "rows": rows, "formats": formats, "totals": list(totals), "double": list(double), "note": note}
+    if currency:
+        out["currency"] = currency
+    return out
 
 
 def sources_of(a):
@@ -205,7 +208,7 @@ def comps_report(c, dcf_range=None):
         "tables": [table],
         "charts": [{"kind": "football", "title": (f"{t['ticker']} trades at {F.per_share(t['price'])} vs peer EV/EBITDA median {F.per_share(med)}"
                                                   if med else f"{t['ticker']} valuation ranges vs {F.per_share(t['price'])} price"),
-                    "rows": ff, "marker": ("Price", t["price"])},
+                    "rows": ff, "marker": ("Price", t["price"]), "currency": t.get("currency", "USD")},
                    {"kind": "hbars", "title": f"{t['ticker']} trades at {F.mult(t['ev_ebitda'])} EV/EBITDA vs peer median {F.mult(peer_med_m)}",
                     "rows": sorted([(r["ticker"], r["ev_ebitda"]) for r in peers + [t] if r["ev_ebitda"]], key=lambda x: -x[1]), "fmt": "x",
                     "highlight": t["ticker"]}],

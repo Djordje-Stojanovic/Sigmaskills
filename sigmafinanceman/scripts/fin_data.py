@@ -267,13 +267,16 @@ def fundamentals(ticker, years=5, cik=None):
     if cover and 0 < cover["val"] < 1e5:
         cover = dict(cover, val=cover["val"] * 1e6)
     tenk = [e for t in CONCEPTS["revenue"] for e in _entries(gaap, t) if e.get("form", "").startswith("10-K") and e["end"] == ends[-1]]
+    ann_forms = sorted({e.get("form", "").split("/")[0] for t in CONCEPTS["revenue"] for e in _entries(gaap, t)
+                        if e.get("form", "").startswith(("10-K", "20-F", "40-F")) and e["end"] == ends[-1]})
     bs_dates = sorted(set(quarters["assets"]) & set(quarters["liab_equity"])) or sorted(quarters["assets"])
     out = {"ticker": ticker.upper(), "name": title, "cik": cik, "source": url, "fiscal_year_ends": ends, "annual": annual, "tags": tags,
            "quarters": {c: {k: v for k, v in sorted(q.items())[-12:]} for c, q in quarters.items()},
            "ytd": {c: {f"{k[0]}..{k[1]}": v for k, v in sorted(q.items(), key=lambda kv: kv[0][1])[-16:]} for c, q in ytd.items()},
            "shares_cover": cover["val"] if cover else None, "shares_cover_date": cover["end"] if cover else None,
            "bs_date": max(bs_dates[-1], ends[-1]) if bs_dates else ends[-1],
-           "last_10k": max((e.get("filed", "") for e in tenk), default=None)}
+           "last_10k": max((e.get("filed", "") for e in tenk), default=None),
+           "annual_form": ann_forms[0] if len(ann_forms) == 1 else None}
     out["ltm"] = ltm(out)
     return out
 

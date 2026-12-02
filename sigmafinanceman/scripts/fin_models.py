@@ -78,6 +78,19 @@ def pct(x, nd=1):
     return "n/a" if x is None else f"{x * 100:.{nd}f}%"
 
 
+CUR_SYM = {"USD": "$", "EUR": "€", "GBP": "£", "JPY": "¥", "CHF": "CHF ", "CAD": "C$", "AUD": "A$"}
+
+
+def cur_sym(ccy="USD"):
+    if not ccy:
+        return "$"
+    s = str(ccy).strip()
+    if len(s) == 1 and not s.isalpha():
+        return s
+    u = s.upper()
+    return CUR_SYM.get(u, f"{u} ")
+
+
 def per_share(x, cur="$"):
     if x is None:
         return "n/a"
@@ -162,7 +175,9 @@ def _days(a, b):
 
 def src(f, concept):
     tag = f["tags"].get(concept) or "n/a"
-    return f"SEC 10-K filing, FY ended {f['fiscal_year_ends'][-1]} (us-gaap:{tag})"
+    form = f.get("annual_form")
+    origin = f"SEC {form} filing" if form else "SEC company facts"
+    return f"{origin}, FY ended {f['fiscal_year_ends'][-1]} (us-gaap:{tag})"
 
 
 # ---------- DCF ----------

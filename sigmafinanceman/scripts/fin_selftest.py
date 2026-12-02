@@ -571,6 +571,76 @@ def visual_output_checks(out):
                 and "stays flat" in r_flat["charts"][1]["title"]
                 and "Resale value falls" in r_fall["charts"][1]["title"],
                 f"rise={r_rise['charts'][1]['title']!r}; flat={r_flat['charts'][1]['title']!r}")
+    # 7. EUR collectible report + SVG + PPTX subtitle uses EUR and € (never "$ / share" or "$" prefix)
+    eur_col = {
+        "item": "Charizard Base Set Holo", "currency": "EUR", "buy_price": 1200, "sell_fee_pct": 0.13, "shipping": 25,
+        "sales": [
+            {"date": "2025-10-01", "grade": "PSA 8", "price": 1100}, {"date": "2025-10-15", "grade": "PSA 8", "price": 1250},
+            {"date": "2025-11-01", "grade": "PSA 8", "price": 1350}, {"date": "2025-11-15", "grade": "PSA 8", "price": 1500},
+            {"date": "2025-10-10", "grade": "PSA 9", "price": 2200}, {"date": "2025-11-10", "grade": "PSA 9", "price": 2600},
+        ],
+    }
+    crep = A.collectible_report(eur_col, A.collectible(eur_col))
+    chtml = S.page(crep)
+    csvg_w, csvg_n = S.chart_svg(crep["charts"][0]), S.chart_svg(crep["charts"][0], narrow=True)
+    cp = out / "eur-collectible.pptx"
+    fin_pptx.deck(crep, cp)
+    cprs = Presentation(cp)
+    slide_texts = [sh.text_frame.text for sl in cprs.slides for sh in sl.shapes if sh.has_text_frame]
+    ok &= check("EUR collectible HTML, SVG and PPTX use EUR/€ and never '$ / share' or '$'",
+                S.chart_unit(crep["charts"][0]) == "EUR"
+                and "$ / share" not in chtml and "$" not in chtml
+                and "€" in csvg_w and "EUR" in csvg_w and "$" not in csvg_w and "$" not in csvg_n
+                and any("Units: EUR" in t for t in slide_texts)
+                and not any("$ / share" in t or "$" in t for t in slide_texts),
+                f"unit={S.chart_unit(crep['charts'][0])!r}")
+    ok &= check("Stock football chart derives currency symbol per share",
+                S.chart_unit({"kind": "football", "currency": "EUR"}) == "€ / share"
+                and S.chart_unit({"kind": "football", "currency": "USD"}) == "$ / share")
+    # 8. SEC filing form provenance: 20-F-only fixture and form-less fixture never fabricate "SEC 10-K filing"
+    import fin_data as D
+    raw_20f = {
+        "facts": {
+            "us-gaap": {
+                "Revenues": {"units": {"USD": [
+                    {"start": "2024-01-01", "end": "2024-12-31", "val": 900e6, "form": "20-F", "filed": "2025-03-01"},
+                    {"start": "2025-01-01", "end": "2025-12-31", "val": 1000e6, "form": "20-F", "filed": "2026-03-01"},
+                ]}},
+                "OperatingIncomeLoss": {"units": {"USD": [
+                    {"start": "2025-01-01", "end": "2025-12-31", "val": 200e6, "form": "20-F", "filed": "2026-03-01"},
+                ]}},
+                "WeightedAverageNumberOfDilutedSharesOutstanding": {"units": {"shares": [
+                    {"start": "2025-01-01", "end": "2025-12-31", "val": 100e6, "form": "20-F", "filed": "2026-03-01"},
+                ]}},
+                "Assets": {"units": {"USD": [{"end": "2025-12-31", "val": 1200e6, "form": "20-F", "filed": "2026-03-01"}]}},
+                "LiabilitiesAndStockholdersEquity": {"units": {"USD": [{"end": "2025-12-31", "val": 1200e6, "form": "20-F", "filed": "2026-03-01"}]}},
+                "CashAndCashEquivalentsAtCarryingValue": {"units": {"USD": [{"end": "2025-12-31", "val": 150e6, "form": "20-F", "filed": "2026-03-01"}]}},
+            },
+            "dei": {},
+        }
+    }
+    old_cf = D.company_facts
+    D.company_facts = lambda ticker, cik=None: (raw_20f, "fixture://20f", "0000000001", "Foreign Co")
+    try:
+        f_20f = D.fundamentals("FCO")
+    finally:
+        D.company_facts = old_cf
+    f_20f["market"] = {"price": 25.0, "currency": "USD", "beta": 1.0, "beta_months": 60, "price_time": "2026-03-10"}
+    a_20f = F.dcf_inputs(f_20f)
+    f_noform = sample()
+    f_noform["tags"]["revenue"] = "Revenues"
+    a_noform = F.dcf_inputs(f_noform)
+    ok &= check("20-F-only fixture reports SEC 20-F filing (never 10-K) and retains (us-gaap:<tag>)",
+                f_20f.get("annual_form") == "20-F"
+                and "SEC 20-F filing" in a_20f["revenue_base"]["source"]
+                and "10-K" not in a_20f["revenue_base"]["source"]
+                and "(us-gaap:Revenues)" in a_20f["revenue_base"]["source"],
+                a_20f["revenue_base"]["source"])
+    ok &= check("Form-less normalized fixture reports SEC company facts (never 10-K) and retains (us-gaap:<tag>)",
+                "SEC company facts" in a_noform["revenue_base"]["source"]
+                and "10-K" not in a_noform["revenue_base"]["source"]
+                and "(us-gaap:Revenues)" in a_noform["revenue_base"]["source"],
+                a_noform["revenue_base"]["source"])
     return ok
 
 

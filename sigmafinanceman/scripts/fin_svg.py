@@ -20,7 +20,7 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
-def fmt(v, kind="money", compact=False):
+def fmt(v, kind="money", compact=False, cur="$"):
     if v is None:
         return "n/a"
     if kind == "pct":
@@ -28,7 +28,7 @@ def fmt(v, kind="money", compact=False):
     if kind == "x":
         return F.mult(v)
     if kind == "ps":
-        return F.per_share(v)
+        return F.per_share(v, cur=cur)
     if kind == "int":
         return f"{v:,.0f}"
     if kind == "num1":
@@ -70,15 +70,16 @@ def _t(x, y, s, size=13, fill=None, anchor="start", weight="normal", extra=""):
 def chart_unit(c, compact=False):
     if c.get("unit_label"):
         return str(c["unit_label"])
+    sym = F.cur_sym(c.get("currency", "USD")).strip()
     if c.get("unit") == "m":
-        return "$m (B/T scaled)" if compact else "$m"
+        return f"{sym}m (B/T scaled)" if compact else f"{sym}m"
     fmt_kind = c.get("fmt")
     if fmt_kind == "pct":
         return "%"
     if fmt_kind == "x":
         return "x"
     if fmt_kind == "ps" or c.get("kind") == "football":
-        return "$ / share"
+        return f"{sym} / share"
     return ""
 
 
@@ -246,32 +247,37 @@ def hbars(c, w=720, narrow=False):
 def football(c, w=720, narrow=False):
     rows = [r for r in c["rows"] if r[1] is not None and r[2] is not None]
     mlabel, mval = c["marker"]
+    sym = F.cur_sym(c.get("currency", "USD"))
+    unit_txt = chart_unit(c)
     if narrow:
         w = 360
     label_w = 0 if narrow else 200
     row_h = 52 if narrow else 36
-    h = 40 + row_h * len(rows) + 10
+    top_pad = 16 if unit_txt else 0
+    h = top_pad + 40 + row_h * len(rows) + 10
     lo = min([r[1] for r in rows] + [mval]) * 0.8   # room for the low labels left of the bars
     hi = max([r[2] for r in rows] + [mval]) * 1.05
     x = lambda v: label_w + 10 + (v - lo) / ((hi - lo) or 1) * (w - label_w - 70)
     out = []
+    if unit_txt:
+        out.append(_t(w - 4, 13, unit_txt, 11, TOK["muted"], "end"))
     for i, (lab, a, b) in enumerate(rows):
-        y0 = 40 + i * row_h
+        y0 = top_pad + 40 + i * row_h
         by = y0 + (18 if narrow else 6)
         if narrow:
             out.append(_t(0, y0 + 13, lab, 12, TOK["muted"]))
         else:
             out.append(_t(label_w - 8, y0 + 21, lab, 12, TOK["muted"], "end"))
         out.append(_r(x(a), by, x(b) - x(a), 20, TOK["steel"]))
-        out.append(_t(x(a) - 4, by + 34 if narrow else by + 15, F.per_share(a), 12, anchor="end" if not narrow else "start"))
-        out.append(_t(x(b) + 4, by + 15, F.per_share(b), 12))
+        out.append(_t(x(a) - 4, by + 34 if narrow else by + 15, F.per_share(a, sym), 12, anchor="end" if not narrow else "start"))
+        out.append(_t(x(b) + 4, by + 15, F.per_share(b, sym), 12))
     mx = x(mval)
-    out.append(f'<line x1="{mx:.1f}" x2="{mx:.1f}" y1="30" y2="{h - 6}" stroke="{TOK["marker"]}" stroke-width="2" stroke-dasharray="5 4"/>')
-    tag = f"{mlabel} {F.per_share(mval)}"
+    out.append(f'<line x1="{mx:.1f}" x2="{mx:.1f}" y1="{top_pad + 30}" y2="{h - 6}" stroke="{TOK["marker"]}" stroke-width="2" stroke-dasharray="5 4"/>')
+    tag = f"{mlabel} {F.per_share(mval, sym)}"
     tw = 8 + 7 * len(tag)
     tx = min(max(mx - tw / 2, 0), w - tw)
-    out.append(_r(tx, 4, tw, 22, TOK["navy"], 'rx="3"'))
-    out.append(_t(tx + tw / 2, 20, tag, 12, "#FFFFFF", "middle", "bold"))
+    out.append(_r(tx, top_pad + 4, tw, 22, TOK["navy"], 'rx="3"'))
+    out.append(_t(tx + tw / 2, top_pad + 20, tag, 12, "#FFFFFF", "middle", "bold"))
     return _svg(w, h, "".join(out), c["title"])
 
 
@@ -284,7 +290,7 @@ def chart_svg(c, narrow=False):
 
 # ---------- the HTML page ----------
 
-def cell(v, kind):
+def cell(v, kind, cur="$"):
     """(html, css class) for one table cell. Positive numbers get a hidden ')' so digits line up with bracketed negatives."""
     if isinstance(v, str) or kind == "text":
         return esc("" if v is None else v), "l"
@@ -294,7 +300,7 @@ def cell(v, kind):
         kind = "pct" if isinstance(v, float) and abs(v) < 1 and v != 0 else "num"
         if kind == "num":
             return esc(f"{v:,.2f}" if isinstance(v, float) and abs(v) < 1000 else f"{v:,.0f}"), "n"
-    s = fmt(v, kind)
+    s = fmt(v, kind, cur=cur)
     pad = '<span class="pad">)</span>' if not s.endswith(")") and kind in ("money", "ps") else ""
     return esc(s) + pad, "n" + (" neg" if s.startswith("(") else "")
 
@@ -303,13 +309,14 @@ def table_html(t):
     head = "".join(f'<th class="{"l" if i == 0 or t["formats"][i] == "text" else "n"}">{esc(c)}</th>' for i, c in enumerate(t["columns"]))
     body = []
     center = t.get("center")
+    cur = F.cur_sym(t["currency"]) if t.get("currency") else "$"
     for ri, row in enumerate(t["rows"]):
         cls = " total" if ri in t["totals"] else ""
         cls += " double" if ri in t["double"] else ""
         tds = []
         for ci, v in enumerate(row):
             kind = kind_of(t, ri, ci, row)
-            h, c = cell(v, kind)
+            h, c = cell(v, kind, cur=cur)
             if t.get("status_col") == ci and str(v).lower() != "n/a":
                 c += " ok" if str(v).lower() in ("pass", "clear") else " bad"
             if center and (ri, ci) == center:

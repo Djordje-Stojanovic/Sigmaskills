@@ -19,6 +19,13 @@ FONT = "Calibri"
 NUMFMT = {"money": '#,##0_);(#,##0)', "pct": "0.0%", "x": '0.0"x"', "ps": '$#,##0.00_);($#,##0.00)', "int": "0", "num1": "0.0"}
 
 
+def _numfmt(fmt, currency=None):
+    if fmt == "ps" and currency and str(currency).strip().upper() != "USD":
+        sym = S.F.cur_sym(currency).replace('"', "")
+        return f'"{sym}"#,##0.00_);("{sym}"#,##0.00)'
+    return NUMFMT.get(fmt, NUMFMT["money"])
+
+
 def _text(slide, x, y, w, h, text, size=18, bold=False, color="ink", align=None):
     box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
     tf = box.text_frame
@@ -47,11 +54,11 @@ def _title(slide, text, sub=None):
         _text(slide, 0.6, 1.15, 12.1, 0.5, sub, 14, color="muted")
 
 
-def _style_chart(chart, legend=True, fmt="money"):
+def _style_chart(chart, legend=True, fmt="money", currency=None):
     chart.font.name, chart.font.size = FONT, Pt(12)
     chart.has_title = False   # the slide title names the chart
     try:
-        chart.value_axis.tick_labels.number_format = NUMFMT.get(fmt, NUMFMT["money"])
+        chart.value_axis.tick_labels.number_format = _numfmt(fmt, currency)
         chart.value_axis.tick_labels.number_format_is_linked = False
         chart.value_axis.has_major_gridlines = True
         chart.value_axis.major_gridlines.format.line.color.rgb = RGB["rule"]
@@ -64,9 +71,9 @@ def _style_chart(chart, legend=True, fmt="money"):
         chart.legend.font.size = Pt(12)
 
 
-def _labels(series, fmt):
+def _labels(series, fmt, currency=None):
     series.data_labels.show_value = True
-    series.data_labels.number_format = NUMFMT.get(fmt, NUMFMT["money"])
+    series.data_labels.number_format = _numfmt(fmt, currency)
     series.data_labels.number_format_is_linked = False
     series.data_labels.font.size = Pt(12)
     series.data_labels.font.name = FONT
@@ -121,7 +128,8 @@ def chart_slide(prs, c):
                 _labels(ser, fmt)
     elif c["kind"] in ("hbars", "football"):
         if c["kind"] == "football":
-            rows = list(c["rows"]) + [(f"{c['marker'][0]} {S.F.per_share(c['marker'][1])}", c["marker"][1], c["marker"][1] * 1.004)]
+            sym = S.F.cur_sym(c.get("currency", "USD"))
+            rows = list(c["rows"]) + [(f"{c['marker'][0]} {S.F.per_share(c['marker'][1], sym)}", c["marker"][1], c["marker"][1] * 1.004)]
             rows = [r for r in rows if r[1] is not None and r[2] is not None]
             base, vis, cats = [r[1] for r in rows], [r[2] - r[1] for r in rows], [r[0] for r in rows]
             fmt = "ps"
@@ -135,7 +143,7 @@ def chart_slide(prs, c):
         cd.add_series("value", list(reversed(vis)))
         kind = XL_CHART_TYPE.BAR_STACKED if base is not None else XL_CHART_TYPE.BAR_CLUSTERED
         ch = s.shapes.add_chart(kind, x, y, w, h, cd).chart
-        _style_chart(ch, False, fmt)
+        _style_chart(ch, False, fmt, currency=c.get("currency"))
         vs = ch.series[-1]
         if base is not None:
             ch.series[0].format.fill.background()
@@ -178,12 +186,13 @@ def table_slide(prs, t, max_rows=14):
     if t["formats"][-1] == "text" and ncol == 3:   # Input | Value | Source
         widths = [2.6, 1.8, 7.7]
     font_size = 10 if ncol > 8 else 11
+    cur_sym = S.F.cur_sym(t["currency"]) if t.get("currency") else "$"
     rendered = []
     for gi, row in enumerate(rows):
         cells = []
         for ci, v in enumerate(row):
             kind = S.kind_of(t, gi, ci, row)
-            txt = S.cell(v, kind)[0].replace('<span class="pad">)</span>', "").replace("&nbsp;", "")
+            txt = S.cell(v, kind, cur=cur_sym)[0].replace('<span class="pad">)</span>', "").replace("&nbsp;", "")
             cells.append((S.html.unescape(txt), kind, v))
         rendered.append((gi, cells, _row_height([c[0] for c in cells], widths, font_size)))
     hdr_h = _row_height(t["columns"], widths, font_size)
