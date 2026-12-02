@@ -7,6 +7,7 @@ source URL, so each number in a model can cite where it came from. SEC asks for 
 import datetime as dt
 import gzip
 import hashlib
+import http.client
 import io
 import json
 import math
@@ -92,6 +93,7 @@ DEFAULT_BATCH_DEADLINE = 45.0
 MAX_HOST_FAILS = 2
 CHUNK_BYTES = 65536
 
+_ORIG_URLOPEN = urllib.request.urlopen
 _BUDGET_LOCK = threading.Lock()
 _HOST_FAILS = {}
 _BATCH_DEADLINE = None
@@ -158,6 +160,17 @@ def _set_resp_timeout(resp, timeout):
                 pass
 
 
+def _close_sock(sock):
+    """Non-blocking socket shutdown + close, ignoring OSError."""
+    if sock is None:
+        return
+    for fn in (lambda: sock.shutdown(socket.SHUT_RDWR), sock.close):
+        try:
+            fn()
+        except OSError:
+            pass
+
+
 def _abort_resp(resp):
     """Non-blocking socket abort to interrupt a blocked read without blocking on BufferedReader locks."""
     if resp is None:
@@ -168,12 +181,41 @@ def _abort_resp(resp):
         or getattr(fp, "_sock", None)
         or getattr(resp, "_sock", None)
     )
-    if sock is not None:
-        for fn in (lambda: sock.shutdown(socket.SHUT_RDWR), sock.close):
-            try:
-                fn()
-            except OSError:
-                pass
+    _close_sock(sock)
+
+
+def _build_tracked_opener(state, state_lock):
+    """Build a urllib opener whose HTTP(S) connections register their socket in connect() before reading headers."""
+    def _register(sock):
+        if sock is None:
+            return
+        with state_lock:
+            aborted = state["aborted"]
+            if not aborted:
+                state["socks"].append(sock)
+        if aborted:
+            _close_sock(sock)
+            raise TimeoutError("fetch aborted at deadline")
+
+    class _TrackedHTTPConnection(http.client.HTTPConnection):
+        def connect(self):
+            super().connect()
+            _register(self.sock)
+
+    class _TrackedHTTPSConnection(http.client.HTTPSConnection):
+        def connect(self):
+            super().connect()
+            _register(self.sock)
+
+    class _TrackedHTTPHandler(urllib.request.HTTPHandler):
+        def http_open(self, req):
+            return self.do_open(_TrackedHTTPConnection, req)
+
+    class _TrackedHTTPSHandler(urllib.request.HTTPSHandler):
+        def https_open(self, req):
+            return self.do_open(_TrackedHTTPSConnection, req, context=self._context)
+
+    return urllib.request.build_opener(_TrackedHTTPHandler, _TrackedHTTPSHandler)
 
 
 def _read_bounded(resp, host, url, timeout, max_bytes):
@@ -216,11 +258,12 @@ def _fetch_once(req, host, url, timeout, eff_timeout, budget_capped, max_bytes):
     """Execute one HTTP exchange in a daemon worker bounded by an absolute wall-clock deadline."""
     done = threading.Event()
     state_lock = threading.Lock()
-    state = {"body": None, "err": None, "resp": None, "aborted": False}
+    state = {"body": None, "err": None, "resp": None, "socks": [], "aborted": False}
+    open_fn = _build_tracked_opener(state, state_lock).open if urllib.request.urlopen is _ORIG_URLOPEN else urllib.request.urlopen
 
     def _worker():
         try:
-            with urllib.request.urlopen(req, timeout=eff_timeout) as r:
+            with open_fn(req, timeout=eff_timeout) as r:
                 with state_lock:
                     if state["aborted"]:
                         return
@@ -257,11 +300,14 @@ def _fetch_once(req, host, url, timeout, eff_timeout, budget_capped, max_bytes):
             if not done.is_set():
                 state["aborted"] = True
                 resp = state["resp"]
+                socks = list(state["socks"])
             else:
                 finished = True
-                resp = None
+                resp, socks = None, ()
         if not finished:
             _abort_resp(resp)
+            for sock in socks:
+                _close_sock(sock)
             if budget_capped or _remaining_budget() <= 0:
                 raise TimeoutError(f"{host}: {int(DEFAULT_BATCH_DEADLINE)}s fetch batch deadline reached")
             raise TimeoutError(f"{host}: request timed out after {eff_timeout:.2f}s")
