@@ -527,14 +527,13 @@ When evaluating a complex thesis, new venture, capital allocation shift, or busi
 
 **Five-phase Idea Exploration (for new business bets, pivots, product investments, or career capital):**
 1. **Physics & raw-input reality:** Price raw inputs (materials, compute, labor hours, regulation, CAC) from first principles and compare against the finished market price (the "idiot index"). Large gaps point either to hidden friction or real margin opportunity.
-2. **Customer atom & 10x filter:** Name the exact buyer, the exact pain, and why they switch from their current habit. Incremental 15% improvements lose to switching friction; new entrants usually need an order-of-magnitude edge in price, speed, or convenience (Thiel; Grove).
+2. **Customer atom & north-star lock:** Name the exact buyer, the exact pain, and why they switch from their current habit. Incremental 15% improvements lose to switching friction; new entrants usually need an order-of-magnitude edge in price, speed, or convenience (Thiel; Grove). Lock one primary success metric and its numeric pass/fail threshold before building.
 3. **Adjacent possible & deletion:** List what must be removed from the incumbent's cost structure to serve the buyer profitably, and what adjacent capabilities unlock once the wedge works.
 4. **Bayesian pre-mortem:** Assign explicit prior survival odds from base rates, write the 3 most likely death chains, and test whether the smallest failure kills the whole project.
-5. **OODA smallest reversible test:** Classify the next move as **Type 1** (hard to reverse, high proof bar, small initial risk) or **Type 2** (reversible, act at ~70% certainty; Bezos), and ship the cheapest 48-hour to 2-week real-money validation experiment before committing full capital.
+5. **OODA smallest reversible test & loop close:** Classify the next move as **Type 1** (hard to reverse, high proof bar, small initial risk) or **Type 2** (reversible, act at ~70% certainty; Bezos), ship the cheapest 48-hour to 2-week real-money experiment against the locked metric, and execute the pre-committed branch — **proceed**, **revise**, or **stop** — from the measured result.
 
 ### Time-horizon lock, identifiability wedge, and challenger honesty
 
-Three structural rules keep deep theses grounded in reality:
 - **Lock an explicit holding horizon at entry:** match the horizon to the return engine rather than defaulting to lazy "hold forever":
   - `1–2 years`: special situations, merger arb, spin-offs, mean reversion, balance-sheet catalysts (exit when catalyst resolves or breaks).
   - `3–5 years`: quality compounders, operational turnarounds, rerating stories (re-underwrite at year 3).
@@ -546,11 +545,9 @@ Three structural rules keep deep theses grounded in reality:
   - `δ_fric` (Structural / forced-flow wedge): index deletion, spin-off mandate selling, tax-loss harvesting, small size, or illiquidity creates a temporary price dislocation unrelated to business value.
   - `δ_micro` (Microstructure / market-making wedge): wide spreads or temporary order-flow imbalance (rarely durable for retail size; treat cautiously).
   - If you cannot point to a concrete wedge backed by primary evidence, default to the plain alternative.
-- **Challenger honesty:** benchmark every complex multi-factor or Monte Carlo model against two simple challengers — a 5-line base-rate forecast and a plain 2-stage DCF. Whenever extra model complexity fails to beat the simple challenger out of sample or adds spurious precision, delete the extra layer.
+- **Challenger honesty:** benchmark every complex model against a matched simple challenger on the same output type and held-out data — compare complex multi-factor DCFs against a plain 2-stage DCF for point values, and compare Monte Carlo or probabilistic ranges against reference-class base-rate distributions for interval calibration (Brier/log score). Delete extra model layers that fail to improve out-of-sample accuracy.
 
 ### Distilled mental models and decision rules from 92 investing books and 49 master allocators
-
-Every rule below is an operational test to apply to a real decision — skip name-dropping and run the underlying check.
 
 #### 1. Circle of competence, inversion, checklists, and cloning
 - **Know the boundary, not the size (Buffett; Munger):** Competence is defined by where you stop, not how much you know. If you cannot explain how a firm makes money, who pays, and what kills it in 4 plain sentences to an outsider, pass immediately.
@@ -620,15 +617,12 @@ Every rule below is an operational test to apply to a real decision — skip nam
 
 | Maxim (source) | Exact operational test to run |
 |---|---|
-| "Invert, always invert." (Munger) | List 3 specific ways the bet loses >50%; fail any bet where a medium/strong failure chain lacks a price or sizing buffer. |
-| "Show me the incentive and I'll show you the outcome." (Munger) | Read the proxy or fee schedule before the pitch; haircut projections whenever pay rewards volume, AUM, or adjusted EBITDA over ROIC/FCF. |
-| "The price is what you pay; value is what you get." (Buffett) | Never call a great business a buy without running a reverse DCF and verifying expected 10y IRR clears the plain alternative + safety margin. |
-| "There are few things as risky as the belief that there is no risk." (Marks) | When credit spreads sit near cycle lows and multiples near 90th percentile, raise required safety margin and cut leverage. |
-| "The stock price is the least useful thing you can track." (Lynch) | Anchor reviews on quarterly unit volume, gross margin, FCF conversion, and balance-sheet debt rather than quote noise. |
-| "The most important part of every plan is planning on your plan not going according to plan." (Housel) | Keep an untouched cash reserve and stress-test Bear + Ruin cash flows so you never sell an asset at a forced trough. |
+| "The price is what you pay; value is what you get." (Buffett) | Run a reverse DCF and verify expected IRR over the matched holding horizon clears the plain alternative + safety margin before calling any quality firm a buy. |
+| "There are few things as risky as the belief that there is no risk." (Marks) | When credit spreads sit near cycle lows and multiples near the 90th percentile, raise the required margin of safety and cut leverage. |
+| "The stock price is the least useful thing you can track." (Lynch) | Anchor quarterly reviews on unit volume, gross margin, FCF conversion, and debt maturities rather than price swings. |
+| "The most important part of every plan is planning on your plan not going according to plan." (Housel) | Keep an untouched cash reserve and stress-test Bear + Ruin cash flows so you avoid forced selling at a trough. |
 | "Heads I win; tails I don't lose much." (Pabrai) | Require Bull/Bear payoff asymmetry `>= 2:1` (or `>= 1.5:1` for ultra-predictable moats) and cap max permanent loss via loss-budget sizing. |
-| "It is not whether you're right or wrong, but how much you make when right and lose when wrong." (Soros / Druckenmiller) | Size winners by conviction, variance, and liquidity — and cut broken theses immediately instead of waiting to "get back to even." |
-| "Default alive or default dead?" (Paul Graham) | Compute months of cash runway at current burn and growth; require funding independence or price heavy dilution into Bear. |
+| "It is not whether you're right or wrong, but how much you make when right and lose when wrong." (Soros / Druckenmiller) | Size winners by conviction, variance, and liquidity — and cut broken theses immediately instead of waiting to get back to cost. |
 | "Market first, team second." (Don Valentine) | Verify genuine pull from a large, growing customer pain before paying up for founder charisma or prototype elegance. |
 
 ## Numbers
@@ -1003,6 +997,136 @@ Build coherent Bear/Base/Bull worlds (`sum(p) = 1`, evidence per case). Worked: 
 - **Sizing:** `loss_budget / bear_loss_fraction` (`2% / 50% = 4%`), cross-checked vs `<= 1/4 Kelly` (`excess return / variance`: `0.10 / 0.36 = 28%` full -> `<=7%` quarter). In a 20y simulation (10% mean, 60% vol, 2%/yr `-90%` crash vs 8%/20% rest), 90% weight lost 90% in ~47% of paths, 50% in ~5%, 25% in ~1%. Derive shares from `(target money - current money) / live price`: new buy (`40,000` savings, `-50%` Bear, `2,000` max loss -> `4,000`); existing holding (`€50,000` portfolio, `120` sh at `€100` = `€12,000`, basis `€60`, `-40%` Bear, `4%` / `€2,000` max loss -> target `€5,000` / `50` sh; trim `70` sh, paying `70 x €40 x 27.5% = €770` tax to net `€6,230`).
 - **Selling & tax switch:** sell only when price hits updated value, a clearly better net alternative exists, or a thesis pillar breaks (never on price wiggle alone). Compare **like-for-like dated after-tax proceeds**: bought at `100`, now `125`, expected `10%/yr` (`+12.50` pre-tax), `20%` tax. Switching pays `5` tax -> starts at `120`; if both liquidate 1y later at `20%` tax, holding nets `130.00`, so replacement must earn **`12.50 / 120 = 10.42%`** (`(1+r)*P / (P - t*(P-C)) - 1 = 14.6%` applies only if the incumbent's tax is explicitly deferred without liquidation). Check local loss-offset rules; top-quintile active traders trailed least-active by `5.5 pp/yr` (Barber & Odean, 2000).
 - **Shorting & averaging down:** shorts have uncapped loss, 100% max gain, borrow/squeeze costs — require dated catalyst, small size, currency stop. Average down only on a fresh valuation, never to recover cost. Missing private facts: Grill cap (`<= 2` questions: weight, tax basis/country) or conditional size; if you would not add after `-40%`, position is too big.
+
+### Multi-step universe screening funnel and 4-stage knockout tournament (Gear 2)
+
+When the user asks for the best stocks in a sector, country, size tier, theme, or global universe (e.g., "top 3 European gambling stocks", "screen 100 dividend growers"), run this compressed 4-stage elimination engine instead of cherry-picking 3 familiar tickers. Carry only structured scoring rows between stages so context stays sharp.
+
+**Stage 0 — Temporal grounding & live macro regime calibration:**
+Anchor `SESSION_DATE` and lookback windows (`TTM`, `3y`, `5y`, `10y`). Pull live regime indicators (CPI, central-bank rate, 10y sovereign yield in spending/asset currency, market forward P/E, Shiller CAPE, 1y GDP forecast, IG credit spreads OAS, VIX, DXY, consensus index EPS growth) and classify the regime:
+- `RISK-ON`: flat/falling rates + expanding multiples + `VIX < 18` -> normal safety margins, watch late-cycle overheating.
+- `TRANSITION`: rates holding + mixed multiples + normalizing credit -> favor self-funded FCF compounders.
+- `RISK-OFF`: high/rising rates + compressing multiples + `VIX > 25` -> demand wider margin of safety (`>= 30%`), penalize `Net Debt / EBITDA > 3x`.
+- `STRESS`: credit freeze / liquidity crunch -> prioritize net-cash survivors and forced-sale dislocations; tranche entries.
+
+**Adaptive 5-dimension universe parser (declare `Universe: N stocks across <dimension>` plus explicit exclusions — existing holdings, sector overlap, min size/dividend — before Stage 1):**
+1. *Sector / sub-sector:* map to GICS Level 2–3, classify every sub-industry (`GROWTH` / `MATURE` / `DECLINING`), pick top 5–6 by tailwind × moat density, pull `8–10` liquid names across Nano (`<$100M`) through Mega (`>$100B`) (`>= 50` stocks).
+2. *Geography / exchange:* enumerate all liquid locally listed equities mapped by GICS sector; flag `ADV < $1M/day` as `[LOW LIQUIDITY]`.
+3. *Market-cap / size tier:* pull `5–8` liquid stocks per non-REIT GICS sector inside the size band (`>= 60` stocks).
+4. *Theme / megatrend:* build two lists — `>= 30` **pure plays** + `>= 30` **second-order beneficiaries** (suppliers, picks-and-shovels, infrastructure — weight second-order heavily because variant perception hides where consensus has not crowded).
+5. *Global unconstrained:* `10` non-REIT GICS sectors × `10` stocks (`2` per size tier across US, Europe, Asia = `100` stocks).
+
+**Stage 1 — Coarse quantitative screen (`N -> 20–25`, minimum `8/15` pts to survive):**
+
+| Metric | 3 pts | 2 pts | 1 pt | 0 pts / Auto-eliminate |
+|---|---|---|---|---|
+| 3y Revenue CAGR (ex one-offs) | `>= 20%` | `10–20%` | `5–10%` | `< 5%` (`0` pts) |
+| ROIC minus WACC spread | `> +15 pp` | `+10 to +15 pp` | `+5 to +10 pp` | `<= 0 pp` for 3y -> **AUTO-ELIMINATE** |
+| TTM FCF margin | `>= 20%` | `10–20%` | `5–10%` | `< 5%` (`0` pts); negative FCF 2 of 3y -> **AUTO-ELIMINATE** (flag pre-rev exceptions) |
+| 5y Gross margin trend | — | Expanding `>= 100 bps` | Stable `±100 bps` | Contracting `> 100 bps` / 4+ qtrs -> **AUTO-ELIMINATE** |
+| Leverage (`Debt/FCF` or `ND/EBITDA`) | — | `< 3.0x` | `3.0–5.0x` | `> 5x` in Risk-Off (`-1` pt); `Debt/FCF > 8x` or `ND/EBITDA > 5x` with falling EBITDA -> **AUTO-ELIMINATE** |
+
+Log one crisp elimination line per dropped ticker (`TICKER: eliminated — <metric/reason>`).
+
+**Stage 2 — Priced-in & consensus filter (`20–25 -> 10`):**
+For every Stage 1 survivor:
+1. Map consensus crowding: `Consensus Score = 0.4 * (% Buy ratings) + 0.3 * (retail bullish ratio) + 0.3 * min(PT upside %, 30)` (`> 75` HIGH crowded, `40–75` MIXED, `< 40` BEARISH contrarian). Flag short interest `> 5%` of float.
+2. Benchmark current `P/E`, `P/FCF`, and `EV/EBITDA` against own 5y/10y medians and sector median (report percentile).
+3. Run a **Reverse DCF** solving for the 10y growth rate implied for a `10%` investor CAGR; compare to the industry's historical 90th percentile (`> 90th pct` = Priced for Perfection; `≈ median` = Fair; `< median` = Undervalued).
+4. **Elimination rule:** drop any stock that is BOTH *Priced for Perfection* AND *High Consensus*, OR *Fairly Valued* with zero asymmetry (`Bear 10y CAGR < 5%` and `Bull 10y CAGR < 12%`). Every survivor carries a one-sentence falsifiable **Variant Perception**.
+
+**Stage 3 — Deep analytical dive (`10 -> 3–5 finalists`):**
+- **Moat & Incentive Gate:** score Moat (`1–10`, min `6/10` across scale, network, switching costs, intangibles, cost advantage) and Management Incentives (`1–10`, flag `< 6`: `>60%` performance-based pay, tied to ROIC/FCF not raw revenue, `>3y` vesting, `>1%` CEO ownership, open-market insider buys).
+- **Mandatory Disconfirmation Search:** search explicitly for short-seller reports, accounting warnings, litigation/regulatory probes, and share-gaining rivals. Construct a steel-manned Bear case and tag each risk: `LETHAL` (**auto-eliminate**), `SERIOUS` (probability-weight), `KNOWN` (already priced), or `WEAK`. If zero credible bear arguments surface, flag **`SUSPICIOUSLY CLEAN`** and dig deeper.
+- **5y EVA & Growth Quality:** track `EVA = NOPAT - WACC * Invested Capital` over 5 years (falling EVA alongside rising EPS = value trap) and split growth into **cyclical** vs **structural** components.
+
+**Stage 4 — Final tournament, 3-analyst debate, and No-Buy Gate (`3–5 -> 1–3 winners`):**
+- **Three-Analyst Debate** (fan out parallel subagents when host allows, else run cleanly in sequence): *Bull* (highest-conviction growth/compounding case), *Bear* (skeptical short-seller attacking assumptions, accounting, and terminal multiple), and *Arbiter* (risk-committee chair weighing evidence, base rates, and vote count).
+- **Pairwise Dominance Test:** for each finalist pair, answer: (1) Why stock A over stock B specifically? (2) Why not buy the sector/global ETF instead? (3) Why now rather than waiting? (4) What does the runner-up do better?
+- **No-Buy Gate:** separate "best business in the sector" from "best buy today." If even the #1 business fails the price ladder, output `Best business — WAIT for <= <trigger price>` instead of forcing a buy.
+
+### Ten-step institutional stock deep dive & owner-IRR valuation stack
+
+For any single-company deep dive (or top-down 10-step global search), execute these steps in order — each step emits its concrete artifact:
+1. **Macro & regime context** -> session `rf`, ERP, credit cycle, and sector headwinds/tailwinds.
+2. **Sector & tailwind ranking** -> sub-industry profitability, capital cycle (`capex / D&A`), and structural vs cyclical drivers.
+3. **Scope, denominator lock & exclusions** -> primary listing, currency, ADR ratio, GAAP/IFRS basis, and **Deterministic Denominator Selector** (choose once, never switch mid-model):
+   - If the business has sustained negative operating working capital, material contract liabilities funding growth, or structurally high/stable FCF conversion -> **`FCF/share`**.
+   - Else if FCF is noisy from capex/WC timing while unit economics are steady and WC is neutral/positive -> **`OE/share = [NOPAT × (1 - g / ROIC)] / diluted_shares`** (cross-checked against reported FCF in at least 1 year).
+   - Default fallback -> **`FCF/share`**.
+4. **Pre-quantitative 4-module understanding gate:** before touching DCF formulas, write (A) Business Model Canvas (exact payer, switching cost, unit economics, flywheel, 12-year-old summary), (B) Competitive Map + "Why hasn't a funded rival killed them?", (C) How management gets rich vs 10y shareholders, (D) 3 concrete kill triggers + "2035 bear-case headline." If any module stays fuzzy, downgrade conviction or pass.
+5. **2nd-order expectations & consensus map** -> separate what is priced in, what consensus thinks is priced in, and your evidence-backed variant perception.
+6. **Moat, disruption & regulatory audit** -> 7 Powers test, AI/technology disruption vector, policy/tariff/currency risk.
+7. **Forensic accounting & capital-allocation audit** -> 10y clean numbers table, Sloan accruals, Beneish M-Score, SBC dilution, buyback execution price vs intrinsic value (`## Stocks: the business`).
+8. **Multi-method valuation stack & 10-year return bridge:**
+   - Run 3-stage DCF with explicit ROIC/growth fade + inline Reverse DCF + Economic Profit (`EVA`) + **Peer IRR Scoreboard** (5 closest rivals ranked on expected 10y IRR at today's price; if a rival has higher quality AND higher IRR, call it plainly).
+   - **Strict Buffett 10× EBT discipline floor:** `EBT = Net Income / (1 - normalized tax)`; `Fair Market Cap Floor = 10 × EBT` (equivalent to `P/E = 10 / (1 - tax)`, e.g. `12.7x` at `21%` tax).
+   - **15% Compounder Hurdle (keep the two formulas separate — never blend):**
+     - *Scored Owner-Earnings Hurdle (conservative, assumes `ΔMultiple = 0`):* `Owner Earnings Yield [(FCF - SBC) / Market Cap] + Sustainable Organic Growth (ROIIC × Organic Reinvestment Rate) >= 15%`. Reject high growth with zero cash yield (speculation), high yield with zero growth (trap), and any thesis dependent on multiple expansion.
+     - *10-Year Total-Return Bridge (Bull / Base / Bear):* `Expected IRR ≈ Starting Cash Return Yield [(Dividends + Net Buybacks)/MktCap] + Deleveraging Accretion + Organic Per-Share Growth + Annualized Multiple Change [(Exit/Entry)^(1/10) - 1]` (reconciled via exact cash-flow IRR).
+   - **Mandatory Conservatism & Cycle-Stress Checks on the Price Ladder (`P_10%` and `P_15%` buy ceilings):**
+     - *Conservatism Check:* recompute both `>= 10%` and `>= 15%` IRR buy prices with **growth `-200 to -300 bps`** and **terminal multiple `-2 to -4 turns`**; show how far the buy ceiling compresses.
+     - *Cycle-Stress Check:* recompute `>= 10%` ceiling under a **trough multiple** and **lower FCF conversion**; pair every price band with **Must-Be-True KPIs** (floor gross margin, min FCF/sh CAGR, max net dilution `<= 2%/yr`, ROIC spread).
+9. **Downside, permanent-loss & pre-mortem stress** -> Bear & Ruin paths, ownability-under-stress (`ADV -50%`, `spreads ×2`, `vol ×1.5`, liquidation footprint `<= 20% ADV/day`), state-contingent 10y ruin cap (`calm 1.5% / neutral 1.0% / stress 0.5%`).
+10. **Final sizing, execution plan & scuttlebutt triggers** -> fractional Kelly + loss-budget size, limit-order ladder, quarterly KPI calendar, and 5–10 customer/supplier/ex-employee scuttlebutt questions mapped to exact IRR bps impact.
+
+### Portfolio replacement and position swap playbook
+
+When deciding whether to **sell an existing holding to buy a new winner** (e.g., trimming sector overlap across financials or upgrading a mature compounder), evaluate every swap against a **Hold-Incumbent baseline** across matched horizons (`1y`, `3y`, `5y`, `7y`, `10y`) using exact verified math (Python when code runs — never eyeball tax drag):
+1. **Compute exact net deployable proceeds:**
+   `Net_Proceeds = P_sell - t_cg * max(0, P_sell - Cost_Basis) - Transaction_Costs` (verify local loss-offset and withholding rules; check FIFO vs specific-lot identification).
+2. **Compute exact after-tax terminal wealth at horizon `H` under BOTH tax regimes:**
+   - *Both liquidate at year `H`:* `Hold_Net_H = P_sell * (1 + r_old)^H - t_cg * max(0, P_sell * (1 + r_old)^H - Cost_Basis)` vs `Swap_Net_H = Net_Proceeds * (1 + r_new)^H - t_cg * max(0, Net_Proceeds * (1 + r_new)^H - Net_Proceeds)`.
+   - *Incumbent held deferred indefinitely (no liquidation at `H`):* replacement must overcome the full upfront tax leakage `P_sell / Net_Proceeds` (`1.0x -> 1.15x+`) over `H` years, raising the required annual alpha hurdle by `((P_sell / Net_Proceeds)^(1/H) - 1)` plus any ongoing dividend-tax differential.
+   - Worked swap check (`€20,000` stake, cost basis `€10,000`, `27.5%` KESt -> `€2,750` tax on sale, `€17,250` net proceeds; `H = 7y`, incumbent expected `9%/yr` -> `€36,561` gross, `€29,257` after exit tax): replacement starting at `€17,250` needs `€33,811` gross (`10.09%/yr`, `+109 bps/yr` hurdle) if both sell at year 7 — or **`11.33%/yr` (`+233 bps/yr`)** if compared against the incumbent's untaxed gross compounding. Add a **minimum `+150–250 bps/yr` risk-adjusted hurdle** for execution/error friction before swapping.
+3. **Portfolio-level hygiene check (require clear improvement on at least one axis without breaking caps):**
+   - Check `MAX_SINGLE_NAME_PCT <= 12%` (or user's stated cap), `MAX_SECTOR_PCT <= 30%`, `MAX_COUNTRY_PCT <= 35%`, `MAX_PAIRWISE_RHO <= 0.75`.
+   - Compare **side-by-side Reverse DCF**, **Margin of Safety**, **Bear-case drawdown**, and **FCF quality** for the sell candidate vs the buy candidate.
+4. **Quarterly Steward Review (Fresh Holding Test):** ask every quarter: (a) "With cash today, would I buy this position fresh at this price?" (b) Which holding weakened most? (c) Which holding grew past its risk/concentration cap? (d) What is the highest-conviction unowned idea and does it beat my weakest holding net of taxes? (e) What core assumption could be wrong right now?
+
+### Dividend growth, value vs growth, special situations, options, and shorting
+
+#### Dividend growth compounding (income + CAGR)
+When a user balances **high compound annual growth** with **rising spendable cash payouts** (e.g., investing `€10,000` across 3 dividend-growth stocks):
+- **Avoid the yield trap:** high starting yield (`> 6–7%`) with stagnant FCF or `payout > 85%` of FCF usually cuts or lags inflation. Compare **total after-tax compounding** across three buckets:
+  - *High-CAGR growers* (`1.0–2.5%` yield, `12–18%/yr` dividend & FCF growth): low year-1 cash, fastest 10y wealth and yield-on-cost.
+  - *Balanced dividend compounders* (`2.5–4.0%` yield, `7–11%/yr` growth, FCF payout `< 65%`): strongest blend of immediate cash + compounding.
+  - *Mature income payers* (`4.5–6.0%` yield, `2–5%/yr` growth): highest year-1 income, lowest long-run CAGR.
+- **Worked `€10,000` reality check (always show exact currency income vs goal):** at `3.5%` starting yield growing `9%/yr`, year-1 gross income is `€350/yr` (`€29/mo`, `~€254/yr` net after `27.5%` tax); by year 10 (after 9 annual raises), annual dividends reach `€760` (`7.6%` yield on cost; `€828` in year 11 after 10 full compounding steps) while capital compounds with FCF growth. If the user expects `€10,000` alone to "live comfortably" right away, state the exact income gap calmly on line 1 and show the capital required (`€24,000/yr` net at `3.5%` net yield requires `~€685,700`) plus the realistic path (reinvest dividends during accumulation, draw later).
+- **Dividend sustainability gate:** check FCF payout `< 70%` (`< 80%` utilities/REITs on AFFO), `5y` dividend CAGR `<= 5y` FCF/sh CAGR (payout not expanding to mask slow earnings), `Net Debt / EBITDA <= 3.0x`, `EBIT / interest >= 5x`, and source-country WHT reclaim drag (`## Europe and other countries`).
+
+#### Deep value, Greenblatt Magic Formula, spin-offs, and turnarounds
+- **Greenblatt Magic Formula & special-situations screen (Joel Greenblatt):** rank non-financial, non-utility firms on the combined rank of **Earnings Yield** (`EBIT / EV`) and **Return on Tangible Capital** (`EBIT / (Net Working Capital + Net Fixed Assets)`). Cheapness + high return on tangible capital filters out both expensive glamour stocks and capital-intensive value traps; inspect why a top-ranked firm is cheap (cyclical peak EBIT vs temporary overhang) before buying. On **special situations** (spin-offs, rights offerings, bankruptcies, restructurings, LEAPS on post-reorg equities), check who is forced to sell without regard to price and whether insider equity incentives reset cleanly onto the new entity.
+- **Net-net / liquidation value (Graham):** `NCAV = Current Assets - Total Liabilities - Preferred` (haircut receivables `15–25%`, inventory `30–50%`, fixed assets conservatively). Only works as a **diversified basket** (single net-nets burn cash) with a catalyst or positive cash flow so book value does not melt.
+- **Spin-offs (Greenblatt):** forced institutional selling (index rules, market-cap floor, non-core mandate) often depresses price in the first 1–6 months. Check Form 10 / listing prospectus for: (a) debt dumped onto the spin-co vs parent, (b) standalone SG&A dis-synergies, (c) insider option grants and open-market buying after spin-off, (d) hidden growth unit freed from conglomerate capital starvation.
+- **Turnarounds:** separate **balance-sheet triage** (liquidity runway, nearest debt maturity wall, covenant headroom, asset-sale value) from **operating fix** (is the core unit profitable once bleeding divisions close?). Wait for visible cash stabilization or a credible operator cutting losers decisively instead of buying on one hopeful quarter.
+- **Valuation-trap & GICS sector metric crosswalk:** match valuation multiples to the economic engine so you never apply a generic P/E where it breaks:
+
+| Sector / archetype | Lead valuation & quality metrics | Classic valuation trap to reject |
+|---|---|---|
+| SaaS / enterprise software | `EV / NTM FCF (after SBC)`, `NRR`, `GRR`, `Rule of 40 (ex-SBC)`, `CAC payback`, `RPO growth` | High `EV/Sales` with SBC > 15% of revenue and falling NRR |
+| Semiconductors / equipment | Mid-cycle `EV/EBIT`, `ROIC vs WACC` across cycle, gross margin trough, `book-to-bill`, fab utilization | Low P/E at peak cycle utilization when industry capex surges |
+| Retail / restaurants / consumer | Four-wall ROIC, same-store sales (`volume vs ticket`), inventory days, `EV/EBITDAR` | Revenue growth driven by unprofitable store openings masking negative SSS |
+| Telecom / cable / utilities | `EV/EBITDA - maintenance capex`, `FCF yield after spectrum/capex`, allowed vs earned ROE, `ND/EBITDA` | High dividend yield funded by rising debt or deferred network capex |
+| Pharma / biotech / medtech | Risk-adjusted NPV (`rNPV`), patent-cliff revenue % in next 5y, R&D productivity, net cash runway | Low P/E on a single blockbuster drug losing exclusivity in 24–36 months |
+| Exchanges / ratings / data | Incremental EBIT margin, recurring data % of revenue, pricing power (`+3–6%/yr`), `EV/NOPAT` | Confusing cyclical trading-volume spikes with permanent data-subscription growth |
+| Gaming / gambling / iGaming | Hold % normalized, GGR vs NGR (bonus/promo drag), tax/duty % of GGR, licensed vs grey-market revenue share, player LTV/CAC | High top-line growth fueled by unsustainable bonus promos or unregulated grey-market exposure facing license bans |
+
+#### Options mechanics, hedging, and income overlays
+Price options from volatility and payoff geometry, never directional hype. State exact **max profit, max loss, breakeven, expiration, assignment obligation, and IV vs realized volatility (RV)** on every options setup:
+- **Core Greeks & parity:** `Put-Call Parity`: `C - P = S - K * e^(-rT)` (European, ex-div). `Delta` = price sensitivity / rough ITM probability; `Gamma` = delta acceleration near expiry (short-gamma blowup risk); `Theta` = daily time decay (accelerates inside `45 DTE`); `Vega` = sensitivity to `1 pp` IV change (buying high-IV options before earnings suffers **IV crush** even when direction is right).
+- **Four practical investor structures:**
+  1. *Cash-Secured Put (paid to wait for your buy-below price):* hold full cash `K × 100`, sell OTM put at your DCF buy ceiling `K` (`30–45 DTE`). Breakeven `= K - premium`; max loss `= (K - premium) × 100` (stock to zero); max gain `= premium`. Only write on stocks you genuinely want to own at `K`.
+  2. *Covered Call:* own 100 shares, sell OTM call above fair value (`Delta 0.15–0.30`). Enhances yield in flat/choppy markets (`max gain = (K - S0 + premium) × 100`), **caps upside** — avoid writing tight calls on high-conviction multi-bagger compounders.
+  3. *Protective Put / Zero-Cost Collar:* buy OTM put to cap Bear drawdown (cost = annual premium drag, often `3–6%/yr` on single stocks; check whether trimming position size is cheaper than paying ongoing put bleed). A collar funds the put by selling an OTM call, trading upside above Bull for a hard floor.
+  4. *Vertical Spreads & Deep-ITM LEAPS:* debit spreads (`long K1, short K2`) cut Vega/Theta bleed and cap cost (`max loss = net debit`, `max gain = |K2 - K1| - debit`). Deep-ITM LEAPS (`Delta >= 0.80`, `>= 12–18m` expiry) act as non-callable defined-risk leverage — always compute the **implied borrowing rate** `(extrinsic value / strike) annualized` and verify it beats margin/equity risk before choosing LEAPS over shares.
+
+#### Short selling and secondary technical / breadth execution overlay
+- **Short selling mechanics:** max gain is `100%` (stock to zero), max loss is **uncapped**. Require four gates before sizing (`1–2%` initial weight, hard currency stop): (1) **Catalyst within 6–18 months** (debt maturity, fraud/audit break, patent cliff, secular revenue inflection — never short on valuation alone); (2) **Borrow cost & availability** (avoid `> 10%/yr` hard-to-borrow fee bleed); (3) **Squeeze guard** (`short interest > 15%` of float or `days-to-cover > 5` raises violent short-squeeze risk); (4) **Asymmetric alternative** (check whether a defined-risk put spread achieves similar Bear payoff without uncapped squeeze risk).
+- **Secondary technical & market-breadth overlay (timing & tranching only — never overrides fundamental value):**
+  - *Market breadth & regime confirmation:* track `% of index stocks > 200-DMA`, advance-decline line, new highs vs new lows, and high-yield credit spreads to spot distribution vs capitulation troughs.
+  - *Stage & trend awareness (Weinstein):* Stage 1 (basing), Stage 2 (advancing above rising 200-DMA), Stage 3 (topping/distribution), Stage 4 (declining below falling 200-DMA — falling knife; wait for Stage 1 stabilization or tranche slowly with wider safety margin).
+  - *Volatility-scaled execution:* size entry tranches or stop distances with `1.5–2.0× ATR(14)` so normal noise never whipsaws stops; in coding hosts with `mplfinance` or local `Kronos` available, plot OHLC + volume + 50/200-DMA + drawdown (and optional probabilistic price-path fan) strictly alongside the fundamental DCF ladder.
 
 ### Final valuation checks
 
