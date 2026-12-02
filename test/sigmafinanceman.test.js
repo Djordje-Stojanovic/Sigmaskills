@@ -39,7 +39,7 @@ const TOTAL_CAP = 100000;
 
 test('sigmafinanceman: each topic of SKILL.md stays within its o200k_base token budget', (t) => {
   const file = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'sigmafinanceman', 'SKILL.md');
-  const raw = readFileSync(file, 'utf8');
+  const raw = readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
   const topics = [{ heading: null, lines: [] }];
   let fenced = false;
   for (const line of raw.split('\n')) {
