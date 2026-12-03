@@ -132,7 +132,8 @@ try {
       try {
         const { root, repoRoot, revision } = fetcher.fetch(head);
         const result = checkSource(pack.sources[index], root, pack.sources, repoRoot);
-        if (result.skills) claimed.set(pack.sources[index], result.skills);
+        // An unmoved pin keeps its written list, so it claims that list, never the proposed one.
+        if (result.skills) claimed.set(pack.sources[index], revision === pack.sources[index].ref ? pack.sources[index].skills || [] : result.skills);
         checked.push({ source: pack.sources[index], revision, ...result });
         problems.push(...(result.problems || []).map((text) => `${head.repo}: ${text}`));
       } catch (err) {
@@ -151,7 +152,6 @@ try {
     const added = checked.reduce((sum, item) => sum + item.added, 0);
     const removed = checked.reduce((sum, item) => sum + item.removed, 0);
     const moved = checked.filter((item) => item.revision !== item.source.ref);
-    for (const item of checked) if (!moved.includes(item)) claimed.delete(item.source); // an unmoved list is not rewritten
     if (moved.length === 0) {
       console.log(`${label}${olds} unchanged  PASS (${total} skills)`);
       continue;

@@ -166,6 +166,24 @@ test('packs-update: a pack that fails or does not move claims nothing, so a late
   }
 });
 
+test('packs-update: an unmoved source claims only its kept list, so a moved sibling keeps its skill', () => {
+  const box = createSandbox();
+  try {
+    const first = createRemote(box.remotes, 'acme/first', { own: 'Own.', shared: 'Shared.' });
+    const second = createRemote(box.remotes, 'acme/second', { shared: 'Second shared.' });
+    const secondOld = headSha(second);
+    writeSkills(second, { more: 'More.' });
+    commitAll(second, 'add more');
+    const entry = pack('two', 'acme/first', headSha(first), ['own']);
+    entry.sources.push(pack('x', 'acme/second', secondOld, ['shared']).sources[0]);
+    const file = setup(box, [entry]);
+    assert.match(runScript(box, file).find((line) => line.startsWith('two')), /PASS/);
+    assert.deepEqual(read(file)[0].sources.map((source) => source.skills.map((skill) => skill.id)), [['own'], ['more', 'shared']]);
+  } finally {
+    box.cleanup();
+  }
+});
+
 test('packs-update: a router that names a skill its pack does not install fails; a rename makes the route resolve', () => {
   const box = createSandbox();
   try {
