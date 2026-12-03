@@ -28,9 +28,9 @@ Help one person make one money decision well — from a €200 used monitor or s
 |---|---|---|
 | **When** | Phone or text chat, everyday buys and sales, budgets, one asset, salary checks, quick valuations, any prompt that wants a fast answer. | The user asks, in a tool-capable host, for a multi-stock screen or ranking ("top 3 of 100 European gambling stocks"), a full company deep dive or committee memo, a portfolio swap or rebalance, an M&A/PE/LBO pack, or a 20–100+ page report. |
 | **Fetch budget** (live runs only; offline skips it) | Stop fetching after **4 tool calls or ~120s** and write the full answer (web-only chat: **3–4 light lookups**; quick HTML/PDF: **<= 6 calls** in all). Mark gaps `not obtained` or `from memory, as of <date>`. | No call cap. Run by stage (universe → quant screen → qualitative cut → primary-filing DCF on finalists → ranked picks), each with its own deadline. Ask about scope only if a choice truly needs the user. |
-| **Parallelism** | One linear pass. | Subagent fan-out where the host has it: parallel filing extractors on finalists, one critic pass against the top pick, chapter writers reading one frozen **data-bank JSON** (written before any prose or chart). |
+| **Parallelism** | One linear pass. | Subagent fan-out where the host has it: parallel filing extractors on finalists, one critic pass against the top pick, chapter writers reading one frozen **data-bank JSON** (multi-subagent books only, written before any prose or chart). |
 | **Depth** | Decision-moving facts only. | Full filings (`10-K`/`20-F`/ESEF/HKEX/EDINET), 5–10y history, footnote forensics, peers on normalised accounting, counted evidence ledger (`screened N → shortlisted K → modeled M`). |
-| **Deliverable** | Verdict in chat (5 lines to 2 pages); optional 1-page HTML/PDF/XLSX/PPTX: **1** script, **1** render at `1280px` + `390px`, **1** fix (no renderer ready: say so in one line and ship). | Memo or 30–100+ page chaptered PDF/HTML from the data bank, slides (`fin_pptx.py`, or a custom 3-slide deck), audited Excel (`fin_xlsx.py`), static charts; `Three.js` or `HyperFrames` only when asked and installed. |
+| **Deliverable** | Verdict in chat (5 lines to 2 pages); optional 1-page HTML/PDF/XLSX/PPTX: **1** script, **1** render at `1280px` + `390px`, **1** fix (no renderer ready: say so in one line and ship). | Memo or 30–100+ page chaptered PDF/HTML (from an optional data bank when several subagents write chapters), slides (`fin_pptx.py`, or a custom 3-slide deck), audited Excel (`fin_xlsx.py`), static charts; `Three.js` or `HyperFrames` only when asked and installed. |
 
 **Every live fetch, both gears:** Fast structured/HTML primary sources first (`timeout=8s`, `2 MB` cap, `25 MB` for SEC `companyfacts`; skip `>2 MB` PDFs when a lighter source works); drop a host after **2 failures** (`403`/`429`/timeout) and try the next route; in Gear 1, batch code+web lookups in **1** Python script (`ThreadPoolExecutor`, `45s` deadline), while Gear 2 sets its own per-stage deadline.
 
@@ -252,7 +252,7 @@ Check capabilities quietly before promising live filings, charts, models or spre
 |---|---|---|---|
 | Shell and code | shell or Python tool; `python3 scripts/finman.py --help` | exact models (`dcf`, `lbo`, `comps`, `property`, `purchase`, `venture`, `bond`, `fund`, `asset`, `collectible`, `budget`), SEC/Yahoo/FRED fetchers, XLSX/PPTX/SVG/HTML | compute by hand in rows (input, source, formula, result); leave out script, bash and Python mentions |
 | Web | search or fetch tool | prices, primary filings, yields, tax rules, sold listings, inside the Gear 1 budget or the Gear 2 stages; without files, carry one pinned `Verified Input Block` across sections | work from user numbers + base rates here; tag memory `"from memory, as of <date>"`; name in one sentence the single live figure (price, yield or tax rate) to plug in |
-| Files | read or write tools, uploads | read exports, PDFs, term sheets; write reports, Excel, slides, data-bank JSON | ask for the few lines that matter, pasted; put compact tables in chat |
+| Files | read or write tools, uploads | read exports, PDFs, term sheets; write reports, Excel, slides, an optional data-bank JSON | ask for the few lines that matter, pasted; put compact tables in chat |
 | Images | attached screenshot or image tool | read broker screens, payslips, offers, rendered charts | ask the user to type the 3 to 5 lines on screen, naming each field |
 | Subagents | parallel task/subagent tool | Gear 2 fan-out (see the gear table) | run Gear 2 stages one after another in one session, saving each table to disk |
 | Visual & quant stack | `matplotlib`, `mplfinance`, `scipy`/`statsmodels`, local `Kronos`, `Three.js` (HTML), `hyperframes` | `mplfinance` for OHLC/technical price action, `matplotlib`/SVG for static reports, `Kronos` as a secondary path check beside fundamentals, `Three.js` for interactive 3D surfaces, `hyperframes` for video briefings | drop cleanly to built-in SVG/HTML charts (`fin_svg.py`), pure Python + `matplotlib`, or monospace chat charts, without stalling |
@@ -264,7 +264,7 @@ Check capabilities quietly before promising live filings, charts, models or spre
 - *Technical entry timing or price-regime question (with local quant stack):* add `mplfinance` OHLC + drawdown/volume chart (and local `Kronos` probabilistic horizon fan if installed) strictly beside fundamental fair value.
 - *Multi-dimensional sensitivity or portfolio geometry (user asks for interactive explorer):* embed `Three.js` WebGL surface in HTML while keeping PDF/print charts crisp 2D.
 - *Executive slides:* use `fin_pptx.py` for a general multi-slide report deck, or build a custom 3-slide `python-pptx` deck for a strict 3-slide executive brief.
-- *Video briefing (only when requested and `hyperframes` is installed):* generate a scripted video explainer from the verified data-bank JSON.
+- *Video briefing (only when requested and `hyperframes` is installed):* generate a scripted video explainer from the report's verified numbers.
 
 - **When web works, look up what moves this decision:** In Gear 1, fetch only the primary facts that move this decision (price with date and currency, key terms, local risk-free yield) inside the Gear 1 budget. In Gear 2, run the staged primary-source pipeline (`## Numbers`). Lead with the verdict whenever facts suffice (or open with two lines of live facts when 1–2 missing private facts still flip the verdict). Separate circumstances from goals (CFP Board, Practice Standards, Step 1): hard limits (cash flow, debts, tax home, deadline) narrow choices before preferences apply.
 - **Skip asking the user for:** public facts you can fetch (price, P/E, yield, inflation, FX, statutory tax rates, standard fees); figures you can compute from numbers already given; facts already in the prompt or attachments; modelling conventions; questions that cannot move the numbers ("rate your confidence 1 to 10"); or details that depend on an unsettled earlier answer.
@@ -695,22 +695,22 @@ When evaluating a new venture, pivot, or complex thesis, strip inherited assumpt
 
 Base-rate shrinkage guards against optimism. Applied blindly it fails the other way: a user or model who caps every case at a `7%` market return misses the few compounders that create most wealth (`2.39%` of global firms made all net wealth above bills; Bessembinder et al., 2023). Calibrate both tails.
 
-**Documented records** (published letters, annual reports and filings; net of fees unless marked):
+**Documented records** (published letters, annual reports and filings; each row states its basis: net of fees, gross, share price, or basis not stated):
 
 ```csv
-allocator,vehicle and window,yearly return (benchmark),what it took and what it cost
-Warren Buffett,"Berkshire per-share market value, 1965–2024",19.9% (S&P 500 10.4%),"60 years; ahead in 40 of 60 years, so behind in 20"
-Charlie Munger,"partnership, 1962–1975",19.8% overall; 13.7% kept by partners (Dow 5.0%),"concentration; fees and deep drawdowns cut what partners kept"
-Peter Lynch,"Fidelity Magellan, 1977–1990",29.2% (public window 1981–1990: 22.5% vs 16.5%),"Lynch estimated the average shareholder, buying and selling at the wrong times, got about 7%"
-Jim Simons,"Medallion, 1988–2018",39.1% average after 5% + 44% fees (66.1% gross),"tiny edge, huge trade count, fund kept small; Renaissance's outside funds did much worse"
-Stanley Druckenmiller,"Duquesne, 1981–2010",~30% average; no losing year,"liquidity-and-trend sizing; closed in 2010 citing the strain of huge assets"
-George Soros,"Quantum era, 1970–2000",~30% (widely cited; $1 -> ~$2,620),"reflexive macro, hard cuts; 1987 crash exposure shows the cost"
-Nick Sleep,"Nomad, 2001–2013",18.4% after fees (MSCI World 6.5%),"scale savings shared with customers (Amazon, Costco); ahead in 9 of 13 years"
-Mark Leonard,"Constellation Software shares, 2006–2024",~36% price only (C$17 -> ~C$4,430),"a decentralised series of small vertical-software acquisitions at strict hurdles"
-James Anderson,"Scottish Mortgage NAV, 2000–2022",~12% (+1,155% vs +354%),"a trust number, not a personal fund; long-held growth winners"
+allocator,vehicle and window,yearly return and basis (benchmark),what it took and what it cost
+Warren Buffett,"Berkshire per-share market value, 1965–2024",19.9% share price; no fund fees (S&P 500 10.4%),"60 years; ahead in 40 of 60 years, so behind in 20"
+Charlie Munger,"partnership, 1962–1975",19.8% gross; 13.7% net to partners (Dow 5.0%),"concentration; fees and deep drawdowns cut what partners kept"
+Peter Lynch,"Fidelity Magellan, 1977–1990",29.2%; fee basis not stated (public window 1981–1990: 22.5% vs 16.5%),"Lynch estimated the average shareholder, buying and selling at the wrong times, got about 7%"
+Jim Simons,"Medallion, 1988–2018",39.1% net average after 5% + 44% fees (66.1% gross),"tiny edge, huge trade count, fund kept small; Renaissance's outside funds did much worse"
+Stanley Druckenmiller,"Duquesne, 1981–2010",~30% average; basis not stated; no losing year,"liquidity-and-trend sizing; closed in 2010 citing the strain of huge assets"
+George Soros,"Quantum era, 1970–2000",~30% widely cited; basis not stated ($1 -> ~$2,620),"reflexive macro, hard cuts; 1987 crash exposure shows the cost"
+Nick Sleep,"Nomad, 2001–2013",18.4% net; 20.8% gross (MSCI World 6.5%),"scale savings shared with customers (Amazon, Costco); ahead in 9 of 13 years"
+Mark Leonard,"Constellation Software shares, 2006–2024",~36% share price only; dividends excluded (C$17 -> ~C$4,430),"a decentralised series of small vertical-software acquisitions at strict hurdles"
+James Anderson,"Scottish Mortgage NAV, 2000–2022",~12% NAV (+1,155% vs +354%),"a trust number, not a personal fund; long-held growth winners"
 ```
 
-**Power-law single bets** (gross, one deal each, survivors by construction): Thiel's Facebook angel check `$0.5m -> ~$1bn` (2004–2012, `~159%/yr`); Rock's Apple stake `$57,600 -> ~$14m` (1978–1980); the Bezos family's Amazon seed `$245,573 -> ~$82.8bn` (1995–2026, `~337,000x`, `~51%/yr` for 31 years); Musk's SpaceX founder stake `~$100m -> ~$720bn` paper value at a `$1.8tn` mark (2002–2026, `~45%/yr`). Three-digit yearly rates live in short, early, small-base windows and decay toward `20–50%` as the base grows. The same portfolios hold the zeroes: Botha counts `15` of his own recommendations at Sequoia that went to zero in about 21 years.
+**Power-law single bets** (one deal each, survivors by construction; own money, so no fund fees, but before tax, and paper value where unsold): Thiel's Facebook angel check `$0.5m -> ~$1bn` (2004–2012, `~159%/yr`); Rock's Apple stake `$57,600 -> ~$14m` (1978–1980); the Bezos family's Amazon seed `$245,573 -> ~$82.8bn` (1995–2026, `~337,000x`, `~51%/yr` for 31 years); Musk's SpaceX founder stake `~$100m -> ~$720bn` paper value at a `$1.8tn` mark (2002–2026, `~45%/yr`), after he recycled Zip2 and PayPal proceeds into SpaceX and Tesla. In this set, `50%+` a year for decades appears only in founder and seed stakes; the best multi-decade fund record is Medallion's `39.1%` net over 30 years, closed to outside money. Three-digit yearly rates live in short, early, small-base windows and decay toward `20–50%` as the base grows. The same portfolios hold the zeroes: Botha counts `15` of his own recommendations at Sequoia that went to zero in about 21 years.
 
 **Records that lagged** keep the table honest: Pabrai's PIF4 `6.8%` vs `11.1%` (2003–2025); Ackman's listed fund `12.9%` vs `14.9%` since 2012; Fundsmith `+0.8%` vs `+12.8%` in 2025 after `13.8%` vs `12.1%` since 2010.
 
@@ -790,7 +790,7 @@ Free primary records beat paid secondary aggregators:
 
 - **Light primary sources first:** open a fast structured/HTML primary source (SEC `companyfacts` JSON, issuer earnings/investor-relations HTML for guidance and latest updates, exchange or central-bank/tax-authority table) before quoting; verify decisive historical statement figures against audited filings where applicable.
 - **Confirm twice where fast, or say "single source":** mark sole seller quotes/decks `seller claim`. Name disagreements (e.g. aggregator 145m vs filing cover 142.6m -> use filing). A complete verdict with flagged gaps always outranks exhaustive scraping.
-- **Budget:** live fetches follow the gear table at the top (Gear 1 budget; Gear 2 runs by stage: universe pull → quant screen → filing extraction on finalists → peer normalisation → independent verification, then one frozen data-bank JSON before prose or charts).
+- **Budget:** live fetches follow the gear table at the top (Gear 1 budget; Gear 2 runs by stage: universe pull → quant screen → filing extraction on finalists → peer normalisation → independent verification; a multi-subagent book then freezes one data-bank JSON before prose or charts).
 
 ### Access ladder, multi-source counting, and contradiction logging
 
@@ -937,7 +937,7 @@ Confirm: one input table (every figure matches a row/formula), currency + unit +
 
 ### Canonical `data_bank.json` & `chart_manifest.json` schema (Gear 2)
 
-In multi-subagent Gear 2 books and multi-stock funnels inside a coding host, lock verified inputs in one frozen `data_bank.json` and track chart metadata separately in `chart_manifest.json` so chapter writers never drift:
+Optional, and only for Gear 2 books written by several subagents: lock verified inputs in one frozen `data_bank.json` and track chart metadata separately in `chart_manifest.json` so chapter writers never drift:
 
 ```json
 {"as_of_date":"2026-12-02","base_currency":"EUR","fx_to_base":{"USD":0.92,"GBP":1.18},"macro":{"rf_10y":0.028,"erp":0.05,"cpi":0.024},"universe":[{"ticker":"EVO.ST","gics":"25301010","stage":4}],"companies":{"EVO.ST":{"price":980.0,"ccy":"SEK","shares_m":209.4,"net_cash_m":820.0,"fy":[{"y":2025,"rev_m":2214,"ebit_m":1410,"fcf_m":1290,"roic":0.34}],"val":{"wacc":0.095,"bear":810,"base":1240,"bull":1620,"irr":0.148},"forensics":{"beneish_m":-2.41,"sloan":0.02,"grade":"A"},"src":"FY25 AR; 2026-12-02"}},"contradictions":[{"metric":"EVO FCF","a":"Filing 1290m","b":"Agg 1180m","ruling":"Filing"}]}
@@ -1505,7 +1505,7 @@ Judge the 10y capital count by use: reinvestment (`ROIIC`), M&A (multiple paid, 
 
 ### Activist investors: value creation or value extraction
 
-A US investor crossing `5%` with intent to influence files a Schedule 13D (passive holders file 13G); EU major-holding notices start at national thresholds of `3–5%`. Read the stated purpose (Item 4), the letter or deck, stake size and cost basis, whether it seeks board seats, and the activist's record: what happened to past targets' FCF per share, R&D and leverage 3 years after the campaign.
+A US investor who acquires beneficial ownership of more than `5%` of a covered class with intent to influence files a Schedule 13D within five business days (17 CFR §240.13d-1; passive holders file 13G); EU major-holding notices start at national thresholds of `3–5%`. Read the stated purpose (Item 4), the letter or deck, stake size and cost basis, whether it seeks board seats, and the activist's record: what happened to past targets' FCF per share, R&D and leverage 3 years after the campaign.
 - **Creates durable value:** spins off or sells a segment worth more to another owner (a real SOTP gap), stops value-destroying M&A, returns surplus cash the business cannot reinvest above WACC, replaces a CEO with years of missed promises, ties pay to per-share FCF and ROIC.
 - **Extracts value:** debt-funded buybacks at a peak multiple, R&D or capex cut where the moat needs it (`capex / D&A < 1` for years, R&D share of sales falling while rivals' rises), forced sale of the crown-jewel segment for a quick premium, sale-leasebacks that turn owned assets into fixed rent, special dividends paid with borrowed money.
 - **Three tests:** does the plan raise long-run FCF per share or only next year's EPS; does the levered balance sheet survive the Bear case; is the activist's horizon shorter than the payoff of the investment it wants cut. Worked: EBITDA `500`, net debt `500` (`1.0x`); a `1,500` debt-funded buyback lifts leverage to `4.0x`, and a `-25%` EBITDA year (`375`) takes it to `5.3x`, covenant territory for most lenders.
@@ -2035,14 +2035,14 @@ Before paying avoidable tax each year, walk five legal levers in your own tax ho
 
 ### Marriage, divorce and men's asset protection
 
-Set this up before the wedding or the first joint purchase; afterwards most protections need the other side's signature. The law is the same for either sex; the playbook below is written for the man who asked. Which country's rules apply depends on residence (EU couples married from 29 January 2019 can choose the matrimonial-property law, Regulation 2016/1103). Austrian detail: `## Austria`.
+Set this up before the wedding or the first joint purchase; afterwards most protections need the other side's signature. The law is the same for either sex; the playbook below is written for the man who asked. Which country's rules apply depends on residence (couples married from 29 January 2019 in the EU states taking part in Regulation 2016/1103 can choose the matrimonial-property law, limited to the law of either spouse's habitual residence or nationality). Austrian detail: `## Austria`.
 
 **Principles that hold in most systems:**
 - **Pre-marital, inherited and third-party gifted assets stay yours only while traceable.** Keep them in accounts and depots in your sole name, keep the statement showing their value on the wedding day, and fund no household spending or joint home from them. Mixed into a joint account and spent on shared life, the proof is gone.
 - **What is built during the marriage is usually split** (Austria: equitable division of marital use assets and savings; Germany: equalisation of the gain, *Zugewinnausgleich*; US: community property or equitable distribution). Growth of a separate asset can be shared where marital money or the spouse's work went into it.
 - **A prenup holds only in the required form and with fair content:** notarial deed where the law requires it (Germany §1410 BGB; Austria for the marital home and savings), full asset disclosure, independent advice for each side, signed weeks before the wedding. German and Austrian courts can set aside one-sided terms, especially against a spouse who left work for children. Typical protective clauses: exclude company shares and their growth, exclude named inheritances and pre-marital depots, fix who keeps the home and at what compensation, settle maintenance as far as the law allows.
 - **Debt survives the divorce.** A bank is not bound by the settlement; every co-borrower stays liable in full.
-- **Other systems in brief:** Switzerland defaults to participation in acquired property (*Errungenschaftsbeteiligung*); English courts give a fair prenup decisive weight without treating it as binding (*Radmacher v Granatino*, 2010); most US states enforce a written prenup signed voluntarily with disclosure. Where you marry, live and own property can each pull in a different law: write the chosen law into the contract.
+- **Other systems in brief:** Switzerland defaults to participation in acquired property (*Errungenschaftsbeteiligung*); English courts give a fair prenup decisive weight without treating it as binding (*Radmacher v Granatino*, 2010); most US states enforce a written prenup signed voluntarily with fair disclosure, and some accept a written waiver of disclosure instead (Texas Family Code §4.006). Where you marry, live and own property can each pull in a different law: write the chosen law into the contract.
 - **Unmarried couples** have no statutory division, no statutory maintenance and almost no inheritance rights: title decides. A written cohabitation agreement and the land register are the protection.
 
 **Red-flag and protection checklist against a dishonest or gold-digging partner:**
@@ -2052,7 +2052,7 @@ Set this up before the wedding or the first joint purchase; afterwards most prot
 4. **Time pressure is the red flag:** a contract produced days before the wedding, at closing, or "sign today at the notary" waits until your own lawyer has read it.
 5. **Document continuously:** a dated asset list signed by both at the wedding (accounts, depots, company shares, valuables, debts), bank statements for that day, gift and inheritance contracts naming you alone ("to my son, not to the couple"), receipts for purchases made with separate money; keep copies outside the shared home.
 6. **Separate business money:** pay household costs from a declared salary or dividend, never from company accounts; employ a spouse only on a written contract at market pay; make a spouse a shareholder only on purpose.
-7. **Watch for asset stripping before a split:** large withdrawals, new debts, transfers to relatives. Read joint statements monthly; set two-signature limits on joint accounts; Austrian law counts assets reduced without consent in the 2 years before filing.
+7. **Watch for asset stripping before a split:** large withdrawals, new debts, transfers to relatives. Read joint statements monthly; set two-signature limits on joint accounts; Austrian law counts assets reduced without consent in the 2 years before filing or before separation, if earlier.
 8. **Joint account for shared bills only,** funded monthly by each partner's agreed share (the proportional pot above).
 
 ## Buying, selling, planning
@@ -2230,13 +2230,13 @@ With an agent and an 80% loan, standard buying costs run roughly 10 to 12% of th
 
 - **Default regime:** separate property during marriage (*Gütertrennung*, ABGB §1237); each spouse owns and owes alone. A *Gütertrennung* contract therefore adds nothing: the EheG division at divorce still applies. What protects is an advance agreement under §97.
 - **Divided (§81):** marital use assets (*eheliches Gebrauchsvermögen*: home, furniture, family car) and marital savings (*eheliche Ersparnisse*: savings, securities, investment property built during the marriage), with the debts tied to them, split by equity; courts usually start near `50:50` and weigh contributions including housework and childcare (§83).
-- **Excluded (§82):** what a spouse brought in, inherited or received as a gift from a third party; items for one spouse's personal or work use; assets of a business; company shares unless a mere investment. **Exceptions:** a brought-in or inherited marital home is divided when the other spouse or a common child depends on it (§82(2)); marital assets put into a business count at their value (§91(2)); assets reduced without consent in the 2 years before filing count (§91(1)).
+- **Excluded (§82):** what a spouse brought in, inherited or received as a gift from a third party; items for one spouse's personal or work use; assets of a business; company shares unless a mere investment. **Exceptions:** a brought-in or inherited marital home is divided when the other spouse or a common child depends on it (§82(2)); marital assets put into a business count at their value (§91(2)); assets reduced without consent, out of line with the couple's way of life, in the 2 years before filing (or before the household ended, if earlier) count (§91(1)).
 - **Business owners:** operating GmbH/FlexCo shares stay out, and so does company property. Move no marital savings into the company; draw a documented salary or dividend and spend that.
 - **Advance agreements (§97):** on the marital home and on marital savings, a notarial deed (*Notariatsakt*); on other use assets, written form. A court can still deviate on the home when the other spouse or a child could not otherwise cover living needs.
-- **Deadline (§95):** the division claim lapses one year after the divorce is final unless filed in court.
-- **Joint debts (§98):** the court can name one spouse main debtor and the other default guarantor (*Ausfallsbürge*) toward the creditor; until then the bank holds both in full.
-- **Maintenance (*Unterhalt*):** after a fault divorce, the spouse mainly at fault owes maintenance (§66). Court practice, not statute: about `33%` of the payer's net when the other earns nothing, or `40%` of combined net minus the recipient's own income, less a few points per other dependant. Fault-independent maintenance exists for care of a child under 5 and after long homemaking (§68a). A consensual divorce (§55a) needs `>= 6` months apart and a written settlement on maintenance, assets and children: that settlement decides most of the money, so negotiate it with your own lawyer.
-- **Lebensgemeinschaft:** none of the above; title decides. A partner of `>= 3` years in a shared household inherits by law only when no other legal heir exists (§748 ABGB) and may stay in the shared home for one year (§745 ABGB).
+- **Deadline (§95):** the division claim lapses one year after the divorce is final unless recognised by contract or settlement, or filed in court, within that year.
+- **Joint debts (§98):** on a timely application in the division case, the court can name one spouse main debtor and the other default guarantor (*Ausfallsbürge*) toward the creditor; until then the bank holds both in full.
+- **Maintenance (*Unterhalt*):** after a fault divorce, the spouse mainly at fault owes maintenance (§66). Court practice, not statute: about `33%` of the payer's net when the other earns nothing, or `40%` of combined net minus the recipient's own income, less a few points per other dependant. Fault-independent maintenance exists for childcare (the law presumes the carer cannot be expected to work until the youngest child turns 5; it can run longer) and after long homemaking (§68a). A consensual divorce (§55a) needs `>= 6` months apart and a written settlement on maintenance, assets and children: that settlement decides most of the money, so negotiate it with your own lawyer.
+- **Lebensgemeinschaft:** none of the above; title decides. A partner who shared the household for the last `3` years (with exceptions when serious reasons kept them apart) inherits by law only when no statutory heir takes the estate (§748 ABGB); a 1-year right to stay in the shared home applies when §745 ABGB's conditions are met.
 - Check the current text on RIS (`ris.bka.gv.at`) before relying on a paragraph number.
 
 ### Pension and saving with state support
@@ -2468,7 +2468,7 @@ Personal & Decisions,Small multiples (faceted grid),Comparing 4–12 peers or sc
 ### Optional interactive `Three.js` (WebGL) and `HyperFrames` video tier
 
 - **Interactive `Three.js` / WebGL visuals (HTML deliverables only — keep static print/PDF charts strictly 2D):** when a coding host builds an interactive HTML explorer and the user's question genuinely benefits from rotating/slicing a 3-variable space (implied volatility or yield-curve term-structure surface, 3D DCF WACC × growth × terminal-margin terrain, interactive multi-asset portfolio risk/correlation space), embed a clean interactive `Three.js` WebGL canvas with hover readouts, preset camera buttons, keyboard/mouse orbit controls, and a crisp 2D fallback table for print/mobile. Skip 3D for simple bar/line comparisons where 2D reads faster.
-- **Scripted `HyperFrames` video explainers (only when requested and `hyperframes` is locally installed):** compile key thesis slides, animated waterfalls, price ladders, and voiceover/caption scenes directly from the verified `data_bank.json`, inspect rendered stills before final MP4 render, and verify every on-screen number matches the report.
+- **Scripted `HyperFrames` video explainers (only when requested and `hyperframes` is locally installed):** compile key thesis slides, animated waterfalls, price ladders, and voiceover/caption scenes from the report's verified numbers (its `data_bank.json` only when a multi-subagent book made one), inspect rendered stills before final MP4 render, and verify every on-screen number matches the report.
 
 ### Mediums, scripts, 3-page exec slides & 100-page PDF pipeline
 
@@ -2478,7 +2478,7 @@ chat reply,"the first screen; short paragraphs; at most one small table or text 
 "phone chat, no files","the same, narrower: tables of three columns, text charts, sums in lines; offer the longer version"
 one-page memo,"a title that states the verdict; the first screen; three or four reasons, each with its number; one table or chart; what to do and by when; readable printed in black and white"
 initiation coverage (10–15 pages; web chat or coding CLI),"verdict, price and bear-base-bull on page 1; company history; how it makes money; moat; management; numbers; valuation; risks and kill triggers; one pinned input table, no data_bank.json; one self-contained HTML page or print-ready PDF"
-long report (30–100+ pages),"standalone executive page 1; finding headings; frozen data_bank.json + separate chart_manifest.json; persistent company colors; base64 charts next to text; print CSS; cross-chapter reconciliation"
+long report (30–100+ pages),"standalone executive page 1; finding headings; one pinned input table (frozen data_bank.json + separate chart_manifest.json only when several subagents write chapters); persistent company colors; base64 charts next to text; print CSS; cross-chapter reconciliation"
 HTML page,"the verdict visible without scrolling; ~70-char column (or 1000px report container); tables scrolling inside their box on phones; charts with a narrow version; works offline; light/dark + print CSS"
 PDF,"fixed print pages (@page margins/footers, page numbers, break-inside: avoid on tables/charts, page-break-before on chapters, no orphan headings, embedded fonts)"
 3-page exec slides,"Slide 1: Verdict, price vs Bear-Base-Bull range & max loss; Slide 2: Core economic proof / moat / forensic visual; Slide 3: Sizing, entry ladder, catalysts & kill switches; sentence titles tell the whole story"

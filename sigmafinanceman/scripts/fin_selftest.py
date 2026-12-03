@@ -778,9 +778,21 @@ def visual_output_checks(out):
     ok &= check("football() still defaults to per-share money", "$" in S.chart_svg({**fb, "fmt": None, "currency": "USD"}))
     print_css = S.CSS.split("@media print{")[-1]
     ok &= check("print CSS lets wide tables wrap instead of clipping", ".scroll{overflow:visible" in print_css and "white-space:normal" in print_css)
-    ok &= check('fmt("num") keeps two decimals and whole numbers stay whole',
-                [S.fmt(x, "num") for x in (0.1, 0.16, 0.6, 0.1725, 30, 2.5, 12345.6)] == ["0.10", "0.16", "0.60", "0.1725", "30", "2.50", "12,346"],
-                str([S.fmt(x, "num") for x in (0.1, 0.16, 0.6, 0.1725, 30, 2.5, 12345.6)]))
+    nums = (0.1, 0.16, 0.6, 0.1725, 30, 2.5, 12345.6, 12345, 12345.6789)
+    ok &= check('fmt("num"): whole stays whole; otherwise 2 decimals, up to 4 below 1,000',
+                [S.fmt(x, "num") for x in nums] == ["0.10", "0.16", "0.60", "0.1725", "30", "2.50", "12,345.60", "12,345", "12,345.68"],
+                str([S.fmt(x, "num") for x in nums]))
+    empty_fb = {**fb, "rows": [("No data", None, None)]}
+    try:
+        empty_ok = all("Put in" in S.chart_svg(empty_fb, narrow=n) for n in (False, True))
+    except ValueError as e:
+        empty_ok = f"ValueError: {e}"
+    ok &= check("football() draws only the marker when every range is missing (no crash)", empty_ok is True, str(empty_ok))
+    long_fb = {**fb, "marker": ("Median outcome across all six companies today", 1000)}
+    lbx = text_boxes(S.chart_svg(long_fb, narrow=True))
+    tag_box = [b for b in lbx if "1,000" in b[4]]
+    ok &= check("football() keeps a long marker tag inside a narrow chart, value kept",
+                len(tag_box) == 1 and tag_box[0][0] >= 0 and tag_box[0][1] <= 361, str(tag_box))
     return ok
 
 

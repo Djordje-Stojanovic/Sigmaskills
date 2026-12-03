@@ -33,9 +33,11 @@ def fmt(v, kind="money", compact=False, cur="$"):
         return f"{v:,.0f}"
     if kind == "num1":
         return f"{v:,.1f}"
-    if kind == "num":   # a plain number: whole stays whole, else 2 to 4 decimals, so 0.10 reads beside 0.16 and a beta of 0.60 as it is
-        if abs(v) >= 1000 or v == int(v):
+    if kind == "num":   # whole stays whole; else 2 decimals (up to 4 below 1,000), so 0.10 reads beside 0.16 and 12,345.60 stays exact
+        if v == int(v):
             return f"{v:,.0f}"
+        if abs(v) >= 1000:
+            return f"{v:,.2f}"
         s = f"{v:,.4f}".rstrip("0")
         return s + "0" * (2 - len(s.split(".")[1]))
     if compact:
@@ -258,9 +260,9 @@ def football(c, w=720, narrow=False):
     if narrow:
         w = 360
     cw = 12 * 0.62   # label char width at 12px, the same estimate bars() uses
-    label_w = 0 if narrow else min(200, 16 + cw * max(len(r[0]) for r in rows))
-    gut_l = 0 if narrow else 10 + cw * max(len(f(r[1])) for r in rows)
-    gut_r = 8 if narrow else 10 + cw * max(len(f(r[2])) for r in rows)
+    label_w = 0 if narrow else min(200, 16 + cw * max((len(r[0]) for r in rows), default=0))
+    gut_l = 0 if narrow else 10 + cw * max((len(f(r[1])) for r in rows), default=0)
+    gut_r = 8 if narrow else 10 + cw * max((len(f(r[2])) for r in rows), default=0)
     row_h = 44 if narrow else 36
     top_pad = 16 if unit_txt else 0
     h = top_pad + 40 + row_h * len(rows) + 10
@@ -288,8 +290,9 @@ def football(c, w=720, narrow=False):
     mx = x(mval)
     out.append(f'<line x1="{mx:.1f}" x2="{mx:.1f}" y1="{top_pad + 30}" y2="{h - 6}" stroke="{TOK["marker"]}" stroke-width="2" stroke-dasharray="5 4"/>')
     out += labels
-    tag = f"{mlabel} {f(mval)}"
-    tw = 8 + 7 * len(tag)
+    room = int((w - 16) / 7.2) - len(f(mval)) - 1   # a long label is shortened so the tag and its value stay inside the chart
+    tag = f"{mlabel if len(mlabel) <= room else mlabel[:max(1, room - 1)] + '…'} {f(mval)}"
+    tw = 8 + 7.2 * len(tag)
     tx = min(max(mx - tw / 2, 0), w - tw)
     out.append(_r(tx, top_pad + 4, tw, 22, TOK["navy"], 'rx="3"'))
     out.append(_t(tx + tw / 2, top_pad + 20, tag, 12, "#FFFFFF", "middle", "bold"))
