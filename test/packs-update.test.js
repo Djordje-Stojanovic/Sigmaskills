@@ -87,6 +87,103 @@ test('packs-update: a new upstream skill whose name an earlier pack or a Sigma s
   }
 });
 
+test('packs-update: a skill under a narrower sibling source of the same pack stays with that sibling', () => {
+  // claude-plugins lists `plugins` and `plugins/claude-security/skills`; the second carries the licence files.
+  const box = createSandbox();
+  try {
+    const repo = createRemote(box.remotes, 'acme/plugins', { alpha: 'Alpha.' });
+    writeSkills(repo, { sec: 'Sec.' }, 'skills/security/skills');
+    commitAll(repo, 'security');
+    const old = headSha(repo);
+    writeSkills(repo, { beta: 'Beta.' });
+    writeSkills(repo, { 'sec-two': 'Sec two.' }, 'skills/security/skills');
+    commitAll(repo, 'add two');
+    const entry = pack('plugins', 'acme/plugins', old, ['alpha']);
+    entry.sources.push({ ...entry.sources[0], path: 'skills/security/skills', licenses: ['LICENSE'], skills: [{ id: 'sec', description: 'Sec.' }] });
+    const file = setup(box, [entry]);
+    assert.match(runScript(box, file).find((line) => line.startsWith('plugins')), /PASS/);
+    const [broad, narrow] = read(file)[0].sources;
+    assert.deepEqual(broad.skills.map((skill) => skill.id), ['alpha', 'beta']);
+    assert.deepEqual(narrow.skills.map((skill) => skill.id), ['sec', 'sec-two']);
+
+    // A trailing slash on either path changes nothing.
+    const slashed = pack('plugins', 'acme/plugins', old, ['alpha']);
+    slashed.sources[0].path = 'skills/';
+    slashed.sources.push({ ...slashed.sources[0], path: 'skills/security/skills/', skills: [{ id: 'sec', description: 'Sec.' }] });
+    const slashFile = setup(box, [slashed]);
+    runScript(box, slashFile);
+    assert.deepEqual(read(slashFile)[0].sources.map((source) => source.skills.map((skill) => skill.id)), [['alpha', 'beta'], ['sec', 'sec-two']]);
+
+    // Another repo whose path only looks nested takes nothing away.
+    const other = createRemote(box.remotes, 'acme/other', { lone: 'Lone.' }, 'skills/security/skills');
+    const mixed = pack('plugins', 'acme/plugins', old, ['alpha', 'sec']);
+    mixed.sources.push({ type: 'git', repo: 'acme/other', path: 'skills/security/skills', ref: headSha(other), skills: [{ id: 'lone', description: 'Lone.' }] });
+    const mixedFile = setup(box, [mixed]);
+    runScript(box, mixedFile);
+    assert.deepEqual(read(mixedFile)[0].sources[0].skills.map((skill) => skill.id), ['alpha', 'beta', 'sec', 'sec-two']);
+
+    // Two sources on the same repo and path: a new skill goes to the first one only.
+    const twin = pack('plugins', 'acme/plugins', old, ['alpha']);
+    twin.sources.push({ ...twin.sources[0], licenses: ['LICENSE'], skills: [{ id: 'sec', description: 'Sec.' }] });
+    const twinFile = setup(box, [twin]);
+    runScript(box, twinFile);
+    const ids = read(twinFile)[0].sources.flatMap((source) => source.skills.map((skill) => skill.id));
+    assert.equal(new Set(ids).size, ids.length, `no id listed twice: ${ids}`);
+
+    // A broad source with `licenses` is staged flat; its nested sibling still keeps its skills.
+    const licensed = pack('plugins', 'acme/plugins', old, ['alpha'], { licenses: ['LICENSE'] });
+    licensed.sources.push({ ...licensed.sources[0], path: 'skills/security/skills', skills: [{ id: 'sec', description: 'Sec.' }] });
+    const licensedFile = setup(box, [licensed]);
+    runScript(box, licensedFile);
+    assert.deepEqual(read(licensedFile)[0].sources.map((source) => source.skills.map((skill) => skill.id)), [['alpha', 'beta'], ['sec', 'sec-two']]);
+  } finally {
+    box.cleanup();
+  }
+});
+
+test('packs-update: a pack that fails or does not move claims nothing, so a later pack keeps its skill', () => {
+  const box = createSandbox();
+  try {
+    const first = createRemote(box.remotes, 'acme/first', { own: 'Own.' });
+    const firstOld = headSha(first);
+    writeSkills(first, { shared: 'Shared.' });
+    commitAll(first, 'add shared');
+    const bad = createRemote(box.remotes, 'acme/bad', { beta: 'Beta.' });
+    const badOld = headSha(bad);
+    fs.writeFileSync(path.join(bad, 'skills', 'beta', 'SKILL.md'), '---\nname: beta\n---\n');
+    commitAll(bad, 'break beta');
+    const later = createRemote(box.remotes, 'acme/later', { shared: 'Later shared.' });
+    const laterOld = headSha(later);
+    writeSkills(later, { more: 'More.' });
+    commitAll(later, 'add more');
+    const failing = pack('first', 'acme/first', firstOld, ['own']);
+    failing.sources.push(pack('x', 'acme/bad', badOld, ['beta']).sources[0]);
+    const file = setup(box, [failing, pack('later', 'acme/later', laterOld, ['shared'])]);
+    runScript(box, file);
+    assert.deepEqual(read(file)[1].sources[0].skills.map((skill) => skill.id), ['more', 'shared']);
+  } finally {
+    box.cleanup();
+  }
+});
+
+test('packs-update: an unmoved source claims only its kept list, so a moved sibling keeps its skill', () => {
+  const box = createSandbox();
+  try {
+    const first = createRemote(box.remotes, 'acme/first', { own: 'Own.', shared: 'Shared.' });
+    const second = createRemote(box.remotes, 'acme/second', { shared: 'Second shared.' });
+    const secondOld = headSha(second);
+    writeSkills(second, { more: 'More.' });
+    commitAll(second, 'add more');
+    const entry = pack('two', 'acme/first', headSha(first), ['own']);
+    entry.sources.push(pack('x', 'acme/second', secondOld, ['shared']).sources[0]);
+    const file = setup(box, [entry]);
+    assert.match(runScript(box, file).find((line) => line.startsWith('two')), /PASS/);
+    assert.deepEqual(read(file)[0].sources.map((source) => source.skills.map((skill) => skill.id)), [['own'], ['more', 'shared']]);
+  } finally {
+    box.cleanup();
+  }
+});
+
 test('packs-update: a router that names a skill its pack does not install fails; a rename makes the route resolve', () => {
   const box = createSandbox();
   try {

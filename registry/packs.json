@@ -26,7 +26,7 @@
           "type": "git",
           "repo": "mattpocock/skills",
           "path": "skills",
-          "ref": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
+          "ref": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
           "skills": [
             {
               "id": "ask-matt",
@@ -95,6 +95,10 @@
             {
               "id": "migrate-to-shoehorn",
               "description": "Migrate test files from `as` type assertions to @total-typescript/shoehorn."
+            },
+            {
+              "id": "perfect-docs",
+              "description": "The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-grap..."
             },
             {
               "id": "pr",
@@ -272,7 +276,7 @@
           "type": "git",
           "repo": "heygen-com/hyperframes",
           "path": "skills",
-          "ref": "v0.9.101",
+          "ref": "v0.10.10",
           "skills": [
             {
               "id": "figma",
@@ -433,7 +437,7 @@
         {
           "type": "git",
           "repo": "anthropics/skills",
-          "ref": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+          "ref": "6e83444ffacecd38b93d1be8381967de84a427f6",
           "path": "skills",
           "skills": [
             {
@@ -534,7 +538,7 @@
         {
           "type": "git",
           "repo": "VoltAgent/awesome-design-md",
-          "ref": "fcc70284932276d085f01ef9f83edde90b1258cb",
+          "ref": "dd50aa80080529ed23ef8e5a908e3fbd298ce625",
           "path": "design-md",
           "transform": "design-md",
           "skills": [
@@ -974,7 +978,7 @@
         {
           "type": "git",
           "repo": "mvanhorn/last30days-skill",
-          "ref": "v4.7.0",
+          "ref": "v4.9.0",
           "path": "skills",
           "skills": [
             {
@@ -998,7 +1002,7 @@
         {
           "type": "git",
           "repo": "anthropics/financial-services",
-          "ref": "3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f",
+          "ref": "18162e3e891fc005e5e44523e392e73a1a202da8",
           "path": "plugins",
           "transform": "financial-services",
           "skills": [
@@ -1648,7 +1652,7 @@
           "type": "git",
           "repo": "pbakaus/impeccable",
           "path": "plugin/skills",
-          "ref": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+          "ref": "1f09754570b3c56441a3a6af2dfb7b8e7fbe7d56",
           "skills": [
             {
               "id": "impeccable",
@@ -1720,7 +1724,7 @@
           "type": "git",
           "repo": "cathrynlavery/diagram-design",
           "path": "skills",
-          "ref": "795eec47fd376e5dda0b9e056a49520060cd2f13",
+          "ref": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6",
           "skills": [
             {
               "id": "diagram-design",
@@ -1833,7 +1837,7 @@
           "type": "git",
           "repo": "anthropics/knowledge-work-plugins",
           "path": "engineering/skills",
-          "ref": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+          "ref": "7c79abd1e3d642ae1c56c128d65c9e818d121c33",
           "skills": [
             {
               "id": "architecture",
@@ -2008,7 +2012,7 @@
           "type": "git",
           "repo": "JuliusBrussee/caveman",
           "path": "skills",
-          "ref": "e74a11ccdb38b98d15c9f9545787c907dd15f0ab",
+          "ref": "41d4d9afb04a62a4ced3285326998b44895493b1",
           "skills": [
             {
               "id": "caveman",
@@ -2442,7 +2446,7 @@
           "type": "git",
           "repo": "emilkowalski/skills",
           "path": "skills",
-          "ref": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+          "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
           "skills": [
             {
               "id": "animate",
@@ -2487,6 +2491,10 @@
             {
               "id": "find-animation-opportunities",
               "description": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't."
+            },
+            {
+              "id": "fix-layout-shift",
+              "description": "Find and fix every layout shift in an app \u2014 content that jumps when fonts, images, or data arrive, buttons that move right before you click them, t..."
             },
             {
               "id": "gestures",
@@ -2538,7 +2546,7 @@
           "type": "git",
           "repo": "coreyhaines31/marketingskills",
           "path": "skills",
-          "ref": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+          "ref": "68882ca594fc09dccb6385118df4b06ded66a26e",
           "skills": [
             {
               "id": "ab-testing",
@@ -2769,7 +2777,7 @@
           "type": "git",
           "repo": "sergebulaev/linkedin-skills",
           "path": "skills",
-          "ref": "32083c0733e8850d3517bfe691b1e9870d37ba51",
+          "ref": "c6a9c4183d6d9d3136e7b887e485361f0406a27b",
           "skills": [
             {
               "id": "linkedin-comment-drafter",
@@ -2836,7 +2844,7 @@
           "type": "git",
           "repo": "ayghri/i-have-adhd",
           "path": "skills",
-          "ref": "f3e783bae5f4820416492091b3abeb670616c23a",
+          "ref": "08ef2113990e2578f5f3097763211f0d53dc0f87",
           "skills": [
             {
               "id": "i-have-adhd",
@@ -2964,7 +2972,7 @@
           "type": "git",
           "repo": "gamedev-skills/awesome-gamedev-agent-skills",
           "path": "",
-          "ref": "c6ca6c41c839b68319ffc08430b99ab768debc32",
+          "ref": "93d39af1870675611f2542b4aa417cd42b2314a0",
           "licenses": [
             "LICENSE",
             "NOTICE"
@@ -3310,7 +3318,7 @@
           "type": "git",
           "repo": "santoshyadavdev/monorepo-doctor",
           "path": "skills",
-          "ref": "2bf96e4cffa7fd4803cf769a14dc691021178e35",
+          "ref": "2bf5bf21bc53011119e47dced93422fc389163f1",
           "licenses": [
             "LICENSE"
           ],
@@ -3396,7 +3404,7 @@
           "repo": "JDhruv14/line-art-animation",
           "path": "",
           "rootSkill": "line-art-animation",
-          "ref": "c43d698913cf0ad44f984c7ae14c5348010594d3",
+          "ref": "f9be468823ce9efa763be038dca1a90077d2404e",
           "skills": [
             {
               "id": "line-art-animation",
@@ -3443,7 +3451,7 @@
           "type": "git",
           "repo": "scottstts/Threejs-Awesome-Graphics-Agent-Skills",
           "path": "skills",
-          "ref": "06f952ea0e4bedbd5bb176d909dcabc8cd152452",
+          "ref": "3bd9528cd38c957b213692e1919d8282f1af59be",
           "licenses": [
             "LICENSE"
           ],
@@ -3578,7 +3586,7 @@
           "type": "git",
           "repo": "majidmanzarpour/threejs-game-skills",
           "path": "skills",
-          "ref": "8286774b22a2566bf894dbc825825c16921866af",
+          "ref": "8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2",
           "licenses": [
             "LICENSE"
           ],
@@ -3590,6 +3598,10 @@
             {
               "id": "threejs-aaa-graphics-builder",
               "description": "Upgrade Three.js games from prototype visuals to premium browser graphics: art-direction critique, procedural model building, material and texture..."
+            },
+            {
+              "id": "threejs-aaa-vfx-builder",
+              "description": "Author AAA real-time Three.js game VFX: combat abilities, spells, weapon fire, melee slashes, explosions, shields, portals, boosts, and environment..."
             },
             {
               "id": "threejs-audio-generator",
@@ -3637,7 +3649,7 @@
           "type": "git",
           "repo": "cursor/plugins",
           "path": "harness/pstack/claude-code/skills",
-          "ref": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+          "ref": "2c2c4f1991c216e7e861971c072ce52c1fb5a8e0",
           "licenses": [
             "harness/pstack/claude-code/LICENSE"
           ],
@@ -3983,7 +3995,7 @@
           "type": "git",
           "repo": "anthropics/claude-plugins-official",
           "path": "plugins",
-          "ref": "d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938",
+          "ref": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
           "skills": [
             {
               "id": "agent-development",
@@ -4179,7 +4191,7 @@
           "type": "git",
           "repo": "anthropics/claude-plugins-official",
           "path": "plugins/claude-security/skills",
-          "ref": "d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938",
+          "ref": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
           "licenses": [
             "plugins/claude-security/LICENSE",
             "plugins/claude-security/NOTICE.md"
@@ -4215,7 +4227,7 @@
           "type": "git",
           "repo": "anthropics/claude-plugins-official",
           "path": "external_plugins/discord/skills",
-          "ref": "d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938",
+          "ref": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
           "licenses": [
             "external_plugins/discord/LICENSE"
           ],
@@ -4238,7 +4250,7 @@
           "type": "git",
           "repo": "anthropics/claude-plugins-official",
           "path": "external_plugins/imessage/skills",
-          "ref": "d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938",
+          "ref": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
           "licenses": [
             "external_plugins/imessage/LICENSE"
           ],
@@ -4261,7 +4273,7 @@
           "type": "git",
           "repo": "anthropics/claude-plugins-official",
           "path": "external_plugins/telegram/skills",
-          "ref": "d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938",
+          "ref": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
           "licenses": [
             "external_plugins/telegram/LICENSE"
           ],
@@ -4296,7 +4308,7 @@
           "type": "git",
           "repo": "tradermonty/claude-trading-skills",
           "path": "skills",
-          "ref": "7dbb808417af25a379027cb43231418effe8f4cd",
+          "ref": "9d83e780186940c9e2fff093c8eb5aa9a76ad2c2",
           "licenses": [
             "LICENSE"
           ],

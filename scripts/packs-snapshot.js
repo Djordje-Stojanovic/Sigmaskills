@@ -24,7 +24,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 // The HyperFrames skills change shape often (14 were folded into `hyperframes` at once). The pack
 // is pinned to one release tag; to move it, clone that tag, change this line, and re-run.
-const HYPERFRAMES_RELEASE = 'v0.9.101';
+const HYPERFRAMES_RELEASE = 'v0.10.10';
 
 // Theo Browne's tstack (MIT) is pinned to one commit. To move it, clone that commit, change this line, and re-run.
 const TSTACK_COMMIT = '11e37a74d0a6868c121cd0910ab2b3bd9873b92a';
@@ -44,7 +44,7 @@ const PACKS = [
     blurb: 'Skills for real engineers: grill, spec, TDD, triage, deep modules.',
     category: 'Engineering',
     aliases: ['matt', 'pocock'],
-    sources: [{ repo: 'mattpocock/skills', clone: 'matt', path: 'skills', ref: '6f7f7831a625f040a8e06a0e7954826b87ce775a' }],
+    sources: [{ repo: 'mattpocock/skills', clone: 'matt', path: 'skills', ref: 'fe3b143d813e0d9f0b22531e4e4c5f239745d643' }],
   },
   {
     id: 'threejs',
@@ -103,7 +103,7 @@ const PACKS = [
     blurb: "Paul Bakaus's design vocabulary for agents: one skill with commands to audit, polish, critique and restyle a frontend.",
     category: 'Design',
     aliases: ['pbakaus'],
-    sources: [{ repo: 'pbakaus/impeccable', clone: 'impeccable', path: 'plugin/skills', ref: '2fc5e1459efbbf06d92c7306517c286bf12490cf' }],
+    sources: [{ repo: 'pbakaus/impeccable', clone: 'impeccable', path: 'plugin/skills', ref: '1f09754570b3c56441a3a6af2dfb7b8e7fbe7d56' }],
   },
   {
     id: 'security-audit',
@@ -128,7 +128,7 @@ const PACKS = [
     blurb: "Cathryn Lavery's editorial diagrams: architecture, flow, sequence and more as clean HTML and SVG.",
     category: 'Design',
     aliases: ['diagram', 'diagrams'],
-    sources: [{ repo: 'cathrynlavery/diagram-design', clone: 'diagram-design', path: 'skills', ref: '795eec47fd376e5dda0b9e056a49520060cd2f13' }],
+    sources: [{ repo: 'cathrynlavery/diagram-design', clone: 'diagram-design', path: 'skills', ref: '8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6' }],
   },
   {
     id: 'taste-skill',
@@ -161,7 +161,7 @@ const PACKS = [
     blurb: "Anthropic's engineering plugin as skills: architecture, code review, debugging, incidents, standups, system design, tech debt, testing.",
     category: 'Engineering',
     aliases: ['anthropic-eng'],
-    sources: [{ repo: 'anthropics/knowledge-work-plugins', clone: 'knowledge-work-plugins', path: 'engineering/skills', ref: '5e504ae11498f2b8daa30d86b7dab97b2ecd8092' }],
+    sources: [{ repo: 'anthropics/knowledge-work-plugins', clone: 'knowledge-work-plugins', path: 'engineering/skills', ref: '7c79abd1e3d642ae1c56c128d65c9e818d121c33' }],
   },
   {
     id: 'agent-skills',
@@ -183,7 +183,7 @@ const PACKS = [
       repo: 'JuliusBrussee/caveman',
       clone: 'caveman',
       path: 'skills',
-      ref: 'e74a11ccdb38b98d15c9f9545787c907dd15f0ab',
+      ref: '41d4d9afb04a62a4ced3285326998b44895493b1',
       only: ['caveman', 'caveman-commit', 'caveman-compress', 'caveman-explore', 'caveman-help', 'caveman-review', 'investigate-first',
         'lean-build', 'megacave', 'migration', 'safe-refactor', 'surgical-patch', 'ultracave', 'verify-and-stop'],
     }],
@@ -210,7 +210,7 @@ const PACKS = [
     blurb: 'Design engineering from the maker of Sonner: animation, gestures, Apple-style design, taste and UI reviews.',
     category: 'Design',
     aliases: ['emil'],
-    sources: [{ repo: 'emilkowalski/skills', clone: 'emil-skills', path: 'skills', ref: '64eb3deb9a5fbfa041faf783e0bc3fd635872e9c' }],
+    sources: [{ repo: 'emilkowalski/skills', clone: 'emil-skills', path: 'skills', ref: 'f2a50de0df80919bea4a498af1c7d2b38bce5ebf' }],
   },
   {
     id: 'marketingskills',
@@ -218,7 +218,7 @@ const PACKS = [
     blurb: "Corey Haines's marketing skills: copy, SEO, CRO, ads, email, pricing, launches, analytics and more.",
     category: 'Marketing',
     aliases: ['corey', 'coreyhaines'],
-    sources: [{ repo: 'coreyhaines31/marketingskills', clone: 'marketingskills', path: 'skills', ref: '2bf95edb4ebd37198ab7fd18b99ba95c2145ec64' }],
+    sources: [{ repo: 'coreyhaines31/marketingskills', clone: 'marketingskills', path: 'skills', ref: '68882ca594fc09dccb6385118df4b06ded66a26e' }],
   },
   {
     id: 'linkedin',
@@ -226,7 +226,7 @@ const PACKS = [
     blurb: 'LinkedIn posts, comments, replies, hooks, profiles and analytics, each drafted for your approval.',
     category: 'Marketing',
     aliases: ['linkedin-skills'],
-    sources: [{ repo: 'sergebulaev/linkedin-skills', clone: 'linkedin-skills', path: 'skills', ref: '32083c0733e8850d3517bfe691b1e9870d37ba51' }],
+    sources: [{ repo: 'sergebulaev/linkedin-skills', clone: 'linkedin-skills', path: 'skills', ref: 'c6a9c4183d6d9d3136e7b887e485361f0406a27b' }],
   },
   {
     id: 'baoyu',
@@ -243,7 +243,7 @@ const PACKS = [
     blurb: 'Answers shaped for a reader with ADHD: next action first, numbered steps, no tangents, visible wins.',
     category: 'Productivity',
     aliases: ['adhd'],
-    sources: [{ repo: 'ayghri/i-have-adhd', clone: 'i-have-adhd', path: 'skills', ref: 'f3e783bae5f4820416492091b3abeb670616c23a' }],
+    sources: [{ repo: 'ayghri/i-have-adhd', clone: 'i-have-adhd', path: 'skills', ref: '08ef2113990e2578f5f3097763211f0d53dc0f87' }],
   },
   // The owner's 24 Nov list (#408): one pack per category, several one-skill repos in it, each pinned to one commit.
   {
@@ -266,7 +266,7 @@ const PACKS = [
     aliases: ['animation', 'motion'],
     sources: [
       { repo: 'nolangz/pixel2motion', clone: 'pixel2motion', path: '', rootSkill: 'pixel2motion', ref: 'e9faedb28930df0da2acf17da00c80730a78cfe8' },
-      { repo: 'JDhruv14/line-art-animation', clone: 'line-art-animation', path: '', rootSkill: 'line-art-animation', ref: 'c43d698913cf0ad44f984c7ae14c5348010594d3' },
+      { repo: 'JDhruv14/line-art-animation', clone: 'line-art-animation', path: '', rootSkill: 'line-art-animation', ref: 'f9be468823ce9efa763be038dca1a90077d2404e' },
     ],
   },
   // Engineering single-skill collection (#411): one-skill engineering repos, each pinned to one commit.

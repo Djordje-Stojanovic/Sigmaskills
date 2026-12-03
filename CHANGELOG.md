@@ -47,6 +47,12 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 - **sigmacreate: three host facts and one pattern.** Descriptions are now written short on purpose: every installed skill's description loads on every turn, and Claude Code and Codex cut the list when it outgrows its share of the context. `SKILL.md` stays under 500 lines. A skill that holds a field of knowledge is built as a small map plus one file per area, read on demand. Antigravity can load a shared skills folder through `~/.gemini/config/skills.json`.
 
+- **Every outside pack moves to its newest upstream version.** 24 commit pins move with `npm run packs:update`. Two tags move by hand: HyperFrames `v0.9.101` → `v0.10.10` and last30days `v4.7.0` → `v4.9.0`. Three new skills come with them: `perfect-docs` (Matt Pocock), `fix-layout-shift` (Emil Kowalski) and `threejs-aaa-vfx-builder` (Three.js Games). No upstream repo dropped a skill or went missing. Ponytail stays at `v5.3.3`, already its newest release, and MiniMax H3 follows its head.
+
+### Fixed
+
+- `packs:update` no longer lists a skill twice when one pack has a broad source and a narrower one inside it. Claude Plugins reads `plugins` and `plugins/claude-security/skills`. The broad source had picked up the six `claude-security` skills too, which would install them without the plugin's `LICENSE` and `NOTICE.md`. A skill inside a sibling source's path now stays with that sibling.
+
 ## [0.33.0] — 2026-11-30
 
 ### Added

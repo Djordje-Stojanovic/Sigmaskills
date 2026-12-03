@@ -44,8 +44,17 @@ function markdownOf(dir) {
 }
 
 /** Check one fetched source. Returns the new skill list, or the reasons it fails. */
-function checkSource(source, root) {
+function checkSource(source, root, siblings = [], repoRoot = root) {
   const found = findSkillDirs(root);
+  // A skill inside a sibling source's narrower path (claude-plugins: `plugins/claude-security/skills`) belongs to that sibling.
+  // Matched by id under the checkout, since a source with `licenses` is staged flat and loses its folder layout.
+  const norm = (p) => (p || '').replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+  const base = norm(source.path);
+  for (const other of siblings) {
+    const sub = norm(other.path);
+    if (other === source || other.repo !== source.repo || sub === base || (base !== '' && !sub.startsWith(`${base}/`))) continue;
+    for (const id of findSkillDirs(path.join(repoRoot, sub)).keys()) found.delete(id);
+  }
   if (found.size === 0) return { problems: ['no SKILL.md found'] };
   const problems = [];
   for (const [id, dir] of found) {
@@ -84,13 +93,15 @@ function onlyOf(repo) {
   return list ? [...list[1].matchAll(/'([^']+)'/g)].map((m) => m[1]) : null;
 }
 // One owner per skill name, as src/packs.js installs them: the Sigma skills, then the first pack that lists a name.
+const claimed = new Map();
 const sigmaIds = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8')).skills.map((skill) => skill.id));
 function ownedElsewhere(source, id) {
   if (sigmaIds.has(id)) return true;
   for (const pack of registry.packs) {
     for (const other of pack.sources || []) {
       if (other === source) return false;
-      if ((other.skills || []).some((skill) => skill.id === id)) return true;
+      // A source checked earlier in this run owns its new list, so two sources cannot both claim a new skill.
+      if ((claimed.get(other) || other.skills || []).some((skill) => skill.id === id)) return true;
     }
   }
   return false;
@@ -119,8 +130,10 @@ try {
     const problems = [];
     for (const [index, head] of heads(pack).entries()) {
       try {
-        const { root, revision } = fetcher.fetch(head);
-        const result = checkSource(pack.sources[index], root);
+        const { root, repoRoot, revision } = fetcher.fetch(head);
+        const result = checkSource(pack.sources[index], root, pack.sources, repoRoot);
+        // An unmoved pin keeps its written list, so it claims that list, never the proposed one.
+        if (result.skills) claimed.set(pack.sources[index], revision === pack.sources[index].ref ? pack.sources[index].skills || [] : result.skills);
         checked.push({ source: pack.sources[index], revision, ...result });
         problems.push(...(result.problems || []).map((text) => `${head.repo}: ${text}`));
       } catch (err) {
@@ -132,6 +145,7 @@ try {
       failed = true;
       const more = problems.length > 3 ? ` (+${problems.length - 3} more)` : '';
       console.log(`${label}${olds} kept  FAIL: ${problems.slice(0, 3).join('; ')}${more}`);
+      for (const source of pack.sources) claimed.delete(source); // nothing of this pack is written
       continue;
     }
     const total = checked.reduce((sum, item) => sum + item.skills.length, 0);
