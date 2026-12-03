@@ -129,6 +129,38 @@ test('packs-update: a skill under a narrower sibling source of the same pack sta
     runScript(box, twinFile);
     const ids = read(twinFile)[0].sources.flatMap((source) => source.skills.map((skill) => skill.id));
     assert.equal(new Set(ids).size, ids.length, `no id listed twice: ${ids}`);
+
+    // A broad source with `licenses` is staged flat; its nested sibling still keeps its skills.
+    const licensed = pack('plugins', 'acme/plugins', old, ['alpha'], { licenses: ['LICENSE'] });
+    licensed.sources.push({ ...licensed.sources[0], path: 'skills/security/skills', skills: [{ id: 'sec', description: 'Sec.' }] });
+    const licensedFile = setup(box, [licensed]);
+    runScript(box, licensedFile);
+    assert.deepEqual(read(licensedFile)[0].sources.map((source) => source.skills.map((skill) => skill.id)), [['alpha', 'beta'], ['sec', 'sec-two']]);
+  } finally {
+    box.cleanup();
+  }
+});
+
+test('packs-update: a pack that fails or does not move claims nothing, so a later pack keeps its skill', () => {
+  const box = createSandbox();
+  try {
+    const first = createRemote(box.remotes, 'acme/first', { own: 'Own.' });
+    const firstOld = headSha(first);
+    writeSkills(first, { shared: 'Shared.' });
+    commitAll(first, 'add shared');
+    const bad = createRemote(box.remotes, 'acme/bad', { beta: 'Beta.' });
+    const badOld = headSha(bad);
+    fs.writeFileSync(path.join(bad, 'skills', 'beta', 'SKILL.md'), '---\nname: beta\n---\n');
+    commitAll(bad, 'break beta');
+    const later = createRemote(box.remotes, 'acme/later', { shared: 'Later shared.' });
+    const laterOld = headSha(later);
+    writeSkills(later, { more: 'More.' });
+    commitAll(later, 'add more');
+    const failing = pack('first', 'acme/first', firstOld, ['own']);
+    failing.sources.push(pack('x', 'acme/bad', badOld, ['beta']).sources[0]);
+    const file = setup(box, [failing, pack('later', 'acme/later', laterOld, ['shared'])]);
+    runScript(box, file);
+    assert.deepEqual(read(file)[1].sources[0].skills.map((skill) => skill.id), ['more', 'shared']);
   } finally {
     box.cleanup();
   }

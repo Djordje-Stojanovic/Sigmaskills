@@ -103,7 +103,7 @@ const PACKS = [
     blurb: "Paul Bakaus's design vocabulary for agents: one skill with commands to audit, polish, critique and restyle a frontend.",
     category: 'Design',
     aliases: ['pbakaus'],
-    sources: [{ repo: 'pbakaus/impeccable', clone: 'impeccable', path: 'plugin/skills', ref: '8a23a7c9e4427907463c9c415ef900cf7733832d' }],
+    sources: [{ repo: 'pbakaus/impeccable', clone: 'impeccable', path: 'plugin/skills', ref: '1f09754570b3c56441a3a6af2dfb7b8e7fbe7d56' }],
   },
   {
     id: 'security-audit',

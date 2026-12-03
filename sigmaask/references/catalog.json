@@ -353,7 +353,7 @@
    ["writing-plans","Use when you have a spec or requirements for a multi-step task, before touching code"],
    ["writing-skills","Use when creating new skills, editing existing skills, or verifying skills work before deployment"]
   ]},
-  {"id":"impeccable","title":"Impeccable","blurb":"Paul Bakaus's design vocabulary for agents: one skill with commands to audit, polish, critique and restyle a frontend.","refs":{"pbakaus/impeccable":"8a23a7c9e4427907463c9c415ef900cf7733832d"},"sources":["pbakaus/impeccable@8a23a7c9e4427907463c9c415ef900cf7733832d/plugin/skills"],"skills":[
+  {"id":"impeccable","title":"Impeccable","blurb":"Paul Bakaus's design vocabulary for agents: one skill with commands to audit, polish, critique and restyle a frontend.","refs":{"pbakaus/impeccable":"1f09754570b3c56441a3a6af2dfb7b8e7fbe7d56"},"sources":["pbakaus/impeccable@1f09754570b3c56441a3a6af2dfb7b8e7fbe7d56/plugin/skills"],"skills":[
    ["impeccable","Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages,"]
   ]},
   {"id":"security-audit","title":"Security Audit","blurb":"Cloudflare's security audit skill: find vulnerabilities and verify each finding before it is reported.","refs":{"cloudflare/security-audit-skill":"c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"},"sources":["cloudflare/security-audit-skill@c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills"],"skills":[

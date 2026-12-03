@@ -44,15 +44,17 @@ function markdownOf(dir) {
 }
 
 /** Check one fetched source. Returns the new skill list, or the reasons it fails. */
-function checkSource(source, root, siblings = []) {
+function checkSource(source, root, siblings = [], repoRoot = root) {
   const found = findSkillDirs(root);
   // A skill inside a sibling source's narrower path (claude-plugins: `plugins/claude-security/skills`) belongs to that sibling.
+  // Matched by id under the checkout, since a source with `licenses` is staged flat and loses its folder layout.
   const norm = (p) => (p || '').replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
   const base = norm(source.path);
-  const nested = siblings
-    .filter((other) => other !== source && other.repo === source.repo && norm(other.path) !== base && (base === '' || norm(other.path).startsWith(`${base}/`)))
-    .map((other) => path.join(root, norm(other.path).slice(base === '' ? 0 : base.length + 1)) + path.sep);
-  for (const [id, dir] of found) if (nested.some((prefix) => (dir + path.sep).startsWith(prefix))) found.delete(id);
+  for (const other of siblings) {
+    const sub = norm(other.path);
+    if (other === source || other.repo !== source.repo || sub === base || (base !== '' && !sub.startsWith(`${base}/`))) continue;
+    for (const id of findSkillDirs(path.join(repoRoot, sub)).keys()) found.delete(id);
+  }
   if (found.size === 0) return { problems: ['no SKILL.md found'] };
   const problems = [];
   for (const [id, dir] of found) {
@@ -128,8 +130,8 @@ try {
     const problems = [];
     for (const [index, head] of heads(pack).entries()) {
       try {
-        const { root, revision } = fetcher.fetch(head);
-        const result = checkSource(pack.sources[index], root, pack.sources);
+        const { root, repoRoot, revision } = fetcher.fetch(head);
+        const result = checkSource(pack.sources[index], root, pack.sources, repoRoot);
         if (result.skills) claimed.set(pack.sources[index], result.skills);
         checked.push({ source: pack.sources[index], revision, ...result });
         problems.push(...(result.problems || []).map((text) => `${head.repo}: ${text}`));
@@ -142,12 +144,14 @@ try {
       failed = true;
       const more = problems.length > 3 ? ` (+${problems.length - 3} more)` : '';
       console.log(`${label}${olds} kept  FAIL: ${problems.slice(0, 3).join('; ')}${more}`);
+      for (const source of pack.sources) claimed.delete(source); // nothing of this pack is written
       continue;
     }
     const total = checked.reduce((sum, item) => sum + item.skills.length, 0);
     const added = checked.reduce((sum, item) => sum + item.added, 0);
     const removed = checked.reduce((sum, item) => sum + item.removed, 0);
     const moved = checked.filter((item) => item.revision !== item.source.ref);
+    for (const item of checked) if (!moved.includes(item)) claimed.delete(item.source); // an unmoved list is not rewritten
     if (moved.length === 0) {
       console.log(`${label}${olds} unchanged  PASS (${total} skills)`);
       continue;
