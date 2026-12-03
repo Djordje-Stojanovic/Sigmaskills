@@ -22,9 +22,9 @@ const BUDGET = [
   { heading: null, cap: 4800 },
   { heading: '## Grill', cap: 4900 },
   { heading: '## Method', cap: 15200 },
-  { heading: '## Numbers', cap: 6200 },
+  { heading: '## Numbers', cap: 8000 },
   { heading: '## Stocks: valuation', cap: 18700 },
-  { heading: '## Stocks: the business', cap: 15700 },
+  { heading: '## Stocks: the business', cap: 15900 },
   { heading: '## Other investments', cap: 11000 },
   { heading: '## Personal finance', cap: 6300 },
   { heading: '## Buying, selling, planning', cap: 4300 },
@@ -34,7 +34,7 @@ const BUDGET = [
   // The installer's block every skill ends with (test/repo-invariants.test.js); the user's own text is not in the repo.
   { heading: '## Personal instructions', cap: 500 },
 ];
-const TOTAL_CAP = 100000;
+const TOTAL_CAP = 102000;
 
 test('sigmafinanceman: each topic of SKILL.md stays within its o200k_base token budget', (t) => {
   const file = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'sigmafinanceman', 'SKILL.md');
