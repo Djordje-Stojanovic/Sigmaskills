@@ -33,8 +33,11 @@ def fmt(v, kind="money", compact=False, cur="$"):
         return f"{v:,.0f}"
     if kind == "num1":
         return f"{v:,.1f}"
-    if kind == "num":   # a plain number: up to 4 decimals, so $0.17 an hour and a beta of 0.60 read as they are
-        return f"{v:,.0f}" if abs(v) >= 1000 else f"{v:,.4f}".rstrip("0").rstrip(".")
+    if kind == "num":   # a plain number: whole stays whole, else 2 to 4 decimals, so 0.10 reads beside 0.16 and a beta of 0.60 as it is
+        if abs(v) >= 1000 or v == int(v):
+            return f"{v:,.0f}"
+        s = f"{v:,.4f}".rstrip("0")
+        return s + "0" * (2 - len(s.split(".")[1]))
     if compact:
         return F.money_human(v, cur="")
     return F.money(v)
@@ -245,35 +248,47 @@ def hbars(c, w=720, narrow=False):
 
 
 def football(c, w=720, narrow=False):
+    """Wide: name | low label | bar | high label, with gutters sized to the labels. Narrow: name and 'low to high' share
+    the line above the bar, so no label can land on the next row. Values follow c['fmt'] (default: per-share money)."""
     rows = [r for r in c["rows"] if r[1] is not None and r[2] is not None]
     mlabel, mval = c["marker"]
     sym = F.cur_sym(c.get("currency", "USD"))
+    f = lambda v: fmt(v, c.get("fmt") or "ps", cur=sym)
     unit_txt = chart_unit(c)
     if narrow:
         w = 360
-    label_w = 0 if narrow else 200
-    row_h = 52 if narrow else 36
+    cw = 12 * 0.62   # label char width at 12px, the same estimate bars() uses
+    label_w = 0 if narrow else min(200, 16 + cw * max(len(r[0]) for r in rows))
+    gut_l = 0 if narrow else 10 + cw * max(len(f(r[1])) for r in rows)
+    gut_r = 8 if narrow else 10 + cw * max(len(f(r[2])) for r in rows)
+    row_h = 44 if narrow else 36
     top_pad = 16 if unit_txt else 0
     h = top_pad + 40 + row_h * len(rows) + 10
-    lo = min([r[1] for r in rows] + [mval]) * 0.8   # room for the low labels left of the bars
-    hi = max([r[2] for r in rows] + [mval]) * 1.05
-    x = lambda v: label_w + 10 + (v - lo) / ((hi - lo) or 1) * (w - label_w - 70)
-    out = []
+    vals = [v for r in rows for v in r[1:3]] + [mval]
+    pad = (max(vals) - min(vals)) * 0.03 or 1
+    lo, hi = min(vals) - pad, max(vals) + pad
+    x = lambda v: label_w + gut_l + (v - lo) / (hi - lo) * (w - label_w - gut_l - gut_r)
+    halo = f'paint-order="stroke" stroke="{TOK["bg"]}" stroke-width="3.5" stroke-linejoin="round"'
+    out, labels = [], []   # labels go on top of the marker line, so their halo keeps names readable
     if unit_txt:
         out.append(_t(w - 4, 13, unit_txt, 11, TOK["muted"], "end"))
     for i, (lab, a, b) in enumerate(rows):
         y0 = top_pad + 40 + i * row_h
-        by = y0 + (18 if narrow else 6)
         if narrow:
-            out.append(_t(0, y0 + 13, lab, 12, TOK["muted"]))
+            rng = f"{f(a)} to {f(b)}"
+            room = int((w - 12 - cw * len(rng)) / cw)
+            labels.append(_t(0, y0 + 12, lab if len(lab) <= room else lab[:max(1, room - 1)] + "…", 12, TOK["muted"], extra=halo))
+            labels.append(_t(w, y0 + 12, rng, 12, anchor="end", weight="bold", extra=halo))
+            out.append(_r(x(a), y0 + 18, x(b) - x(a), 16, TOK["steel"]))
         else:
-            out.append(_t(label_w - 8, y0 + 21, lab, 12, TOK["muted"], "end"))
-        out.append(_r(x(a), by, x(b) - x(a), 20, TOK["steel"]))
-        out.append(_t(x(a) - 4, by + 34 if narrow else by + 15, F.per_share(a, sym), 12, anchor="end" if not narrow else "start"))
-        out.append(_t(x(b) + 4, by + 15, F.per_share(b, sym), 12))
+            labels.append(_t(label_w - 8, y0 + 21, lab[:26], 12, TOK["muted"], "end", extra=halo))
+            out.append(_r(x(a), y0 + 6, x(b) - x(a), 20, TOK["steel"]))
+            labels.append(_t(x(a) - 5, y0 + 21, f(a), 12, anchor="end", extra=halo))
+            labels.append(_t(x(b) + 5, y0 + 21, f(b), 12, extra=halo))
     mx = x(mval)
     out.append(f'<line x1="{mx:.1f}" x2="{mx:.1f}" y1="{top_pad + 30}" y2="{h - 6}" stroke="{TOK["marker"]}" stroke-width="2" stroke-dasharray="5 4"/>')
-    tag = f"{mlabel} {F.per_share(mval, sym)}"
+    out += labels
+    tag = f"{mlabel} {f(mval)}"
     tw = 8 + 7 * len(tag)
     tx = min(max(mx - tw / 2, 0), w - tw)
     out.append(_r(tx, top_pad + 4, tw, 22, TOK["navy"], 'rx="3"'))
@@ -372,7 +387,7 @@ figure > div{background:var(--surface);border:1px solid var(--rule);border-radiu
 .note,.notes{color:var(--muted);font-size:13px}.notes li{margin:2px 0;overflow-wrap:break-word}
 .narrow{display:none}@media (max-width:600px){.wide{display:none}.narrow{display:block}.hero .v{font-size:36px}table{font-size:13px}th,td{padding:6px 6px}th{white-space:normal;line-height:1.25}td.l{min-width:60px}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media print{.narrow{display:none}.wide{display:block}}
+@media print{.narrow{display:none}.wide{display:block}.scroll{overflow:visible}th,td{white-space:normal}}
 """)
 
 
