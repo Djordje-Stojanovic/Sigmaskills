@@ -32,11 +32,12 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.34.0] — 2026-12-03
+
 ### Added
 
 - **`sigmafinanceman` (v3.3).** `101,893 -> 103,566 / 104,000` `o200k_base` tokens. Adds an earned-conviction loop (no bull/bear fence-sitting; dig for primary evidence until you can take a stand, stress-test it hard, and drop it if bear evidence breaks it), user-chosen depth & anti-shortcut long-form monograph mode (15k–25k+ word reports using 64k–128k output windows, year-by-year founding-to-present history, 4-part `carry-forward` handoff blocks, and optional research-brief co-pilot), Finance Evidence Standard checks (full-page reads, `not disclosed` over `~`, Fact/Estimate/Judgment tags, code-checked table sums, `>7d` stale quote flags), Top-5 monograph valuation stack with consistency locks, 10-year market-cap endpoint sanity check, exact one-realization after-tax CAGR, head-to-head winner + explicit trade-off mode, 20%-off moat price & kryptonite test, management promise hit-rate, 5-year `-50%` pre-mortem, and narrative-first engaging human writing with vivid analogies.
 
-## [0.34.0] — 2026-12-03
 
 ### Added
 
