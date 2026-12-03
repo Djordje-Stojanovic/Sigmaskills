@@ -47,7 +47,11 @@ function markdownOf(dir) {
 function checkSource(source, root, siblings = []) {
   const found = findSkillDirs(root);
   // A skill inside a sibling source's narrower path (claude-plugins: `plugins/claude-security/skills`) belongs to that sibling.
-  const nested = siblings.filter((other) => other !== source && other.path.startsWith(`${source.path}/`)).map((other) => path.join(root, other.path.slice(source.path.length + 1)) + path.sep);
+  const norm = (p) => (p || '').replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+  const base = norm(source.path);
+  const nested = siblings
+    .filter((other) => other !== source && other.repo === source.repo && norm(other.path) !== base && (base === '' || norm(other.path).startsWith(`${base}/`)))
+    .map((other) => path.join(root, norm(other.path).slice(base === '' ? 0 : base.length + 1)) + path.sep);
   for (const [id, dir] of found) if (nested.some((prefix) => (dir + path.sep).startsWith(prefix))) found.delete(id);
   if (found.size === 0) return { problems: ['no SKILL.md found'] };
   const problems = [];
@@ -87,13 +91,15 @@ function onlyOf(repo) {
   return list ? [...list[1].matchAll(/'([^']+)'/g)].map((m) => m[1]) : null;
 }
 // One owner per skill name, as src/packs.js installs them: the Sigma skills, then the first pack that lists a name.
+const claimed = new Map();
 const sigmaIds = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8')).skills.map((skill) => skill.id));
 function ownedElsewhere(source, id) {
   if (sigmaIds.has(id)) return true;
   for (const pack of registry.packs) {
     for (const other of pack.sources || []) {
       if (other === source) return false;
-      if ((other.skills || []).some((skill) => skill.id === id)) return true;
+      // A source checked earlier in this run owns its new list, so two sources cannot both claim a new skill.
+      if ((claimed.get(other) || other.skills || []).some((skill) => skill.id === id)) return true;
     }
   }
   return false;
@@ -124,6 +130,7 @@ try {
       try {
         const { root, revision } = fetcher.fetch(head);
         const result = checkSource(pack.sources[index], root, pack.sources);
+        if (result.skills) claimed.set(pack.sources[index], result.skills);
         checked.push({ source: pack.sources[index], revision, ...result });
         problems.push(...(result.problems || []).map((text) => `${head.repo}: ${text}`));
       } catch (err) {
