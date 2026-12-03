@@ -32,6 +32,8 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.34.0] — 2026-12-03
+
 ### Added
 
 - **sigmagamemaster (new).** Game design knowledge as on-demand files. `SKILL.md` is a small map of ten areas (balance, combat and mechanics, economy and progression, characters and factions, quests and levels, lore and worldbuilding, AI and difficulty, multiplayer and meta, playtesting and telemetry, game feel and UX); the agent reads only the one to three files a task needs. The first file, `references/balance.md`, is an original synthesis of the method in *Game Balance* (Ian Schreiber and Brenda Romero, 2021): anchors, curves, cost curves, shadow costs, payoff matrices for counters, combat math, asymmetric factions, feedback loops, luck and skill, economies, difficulty, simulation and telemetry, a red-flag list and a one-page `BALANCE.md` template. The other nine areas get a file when a book has been read for them.
@@ -1124,7 +1126,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.33.0...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.34.0...HEAD
+[0.34.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.33.0...v0.34.0
 [0.33.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.2...v0.33.0
 [0.32.2]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.1...v0.32.2
 [0.32.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.0...v0.32.1
