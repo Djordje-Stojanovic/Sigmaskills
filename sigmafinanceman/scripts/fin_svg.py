@@ -290,9 +290,10 @@ def football(c, w=720, narrow=False):
     mx = x(mval)
     out.append(f'<line x1="{mx:.1f}" x2="{mx:.1f}" y1="{top_pad + 30}" y2="{h - 6}" stroke="{TOK["marker"]}" stroke-width="2" stroke-dasharray="5 4"/>')
     out += labels
-    room = int((w - 16) / 7.2) - len(f(mval)) - 1   # a long label is shortened so the tag and its value stay inside the chart
+    m_cw = 10.5   # conservative bold wide-glyph width (Calibri Bold M/W at 12px) so tags never clip at 360px
+    room = max(1, int((w - 16) / m_cw) - len(f(mval)) - 1)
     tag = f"{mlabel if len(mlabel) <= room else mlabel[:max(1, room - 1)] + '…'} {f(mval)}"
-    tw = 8 + 7.2 * len(tag)
+    tw = min(w, 12 + m_cw * len(tag))
     tx = min(max(mx - tw / 2, 0), w - tw)
     out.append(_r(tx, top_pad + 4, tw, 22, TOK["navy"], 'rx="3"'))
     out.append(_t(tx + tw / 2, top_pad + 20, tag, 12, "#FFFFFF", "middle", "bold"))
