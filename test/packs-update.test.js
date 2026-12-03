@@ -87,6 +87,29 @@ test('packs-update: a new upstream skill whose name an earlier pack or a Sigma s
   }
 });
 
+test('packs-update: a skill under a narrower sibling source of the same pack stays with that sibling', () => {
+  // claude-plugins lists `plugins` and `plugins/claude-security/skills`; the second carries the licence files.
+  const box = createSandbox();
+  try {
+    const repo = createRemote(box.remotes, 'acme/plugins', { alpha: 'Alpha.' });
+    writeSkills(repo, { sec: 'Sec.' }, 'skills/security/skills');
+    commitAll(repo, 'security');
+    const old = headSha(repo);
+    writeSkills(repo, { beta: 'Beta.' });
+    writeSkills(repo, { 'sec-two': 'Sec two.' }, 'skills/security/skills');
+    commitAll(repo, 'add two');
+    const entry = pack('plugins', 'acme/plugins', old, ['alpha']);
+    entry.sources.push({ ...entry.sources[0], path: 'skills/security/skills', licenses: ['LICENSE'], skills: [{ id: 'sec', description: 'Sec.' }] });
+    const file = setup(box, [entry]);
+    assert.match(runScript(box, file).find((line) => line.startsWith('plugins')), /PASS/);
+    const [broad, narrow] = read(file)[0].sources;
+    assert.deepEqual(broad.skills.map((skill) => skill.id), ['alpha', 'beta']);
+    assert.deepEqual(narrow.skills.map((skill) => skill.id), ['sec', 'sec-two']);
+  } finally {
+    box.cleanup();
+  }
+});
+
 test('packs-update: a router that names a skill its pack does not install fails; a rename makes the route resolve', () => {
   const box = createSandbox();
   try {

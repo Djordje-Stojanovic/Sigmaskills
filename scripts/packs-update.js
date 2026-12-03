@@ -44,8 +44,11 @@ function markdownOf(dir) {
 }
 
 /** Check one fetched source. Returns the new skill list, or the reasons it fails. */
-function checkSource(source, root) {
+function checkSource(source, root, siblings = []) {
   const found = findSkillDirs(root);
+  // A skill inside a sibling source's narrower path (claude-plugins: `plugins/claude-security/skills`) belongs to that sibling.
+  const nested = siblings.filter((other) => other !== source && other.path.startsWith(`${source.path}/`)).map((other) => path.join(root, other.path.slice(source.path.length + 1)) + path.sep);
+  for (const [id, dir] of found) if (nested.some((prefix) => (dir + path.sep).startsWith(prefix))) found.delete(id);
   if (found.size === 0) return { problems: ['no SKILL.md found'] };
   const problems = [];
   for (const [id, dir] of found) {
@@ -120,7 +123,7 @@ try {
     for (const [index, head] of heads(pack).entries()) {
       try {
         const { root, revision } = fetcher.fetch(head);
-        const result = checkSource(pack.sources[index], root);
+        const result = checkSource(pack.sources[index], root, pack.sources);
         checked.push({ source: pack.sources[index], revision, ...result });
         problems.push(...(result.problems || []).map((text) => `${head.repo}: ${text}`));
       } catch (err) {

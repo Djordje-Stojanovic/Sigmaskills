@@ -24,7 +24,7 @@
    ["sigmasetup","Set up a repo for the installed packs and sync your house rule files"],
    ["sigmaask","Which skill, and what next, from what is on this machine"]
   ]},
-  {"id":"mattpocock","title":"Matt Pocock","blurb":"Skills for real engineers: grill, spec, TDD, triage, deep modules.","refs":{"mattpocock/skills":"6f7f7831a625f040a8e06a0e7954826b87ce775a"},"sources":["mattpocock/skills@6f7f7831a625f040a8e06a0e7954826b87ce775a/skills"],"skills":[
+  {"id":"mattpocock","title":"Matt Pocock","blurb":"Skills for real engineers: grill, spec, TDD, triage, deep modules.","refs":{"mattpocock/skills":"fe3b143d813e0d9f0b22531e4e4c5f239745d643"},"sources":["mattpocock/skills@fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills"],"skills":[
    ["ask-matt","Ask which skill or flow fits your situation."],
    ["chief-of-staff","Pursue a long-running goal in a single session by co-ordinating subagents."],
    ["claude-handoff","Hand the current conversation off to a fresh background agent that picks up the work immediately."],
@@ -42,6 +42,7 @@
    ["improve-codebase-architecture","Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill"],
    ["loop-me","Grill me about specs for the workflows I want to build, within this workspace."],
    ["migrate-to-shoehorn","Migrate test files from `as` type assertions to @total-typescript/shoehorn."],
+   ["perfect-docs","The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one"],
    ["pr","Use when writing a PR body."],
    ["prototype","Build a throwaway prototype to answer a design question."],
    ["research","Investigate a question against high-trust primary sources and capture the findings as a Markdown"],
@@ -80,7 +81,7 @@
    ["threejs-shaders","Custom GLSL vertex and fragment shaders: uniforms, varyings, shader chunks, extending built-in"],
    ["threejs-textures","Three.js textures: image loading, color spaces, UV channels and transforms, texture types from"]
   ]},
-  {"id":"hyperframes","title":"HyperFrames","blurb":"HTML to video: the HyperFrames skill, CLI, registry, media and slideshows, plus the student kit.","refs":{"nateherkai/hyperframes-student-kit":"10511e5af86fc47756ea89803b397422e2d89284"},"sources":["heygen-com/hyperframes@v0.9.101/skills","nateherkai/hyperframes-student-kit@10511e5af86fc47756ea89803b397422e2d89284/.agents/skills"],"skills":[
+  {"id":"hyperframes","title":"HyperFrames","blurb":"HTML to video: the HyperFrames skill, CLI, registry, media and slideshows, plus the student kit.","refs":{"nateherkai/hyperframes-student-kit":"10511e5af86fc47756ea89803b397422e2d89284"},"sources":["heygen-com/hyperframes@v0.10.10/skills","nateherkai/hyperframes-student-kit@10511e5af86fc47756ea89803b397422e2d89284/.agents/skills"],"skills":[
    ["figma","Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames"],
    ["hyperframes","Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video),"],
    ["hyperframes-cli","HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project"],
@@ -113,7 +114,7 @@
    ["paper-collage-explainer-generator","|"],
    ["papercraft-stop-motion-explainer","For creators explaining science, education, or general knowledge through tactile handmade"]
   ]},
-  {"id":"anthropic","title":"Anthropic","blurb":"Anthropic's skills: document skills (docx, pdf, pptx, xlsx), Claude API reference, MCP builder, skill creator and more.","refs":{"anthropics/skills":"e4bb5d960d87126ff3b3a8af1a104b7db67560ba"},"sources":["anthropics/skills@e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills"],"skills":[
+  {"id":"anthropic","title":"Anthropic","blurb":"Anthropic's skills: document skills (docx, pdf, pptx, xlsx), Claude API reference, MCP builder, skill creator and more.","refs":{"anthropics/skills":"6e83444ffacecd38b93d1be8381967de84a427f6"},"sources":["anthropics/skills@6e83444ffacecd38b93d1be8381967de84a427f6/skills"],"skills":[
    ["academy-guide","Stop and check this skill before finishing any reply to a question about how to use Claude or a"],
    ["algorithmic-art","Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration."],
    ["brand-guidelines","Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit"],
@@ -134,7 +135,7 @@
    ["webapp-testing","Toolkit for interacting with and testing local web applications using Playwright."],
    ["xlsx","Use this skill any time a spreadsheet file is the primary input or output."]
   ]},
-  {"id":"design-md","title":"Design.md","blurb":"84 brand DESIGN.md files, each one a skill. Pick up to 3 at a time.","refs":{"VoltAgent/awesome-design-md":"fcc70284932276d085f01ef9f83edde90b1258cb"},"sources":["VoltAgent/awesome-design-md@fcc70284932276d085f01ef9f83edde90b1258cb/design-md"],"skills":[
+  {"id":"design-md","title":"Design.md","blurb":"84 brand DESIGN.md files, each one a skill. Pick up to 3 at a time.","refs":{"VoltAgent/awesome-design-md":"dd50aa80080529ed23ef8e5a908e3fbd298ce625"},"sources":["VoltAgent/awesome-design-md@dd50aa80080529ed23ef8e5a908e3fbd298ce625/design-md"],"skills":[
    ["design-1win","Use when building UI in the 1win look: Crypto casino and sportsbook. Near-black canvas, vivid green"],
    ["design-airbnb","Use when building UI in the Airbnb look: Travel marketplace. Warm coral accent, photography-driven,"],
    ["design-airtable","Use when building UI in the Airtable look: Spreadsheet-database hybrid. Colorful, friendly,"],
@@ -220,10 +221,10 @@
    ["design-x-ai","Use when building UI in the xAI look: Elon Musk's AI lab. Stark monochrome, futuristic minimalism."],
    ["design-zapier","Use when building UI in the Zapier look: Automation platform. Warm orange, friendly"]
   ]},
-  {"id":"last30days","title":"Last 30 Days","blurb":"Research what people say about any topic in the last 30 days, across Reddit, X, YouTube, Hacker News and more.","refs":{},"sources":["mvanhorn/last30days-skill@v4.7.0/skills"],"skills":[
+  {"id":"last30days","title":"Last 30 Days","blurb":"Research what people say about any topic in the last 30 days, across Reddit, X, YouTube, Hacker News and more.","refs":{},"sources":["mvanhorn/last30days-skill@v4.9.0/skills"],"skills":[
    ["last30days","Research what people actually say about any topic in the last 30 days."]
   ]},
-  {"id":"financial-services","title":"Financial Services","blurb":"Anthropic finance plugins as skills: DCF, LBO, comps, pitch decks, earnings, fund admin, KYC.","refs":{"anthropics/financial-services":"3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f"},"sources":["anthropics/financial-services@3e32c2287dcb637c184c01cc0ad82d6af7e9bb0f/plugins"],"skills":[
+  {"id":"financial-services","title":"Financial Services","blurb":"Anthropic finance plugins as skills: DCF, LBO, comps, pitch decks, earnings, fund admin, KYC.","refs":{"anthropics/financial-services":"18162e3e891fc005e5e44523e392e73a1a202da8"},"sources":["anthropics/financial-services@18162e3e891fc005e5e44523e392e73a1a202da8/plugins"],"skills":[
    ["3-statement-model","Complete, populate and fill out 3-statement financial model templates (Income Statement, Balance"],
    ["accrual-schedule","Build the period-end accrual schedule — for each accrual, compute the entry, cite the support, and"],
    ["ai-readiness","Scan the portfolio for the highest-leverage AI opportunities and rank where to deploy"],
@@ -352,7 +353,7 @@
    ["writing-plans","Use when you have a spec or requirements for a multi-step task, before touching code"],
    ["writing-skills","Use when creating new skills, editing existing skills, or verifying skills work before deployment"]
   ]},
-  {"id":"impeccable","title":"Impeccable","blurb":"Paul Bakaus's design vocabulary for agents: one skill with commands to audit, polish, critique and restyle a frontend.","refs":{"pbakaus/impeccable":"2fc5e1459efbbf06d92c7306517c286bf12490cf"},"sources":["pbakaus/impeccable@2fc5e1459efbbf06d92c7306517c286bf12490cf/plugin/skills"],"skills":[
+  {"id":"impeccable","title":"Impeccable","blurb":"Paul Bakaus's design vocabulary for agents: one skill with commands to audit, polish, critique and restyle a frontend.","refs":{"pbakaus/impeccable":"8a23a7c9e4427907463c9c415ef900cf7733832d"},"sources":["pbakaus/impeccable@8a23a7c9e4427907463c9c415ef900cf7733832d/plugin/skills"],"skills":[
    ["impeccable","Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages,"]
   ]},
   {"id":"security-audit","title":"Security Audit","blurb":"Cloudflare's security audit skill: find vulnerabilities and verify each finding before it is reported.","refs":{"cloudflare/security-audit-skill":"c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"},"sources":["cloudflare/security-audit-skill@c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills"],"skills":[
@@ -361,7 +362,7 @@
   {"id":"anatomy","title":"Anatomy","blurb":"Detailed, interactive isometric illustrations of real machines and how they work.","refs":{"wheresryan22/anatomy":"1482e8469b0a9e0d8cc18ea2740a01423d29ae80"},"sources":["wheresryan22/anatomy@1482e8469b0a9e0d8cc18ea2740a01423d29ae80/"],"skills":[
    ["anatomy","Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as"]
   ]},
-  {"id":"diagram-design","title":"Diagram Design","blurb":"Cathryn Lavery's editorial diagrams: architecture, flow, sequence and more as clean HTML and SVG.","refs":{"cathrynlavery/diagram-design":"795eec47fd376e5dda0b9e056a49520060cd2f13"},"sources":["cathrynlavery/diagram-design@795eec47fd376e5dda0b9e056a49520060cd2f13/skills"],"skills":[
+  {"id":"diagram-design","title":"Diagram Design","blurb":"Cathryn Lavery's editorial diagrams: architecture, flow, sequence and more as clean HTML and SVG.","refs":{"cathrynlavery/diagram-design":"8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6"},"sources":["cathrynlavery/diagram-design@8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6/skills"],"skills":[
    ["diagram-design","Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state"]
   ]},
   {"id":"taste-skill","title":"Taste","blurb":"Art direction for coding agents: reference images, a visual brief and a browser check, so a page does not look generated.","refs":{"Leonxlnx/taste-skill":"952435f63acece7d2fcb4b4d3c1786c1c43603e0"},"sources":["Leonxlnx/taste-skill@952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills"],"skills":[
@@ -378,7 +379,7 @@
    ["ponytail-help","Quick reference for ponytail levels, skills and commands."],
    ["ponytail-review","Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky"]
   ]},
-  {"id":"anthropic-engineering","title":"Anthropic Engineering","blurb":"Anthropic's engineering plugin as skills: architecture, code review, debugging, incidents, standups, system design, tech debt, testing.","refs":{"anthropics/knowledge-work-plugins":"5e504ae11498f2b8daa30d86b7dab97b2ecd8092"},"sources":["anthropics/knowledge-work-plugins@5e504ae11498f2b8daa30d86b7dab97b2ecd8092/engineering/skills"],"skills":[
+  {"id":"anthropic-engineering","title":"Anthropic Engineering","blurb":"Anthropic's engineering plugin as skills: architecture, code review, debugging, incidents, standups, system design, tech debt, testing.","refs":{"anthropics/knowledge-work-plugins":"7c79abd1e3d642ae1c56c128d65c9e818d121c33"},"sources":["anthropics/knowledge-work-plugins@7c79abd1e3d642ae1c56c128d65c9e818d121c33/engineering/skills"],"skills":[
    ["architecture","Create or evaluate an architecture decision record (ADR)."],
    ["debug","Structured debugging session — reproduce, isolate, diagnose, and fix."],
    ["deploy-checklist","Pre-deployment verification checklist."],
@@ -416,7 +417,7 @@
    ["spec-driven-development","Creates specs before coding."],
    ["using-agent-skills","Discovers and invokes agent skills."]
   ]},
-  {"id":"caveman","title":"Caveman","blurb":"Terse answers that keep every fact, plus lean build, patch, refactor and verify skills.","refs":{"JuliusBrussee/caveman":"e74a11ccdb38b98d15c9f9545787c907dd15f0ab"},"sources":["JuliusBrussee/caveman@e74a11ccdb38b98d15c9f9545787c907dd15f0ab/skills"],"skills":[
+  {"id":"caveman","title":"Caveman","blurb":"Terse answers that keep every fact, plus lean build, patch, refactor and verify skills.","refs":{"JuliusBrussee/caveman":"41d4d9afb04a62a4ced3285326998b44895493b1"},"sources":["JuliusBrussee/caveman@41d4d9afb04a62a4ced3285326998b44895493b1/skills"],"skills":[
    ["caveman","Terse caveman voice: answer first, fluff gone, every technical fact kept."],
    ["caveman-commit","Write a Conventional Commits message compressed to intent only."],
    ["caveman-compress","Compress a memory file such as CLAUDE.md or a todo list into caveman format to save input tokens,"],
@@ -516,7 +517,7 @@
   {"id":"dev-browser","title":"Dev Browser","blurb":"The agent drives a real Chrome through short scripts, with named pages that persist between runs.","refs":{"SawyerHood/dev-browser":"520ba5cb4fa2856a501376cd8a62fe54a6576549"},"sources":["SawyerHood/dev-browser@520ba5cb4fa2856a501376cd8a62fe54a6576549/skills"],"skills":[
    ["dev-browser","Browser automation with persistent named pages via the dev-browser CLI."]
   ]},
-  {"id":"emil-kowalski","title":"Emil Kowalski","blurb":"Design engineering from the maker of Sonner: animation, gestures, Apple-style design, taste and UI reviews.","refs":{"emilkowalski/skills":"64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"},"sources":["emilkowalski/skills@64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills"],"skills":[
+  {"id":"emil-kowalski","title":"Emil Kowalski","blurb":"Design engineering from the maker of Sonner: animation, gestures, Apple-style design, taste and UI reviews.","refs":{"emilkowalski/skills":"f2a50de0df80919bea4a498af1c7d2b38bce5ebf"},"sources":["emilkowalski/skills@f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills"],"skills":[
    ["animate","Build an animation from scratch, making the decisions in the order that determines whether it feels"],
    ["animate-expo","Build animations in React Native and Expo, making the decisions in the order that determines"],
    ["animation-performance","Keep web animations inside the frame budget — animate composite-only properties, keep motion off"],
@@ -528,6 +529,7 @@
    ["choreograph","Coordinate several elements that animate together — decide what moves, in what order, how much they"],
    ["emil-design-eng","Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions,"],
    ["find-animation-opportunities","Search a codebase or UI for places that don't animate but should, and reject everything that"],
+   ["fix-layout-shift","Find and fix every layout shift in an app — content that jumps when fonts, images, or data arrive,"],
    ["gestures","Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible."],
    ["improve-animations","Survey a codebase's animation and motion code as a senior motion advisor, then produce a"],
    ["learn-taste","Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a"],
@@ -537,7 +539,7 @@
    ["review-animations","Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design"],
    ["write-swift","How to write modern Swift well — modeling with value types, Swift 6 data-race safety and"]
   ]},
-  {"id":"marketingskills","title":"Marketing Skills","blurb":"Corey Haines's marketing skills: copy, SEO, CRO, ads, email, pricing, launches, analytics and more.","refs":{"coreyhaines31/marketingskills":"2bf95edb4ebd37198ab7fd18b99ba95c2145ec64"},"sources":["coreyhaines31/marketingskills@2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills"],"skills":[
+  {"id":"marketingskills","title":"Marketing Skills","blurb":"Corey Haines's marketing skills: copy, SEO, CRO, ads, email, pricing, launches, analytics and more.","refs":{"coreyhaines31/marketingskills":"68882ca594fc09dccb6385118df4b06ded66a26e"},"sources":["coreyhaines31/marketingskills@68882ca594fc09dccb6385118df4b06ded66a26e/skills"],"skills":[
    ["ab-testing","When the user wants to plan, run, or read A/B tests, or asks a judgement call on one: is the result"],
    ["ad-creative","When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill:"],
    ["ads","When the user wants to plan, run, or fix paid ads on Google, Meta, and LinkedIn, or asks a"],
@@ -592,7 +594,7 @@
    ["social","When the user wants organic social content for LinkedIn, X, Instagram, TikTok, or Facebook, or asks"],
    ["video","When the user wants to create video with AI tools or code, or asks which approach to use (screen"]
   ]},
-  {"id":"linkedin","title":"LinkedIn","blurb":"LinkedIn posts, comments, replies, hooks, profiles and analytics, each drafted for your approval.","refs":{"sergebulaev/linkedin-skills":"32083c0733e8850d3517bfe691b1e9870d37ba51"},"sources":["sergebulaev/linkedin-skills@32083c0733e8850d3517bfe691b1e9870d37ba51/skills"],"skills":[
+  {"id":"linkedin","title":"LinkedIn","blurb":"LinkedIn posts, comments, replies, hooks, profiles and analytics, each drafted for your approval.","refs":{"sergebulaev/linkedin-skills":"c6a9c4183d6d9d3136e7b887e485361f0406a27b"},"sources":["sergebulaev/linkedin-skills@c6a9c4183d6d9d3136e7b887e485361f0406a27b/skills"],"skills":[
    ["linkedin-comment-drafter","Draft a LinkedIn comment on someone else's post from its URL, or reshare (repost) it to your feed"],
    ["linkedin-content-planner","Generate a 7-day LinkedIn content plan from a theme, audience, and pillars."],
    ["linkedin-employee-advocacy","Stand up and run a LinkedIn employee advocacy program for a marketing or sales team."],
@@ -606,7 +608,7 @@
    ["linkedin-repurposer","Repurpose existing content into a native LinkedIn post."],
    ["linkedin-thread-monitor","Track which of your LinkedIn comments earned author replies."]
   ]},
-  {"id":"i-have-adhd","title":"I Have ADHD","blurb":"Answers shaped for a reader with ADHD: next action first, numbered steps, no tangents, visible wins.","refs":{"ayghri/i-have-adhd":"f3e783bae5f4820416492091b3abeb670616c23a"},"sources":["ayghri/i-have-adhd@f3e783bae5f4820416492091b3abeb670616c23a/skills"],"skills":[
+  {"id":"i-have-adhd","title":"I Have ADHD","blurb":"Answers shaped for a reader with ADHD: next action first, numbered steps, no tangents, visible wins.","refs":{"ayghri/i-have-adhd":"08ef2113990e2578f5f3097763211f0d53dc0f87"},"sources":["ayghri/i-have-adhd@08ef2113990e2578f5f3097763211f0d53dc0f87/skills"],"skills":[
    ["i-have-adhd","Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate"]
   ]},
   {"id":"baoyu","title":"Baoyu","blurb":"Baoyu's content skills: cover images, infographics, comics, slides, diagrams, translation and posting to X, WeChat and Weibo.","refs":{"Djordje-Stojanovic/baoyu-skills":"5847f0ac444300bc9457122301ff6685a9011e09"},"sources":["Djordje-Stojanovic/baoyu-skills@5847f0ac444300bc9457122301ff6685a9011e09/skills"],"skills":[
@@ -632,7 +634,7 @@
    ["baoyu-xhs-images","Generates infographic image card series with 12 visual styles, 8 layouts, and 3 color palettes."],
    ["baoyu-youtube-transcript","Downloads YouTube video transcripts/subtitles and cover images by URL or video ID."]
   ]},
-  {"id":"gamedev","title":"Game Dev","blurb":"Make games in the engine you use: 79 skills for 12 engines and a router that loads the right 2 or 3.","refs":{"gamedev-skills/awesome-gamedev-agent-skills":"c6ca6c41c839b68319ffc08430b99ab768debc32"},"sources":["gamedev-skills/awesome-gamedev-agent-skills@c6ca6c41c839b68319ffc08430b99ab768debc32/"],"skills":[
+  {"id":"gamedev","title":"Game Dev","blurb":"Make games in the engine you use: 79 skills for 12 engines and a router that loads the right 2 or 3.","refs":{"gamedev-skills/awesome-gamedev-agent-skills":"93d39af1870675611f2542b4aa417cd42b2314a0"},"sources":["gamedev-skills/awesome-gamedev-agent-skills@93d39af1870675611f2542b4aa417cd42b2314a0/"],"skills":[
    ["ai-behavior-trees-utility-ai","Engine-neutral behavior tree and utility AI code for NPCs in any language: Blackboard, reactive"],
    ["audio-design","Engine-neutral game audio technique: bus layout, volume sliders in decibels, loudness, ducking"],
    ["bevy-ecs","Builds and debugs Bevy 0.20 games in Rust: components, Query and Commands systems, schedules,"],
@@ -714,7 +716,7 @@
    ["unreal-packaging","Packages and ships Unreal Engine 5 (UE 5.8) projects: Shipping builds, cooking, pak/IoStore and"],
    ["visual-novel","Builds visual novels and choice-driven stories in Ren'Py or any engine: routes and endings,"]
   ]},
-  {"id":"monorepo-doctor","title":"Monorepo Doctor","blurb":"Read-only audit of a JS/TS monorepo (Nx, Turborepo, pnpm, yarn, npm, bun) and a cleanup flow for what it finds.","refs":{"santoshyadavdev/monorepo-doctor":"2bf96e4cffa7fd4803cf769a14dc691021178e35"},"sources":["santoshyadavdev/monorepo-doctor@2bf96e4cffa7fd4803cf769a14dc691021178e35/skills"],"skills":[
+  {"id":"monorepo-doctor","title":"Monorepo Doctor","blurb":"Read-only audit of a JS/TS monorepo (Nx, Turborepo, pnpm, yarn, npm, bun) and a cleanup flow for what it finds.","refs":{"santoshyadavdev/monorepo-doctor":"2bf5bf21bc53011119e47dced93422fc389163f1"},"sources":["santoshyadavdev/monorepo-doctor@2bf5bf21bc53011119e47dced93422fc389163f1/skills"],"skills":[
    ["monorepo-boundaries-cleanup","Use when a monorepo boundary linter (turbo boundaries, Nx enforce-module-boundaries,"],
    ["monorepo-doctor","Use when a user asks for a JS/TS monorepo audit, or Bazel target visibility or testonly issues in a"],
    ["polyrepo-tax","Use when a user wants to know what their polyrepo setup costs - bugs from version drift and"]
@@ -723,14 +725,14 @@
    ["logo-design","Professional logo and brand-mark design, from brief to production files."],
    ["lieflat-charts","一套模板驱动的数据可视化、PPT 演示与整页报告生成 skill，既能严格从 Lupi、Basics、Glance、Maps 与 Interactive gallery 的真实实现生成 HTML",1]
   ]},
-  {"id":"motion-kit","title":"Motion Kit","blurb":"A raster logo turned into a clean SVG and a logo animation; animated line-art scenes in SVG, exported to video.","refs":{"nolangz/pixel2motion":"e9faedb28930df0da2acf17da00c80730a78cfe8","JDhruv14/line-art-animation":"c43d698913cf0ad44f984c7ae14c5348010594d3"},"sources":["nolangz/pixel2motion@e9faedb28930df0da2acf17da00c80730a78cfe8/","JDhruv14/line-art-animation@c43d698913cf0ad44f984c7ae14c5348010594d3/"],"skills":[
+  {"id":"motion-kit","title":"Motion Kit","blurb":"A raster logo turned into a clean SVG and a logo animation; animated line-art scenes in SVG, exported to video.","refs":{"nolangz/pixel2motion":"e9faedb28930df0da2acf17da00c80730a78cfe8","JDhruv14/line-art-animation":"f9be468823ce9efa763be038dca1a90077d2404e"},"sources":["nolangz/pixel2motion@e9faedb28930df0da2acf17da00c80730a78cfe8/","JDhruv14/line-art-animation@f9be468823ce9efa763be038dca1a90077d2404e/"],"skills":[
    ["pixel2motion","Turn a raster logo (PNG/JPG/WebP/screenshot) into a clean minimal SVG with edge smoothness as the"],
    ["line-art-animation","Build animated line-art components in SVG and TypeScript — thin ink lines on paper, people and",1]
   ]},
   {"id":"engineering-kit","title":"Engineering Kit","blurb":"Single-skill engineering tools: local LLM inference hill-climbing under a memory cap.","refs":{"sybil-solutions/inference-optimisation-skill":"fda968e7fc1996aa23c67139c755fe541c9d4be0"},"sources":["sybil-solutions/inference-optimisation-skill@fda968e7fc1996aa23c67139c755fe541c9d4be0/skills"],"skills":[
    ["inference-optimisation","Hill-climb the serving speed of a local LLM on any hardware (NVIDIA, AMD, Intel, Apple,"]
   ]},
-  {"id":"threejs-graphics","title":"Three.js Graphics","blurb":"Scott Stts's graphics vocabulary for three.js: lighting, shadows, water, clouds, terrain, procedural worlds and post-processing, with a router.","refs":{"scottstts/Threejs-Awesome-Graphics-Agent-Skills":"06f952ea0e4bedbd5bb176d909dcabc8cd152452"},"sources":["scottstts/Threejs-Awesome-Graphics-Agent-Skills@06f952ea0e4bedbd5bb176d909dcabc8cd152452/skills"],"skills":[
+  {"id":"threejs-graphics","title":"Three.js Graphics","blurb":"Scott Stts's graphics vocabulary for three.js: lighting, shadows, water, clouds, terrain, procedural worlds and post-processing, with a router.","refs":{"scottstts/Threejs-Awesome-Graphics-Agent-Skills":"3bd9528cd38c957b213692e1919d8282f1af59be"},"sources":["scottstts/Threejs-Awesome-Graphics-Agent-Skills@3bd9528cd38c957b213692e1919d8282f1af59be/skills"],"skills":[
    ["threejs-atmosphere-aerial-perspective","Implement physically motivated sky and aerial-perspective systems in Three.js."],
    ["threejs-bloom","Implement production bloom in advanced Three.js scenes."],
    ["threejs-camera-direction","Direct advanced Three.js camera systems and solve reference-matched lenses."],
@@ -760,9 +762,10 @@
    ["threejs-volumetric-clouds","Implement volumetric cloud systems in Three.js."],
    ["threejs-water-optics","Build production analytic and bounded water in Three.js."]
   ]},
-  {"id":"threejs-games","title":"Three.js Games","blurb":"Playable, polished three.js browser games: a director skill routes gameplay, graphics, UI, assets, audio, debugging and release QA.","refs":{"majidmanzarpour/threejs-game-skills":"8286774b22a2566bf894dbc825825c16921866af"},"sources":["majidmanzarpour/threejs-game-skills@8286774b22a2566bf894dbc825825c16921866af/skills"],"skills":[
+  {"id":"threejs-games","title":"Three.js Games","blurb":"Playable, polished three.js browser games: a director skill routes gameplay, graphics, UI, assets, audio, debugging and release QA.","refs":{"majidmanzarpour/threejs-game-skills":"8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2"},"sources":["majidmanzarpour/threejs-game-skills@8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2/skills"],"skills":[
    ["threejs-3d-generator","Generate, texture, rig, animate, stylize, convert, and download 3D assets for Three.js games via"],
    ["threejs-aaa-graphics-builder","Upgrade Three.js games from prototype visuals to premium browser graphics: art-direction critique,"],
+   ["threejs-aaa-vfx-builder","Author AAA real-time Three.js game VFX: combat abilities, spells, weapon fire, melee slashes,"],
    ["threejs-audio-generator","Generate, convert, clean, and integrate audio for Three.js browser games with ElevenLabs: sound"],
    ["threejs-debug-profiler","Debug and profile Three.js browser games: blank canvases, render and runtime bugs, asset and audio"],
    ["threejs-game-director","Entrypoint for building, upgrading, and finishing Three.js browser games."],
@@ -771,7 +774,7 @@
    ["threejs-image-generator","Generate and edit 2D image assets for Three.js games with Google's Gemini image API: concept"],
    ["threejs-qa-release","Verify and release Three.js browser games: playtest QA, automated bot playtests, mobile and"]
   ]},
-  {"id":"pstack","title":"pstack","blurb":"Lauren Tan's rigorous engineering workflows: poteto-mode playbooks, 23 principles, review, verification and investigation skills.","refs":{"cursor/plugins":"b7b93c36be9bcc36a74db438e0fd385d660bc559"},"sources":["cursor/plugins@b7b93c36be9bcc36a74db438e0fd385d660bc559/harness/pstack/claude-code/skills"],"skills":[
+  {"id":"pstack","title":"pstack","blurb":"Lauren Tan's rigorous engineering workflows: poteto-mode playbooks, 23 principles, review, verification and investigation skills.","refs":{"cursor/plugins":"2c2c4f1991c216e7e861971c072ce52c1fb5a8e0"},"sources":["cursor/plugins@2c2c4f1991c216e7e861971c072ce52c1fb5a8e0/harness/pstack/claude-code/skills"],"skills":[
    ["architect","Sketch types, signatures, and module structure before code, then stay in the loop while"],
    ["arena","Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers"],
    ["automate-me","Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or"],
@@ -846,7 +849,7 @@
    ["comfyui-node-outputs","ComfyUI node output types - NodeOutput, UI outputs, PreviewImage, PreviewMask, SavedImages,"],
    ["comfyui-node-packaging","ComfyUI custom node project structure - directory layout, __init__.py, registration,"]
   ]},
-  {"id":"claude-plugins","title":"Claude Plugins","blurb":"The skills of Anthropic's official Claude Code plugins: plugin and MCP server development, Claude Security, manufacturing, champion kit, math and more.","refs":{"anthropics/claude-plugins-official":"d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938"},"sources":["anthropics/claude-plugins-official@d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/plugins","anthropics/claude-plugins-official@d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/plugins/claude-security/skills","anthropics/claude-plugins-official@d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/external_plugins/discord/skills","anthropics/claude-plugins-official@d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/external_plugins/imessage/skills","anthropics/claude-plugins-official@d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/external_plugins/telegram/skills"],"skills":[
+  {"id":"claude-plugins","title":"Claude Plugins","blurb":"The skills of Anthropic's official Claude Code plugins: plugin and MCP server development, Claude Security, manufacturing, champion kit, math and more.","refs":{"anthropics/claude-plugins-official":"e599fbcef8b361848e833ec5e3f5de10f450dac7"},"sources":["anthropics/claude-plugins-official@e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins","anthropics/claude-plugins-official@e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-security/skills","anthropics/claude-plugins-official@e599fbcef8b361848e833ec5e3f5de10f450dac7/external_plugins/discord/skills","anthropics/claude-plugins-official@e599fbcef8b361848e833ec5e3f5de10f450dac7/external_plugins/imessage/skills","anthropics/claude-plugins-official@e599fbcef8b361848e833ec5e3f5de10f450dac7/external_plugins/telegram/skills"],"skills":[
    ["agent-development","This skill should be used when the user asks to \"create an agent\", \"add an agent\", \"write a"],
    ["breakdown-diagnosis","When a machine goes down, reads the sensor window before the failure, the asset's maintenance"],
    ["breakdown-to-next-report","Runs the chain from a machine going down to the diagnosis landing in tomorrow's production report:"],
@@ -907,7 +910,7 @@
    ["telegram-access","Manage Telegram channel access — approve pairings, edit allowlists, set DM/group policy.",4],
    ["telegram-configure","Set up the Telegram channel — save the bot token and review access policy.",4]
   ]},
-  {"id":"trading","title":"Trading Skills","blurb":"TraderMonty's trading skills: market breadth, screeners, earnings, options, backtests, position sizing and trade plans.","refs":{"tradermonty/claude-trading-skills":"7dbb808417af25a379027cb43231418effe8f4cd"},"sources":["tradermonty/claude-trading-skills@7dbb808417af25a379027cb43231418effe8f4cd/skills"],"skills":[
+  {"id":"trading","title":"Trading Skills","blurb":"TraderMonty's trading skills: market breadth, screeners, earnings, options, backtests, position sizing and trade plans.","refs":{"tradermonty/claude-trading-skills":"9d83e780186940c9e2fff093c8eb5aa9a76ad2c2"},"sources":["tradermonty/claude-trading-skills@9d83e780186940c9e2fff093c8eb5aa9a76ad2c2/skills"],"skills":[
    ["backtest-expert","Expert guidance for systematic backtesting of trading strategies."],
    ["breadth-chart-analyst","This skill should be used when analyzing market breadth charts, specifically the S&P 500 Breadth"],
    ["breakout-trade-planner","Generate Minervini-style breakout trade plans from VCP screener output with worst-case risk"],
