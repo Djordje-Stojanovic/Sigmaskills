@@ -753,6 +753,46 @@ def visual_output_checks(out):
     ok &= check("--set mortgage_rate skips FRED fetch in run_asset('property')",
                 not fred_called and prop_rep["kind"] == "property",
                 f"fred_called={fred_called!r}")
+    # 12. Audit fixes (N709 v3 visuals proof): football labels never collide and follow the chart's fmt; print never
+    # clips wide tables; fmt("num") keeps two decimals (a Sharpe of 0.10 next to 0.16)
+    def text_boxes(svg):
+        boxes = []
+        for e in xml.dom.minidom.parseString(svg).getElementsByTagName("text"):
+            x, y, size = float(e.getAttribute("x")), float(e.getAttribute("y")), float(e.getAttribute("font-size"))
+            tw = len(e.firstChild.data if e.firstChild else "") * size * 0.6
+            anchor = e.getAttribute("text-anchor")
+            x0 = x - tw if anchor == "end" else x - tw / 2 if anchor == "middle" else x
+            boxes.append((x0, x0 + tw, y - size, y + 2, e.firstChild.data if e.firstChild else ""))
+        return boxes
+    fb = {"kind": "football", "title": "Value of 1,000 in 2036", "fmt": "int", "unit_label": "EUR", "marker": ("Put in", 1000),
+          "rows": [("Reddit", 315, 17600), ("Cerebras", 160, 27700), ("Anthropic", 130, 13400), ("SpaceX", 185, 11800),
+                   ("Bending Spoons", 190, 11300), ("NIO", 40, 23400)]}
+    for narrow in (False, True):
+        fsvg = S.chart_svg(fb, narrow=narrow)
+        bx = text_boxes(fsvg)
+        hits = [(a[4], b[4]) for i, a in enumerate(bx) for b in bx[i + 1:] if a[0] < b[1] and b[0] < a[1] and a[2] < b[3] and b[2] < a[3]]
+        w = 360 if narrow else 720
+        ok &= check(f"football() labels never overlap, stay inside the chart and keep the chart's fmt ({'narrow' if narrow else 'wide'})",
+                    not hits and all(0 <= b[0] and b[1] <= w + 1 for b in bx) and "$" not in fsvg and "23,400" in fsvg,
+                    f"overlaps={hits[:4]}")
+    ok &= check("football() still defaults to per-share money", "$" in S.chart_svg({**fb, "fmt": None, "currency": "USD"}))
+    print_css = S.CSS.split("@media print{")[-1]
+    ok &= check("print CSS lets wide tables wrap instead of clipping", ".scroll{overflow:visible" in print_css and "white-space:normal" in print_css)
+    nums = (0.1, 0.16, 0.6, 0.1725, 30, 2.5, 12345.6, 12345, 12345.6789)
+    ok &= check('fmt("num"): whole stays whole; otherwise 2 decimals, up to 4 below 1,000',
+                [S.fmt(x, "num") for x in nums] == ["0.10", "0.16", "0.60", "0.1725", "30", "2.50", "12,345.60", "12,345", "12,345.68"],
+                str([S.fmt(x, "num") for x in nums]))
+    empty_fb = {**fb, "rows": [("No data", None, None)]}
+    try:
+        empty_ok = all("Put in" in S.chart_svg(empty_fb, narrow=n) for n in (False, True))
+    except ValueError as e:
+        empty_ok = f"ValueError: {e}"
+    ok &= check("football() draws only the marker when every range is missing (no crash)", empty_ok is True, str(empty_ok))
+    long_fb = {**fb, "marker": ("Median outcome across all six companies today", 1000)}
+    lbx = text_boxes(S.chart_svg(long_fb, narrow=True))
+    tag_box = [b for b in lbx if "1,000" in b[4]]
+    ok &= check("football() keeps a long marker tag inside a narrow chart, value kept",
+                len(tag_box) == 1 and tag_box[0][0] >= 0 and tag_box[0][1] <= 361, str(tag_box))
     return ok
 
 
