@@ -51,6 +51,7 @@ ARPU,average revenue per user
 ARR,annual recurring revenue
 ASC,Accounting Standards Codification (US GAAP)
 ASP,average selling price
+ASVG,Austrian General Social Insurance Act (employees)
 ATR,average true range (volatility measure)
 AUM,assets under management
 BATNA,best alternative to a negotiated agreement
@@ -90,6 +91,7 @@ EEA,European Economic Area
 EheG,Austrian Marriage Act (Ehegesetz)
 EM,emerging markets
 EPS,earnings per share
+EPU,Austrian one-person business (Ein-Personen-Unternehmen)
 EPV,"earnings power value = normalised after-tax operating earnings / WACC, no growth"
 ERP,equity risk premium
 ESIS,European Standardised Information Sheet of a mortgage offer
@@ -103,6 +105,7 @@ FCF,free cash flow (FCFF: to all capital; FCFE: to equity only)
 FDIC,US Federal Deposit Insurance Corporation
 FFO / AFFO,funds from operations / adjusted FFO (REITs)
 FIRE,"financial independence, retire early"
+FlexKapGG,Austrian Flexible Company Act (FlexCo)
 FMSG,Austrian Financial Market Stability Board (Finanzmarktstabilitätsgremium)
 FRE,fee-related earnings (alternative asset managers)
 FRED,Federal Reserve Economic Data (St. Louis Fed)
@@ -115,8 +118,10 @@ GICS,Global Industry Classification Standard
 GMV,gross merchandise value
 GrESt / GrEStG,Austrian land transfer tax (Grunderwerbsteuer) / Land Transfer Tax Act
 GRR,gross revenue retention
+GSVG,Austrian social insurance act for the self-employed (paid to SVS)
 HFCAA,Holding Foreign Companies Accountable Act
 HHI,Herfindahl-Hirschman index of market concentration
+HIKrG,Austrian Mortgage and Real Estate Credit Act (Hypothekar- und Immobilienkreditgesetz)
 HMRC,HM Revenue & Customs (UK tax authority)
 IAS,International Accounting Standards (part of IFRS)
 IFRS,International Financial Reporting Standards
@@ -265,6 +270,7 @@ Check capabilities quietly before promising live filings, charts, models or spre
 - *Multi-dimensional sensitivity or portfolio geometry (user asks for interactive explorer):* embed `Three.js` WebGL surface in HTML while keeping PDF/print charts crisp 2D.
 - *Executive slides:* use `fin_pptx.py` for a general multi-slide report deck, or build a custom 3-slide `python-pptx` deck for a strict 3-slide executive brief.
 - *Video briefing (only when requested and `hyperframes` is installed):* generate a scripted video explainer from the report's verified numbers.
+- *Web workspace without a coding CLI (Gemini Canvas, Claude Artifacts and Cowork, ChatGPT Canvas and Code Interpreter):* it has a Python and chart sandbox, native PDF export and a live document canvas, so treat it as a full host, never as one-shot plain-text chat. Build any deliverable there (initiation coverage, DCF workbook, 15-page PDF, interactive HTML, portfolio swap, negotiation script) and iterate it across turns: ship the draft, grill the 1–2 inputs that flip the verdict, then revise the same canvas or file in place.
 
 - **When web works, look up what moves this decision:** In Gear 1, fetch only the primary facts that move this decision (price with date and currency, key terms, local risk-free yield) inside the Gear 1 budget. In Gear 2, run the staged primary-source pipeline (`## Numbers`). Lead with the verdict whenever facts suffice (or open with two lines of live facts when 1–2 missing private facts still flip the verdict). Separate circumstances from goals (CFP Board, Practice Standards, Step 1): hard limits (cash flow, debts, tax home, deadline) narrow choices before preferences apply.
 - **Skip asking the user for:** public facts you can fetch (price, P/E, yield, inflation, FX, statutory tax rates, standard fees); figures you can compute from numbers already given; facts already in the prompt or attachments; modelling conventions; questions that cannot move the numbers ("rate your confidence 1 to 10"); or details that depend on an unsettled earlier answer.
@@ -1832,6 +1838,7 @@ At independent `4%` 10x odds, `P(>=1 in n) = 1 - 0.96^n` (`34%` in 10, `64%` in 
 - **Price, yield & callables:** `P = sum(CF_t / (1+y)^t)`. Worked: 5y, `3%` annual coupon, `4%` yield -> **`95.55`** (`+3/yr` + `4.45` at maturity). Pay clean price + accrued interest + spread. For **callable bonds**, quote **yield to worst** = minimum of yield to maturity and all applicable call yields (`105` for `6%` bond called at `100` in 1y -> `0.95%`, not `5.7%`).
 - **Rate risk, yield curve & funds:** modified duration `D`: `-D * Δy` (`D =` **`4.53`** above -> `+1 pt` costs ~`4.5%`; exact reprice at `5%` = **`91.34`**, `-4.4%`). Read the **yield curve** before choosing maturity: on a normal upward curve, intermediate maturities (`5–7y`) capture both carry and **roll-down return** as bonds age down the curve; on an inverted curve, short T-bills pay higher yield with minimal duration risk unless you specifically want long-duration recession insurance. Compare **breakeven inflation** (`Nominal Sovereign Yield - Inflation-Linked Real Yield`): buy linkers (TIPS / Euro ILBs) when realized inflation risk exceeds breakeven. Holding to maturity keeps promised cash flows at purchase YTM (`4%`, subject to credit/reinvestment), yet interim mark-to-market loss is real opportunity cost. Rolling bond funds never mature; target-maturity funds/ladders match fixed cash dates.
 - **Credit, inflation, FX & deposit insurance:** `spread = yield - same-currency, same-maturity government yield`. Convert multi-year cumulative default rate to an annual rate before applying loss given default (`expected annual loss = annual default rate * (1 - recovery)`): 5y S&P 1981–2024 cumulative BBB `1.4%`, BB `5.8%`, B `15.6%`, CCC `46.5%`; Moody's senior unsecured recovery `44.9%` -> for B, `1 - (1 - 0.156)^(1/5) = 3.335%/yr`, expected annual loss `3.335% * (1 - 0.449) = 1.838%/yr`. Treat unrated retail/crowd bonds as `<= B` until accounts prove interest cover and seniority. Real yield `(1+y)/(1+infl) - 1` (`3.0%` vs `2.2%` = `0.8%` pre-tax). Keep safe money in spending currency. Compare deposits/government savings net of tax at the same term, check early-withdrawal costs, and verify deposit insurance caps: `100,000 EUR` EU (per depositor & institution), `250,000 USD` US (FDIC, per depositor, institution & ownership category), `120,000 GBP` UK (FSCS from Dec 2025, per depositor & institution).
+- **Currency hedging (EUR, CHF or USD investor):** a hedge locks today's rate and pays or earns the short-rate gap: `hedged return ≈ local return + (r_home - r_foreign)` (3-month rates, fetched). Hedge short-horizon cash and bonds, where a year of FX swings swamps the yield: hold home-currency or hedged share classes. Leave equities held 10y+ unhedged unless the currency is at an extreme valuation (far from purchasing-power parity) or the money is needed within ~5 years, because the gap is charged every year: a EUR investor hedging USD with `r_USD 4%`, `r_EUR 2%` (example rates) loses about `2%/yr`, `-18%` over 10y. A CHF investor usually pays the gap on EUR and USD hedges too; compute it before choosing a hedged ETF.
 - **Shell:** `scripts/finman.py bond bond.json` (models non-callable maturity only — check callables separately; scalar decimal `treasury` alone bypasses FRED, whereas a curve without scalar `treasury` falls back to US FRED; optional dated `treasury_source` controls the source label — omitting it prints `"supplied benchmark"`, never `"FRED"`, while the report labels a supplied local reference "Treasury").
 
 ### Funds
@@ -1954,6 +1961,7 @@ Table every debt (balance, effective APR, minimum, months left, fixed/floating, 
 - **Loan offers:** compare effective APR, total repaid, and exit fee — never monthly payment alone. Worked: `15,000` at `7.82%` over 5y = `302.86/mo`, `3,171` interest (month-1 interest **`97.75`**, **`32.3%`** of payment); over 8y = `211/mo`, `5,225` interest (-30% payment, +65% cost). Rough interest ≈ `loan * r * years / 2`; month-1 = `balance * r / 12`.
 - **Refinance/consolidate** only if effective APR drops without stretching term (`break-even months = switch fees / monthly interest saved`; close cleared cards). Check 0% end dates and embedded fees.
 - **Mortgage overpayment:** earns loan rate tax-free/risk-free (`320,000` at `3.8%` / 25y: `+200/mo` cuts term to `20.9y` and interest `176,182 -> 143,795`); check free-overpayment cap, never raid reserve.
+- **Mortgage refinancing and the rate cycle:** switch when `PV(payment savings over the remaining fixed term) > exit fee + new loan costs` (in Austria a new lien entry costs `1.2%`, `## Austria`); quick check: `break-even months = (exit fee + new costs) / monthly saving`, well inside the new fixed term. Austrian consumer loans (HIKrG §20; RIS, 2026): no prepayment fee in a variable-rate period or on up to `10,000` repaid within 12 months; otherwise capped at `1%` of the amount repaid (`0.5%` with `<= 1` year left) and never above the interest still owed; a mortgage contract may require up to 6 months' notice. Other countries: read the national rule. Never refinance on a rate forecast alone: fix when the payment after a rate rise would break the budget; stay variable or short-fixed when the reserve absorbs it and free prepayment matters.
 - **Distress & guarantees:** when minimums fail, protect housing/energy/food, contact creditors early, use free state-recognised debt advice (avoid paid fixers; formal insolvency may be best). Signing as guarantor = taking the whole loan; lend to family only what you can lose, in writing.
 
 ### Insurance
@@ -2246,7 +2254,16 @@ With an agent and an 80% loan, standard buying costs run roughly 10 to 12% of th
 - **Bausparen.** State bonus of 1.5% on contributions in 2026 (oesterreich.gv.at, 2026), up to a yearly cap if held for the minimum term; judge on interest rate and fees.
 - **Zukunftsvorsorge.** For 2026: 4.25% bonus on up to 3,817.04 (max 162.22; BMF Steuerbuch, 2026), annuity capital guarantee, 10y lock-in. Compare full costs and past result against the plain alternative after 27.5% tax.
 - **Deposits:** covered to 100,000 per person/bank (`## Europe and other countries`).
-- **GmbH & FlexCo (Austria, 2026):** min capital `EUR 10,000` (`EUR 5,000` paid in; GesRÄG). Corporate tax (**KöSt**) `23%` (min `EUR 500/yr`) + `27.5%` KESt on dividends = **`44.175%`** combined (`0.23 + 0.77 × 0.275`), competitive vs `48–55%` top personal bands mainly when profits stay retained (annual accounting `~EUR 3,000–6,000+`). FlexCo adds non-voting employee shares (*Unternehmenswert-Anteile*, strictly **below `25%`** of share capital under FlexKapGG §9) and simpler transfers; confirm with a *Steuerberater*/notary.
+
+### Self-employed or company: EPU vs GmbH vs FlexCo
+
+Compute all three on the user's expected profit; the answer flips with the profit level and with how much stays in the business.
+
+- **EPU (*Einzelunternehmen*):** profit taxed at the bands above, after the profit allowance (*Gewinnfreibetrag*, EStG §10, 2026 version; RIS, 2026): `15%` of the first `33,000` (max **`4,950`**) with no investment; above that `13%` of the next `145,000`, `7%` of the next `175,000`, `4.5%` of the next `230,000` (total max `46,400`), only as far as new depreciable fixed assets with a useful life `>= 4` years cover it and stay `4` years (securities qualify only for business years starting after 2029); early exit adds it back to profit.
+- **SVS contributions (GSVG):** `26.83%` (pension `18.5%`, health `6.8%`, self-employed provision `1.53%`) plus accident insurance about `12.95/month`, on a base of `551.10` to `8,085` a month (2026; confirm on `svs.at`). The provisional base is the assessed income of the **third preceding year** (GSVG §25a); a founder pays on the minimum. **Year-3 trap:** when the first tax assessments arrive, SVS bills the gap for past years (health excepted for new trade founders' first two calendar years) while current provisional payments rise too: two hits at once. Rule: from month 1, reserve `26.83%` of profit above the minimum base in a separate account, or apply to raise the provisional base before year-end (§25a(5)).
+- **GmbH or FlexCo:** corporate tax (KöSt) `23%` (minimum `500/yr`), then KESt `27.5%` on dividends: full payout costs `1 - 0.77 x 0.725 =` **`44.175%`**; retained profit pays only `23%` and compounds inside until paid out. Against the EPU's `48–50%` top bands (`55%` above 1m) plus SVS, the company wins mainly on profit left inside; fixed costs (accounts and *Steuerberater* `~3,000–6,000+/yr`; minimum capital `10,000`, `5,000` paid in) eat the gap at low profit.
+- **Managing director's salary:** deductible for KöSt, taxed at the bands. A shareholder-director holding **more than `25%`** is insured under GSVG (SVS); with `25%` or less and no blocking minority, usually under ASVG as an employee. Pay salary until its marginal tax plus contributions (which also buy pension) reaches `44.175%`; retain or distribute the rest.
+- **FlexCo extras:** employee value shares (*Unternehmenswert-Anteile*: below `25%` of share capital, share in profit and exit, no vote; FlexKapGG §9) transfer in plain written form; ordinary shares move by a deed from a notary or lawyer, no *Notariatsakt* needed (FlexKapGG §12). Confirm the form with a *Steuerberater* or notary.
 
 ### Official Austrian sources
 
@@ -2483,6 +2500,7 @@ HTML page,"the verdict visible without scrolling; ~70-char column (or 1000px rep
 PDF,"fixed print pages (@page margins/footers, page numbers, break-inside: avoid on tables/charts, page-break-before on chapters, no orphan headings, embedded fonts)"
 3-page exec slides,"Slide 1: Verdict, price vs Bear-Base-Bull range & max loss; Slide 2: Core economic proof / moat / forensic visual; Slide 3: Sizing, entry ladder, catalysts & kill switches; sentence titles tell the whole story"
 spreadsheet,"inputs in one place (blue), formulas (black), cross-sheet links (green), negatives in brackets; one row per item, one column per period; units in headers; tie-out checks area; answer cell prominent"
+web workspace (canvas or artifact),"any medium above, built natively: sandbox Python for models and charts, the canvas for the document, native PDF or file export; one pinned input table in the canvas; each grilled answer updates numbers, charts and verdict together in the same document, turn after turn"
 ```
 
 When the user explicitly asks for a command or file and runtime supports it, lead with it; otherwise open directly with the decision, the amount, and the reason it matters.

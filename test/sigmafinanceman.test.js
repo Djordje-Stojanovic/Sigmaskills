@@ -20,15 +20,15 @@ test('sigmafinanceman: offline selftest of every model, the reverse DCF, the sce
 // Heading order is always enforced; exact token caps run when tiktoken is installed and skip cleanly when absent.
 const BUDGET = [
   { heading: null, cap: 4800 },
-  { heading: '## Grill', cap: 5200 },
+  { heading: '## Grill', cap: 4900 },
   { heading: '## Method', cap: 15200 },
-  { heading: '## Numbers', cap: 6500 },
+  { heading: '## Numbers', cap: 6200 },
   { heading: '## Stocks: valuation', cap: 18700 },
   { heading: '## Stocks: the business', cap: 15700 },
   { heading: '## Other investments', cap: 11000 },
-  { heading: '## Personal finance', cap: 6100 },
-  { heading: '## Buying, selling, planning', cap: 4500 },
-  { heading: '## Austria', cap: 4700 },
+  { heading: '## Personal finance', cap: 6300 },
+  { heading: '## Buying, selling, planning', cap: 4300 },
+  { heading: '## Austria', cap: 5300 },
   { heading: '## Europe and other countries', cap: 3000 },
   { heading: '## Output', cap: 6000 },
   // The installer's block every skill ends with (test/repo-invariants.test.js); the user's own text is not in the repo.
