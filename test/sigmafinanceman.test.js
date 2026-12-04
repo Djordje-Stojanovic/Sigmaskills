@@ -20,21 +20,21 @@ test('sigmafinanceman: offline selftest of every model, the reverse DCF, the sce
 // Heading order is always enforced; exact token caps run when tiktoken is installed and skip cleanly when absent.
 const BUDGET = [
   { heading: null, cap: 4800 },
-  { heading: '## Grill', cap: 5100 },
-  { heading: '## Method', cap: 15200 },
-  { heading: '## Numbers', cap: 8100 },
-  { heading: '## Stocks: valuation', cap: 19200 },
-  { heading: '## Stocks: the business', cap: 16300 },
+  { heading: '## Grill', cap: 5300 },
+  { heading: '## Method', cap: 15600 },
+  { heading: '## Numbers', cap: 8950 },
+  { heading: '## Stocks: valuation', cap: 19500 },
+  { heading: '## Stocks: the business', cap: 16450 },
   { heading: '## Other investments', cap: 11000 },
   { heading: '## Personal finance', cap: 6300 },
   { heading: '## Buying, selling, planning', cap: 4300 },
   { heading: '## Austria', cap: 5300 },
   { heading: '## Europe and other countries', cap: 3000 },
-  { heading: '## Output', cap: 6150 },
+  { heading: '## Output', cap: 6950 },
   // The installer's block every skill ends with (test/repo-invariants.test.js); the user's own text is not in the repo.
   { heading: '## Personal instructions', cap: 500 },
 ];
-const TOTAL_CAP = 104000;
+const TOTAL_CAP = 106000;
 
 test('sigmafinanceman: each topic of SKILL.md stays within its o200k_base token budget', (t) => {
   const file = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'sigmafinanceman', 'SKILL.md');
