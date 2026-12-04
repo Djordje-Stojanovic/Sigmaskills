@@ -32,6 +32,10 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Added
+
+- **Frontend pack (`frontend`).** Pins [adamholter/frontend-skill](https://github.com/adamholter/frontend-skill) (`196f27e`, MIT): pulls your own past design feedback before building UI and checks four widths. Added to both `CORE_PACKS` (global install) and `design-pack` (alongside `impeccable` and `taste-skill`), with setup guide in `sigmasetup/references/packs/frontend.md`.
+
 ## [0.34.0] — 2026-12-03
 
 ### Added

@@ -985,6 +985,9 @@
    ["value-dividend-screener","Screen US stocks for high-quality dividend opportunities combining value characteristics (P/E ratio"],
    ["vcp-screener","Screen S&P 500 stocks for Mark Minervini's Volatility Contraction Pattern (VCP) and detect"],
    ["weekly-performance-digest","Generate a weekly performance summary from closed trader-memory-core theses — win rate, expectancy,"]
+  ]},
+  {"id":"frontend","title":"Frontend","blurb":"Adam Holter's frontend skill: pulls your own past design feedback before building UI, then checks four widths.","refs":{"adamholter/frontend-skill":"196f27ee8a2388a8bb36bd0087747d9d7c596846"},"sources":["adamholter/frontend-skill@196f27ee8a2388a8bb36bd0087747d9d7c596846/"],"skills":[
+   ["frontend","Read for any front end or UI at all."]
   ]}
  ],"hosts":[
   {"id":"adal","name":"AdaL","global":["home",".adal/skills"],"project":".adal/skills"},
