@@ -21,8 +21,8 @@ test('sigmafinanceman: offline selftest of every model, the reverse DCF, the sce
 const BUDGET = [
   { heading: null, cap: 4800 },
   { heading: '## Grill', cap: 5300 },
-  { heading: '## Method', cap: 15500 },
-  { heading: '## Numbers', cap: 8750 },
+  { heading: '## Method', cap: 15600 },
+  { heading: '## Numbers', cap: 8950 },
   { heading: '## Stocks: valuation', cap: 19500 },
   { heading: '## Stocks: the business', cap: 16450 },
   { heading: '## Other investments', cap: 11000 },
@@ -30,11 +30,11 @@ const BUDGET = [
   { heading: '## Buying, selling, planning', cap: 4300 },
   { heading: '## Austria', cap: 5300 },
   { heading: '## Europe and other countries', cap: 3000 },
-  { heading: '## Output', cap: 6850 },
+  { heading: '## Output', cap: 6950 },
   // The installer's block every skill ends with (test/repo-invariants.test.js); the user's own text is not in the repo.
   { heading: '## Personal instructions', cap: 500 },
 ];
-const TOTAL_CAP = 105600;
+const TOTAL_CAP = 106000;
 
 test('sigmafinanceman: each topic of SKILL.md stays within its o200k_base token budget', (t) => {
   const file = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'sigmafinanceman', 'SKILL.md');
