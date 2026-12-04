@@ -31,6 +31,7 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 | [#198](https://github.com/Djordje-Stojanovic/Sigmaskills/pull/198) | 10-25 02:10 | release: identities for 0.16.12 (sigmadeeplook fix round 15) |
 
 ## [Unreleased]
+- **`sigmafinanceman` (v3.4).** `103,566 -> 105,371 / 105,600` `o200k_base` tokens. A figure a company does not report now gets a Fermi estimate: say so, search filings, supplier and customer filings and regional disclosures first, then reconcile a bottom-up and a top-down chain into a labelled low / base / high range, with the same evidence bar for every country. `stockanalysis.com/stocks/screener/` is the default free screen, and an industry or theme ask turns the user's criteria into filters, pulls the top 100+ names and logs every cut. Every investment analysis ends on Buy, Hold, Sell or Pass, cross-examined against Buffett's and Ackman's filters. Length follows the ask (5 lines to 15k–25k+ words); the voice adds a story arc; a new visual-craft section sets type, whitespace, colour, a verdict card, and up to 50+ tables and interactive explorers for deep reports. The Gear 2 research steps in `## Numbers` now point to the one funnel instead of repeating it.
 
 ## [0.34.0] — 2026-12-04
 
