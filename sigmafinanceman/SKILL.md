@@ -1199,7 +1199,7 @@ Anchor `SESSION_DATE` and lookback windows (`TTM`, `3y`, `5y`, `10y`). Pull live
 - `STRESS`: credit freeze / liquidity crunch -> prioritize net-cash survivors and forced-sale dislocations; tranche entries.
 
 **Adaptive 5-dimension universe parser (declare `Universe: N stocks across <dimension>` plus explicit exclusions — existing holdings, sector overlap, min size/dividend — before Stage 1; counts below are targets where the market has them — when fewer stocks qualify, keep every qualifier and report the actual count):**
-1. *Sector / sub-sector:* pull the top `100+` liquid qualifiers across the sector by sort first and map each to its GICS Level 2–3 sub-industry (`GROWTH` / `MATURE` / `DECLINING`); only narrow to top 5–6 sub-industries (`8–10` per sub-industry across Nano `<$100M` through Mega `>$100B`) when the user asks for a sub-industry sample.
+1. *Sector / sub-sector:* pull the top `100+` liquid qualifiers across the sector by sort first and map each to its GICS Level 4 sub-industry (`GROWTH` / `MATURE` / `DECLINING`); only narrow to top 5–6 sub-industries (`8–10` per sub-industry across Nano `<$100M` through Mega `>$100B`) when the user asks for a sub-industry sample.
 2. *Geography / exchange:* enumerate all liquid locally listed equities mapped by GICS sector; flag `ADV < $1M/day` as `[LOW LIQUIDITY]`.
 3. *Market-cap / size tier:* pull `5–8` liquid stocks per non-REIT GICS sector inside the size band (target `>= 60` stocks).
 4. *Theme / megatrend:* build two lists — target `>= 30` **pure plays** + target `>= 30` **second-order beneficiaries** (suppliers, picks-and-shovels, infrastructure — weight second-order heavily because variant perception hides where consensus has not crowded).
