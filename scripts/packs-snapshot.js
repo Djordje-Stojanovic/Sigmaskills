@@ -281,6 +281,14 @@ const PACKS = [
     ],
   },
   {
+    id: 'frontend',
+    title: 'Frontend',
+    blurb: "Adam Holter's frontend skill: pulls your own past design feedback before building UI, then checks four widths.",
+    category: 'Design',
+    aliases: ['adamholter', 'frontend-skill'],
+    sources: [{ repo: 'adamholter/frontend-skill', clone: 'frontend-skill', path: '', rootSkill: 'frontend', ref: '196f27ee8a2388a8bb36bd0087747d9d7c596846' }],
+  },
+  {
     id: 'local',
     title: 'Local',
     blurb: 'A folder of your own skills on this machine.',
