@@ -988,10 +988,10 @@ Confirm: one input table (every figure matches a row/formula), currency + unit +
 
 ### Canonical `data_bank.json` & `chart_manifest.json` schema (Gear 2)
 
-Optional, and only for Gear 2 books written by several subagents: lock verified inputs in one frozen `data_bank.json` and track chart metadata separately in `chart_manifest.json` so chapter writers never drift:
+Optional, and only for Gear 2 books written by several subagents: lock verified inputs and clearly tagged `Fermi estimate` entries in one frozen `data_bank.json` and track chart metadata separately in `chart_manifest.json` so chapter writers never drift:
 
 ```json
-{"as_of_date":"2026-12-02","base_currency":"EUR","fx_to_base":{"USD":0.92,"GBP":1.18},"macro":{"rf_10y":0.028,"erp":0.05,"cpi":0.024},"universe":[{"ticker":"EVO.ST","gics":"25301010","stage":4}],"companies":{"EVO.ST":{"price":980.0,"ccy":"SEK","shares_m":209.4,"net_cash_m":820.0,"fy":[{"y":2025,"rev_m":2214,"ebit_m":1410,"fcf_m":1290,"roic":0.34}],"val":{"wacc":0.095,"bear":810,"base":1240,"bull":1620,"irr":0.148},"forensics":{"beneish_m":-2.41,"sloan":0.02,"grade":"A"},"src":"FY25 AR; 2026-12-02"}},"contradictions":[{"metric":"EVO FCF","a":"Filing 1290m","b":"Agg 1180m","ruling":"Filing"}]}
+{"as_of_date":"2026-12-02","base_currency":"EUR","fx_to_base":{"USD":0.92,"GBP":1.18},"macro":{"rf_10y":0.028,"erp":0.05,"cpi":0.024},"universe":[{"ticker":"EVO.ST","gics":"25301010","stage":4}],"companies":{"EVO.ST":{"price":980.0,"ccy":"SEK","shares_m":209.4,"net_cash_m":820.0,"fy":[{"y":2025,"rev_m":2214,"ebit_m":1410,"fcf_m":1290,"roic":0.34}],"val":{"wacc":0.095,"bear":810,"base":1240,"bull":1620,"irr":0.148},"forensics":{"beneish_m":-2.41,"sloan":0.02,"grade":"A"},"src":"FY25 AR; 2026-12-02"}},"estimates":[{"metric":"segment_units","tag":"Fermi estimate, reconciled","period":"FY2025","low":112500,"base":123000,"high":133300,"derivation":"3 plants x 50k x 75-90% vs €1,200m / €9k-11k ASP"}],"contradictions":[{"metric":"EVO FCF","a":"Filing 1290m","b":"Agg 1180m","ruling":"Filing"}]}
 ```
 
 - **Point-in-time hygiene:** store rates as decimals (`0.095`, not `9.5`), stamp `price_date` + fiscal period (`FY2025` vs `LTM Q3 2026`), flag fiscal-year mismatches across peers, and log every reconciled discrepancy in `contradictions[]`. Keep `{id, filename, chapter, archetype, source_keys[]}` in `chart_manifest.json` so redrawing charts never mutates `data_bank.json`.
@@ -1199,7 +1199,7 @@ Anchor `SESSION_DATE` and lookback windows (`TTM`, `3y`, `5y`, `10y`). Pull live
 - `STRESS`: credit freeze / liquidity crunch -> prioritize net-cash survivors and forced-sale dislocations; tranche entries.
 
 **Adaptive 5-dimension universe parser (declare `Universe: N stocks across <dimension>` plus explicit exclusions — existing holdings, sector overlap, min size/dividend — before Stage 1; counts below are targets where the market has them — when fewer stocks qualify, keep every qualifier and report the actual count):**
-1. *Sector / sub-sector:* map to GICS Level 2–3, classify every sub-industry (`GROWTH` / `MATURE` / `DECLINING`), pick top 5–6 by tailwind × moat density, and pull the top `100+` liquid qualifiers by sort (or a balanced `8–10` per sub-industry across Nano `<$100M` through Mega `>$100B` when the user asks for a sub-industry sample).
+1. *Sector / sub-sector:* pull the top `100+` liquid qualifiers across the sector by sort first and map each to its GICS Level 2–3 sub-industry (`GROWTH` / `MATURE` / `DECLINING`); only narrow to top 5–6 sub-industries (`8–10` per sub-industry across Nano `<$100M` through Mega `>$100B`) when the user asks for a sub-industry sample.
 2. *Geography / exchange:* enumerate all liquid locally listed equities mapped by GICS sector; flag `ADV < $1M/day` as `[LOW LIQUIDITY]`.
 3. *Market-cap / size tier:* pull `5–8` liquid stocks per non-REIT GICS sector inside the size band (target `>= 60` stocks).
 4. *Theme / megatrend:* build two lists — target `>= 30` **pure plays** + target `>= 30` **second-order beneficiaries** (suppliers, picks-and-shovels, infrastructure — weight second-order heavily because variant perception hides where consensus has not crowded).
