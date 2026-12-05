@@ -59,7 +59,7 @@ Recommend: the source's own skills plus all Sigma for an agent-heavy repo; all S
 - **Where:** an absolute path outside the source, on a disk with room for the copy and its dependencies. The folder must be new or empty.
 - **Name:** the folder and, for a fork, the repo name.
 
-Recommend: fork for a public repo he wants to change and share; clone for one he only adapts; copy for a local folder; template for a starter. Path: the source's own scratch or temp location if its docs name one (for example `D:\AI\Temp\<name>`), else a sibling folder `<source>-<name>`.
+Recommend: fork for a public repo he wants to change and share; clone for one he only adapts; copy for a local folder; template for a starter. Path: the source's own scratch or temp location if its docs name one, else a sibling folder `<source>-<name>`.
 
 ## Q7. Which access will you need?
 

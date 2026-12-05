@@ -45,17 +45,15 @@ From [Colab's FAQ](https://research.google.com/colaboratory/faq.html#disallowed-
 
 ## 5. Run on Colab
 
-`colab run` starts a runtime, runs one script and stops it, also when the script fails. It fits a short job. For files in and out, keep the runtime (`new`, `upload`, `exec`, `download`, `stop`) and stop it yourself. Flags change: read `colab --help` and `colab <command> --help` before each run, and never copy a flag combo from memory.
+`colab run` starts a runtime, runs one script and stops it, also when the script fails. It fits a short job. For files in and out, keep the runtime (`new`, `upload`, `exec`, `download`, `stop`) and stop it yourself. Read `colab <command> --help` before each run: flags change.
 
 A long job never hangs on one open connection. A dropped socket can kill a blocking `run` or `exec`, or leave it hanging while the runtime burns units. So:
 
 - **Detach.** Start the long work as a background process on the runtime, so it lives on when your connection drops. Each `exec` after that is short.
 - **Write the state to disk.** The job writes its log, its progress and, last, an exit marker with its exit code, to files on the runtime. A short status check reads them and knows at once: running, failed or done. Never trust an exit code of 0 from `exec` alone: it can be 0 when the code raised.
 - **Stop on its own step.** Teardown and the spend check are a separate step, tied to the unit and time cap, not to one command ending cleanly. When the marker says done or failed, or the cap is reached, download what is there and stop the runtime.
-- **Download big inputs on Colab.** Pull large footage, model weights, or datasets directly inside the runtime from their URL or HuggingFace repo at datacenter speed; never upload 500 MB+ from a local machine when the runtime can fetch them.
-- **Prove GPU fast paths before a batch.** Export `nvidia/cublas/lib`, `nvidia/cudnn/lib`, and `/usr/local/cuda/lib64` in `LD_LIBRARY_PATH`, pass explicit `device="cuda"`, and run a 1-second `faster-whisper` smoke test (missing `libcublas.so.12` breaks `device="cuda"` and pushes runs onto slow CPU `int8`). Run a 1-frame `h264_nvenc` encode probe instead of trusting `-encoders`, and print `UNMASKED_RENDERER_WEBGL` in headless Chrome to confirm NVIDIA/EGL over `SwiftShader`. If the job is CPU-bound, rent CPU High-RAM instead of a GPU.
 
-- Big uploads, GPU fast-path probes, a detached job's output, a Windows program under Wine: [references/long-jobs.md](references/long-jobs.md).
+- Before an input over 500 MB, a GPU batch (CUDA libraries, NVENC, WebGL), a detached job's output or a Windows program under Wine, read [references/long-jobs.md](references/long-jobs.md): the runtime fetches big inputs itself, and a one-second probe proves the GPU path before the batch.
 - A crew of parallel workers gets one runtime each (`-s JOB-1`, `-s JOB-2`), so no two wait on one build lock; each sends its work back as a `git bundle`. Drive a runtime with `colab exec`: a runtime takes a limited number of SSH sessions, set by the plan, and answers `429` past it.
 - Name every runtime of the job; touch only those names. Other workers' runtimes are not yours: never `stop --all`.
 - Before a big card, stop your own idle runtimes: they burn units, and it may clear a 412.

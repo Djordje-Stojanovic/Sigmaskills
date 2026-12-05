@@ -823,7 +823,7 @@ A pick tree lets the owner decide over many nested things that have a size or a 
 
 One JSON file:
 
-    {"title": "Models on the Spark", "fmt": "bytes", "root": "/home/me/models", "total": 64424509440,
+    {"title": "Models on the GPU server", "fmt": "bytes", "root": "/home/me/models", "total": 64424509440,
      "choices": ["keep", "delete"], "rest": "files under 1 GB each",
      "rows": [{"n": "llama/", "s": 42949672960, "rec": "keep",
                "k": [{"n": "q4.gguf", "s": 21474836480, "c": {"used by": "chat lane", "last read": "2 days ago"}}]},
@@ -852,7 +852,7 @@ His picks stay in that browser until he changes them. Copy my picks does not cle
 
 Set `board` to the directory named in your review page configuration. From the installed `sigmawrite` folder, run the command with your tree file.
 
-    python3 scripts/picktree.py tree.json --review "$board" --id DISK-MODELS --title "Models on the Spark" --body "<p>Measured today.</p>" --project Homelab
+    python3 scripts/picktree.py tree.json --review "$board" --id DISK-MODELS --title "Models on the GPU server" --body "<p>Measured today.</p>" --project Homelab
 
 - `--id` names the entry. Use letters, digits, dot, dash or underscore, up to 80 characters. It is also a file name.
 - `--body` is HTML. It shows above the tree.
@@ -870,7 +870,7 @@ One self-contained HTML file. It needs no server and no network:
 
 He opens it, picks, and presses Copy my picks. If the browser blocks the clipboard, the page shows the text in a box for him to copy by hand. He pastes back:
 
-    PICKTREE REPLY: Models on the Spark
+    PICKTREE REPLY: Models on the GPU server
     delete: /home/me/models/old-tts (20 GB) “too big”
     General: keep everything else until Friday
 

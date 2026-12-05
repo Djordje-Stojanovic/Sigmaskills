@@ -28,7 +28,7 @@ One folder, named like the skill: lowercase, hyphens, at most 64 characters. Ins
 ```markdown
 ---
 name: <folder name>
-description: '<what it does>. Use when <the words people say>. Do not use for <the nearest neighbour> (<its name>).'
+description: 'Use when <the words people say>. <What it does, in a few words>. Do not use for <the nearest neighbour> (<its name>).'
 ---
 
 # <Title>
@@ -39,7 +39,7 @@ description: '<what it does>. Use when <the words people say>. Do not use for <t
 <What to do.> **Done when** <a check anyone can see>.
 ```
 
-- **The description** is at most 1024 characters, quoted, and best under 300. Every installed skill's description loads on every turn, and hosts cut the list when it outgrows its budget (Claude Code: 1% of the context, 1,536 characters per skill, least-used descriptions dropped first; Codex: 2% of the context, descriptions shortened first). Put the trigger words first, one per distinct case: two words for the same case cost load and add nothing. It says when to use the skill, never the steps: an agent that reads a summary follows the summary.
+- **The description** is at most 1024 characters, quoted, and best under 300. Every installed skill's description loads on every turn, and hosts shorten or drop descriptions when the list outgrows their budget. Put the trigger words first, one per distinct case: two words for the same case cost load and add nothing. It says when to use the skill, never the steps: an agent that reads a summary follows the summary.
 - **Each step** ends on a done check you can observe: a file exists, a command prints a line, a count is zero. "Understood" is not a check.
 - **Say the target.** "Write one-line comments" works; "do not write long comments" puts long comments in the agent's mind.
 - **Cut every sentence the agent would obey anyway.** It is capable; write what it cannot guess: the house rule, the reason behind a choice, the trap no config shows.
@@ -78,7 +78,7 @@ Run the target repo's own private-name check too, if it has one. Replace each hi
 
 **Public:** list the skill everywhere the repo's `AGENTS.md` says a new skill goes (manifest, tests, README, install docs, changelog), run the repo's test command, and ship it through the repo's own flow. Then install it with the repo's installer, or copy the folder to `~/.agents/skills/<name>/`, `~/.claude/skills/<name>/` and `~/.gemini/config/skills/<name>/` (Antigravity).
 
-**Local:** copy the folder where the agents of that place load skills. Find which agents run there (their config folders, the user's words). Claude Code reads `.claude/skills/<name>/` (project) and `~/.claude/skills/<name>/` (machine); Codex, pi and most others read `.agents/skills/` and `~/.agents/skills/`. Antigravity (app, `agy`, T3 Code's Antigravity) reads `.agents/skills/` and `~/.gemini/config/skills/<name>/` (CLI 1.5.16+ and App 2.36.0+ also read `~/.agents/skills/`, with `~/.gemini/config/skills/` taking precedence); on Windows keep `~/.gemini/config/skills/<name>/` as a real copy, since `agy` lists no skill behind a junction. To load a whole shared folder instead of copies, list it once in `~/.gemini/config/skills.json`: `{"entries": [{"path": "<absolute folder>"}]}`. For any other agent, the Sigma installer's host list (`registry/agent-hosts.json` in the Sigmaskills repo) or the agent's own docs name the folder. A project skill goes into that repo's git with the change it belongs to; a machine skill stays on the machine.
+**Local:** copy the folder where the agents of that place load skills. Find which agents run there (their config folders, the user's words). Claude Code reads `.claude/skills/<name>/` (project) and `~/.claude/skills/<name>/` (machine); Codex, pi and most others read `.agents/skills/` and `~/.agents/skills/`. Antigravity (app, `agy`, T3 Code's Antigravity) reads `.agents/skills/` and `~/.gemini/config/skills/<name>/`; which versions also read `~/.agents/skills/`, and why that copy must be a real folder on Windows: [harnesses.md](references/harnesses.md#antigravity-and-gemini-the-1x4x-quota-rule). To load a whole shared folder instead of copies, list it once in `~/.gemini/config/skills.json`: `{"entries": [{"path": "<absolute folder>"}]}`. For any other agent, the Sigma installer's host list (`registry/agent-hosts.json` in the Sigmaskills repo) or the agent's own docs name the folder. A project skill goes into that repo's git with the change it belongs to; a machine skill stays on the machine.
 
 Prove that a fresh agent sees it: start it headless in the target folder with closed input and ask for its skills: `<headless command> "List the names of the skills you can use, one per line." < /dev/null | grep '<name>'`. The headless command of each harness is in [harnesses.md](references/harnesses.md).
 
@@ -154,7 +154,7 @@ T3 Code drives other harnesses (Claude Code, Codex, Cursor, Antigravity, OpenCod
 - Never pass `--agent` to a worker or a reviewer, and never start a custom or plugin agent for routine work. The user names one, or it does not run.
 - `/swarm`, `/run-workflow`, `/teamwork` and `/boost` burn quota fast: only when the user names them.
 - In a T3 thread, command-running workers are `delegate_task` children (1x, each with its own composer). Native `invoke_subagent` stays for short read-only lookups.
-- Skills: CLI 1.5.16+ and App 2.36.0+ read `~/.agents/skills`; `~/.gemini/config/skills` wins over it. On Windows the Antigravity copy must be a real folder, not a junction.
+- Skills: CLI 1.5.16+ and App 2.36.0+ read `~/.agents/skills`; `~/.gemini/config/skills` wins over it. On Windows the Antigravity copy must be a real folder, not a junction: `agy` lists no skill behind a junction.
 - Gemini CLI 0.71.0 has no sub-agents and no `/goal`: one job at a time, or `gemini -p` headless.
 
 ## Call a skill
