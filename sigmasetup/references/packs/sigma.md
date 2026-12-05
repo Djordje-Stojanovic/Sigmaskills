@@ -62,7 +62,7 @@ Needs: Python, git, a browser. Setup: none.
 
 ### sigmafinanceman
 
-Needs: nothing beyond the agent host; the skill is one file and works without tools. Optional, for the calculator in `scripts/`: Python 3.10+ and `pip install openpyxl python-pptx`; LibreOffice and `pdftoppm` for its `audit` and `render`. Setup: none; before the calculator fetches SEC data, set `SEC_USER_AGENT="Name email"` in the environment (never in the repo).
+Needs: nothing beyond the agent host; the skill is a lean SKILL.md plus topic files in references/ and works without tools. Optional, for the calculator in `scripts/`: Python 3.10+ and `pip install openpyxl python-pptx`; LibreOffice and `pdftoppm` for its `audit` and `render`. Setup: none; before the calculator fetches SEC data, set `SEC_USER_AGENT="Name email"` in the environment (never in the repo).
 
 ### sigmagamemaster
 

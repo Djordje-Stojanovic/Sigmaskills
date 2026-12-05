@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -15,40 +15,37 @@ test('sigmafinanceman: offline selftest of every model, the reverse DCF, the sce
   assert.match(r.stdout, /PASS {2}Post-money SAFE owns amount \/ cap/);
 });
 
-// The skill is one file, SKILL.md, with a token budget per topic on the OpenAI tokenizer (o200k_base).
-// A topic runs from its `## ` heading to the next one; `heading: null` is the text above the first `## `.
-// Heading order is always enforced; exact token caps run when tiktoken is installed and skip cleanly when absent.
+// SKILL.md is the lean core and router; each topic lives in references/<file>.md and starts with its `## ` heading.
+// Every topic has a token budget on the OpenAI tokenizer (o200k_base). The file list and each file's first heading are
+// always enforced, and SKILL.md must link every topic file; exact token caps run when tiktoken is installed.
 const BUDGET = [
-  { heading: null, cap: 4800 },
-  { heading: '## Grill', cap: 5300 },
-  { heading: '## Method', cap: 15600 },
-  { heading: '## Numbers', cap: 8950 },
-  { heading: '## Stocks: valuation', cap: 19500 },
-  { heading: '## Stocks: the business', cap: 16450 },
-  { heading: '## Other investments', cap: 11000 },
-  { heading: '## Personal finance', cap: 6300 },
-  { heading: '## Buying, selling, planning', cap: 4300 },
-  { heading: '## Austria', cap: 5300 },
-  { heading: '## Europe and other countries', cap: 3000 },
-  { heading: '## Output', cap: 6950 },
-  // The installer's block every skill ends with (test/repo-invariants.test.js); the user's own text is not in the repo.
-  { heading: '## Personal instructions', cap: 500 },
+  { file: 'SKILL.md', heading: '# SigmaFinanceMan', cap: 3800 },
+  { file: 'references/legend.md', heading: '### Legend', cap: 2100 },
+  { file: 'references/grill.md', heading: '## Grill', cap: 5300 },
+  { file: 'references/method.md', heading: '## Method', cap: 15600 },
+  { file: 'references/numbers.md', heading: '## Numbers', cap: 8950 },
+  { file: 'references/stocks-valuation.md', heading: '## Stocks: valuation', cap: 19500 },
+  { file: 'references/stocks-business.md', heading: '## Stocks: the business', cap: 16450 },
+  { file: 'references/other-investments.md', heading: '## Other investments', cap: 11000 },
+  { file: 'references/personal-finance.md', heading: '## Personal finance', cap: 6300 },
+  { file: 'references/buying-selling-planning.md', heading: '## Buying, selling, planning', cap: 4300 },
+  { file: 'references/austria.md', heading: '## Austria', cap: 5300 },
+  { file: 'references/europe-other-countries.md', heading: '## Europe and other countries', cap: 3000 },
+  { file: 'references/output.md', heading: '## Output', cap: 6950 },
 ];
-const TOTAL_CAP = 106000;
+const TOTAL_CAP = 108000;
 
-test('sigmafinanceman: each topic of SKILL.md stays within its o200k_base token budget', (t) => {
-  const file = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'sigmafinanceman', 'SKILL.md');
-  const raw = readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
-  const topics = [{ heading: null, lines: [] }];
-  let fenced = false;
-  for (const line of raw.split('\n')) {
-    if (/^ {0,3}(```|~~~)/.test(line)) fenced = !fenced;
-    if (!fenced && line.startsWith('## ')) topics.push({ heading: line.trimEnd(), lines: [] });
-    topics.at(-1).lines.push(line);
-  }
-  assert.deepEqual(topics.map((x) => x.heading), BUDGET.map((b) => b.heading), 'the `## ` headings must be exactly the budget list, in its order');
-
-  const texts = topics.map((x) => x.lines.join('\n'));
+test('sigmafinanceman: each topic file stays within its o200k_base token budget', (t) => {
+  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'sigmafinanceman');
+  const onDisk = ['SKILL.md', ...readdirSync(path.join(dir, 'references')).filter((n) => n.endsWith('.md')).map((n) => `references/${n}`)];
+  assert.deepEqual(onDisk.sort(), BUDGET.map((b) => b.file).sort(), 'every topic file needs a budget row, and every row a file');
+  const texts = BUDGET.map((b) => readFileSync(path.join(dir, b.file), 'utf8').replace(/\r\n/g, '\n'));
+  BUDGET.forEach((b, i) => {
+    const first = texts[i].split('\n').find((l) => l.startsWith('#'));
+    assert.equal(first, b.heading, `${b.file} must start with its heading`);
+    if (b.file !== 'SKILL.md') assert.ok(texts[0].includes(`](${b.file})`), `SKILL.md must link ${b.file}`);
+  });
+  const raw = texts.join('\n');
   const env = { ...process.env, PYTHONUTF8: '1' };
   const tiktokenPython = ['python3', 'python'].find(
     (cmd) => spawnSync(cmd, ['-c', 'import tiktoken'], { env }).status === 0,
@@ -77,10 +74,9 @@ test('sigmafinanceman: each topic of SKILL.md stays within its o200k_base token 
   const how = 'tiktoken o200k_base';
 
   const over = [];
-  BUDGET.forEach(({ heading, cap }, i) => {
-    const name = heading ?? '(above the first ##)';
-    t.diagnostic(`${name}: ${counts[i]}/${cap}`);
-    if (counts[i] > cap) over.push(`${name}: ${counts[i]}/${cap}`);
+  BUDGET.forEach(({ file, cap }, i) => {
+    t.diagnostic(`${file}: ${counts[i]}/${cap}`);
+    if (counts[i] > cap) over.push(`${file}: ${counts[i]}/${cap}`);
   });
   t.diagnostic(`total: ${fullTotal}/${TOTAL_CAP} (${how})`);
   if (fullTotal > TOTAL_CAP) over.push(`total: ${fullTotal}/${TOTAL_CAP}`);
