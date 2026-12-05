@@ -22,7 +22,7 @@ const KNOWN_SKILLS = [
   { id: 'sigmacreate', title: 'SigmaCreate', needsReferences: false },
   { id: 'sigmacreatearena', title: 'SigmaCreateArena', needsReferences: true },
   { id: 'sigmacourse', title: 'SigmaCourse', needsReferences: true },
-  { id: 'sigmafinanceman', title: 'SigmaFinanceMan', needsReferences: false },
+  { id: 'sigmafinanceman', title: 'SigmaFinanceMan', needsReferences: true },
   { id: 'sigmagamemaster', title: 'SigmaGameMaster', needsReferences: true },
   { id: 'sigmasetup', title: 'SigmaSetup', needsReferences: true },
   { id: 'sigmaask', title: 'SigmaAsk', needsReferences: true },
