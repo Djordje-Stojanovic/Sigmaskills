@@ -43,6 +43,8 @@ The first line needs a POSIX shell (macOS, Linux, Git Bash); the second is for W
 
 Other routes: `npx skills add Djordje-Stojanovic/Sigmaskills --all -g -y` (the [skills](https://github.com/vercel-labs/skills) CLI), `$skill-installer install <id> from https://github.com/Djordje-Stojanovic/Sigmaskills` in Codex, or a manual copy of `<id>/` into `~/.agents/skills/` ([details](https://github.com/Djordje-Stojanovic/Sigmaskills/blob/main/docs/installer.md#other-install-methods)).
 
+No way to install skills (ChatGPT, Claude.ai or Gemini on the web)? Each skill is one copy-paste file in [`dump/`](https://github.com/Djordje-Stojanovic/Sigmaskills/tree/main/dump): paste it as the system prompt.
+
 ## The skills
 
 Each skill has one job. Say its name to start it.
@@ -61,7 +63,7 @@ Each skill has one job. Say its name to start it.
 | `sigmatour` | A visual tour of any repo in one HTML page. On request it copies the repo first, isolated, and tours the copy. | Python 3, `git`, a browser |
 | `sigmaresearch` | Reads public sources (Reddit, X, Hacker News, GitHub, Stack Overflow, YouTube, arXiv, SEC EDGAR, other languages) and counts only those read in full. | Python 3 |
 | `sigmadeeplook` | Looks inside what an agent cannot read: video, audio, scans, hidden Excel sheets, SQLite, binaries. `--ask` gives one exact answer. | Python 3.10+; optional ffmpeg, tesseract and more (`look.py doctor`) |
-| `sigmafinanceman` | Judges any money decision (stocks, 100-stock screens, PE/VC, homes, salaries, taxes, cars, budgets) from one ~95k-token file. Runs Gear 1 (fast/phone) or Gear 2 (deep institutional funnels & 100-page PDFs), verdict first, with or without tools. | None. Optional: Python 3.10+ with `openpyxl` and `python-pptx` for `scripts/finman.py` |
+| `sigmafinanceman` | Judges any money decision (stocks, 100-stock screens, PE/VC, homes, salaries, taxes, cars, budgets) from a lean core that loads one topic file at a time (~107k tokens in all). Runs Gear 1 (fast/phone) or Gear 2 (deep institutional funnels & 100-page PDFs), verdict first, with or without tools. | None. Optional: Python 3.10+ with `openpyxl` and `python-pptx` for `scripts/finman.py` |
 | `sigmagamemaster` | Designs, balances and diagnoses a game: units and factions, cost curves, counters, economy, randomness, difficulty. A small map loads only the knowledge files a task needs; the balance file is distilled from *Game Balance* (Schreiber and Romero). | |
 | `sigmawrite` | Plain technical English for every reply, until you turn it off. "humanize" rewrites a draft to read like a person wrote it, every fact kept ([blader/humanizer](https://github.com/blader/humanizer)); "easy talk" adds an interactive status board. | Python 3 for the optional fact check |
 | `sigmacourse` | Plans and builds a tutorial, guide or course of any size. It starts from what the learner can do at the end and derives the parts and the process from that. | |

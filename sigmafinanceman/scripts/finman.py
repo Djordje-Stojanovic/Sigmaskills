@@ -3,7 +3,7 @@
 
   python finman.py dcf MSFT [--set growth_y1=0.12 --set terminal_g=0.02] [--out DIR] [--formats xlsx,pptx,svg,html]
   python finman.py lbo CROX | comps MSFT --peers AAPL,GOOGL,META | three MSFT | ratios MSFT | analyze MSFT | score MSFT | earnings MSFT
-  python finman.py budget household.json           a personal monthly budget (format: SKILL.md)
+  python finman.py budget household.json           a personal monthly budget (format: references/personal-finance.md)
   python finman.py dividend KO                     dividend discount model, dividend safety, owner earnings, buybacks, quality
   python finman.py venture deal.json               cap table with SAFEs, notes and pool; rounds; exit waterfall; VC method; power law
   python finman.py purchase gpu.json               buy vs lease vs rent, total cost, payback, NPV/IRR, depreciation (vast.ai rent live)

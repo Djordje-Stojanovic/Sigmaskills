@@ -358,7 +358,7 @@ def priced_round(S0, pool_free, rnd, converting=()):
 
 
 def venture(data):
-    """data: see SKILL.md. Returns the cap table after each round, the waterfall at each exit, the VC method and
+    """data: see references/other-investments.md and assets/venture-example.json. Returns the cap table after each round, the waterfall at each exit, the VC method and
     the portfolio maths."""
     holders = {fd["name"]: {"shares": float(fd["shares"]), "class": "common", "invested": 0.0, "pref": 0.0, "participating": False}
                for fd in data["founders"]}
@@ -618,7 +618,7 @@ def venture_report(data, r):
 # ---------- 3. purchases and hardware: buy vs lease vs rent, TCO, payback, NPV/IRR, depreciation, resale ----------
 
 def purchase(p, uses=None, rent=None, resale=None):
-    """p: see SKILL.md. Monthly model over the life; all three options deliver the same use.
+    """p: see references/buying-selling-planning.md and assets/purchase-example.json. Monthly model over the life; all three options deliver the same use.
     uses, rent and resale override the base case (the scenarios and the grid use them)."""
     life = int(p["life_years"] * 12)
     r_m = (1 + val(p, "discount_rate")) ** (1 / 12) - 1
@@ -986,7 +986,7 @@ def no_yield_report(ticker, h, cpi_src, r, ratio_ticker=None, o=None):
 # ---------- 6. collectibles: sold comparables, grading premium, fees, liquidity, population ----------
 
 def collectible(data, live=None, live_currency="USD"):
-    """data: see SKILL.md. live: optional [(label, price)] reference prices fetched from an API (in live_currency, default USD)."""
+    """data: see references/other-investments.md and assets/collectible-example.json. live: optional [(label, price)] reference prices fetched from an API (in live_currency, default USD)."""
     user_cur = data.get("currency", "USD")
     live_cur = live_currency or data.get("live_currency") or "USD"
     fees = data.get("fees", {})
