@@ -15,23 +15,21 @@ test('sigmafinanceman: offline selftest of every model, the reverse DCF, the sce
   assert.match(r.stdout, /PASS {2}Post-money SAFE owns amount \/ cap/);
 });
 
-// SKILL.md is the lean core and router; each topic lives in references/<file>.md and starts with its `## ` heading.
-// Every topic has a token budget on the OpenAI tokenizer (o200k_base). The file list and each file's first heading are
-// always enforced, and SKILL.md must link every topic file; exact token caps run when tiktoken is installed.
+// SKILL.md is the lean core and router; the topics live in at most 5 references/<file>.md files (owner, N709), each
+// holding whole `## ` sections in order. Every file has a token budget on the OpenAI tokenizer (o200k_base). The file
+// list and each file's section headings are always enforced, and SKILL.md must link every file; exact token caps run
+// when tiktoken is installed.
 const BUDGET = [
-  { file: 'SKILL.md', heading: '# SigmaFinanceMan', cap: 3800 },
-  { file: 'references/legend.md', heading: '### Legend', cap: 2100 },
-  { file: 'references/grill.md', heading: '## Grill', cap: 5300 },
-  { file: 'references/method.md', heading: '## Method', cap: 15600 },
-  { file: 'references/numbers.md', heading: '## Numbers', cap: 8950 },
-  { file: 'references/stocks-valuation.md', heading: '## Stocks: valuation', cap: 19500 },
-  { file: 'references/stocks-business.md', heading: '## Stocks: the business', cap: 16450 },
-  { file: 'references/other-investments.md', heading: '## Other investments', cap: 11000 },
-  { file: 'references/personal-finance.md', heading: '## Personal finance', cap: 6300 },
-  { file: 'references/buying-selling-planning.md', heading: '## Buying, selling, planning', cap: 4300 },
-  { file: 'references/austria.md', heading: '## Austria', cap: 5300 },
-  { file: 'references/europe-other-countries.md', heading: '## Europe and other countries', cap: 3000 },
-  { file: 'references/output.md', heading: '## Output', cap: 6950 },
+  { file: 'SKILL.md', headings: ['# SigmaFinanceMan'], cap: 3800 },
+  { file: 'references/workflow.md', headings: ['## Grill', '## Method', '## Output', '### Legend'], cap: 29950 },
+  { file: 'references/numbers.md', headings: ['## Numbers'], cap: 8950 },
+  { file: 'references/stocks.md', headings: ['## Stocks: valuation', '## Stocks: the business'], cap: 35950 },
+  { file: 'references/other-investments.md', headings: ['## Other investments'], cap: 11000 },
+  {
+    file: 'references/personal-and-tax.md',
+    headings: ['## Personal finance', '## Buying, selling, planning', '## Austria', '## Europe and other countries'],
+    cap: 18900,
+  },
 ];
 const TOTAL_CAP = 108000;
 
@@ -40,9 +38,11 @@ test('sigmafinanceman: each topic file stays within its o200k_base token budget'
   const onDisk = ['SKILL.md', ...readdirSync(path.join(dir, 'references')).filter((n) => n.endsWith('.md')).map((n) => `references/${n}`)];
   assert.deepEqual(onDisk.sort(), BUDGET.map((b) => b.file).sort(), 'every topic file needs a budget row, and every row a file');
   const texts = BUDGET.map((b) => readFileSync(path.join(dir, b.file), 'utf8').replace(/\r\n/g, '\n'));
+  assert.ok(onDisk.length <= 6, 'at most 5 reference files besides SKILL.md');
   BUDGET.forEach((b, i) => {
-    const first = texts[i].split('\n').find((l) => l.startsWith('#'));
-    assert.equal(first, b.heading, `${b.file} must start with its heading`);
+    const lines = texts[i].split('\n');
+    assert.deepEqual(lines.filter((l) => b.headings.includes(l)), b.headings, `${b.file} must hold its sections in order`);
+    assert.equal(lines.find((l) => l.startsWith('#')), b.headings[0], `${b.file} must start with its first section`);
     if (b.file !== 'SKILL.md') assert.ok(texts[0].includes(`](${b.file})`), `SKILL.md must link ${b.file}`);
   });
   const raw = texts.join('\n');

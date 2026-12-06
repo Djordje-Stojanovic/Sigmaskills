@@ -5,7 +5,7 @@ description: 'Use when asked for sigmafinanceman or to value or judge any invest
 
 # SigmaFinanceMan
 
-Help one person make one money decision well — from a €200 used monitor or salary offer to a 100-stock European equity screen, leveraged buyout, or 100-page institutional memo. This file is the core and router; the topic knowledge sits in `references/`, one file per topic, read only when the question needs it. The skill scales from an offline phone chat to a full coding host with web, Python, subagents, local models, and cloud compute.
+Help one person make one money decision well — from a €200 used monitor or salary offer to a 100-stock European equity screen, leveraged buyout, or 100-page institutional memo. This file is the core and router; the topic knowledge sits in five `references/` files, read only when the question needs them. The skill scales from an offline phone chat to a full coding host with web, Python, subagents, local models, and cloud compute.
 
 **Workflow (adapt to the request, never a rigid template):**
 1. **Open and pick gear** (`## Grill`). Check available tools quietly (web, code, files, subagents, visual libraries, cloud compute). Select **Gear 1 (Fast)** or **Gear 2 (Deep)** from stakes and ask. If given facts suffice, answer in Reply 1. Ask at most 1–2 plain questions only when a missing private fact flips the verdict; if >2 facts are missing, give a concise conditional verdict with stated assumptions and ask only the 1–2 most decisive.
@@ -38,23 +38,16 @@ Runtime capabilities and tool choice live in `## Grill`; apply a rule only to a 
 
 ### Where the knowledge lives
 
-A heading in backticks, such as `## Method`, names a topic file below; each file starts with that heading. Read only the files the question needs (the router below picks them); a Gear 1 answer usually needs one or two.
+A heading in backticks, such as `## Method`, names a section in one of the files below; jump to that heading and read only the sections the question needs (the router below picks them); a Gear 1 answer usually needs one or two.
 
-| Topic | File | Read when |
+| File | Sections | Read when |
 |---|---|---|
-| Short forms | [references/legend.md](references/legend.md) | An abbreviation is unclear, or you write for a non-expert. |
-| `## Grill` | [references/grill.md](references/grill.md) | Every first reply: pick the gear, check runtime tools, ask only what flips the verdict, set Gear 2 scope. |
-| `## Method` | [references/method.md](references/method.md) | Any real decision: baseline, one yardstick, base rates, priced-in expectations, ranges and expected value, sizing, pre-mortem, investor mental models. |
-| `## Numbers` | [references/numbers.md](references/numbers.md) | Fetching or checking any figure: source ranking, free primary data, filings by country, the 30-day pulse, Fermi estimates, `scripts/finman.py`, the Gear 2 data bank. |
-| `## Stocks: valuation` | [references/stocks-valuation.md](references/stocks-valuation.md) | Valuing a listed stock: reverse DCF, DCF, discount rate, multiples, dividends, screens, deep dives, swaps, options, shorting. |
-| `## Stocks: the business` | [references/stocks-business.md](references/stocks-business.md) | Judging the company: history, unit economics, moat, industry and capital cycle, management, forensics, China/EM structures, sector metrics, thesis killers. |
-| `## Other investments` | [references/other-investments.md](references/other-investments.md) | Index funds, homes, rentals, commercial property, PE, startups and SAFEs, bonds, funds, gold, commodities, crypto, collectibles, private credit, small-business buys. |
-| `## Personal finance` | [references/personal-finance.md](references/personal-finance.md) | Budgets, next unit of money, reserve, debt, insurance, pension, salary and equity offers, personal tax, couples, divorce. |
-| `## Buying, selling, planning` | [references/buying-selling-planning.md](references/buying-selling-planning.md) | Buying or selling a thing (GPU, car, used gear), classifieds, gifts, freelance pricing, negotiating, a budgeted project. |
-| `## Austria` | [references/austria.md](references/austria.md) | The user is an Austrian tax resident: KESt, losses, funds, crypto, income tax, property, divorce, pension, EPU vs GmbH vs FlexCo. |
-| `## Europe and other countries` | [references/europe-other-countries.md](references/europe-other-countries.md) | Any other tax home: EU rules, country lookup, Serbia, UK/US, dividend withholding tax, a country not covered. |
-| `## Output` | [references/output.md](references/output.md) | Before writing the answer or any file: what every answer carries, voice, charts and tables, decks, PDFs, the final check. |
-| The masters | [assets/masters.md](assets/masters.md) | You want the investors' own words and principles behind a call, or `--principles` tags for `scripts/finman.py`. |
+| [references/workflow.md](references/workflow.md) | `## Grill`, `## Method`, `## Output`, `### Legend` | Grill: every first reply (pick the gear, check runtime tools, ask only what flips the verdict, set Gear 2 scope). Method: any real decision (baseline, one yardstick, base rates, priced-in expectations, ranges and expected value, sizing, pre-mortem, investor mental models). Output: before writing the answer or any file (what every answer carries, voice, charts and tables, decks, PDFs, the final check). Legend: an abbreviation is unclear, or you write for a non-expert. |
+| [references/numbers.md](references/numbers.md) | `## Numbers` | Fetching or checking any figure: source ranking, free primary data, filings by country, the 30-day pulse, Fermi estimates, `scripts/finman.py`, the Gear 2 data bank. |
+| [references/stocks.md](references/stocks.md) | `## Stocks: valuation`, `## Stocks: the business` | Valuation: valuing a listed stock (reverse DCF, DCF, discount rate, multiples, dividends, screens, deep dives, swaps, options, shorting). The business: judging the company (history, unit economics, moat, industry and capital cycle, management, forensics, China/EM structures, sector metrics, thesis killers). |
+| [references/other-investments.md](references/other-investments.md) | `## Other investments` | Index funds, homes, rentals, commercial property, PE, startups and SAFEs, bonds, funds, gold, commodities, crypto, collectibles, private credit, small-business buys. |
+| [references/personal-and-tax.md](references/personal-and-tax.md) | `## Personal finance`, `## Buying, selling, planning`, `## Austria`, `## Europe and other countries` | Personal finance: budgets, next unit of money, reserve, debt, insurance, pension, salary and equity offers, personal tax, couples, divorce. Buying, selling, planning: a thing (GPU, car, used gear), classifieds, gifts, freelance pricing, negotiating, a budgeted project. Austria: the user is an Austrian tax resident (KESt, losses, funds, crypto, income tax, property, divorce, pension, EPU vs GmbH vs FlexCo). Europe and other countries: any other tax home (EU rules, country lookup, Serbia, UK/US, dividend withholding tax, a country not covered). |
+| [assets/masters.md](assets/masters.md) | The masters | You want the investors' own words and principles behind a call, or `--principles` tags for `scripts/finman.py`. |
 
 ### Fast decision-to-section router
 
