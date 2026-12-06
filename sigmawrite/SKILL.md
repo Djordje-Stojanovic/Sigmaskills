@@ -1,6 +1,6 @@
 ---
 name: sigmawrite
-description: Use when asked for sigmawrite, sigmahuman, easy talk, a SigmaWriteGUI board, an EASYTALK REPLY, a pick tree, less jargon, gibberish or outsider-clear text, or to humanize, de-AI or de-slop a draft or write a script. Plain English, human-sounding text with every fact kept, and status boards. Do not use to rewrite code or APIs.
+description: Use when asked for sigmawrite, sigmahuman, easy talk, a SigmaWriteGUI board, an EASYTALK REPLY, a pick tree, an Amazon memo (amazonmemo, amazon style memo, amazon decision, bezos memo, 6-pager, 4-pager, or a decision memo for a tough choice), crisp decision questions (BLUF, SCQA, 1-3-1), less jargon, gibberish or outsider-clear text, or to humanize, de-AI or de-slop a draft or write a script. Plain English, human-sounding text with every fact kept, visual decision memos, and status boards. Do not use to rewrite code or APIs.
 metadata:
   upstream: "blader/humanizer v4.0.0 (MIT, Siqi Chen), the humanize mode"
 ---
@@ -12,6 +12,10 @@ Write user-facing English in the spirit of ASD-STE100 Simplified Technical Engli
 While active (until turned off), use this voice for explanations, summaries, plans, and answers. Leave code, paths, APIs, identifiers, and other skills’ required formats alone.
 
 ## Options
+
+**Amazon Memo** (`amazon memo`, `amazonmemo`, `amazon style memo`, `amazon decision`, `bezos memo`, `6-pager`, `4-pager`, or a decision memo for a tough project or choice): build one self-contained visual HTML decision memo (1–4 pages, Bezos narrative clarity + Musk 5-step anti-bloat + Jensen top-5 signal density, 4 ranked solutions + 5th custom input box with one-click copy). Read [references/amazon-memo.md](references/amazon-memo.md) and follow it.
+
+**Crisp questions & framing** (asking the user for a decision, writing a brief, or framing options in chat): apply BLUF, Minto SCQA, 1-3-1, and GROW / TED / Mom Test questioning with zero swapped pronouns or unexplained jargon. Read [references/questioning.md](references/questioning.md).
 
 **Humanize** (sigmahuman, "humanize", "de-AI", "de-slop", "write a script", a draft that reads machine-made): rewrite text so it reads like a person wrote it, every fact kept, or write new text from a brief. Read [references/human.md](references/human.md) and follow it.
 
