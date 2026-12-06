@@ -64,7 +64,7 @@ Publish the file on a branch `sigmareview/YYYY-MM-DD` as one pull request that a
 
 ## Final response
 
-The pull request URL, the finding counts by priority and evidence class, the single highest-leverage fix, and the main coverage limit. The report stays in the file, not in chat.
+The pull request URL, the finding counts by priority and evidence class, the single highest-leverage fix, and the main coverage limit — framed BLUF-first in plain executive English (SigmaWrite's `references/questioning.md`). The report stays in the file, not in chat; when the user wants a visual decision memo over major trade-offs from the review, offer `/sigmawrite amazon memo` (SigmaWrite's `references/amazon-memo.md`).
 
 ## Personal instructions
 

@@ -26,29 +26,35 @@ Done or running: 1-2. Open: 3-4. Next: 3.
 ====================================================================
 OPEN, ONE AT A TIME
 
-### 3. Which old disk images can go?   (NOW)
-Why:  the backup disk is 94 % full; the nightly backup fails at 100 %.
-Done: you said keep every photo. I measured three old images: 410 GB.
-Left: pick which images go.
-Pick:
-  A. Delete all three: frees 410 GB, cannot be undone. ★
-  B. Keep the newest: frees 290 GB, cannot be undone.
-  C. Move all three to the spare disk: frees 410 GB, can be undone, 2 h copy.
+### 3. Delete old disk images to free space?   (NOW)
+Question:          Which old disk images should I delete before tonight's backup fails?
+My recommendation: Pick A — it clears 410 GB at once and keeps every photo untouched.
+Context:           The backup disk is 94% full and fails at 100%. Three old images take 410 GB; your photos stay safe.
+History (folded):  Earlier you asked to keep every photo.
+Media:             [attach disk-usage screenshot or chart when helpful]
+Choices:
+  A (Recommended): Delete all three images (frees 410 GB, irreversible).
+  B:               Keep the newest image, delete two (frees 290 GB, irreversible).
+  C:               Move all three to the spare disk (frees 410 GB, reversible, 2 h copy).
+  D:               Other (write your own answer).
 ```
 
 The .txt is the one record. Every topic stays in it. Add a new topic at the end of the open list, rewrite a card after each answer, keep the header line current, and move `(NOW)` to the topic in chat. When a worker starts, the topic moves up as AGENT RUNNING; when its PR merges, it turns DONE with the PR and one line on what changed. Renumber top to bottom after each move.
 
 On "sigmadebug gui", use a SigmaWrite GUI board (SigmaWrite's `references/gui.md`) in place of the .txt, everywhere below: one `DO` card per topic with the card below and a status. Replies come back as an `EASYTALK REPLY`.
 
-## 2. Talk: one card per message
+## 2. Talk: one Decision Card per message
 
-Each message carries one topic, as one card. Check its facts again first if an hour has passed or a worker touched that area.
+Each message carries one topic, as one **BLUF + Minto SCQA + 1-3-1 Decision Card** (full rules in SigmaWrite's `references/questioning.md`). Check its facts again first if an hour has passed or a worker touched that area.
 
-- **Title:** the decision as a question, in the project's words. The owner may have forgotten the topic, so the card must stand alone.
-- **Why:** why the topic exists and what breaks if nobody acts. One or two sentences.
-- **Done:** the state now: what is known, decided, built or measured, including the owner's last answer. Rewrite it each time; never replay the chat. What changed since the owner last saw it comes first. "Nothing yet" is fine.
-- **Left:** the one thing still open. Look up every fact yourself; ask only for the owner's choice.
-- **Pick:** three options, A, B and C. A is your pick, marked ★, chosen from the owner's words, steering files and past answers. Each option names what it costs and whether it can be undone.
+- **Question:** one sharp, direct question ending in `?`, up front. The owner may have forgotten the topic, so the card must stand alone.
+- **My recommendation:** your single best pick (`A`) and the decisive reason why in 1–2 sentences, grounded in the owner's words, steering files, and past answers.
+- **Context:** 1–2 short sentences of plain status — what exists now, what changed since the owner last saw it, and what breaks if nobody acts. Look up every fact yourself; never replay raw logs.
+- **History** *(folded / optional)*: earlier quotes, dates, or prior steps tucked out of the main flow. Never use swapped labels like `"What I said"` / `"What you answered"` — `"you"` always means the owner and `"I"` always means the agent.
+- **Media** *(whenever applicable)*: attach a screenshot, chart, or clip directly when showing beats telling.
+- **Choices:** three tailored options — **A (Recommended)**, **B**, **C** (each naming its trade-off, cost, and reversibility) — plus **D: Other** for the owner's own words.
+
+Keep quick cards under ~120 words, with zero unexplained filenames, ticket IDs, or jargon. For a complex multi-option topic that needs visual trade-offs, offer a 1–4 page visual HTML **Amazon Memo** (SigmaWrite's `references/amazon-memo.md`, 4 ranked solutions + 5th custom box); if more than 10 independent decisions pile up, split them into two separate memos or lists unless the owner asks for all in one.
 
 **Grill until clear.** A topic is clear when no branch is open and nothing is assumed in silence. When an answer leaves a gap or reads two ways, ask one hard follow-up on the same topic and redo the options (a grilling skill helps when installed).
 
@@ -56,7 +62,7 @@ Each message carries one topic, as one card. Check its facts again first if an h
 
 **Status pings.** Between topics, one line: `4 open: which port? (A ★ 8080)`.
 
-**Voice.** Every word the owner reads is plain English that sounds like a person wrote it (SigmaWrite and its Humanize mode, when installed). The short version: say what a thing does before you name it; one idea per sentence, about 20 words; numbers, not adjectives; never a bare id ("PR #12, sessions last 3 months"); no "not X but Y", no one-line closers, no bold on every line.
+**Voice.** Every word the owner reads is plain English that sounds like a person wrote it (SigmaWrite's `references/questioning.md` and `references/human.md`, when installed). Say what a thing does before you name it; one idea per sentence, about 20 words; numbers, not adjectives; never a bare id ("PR #12, sessions last 3 months"); no "not X but Y", no one-line closers, no bold on every line.
 
 ## 3. Plan each clear topic
 
@@ -160,6 +166,6 @@ The owner may name a model to answer for the owner ("use a medium subagent as my
 
 **Start it.** Use the harness's own subagent when it runs that model ([harnesses.md](harnesses.md)). For a model of another provider, find the way this machine starts one: an orchestrator tool the harness gives you (T3 Code: `delegate_task`), or that provider's own CLI run headless. Example that worked: in T3 Code, `t3 thread start . - --provider <instance id> --model <slug> --wait`, with the hand-off on stdin (instance ids in `~/.t3/userdata/settings.json`, `providerInstances`). When the first way fails, try 2-3 others before you tell the owner, and name the one that worked.
 
-**Its prompt:** the goal, where the owner's steering files and past answers are, the card format (Why, Done, Left, Pick), and "pick a letter, give one line of reason, flag anything the owner might not pick".
+**Its prompt:** the goal, where the owner's steering files and past answers are, the BLUF Decision Card format (Question, My recommendation, Context, History, Media, Choices), and "pick a letter, give one line of reason, flag anything the owner might not pick".
 
 Treat each proxy answer like the owner's own: grill it until the topic is clear, then plan and ship it. An irreversible or data-deleting choice waits for the owner's own yes.

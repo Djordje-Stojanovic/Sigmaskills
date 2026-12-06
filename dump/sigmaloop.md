@@ -56,7 +56,7 @@ The prompt must use what the user's harness can really do: a prompt that calls a
 
 ## 3. Ask one dense round
 
-One numbered message. Each question gives `Recommended: <best default>` and `Alternative: <strong second option>` with a few words of why, drawn from step 1; the third option is always the user's own answer. The user can reply "all recommended". State a fact the repo gives instead of asking it, and leave out a question the shape makes empty (S has no crew). Wait for the reply. No second round.
+One numbered message framed BLUF + SCQA + 1-3-1 (SigmaWrite's `references/questioning.md`; zero swapped pronouns or unexplained jargon; split >10 independent decisions into two runs/memos unless asked otherwise). Each question gives `Recommended: <best default>` and `Alternative: <strong second option>` with a few words of why, drawn from step 1; the third option is always the user's own answer. The user can reply "all recommended". State a fact the repo gives instead of asking it, and leave out a question the shape makes empty (S has no crew). Wait for the reply. No second round. If the open work holds a tough architectural fork before building, offer `/sigmawrite amazon memo` (SigmaWrite's `references/amazon-memo.md`) first.
 
 1. **Shape.** S, M or L, with the table above. `Recommended:` S for fewer than about 5 independent items or a host that cannot start agents; M for a spec that splits by files; L when builds or checks are too heavy for the user's machine. `Alternative:` the next shape down.
 2. **Done.** The one command whose printed output proves done, and/or a time and zone; and what counts as one accepted unit. `Recommended:` the tracker's own status command plus a time cap; accepted units per hour. `Alternative:` a time cap only.

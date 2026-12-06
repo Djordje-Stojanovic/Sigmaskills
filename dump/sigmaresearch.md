@@ -57,7 +57,7 @@ Exit 1 means the plan is not met: read the missing pages; a digest never becomes
 
 Keep a ledger as you read: platform, canonical URL, date, access date, route, evidence, scope (full post, visible replies, feed excerpt, snippet only). Use primary sources for technical claims and numbers. Votes and `rank` choose what to read; they prove nothing. Ten replies from one author are one source. Quote the exact words that carry a claim, with the permalink.
 
-Return a concise answer with links near the claims, then these sections in this order:
+Return a concise BLUF-first answer (SigmaWrite's `references/questioning.md`) with links near the claims, then these sections in this order (when the findings feed a tough multi-option decision, offer to turn them into a 1–4 page visual HTML memo via `/sigmawrite amazon memo`, SigmaWrite's `references/amazon-memo.md`):
 
 - `## Sources`: table `Platform | URL | Published | Accessed | Route | Scope | Evidence`. Canonical URLs, dates `YYYY-MM-DD` or `unknown`, partial reads named in Scope, literal pipes escaped. `None` if nothing could be read. Under a counted plan, add the tally line (counted of planned, meta sources, digests).
 - `## Contradictions`: `claim: [source A] says X; [source B] says Y; stronger because ...`. `None found` only after you looked. Keep every disagreement visible.

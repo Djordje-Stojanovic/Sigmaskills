@@ -47,7 +47,7 @@ First look for existing SigmaImprove issues or local files for the same category
 
 ## Final response
 
-In chat: a table of the issues created or updated (category, number of entries, link or path), the three entries with the most impact, the leaders compared against, the categories scanned with nothing strong, and any SigmaReview defects noticed, one line each. Offer to discuss any issue in depth.
+In chat: a BLUF-first summary (SigmaWrite's `references/questioning.md`) with a table of the issues created or updated (category, number of entries, link or path), the three entries with the most impact, the leaders compared against, the categories scanned with nothing strong, and any SigmaReview defects noticed, one line each. Offer to discuss any issue in depth or turn a major strategic choice into a 1–4 page visual HTML memo (`/sigmawrite amazon memo`, SigmaWrite's `references/amazon-memo.md`).
 
 ## Personal instructions
 

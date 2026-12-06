@@ -57,7 +57,7 @@ Build the report page by [report.md](references/report.md) (not in Fast, unless 
 
 Reply shape: **Verdict** (blunt, with the key numbers) · **Delete list** (ranked by gain, the cuts expected back marked; then what stays, each with its person and number) · **Dumb requirements** (each with its owner and the question to ask) · **Bottleneck** (the constraint and how to remove it) · **Smallest ship** · **Do not automate yet** · the issue link and the page link.
 
-In Review and Grill, end with one question: **"Run SigmaShip end to end on #N?"** Recommend yes when the smallest ship is clear; on yes, run it on that issue. In Fast, five lines instead: what shipped, the PR, the measured gain, what was deleted, what is next.
+In Review and Grill, end with one BLUF + 1-3-1 question (SigmaWrite's `references/questioning.md`): **"Run SigmaShip end to end on #N?"** Recommend yes when the smallest ship is clear; on yes, run it on that issue. For a heavy architectural cut or competing-options call that needs visual trade-offs, offer `/sigmawrite amazon memo` (SigmaWrite's `references/amazon-memo.md`). In Fast, five lines instead: what shipped, the PR, the measured gain, what was deleted, what is next.
 
 ## Personal instructions
 

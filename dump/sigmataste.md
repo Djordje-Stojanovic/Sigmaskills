@@ -30,7 +30,7 @@ No questions yet. In a few minutes, find:
 
 ## 2. Ask one round
 
-One numbered message, at most 10 questions, each with `Recommended:` and a few words of why. The first is always the lens choice: a multi-select of all 14 lenses with your recommended set. The questions and how to pick each recommendation: [questions.md](references/questions.md). Wait for the reply; no second round.
+One numbered message, at most 10 questions, each with `Recommended:` and a few words of why (apply BLUF + SCQA + 1-3-1 and plain executive English from SigmaWrite's `references/questioning.md`, zero swapped pronouns). The first is always the lens choice: a multi-select of all 14 lenses with your recommended set. The questions and how to pick each recommendation: [questions.md](references/questions.md). Wait for the reply; no second round. For a high-stakes visual direction choice across competing options, offer `/sigmawrite amazon memo` (SigmaWrite's `references/amazon-memo.md`).
 
 ## 3. Look hard, one lens at a time
 
