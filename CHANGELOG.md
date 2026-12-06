@@ -32,6 +32,10 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Added
+
+- **`sigmawrite` (`Amazon Memo` + crisp questioning modes).** Adds the **Amazon Memo** decision mode (`amazon memo`, `amazonmemo`, `amazon style memo`, `amazon decision`, `bezos memo`, `6-pager`, `4-pager`) in `sigmawrite/references/amazon-memo.md` with a self-contained, dark/light-aware HTML template (`sigmawrite/memo-template.html`) written to an ephemeral output folder (`$TMPDIR/sigma-memos/`, `%TEMP%\sigma-memos\`, or gitignored `.scratch/memos/`). Memos pair Bezos narrative clarity, Musk five-step anti-bloat (1–4 pages; split above 10 independent decisions), and Jensen top-5 signal density across four sections: Executive BLUF & Decision Ask, Current State & Hard Facts, Visual Option Comparison & Trade-Offs (SVG chart + comparison table), and 4 ranked solutions (`#1`–`#4` with pros, cons, effort, cost, and reversibility) plus a `#5` custom input box with one-click copy. Also adds `sigmawrite/references/questioning.md` covering BLUF, Minto SCQA, 1-3-1, GROW, TED, and The Mom Test for crisp everyday decision asks.
+
 ## [0.34.0] — 2026-12-04
 
 ### Added

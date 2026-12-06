@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon Decision Memo</title>
+<script>
+/* ===== MEMO DATA: edit only this block ===== */
+const MEMO = {
+  title: "Choose the primary data-sync strategy for mobile clients",
+  subtitle: "A 2-page decision memo weighing reliability, engineering effort, cost, and reversibility.",
+  meta: {
+    date: "2026-12-06",
+    author: "Engineering",
+    scope: "2-page memo · 1 decision",
+    deadline: "Decision needed before next Tuesday's planning cutoff"
+  },
+  bluf: {
+    ask: "Approve the offline-first sync architecture for v2 so mobile users stop losing edits on flaky connections.",
+    summary: "Adopt a local SQLite write queue with batched background sync (#1). It eliminates silent data loss within three weeks, stays reversible behind one storage interface, and avoids the recurring fees or operational load of running a custom real-time sync engine.",
+    whyNow: "Support tickets from dropped mobile drafts doubled last quarter as field usage expanded to low-signal areas.",
+    signals: [
+      { label: "Draft loss rate", value: "6.4% of offline sessions", tone: "risk" },
+      { label: "Recommended effort", value: "3 weeks · 1 engineer", tone: "ok" },
+      { label: "Reversibility", value: "Two-way door", tone: "ok" },
+      { label: "Monthly infra delta", value: "$0 added server cost", tone: "info" }
+    ]
+  },
+  currentState: {
+    narrative: [
+      "Mobile clients currently send every form edit directly to the REST API and hold unsaved changes only in memory. When a user enters an elevator or loses cellular reception mid-edit, the request times out and the app resets the draft on reload.",
+      "Two earlier mitigations fell short. Increasing HTTP retry timeouts from 10s to 30s froze the UI without recovering from app restarts. Adding a flat key-value cache helped single fields but corrupted multi-step records when two retries arrived out of order."
+    ],
+    facts: [
+      { label: "Affected users", value: "1,850 weekly active mobile sessions" },
+      { label: "Current failure mode", value: "Silent draft wipe after 30s timeout or OS background kill" },
+      { label: "Hard constraint", value: "Must work with the existing REST API without changing backend tables" },
+      { label: "Unknown / estimate", value: "Conflict rate when two devices edit one record simultaneously (est. <1%)" }
+    ],
+    worked: [
+      "Existing REST endpoints already accept duplicate-safe retry tokens (idempotency keys) on writes.",
+      "Users rarely edit the same record from two devices during the same minute."
+    ],
+    failed: [
+      "Longer HTTP timeouts blocked UI interaction without surviving app restarts.",
+      "Flat key-value caching dropped relational ordering across multi-step saves."
+    ]
+  },
+  comparison: {
+    caption: "Relative fit across four deciding criteria (0–100; higher bar = stronger fit on that dimension).",
+    metrics: ["Reliability", "Build Speed", "Low Maintenance", "Reversibility"],
+    bars: [
+      { rank: 1, name: "#1 Local SQLite Queue", scores: [92, 80, 86, 88] },
+      { rank: 2, name: "#2 Managed Sync SDK", scores: [95, 72, 68, 42] },
+      { rank: 3, name: "#3 Patch Draft Cache", scores: [48, 95, 60, 92] },
+      { rank: 4, name: "#4 Custom Live-Merge", scores: [96, 22, 34, 28] }
+    ],
+    diagramSvg: "",
+    columns: ["Option", "Reliability", "Effort", "Ongoing Cost", "Reversibility"],
+    rows: [
+      ["#1 Local SQLite Queue ★", "Survives restarts & offline", "3 weeks", "$0 added infra", "Two-way door"],
+      ["#2 Managed Sync SDK", "Real-time & offline", "4 weeks", "~$400/mo vendor fee", "One-way door"],
+      ["#3 Patch Draft Cache", "Partial; fragile ordering", "4 days", "$0 infra; bug churn", "Two-way door"],
+      ["#4 Custom Live-Merge", "Full multi-device merge", "12+ weeks", "~$1.5k/mo sync servers", "One-way door"]
+    ]
+  },
+  options: [
+    {
+      rank: 1,
+      recommended: true,
+      title: "Local SQLite write queue with batched background sync",
+      effort: "3 weeks · 1 engineer",
+      cost: "$0 added infra",
+      reversibility: "Two-way door",
+      thesis: "Write every edit locally to SQLite first, then drain queued mutations in order using the existing duplicate-safe REST endpoints whenever connectivity returns.",
+      pros: [
+        "Eliminates silent draft loss across offline stretches and OS app kills.",
+        "Reuses the current REST backend with zero new server infrastructure.",
+        "Encapsulated behind one storage adapter, so you can swap or extend it later."
+      ],
+      cons: [
+        "Keeps whichever save lands newest when two devices edit the same record at once, instead of merging fields live.",
+        "Requires writing and testing local database migrations on mobile clients."
+      ]
+    },
+    {
+      rank: 2,
+      recommended: false,
+      title: "Adopt a managed third-party offline sync SDK",
+      effort: "4 weeks + vendor setup",
+      cost: "~$400/mo vendor fee",
+      reversibility: "One-way door",
+      thesis: "Replace direct REST writes with a hosted sync platform that replicates client tables automatically and handles conflict resolution out of the box.",
+      pros: [
+        "Delivers real-time multi-device sync and built-in conflict policies.",
+        "Offloads local queue edge cases to a specialized vendor."
+      ],
+      cons: [
+        "Adds recurring per-active-user pricing and a new external dependency.",
+        "Tightly couples mobile data models to proprietary SDK schemas."
+      ]
+    },
+    {
+      rank: 3,
+      recommended: false,
+      title: "Harden the existing key-value draft cache and retry banner",
+      effort: "4 days",
+      cost: "$0 added infra",
+      reversibility: "Two-way door",
+      thesis: "Keep direct REST calls, serialize full form payloads into the existing local cache with sequence numbers, and prompt users to retry failed saves manually.",
+      pros: [
+        "Ships in under a week with minimal code footprint.",
+        "Stops total draft loss on single-screen forms immediately."
+      ],
+      cons: [
+        "Still forces users to tap retry manually after every drop.",
+        "Does not preserve ordering across linked multi-step records."
+      ]
+    },
+    {
+      rank: 4,
+      recommended: false,
+      title: "Build a custom real-time merge engine (CRDT)",
+      effort: "12+ weeks · 2 engineers",
+      cost: "~$1.5k/mo sync servers",
+      reversibility: "One-way door",
+      thesis: "Introduce conflict-free replicated data types (CRDTs) and a WebSocket sync gateway so multiple devices merge field-level edits live without conflicts.",
+      pros: [
+        "Full ownership with zero third-party license fees.",
+        "Handles simultaneous multi-device editing cleanly."
+      ],
+      cons: [
+        "Delays relief for field users by a full quarter.",
+        "Solves a <1% concurrent-edit problem at 4x the engineering and maintenance cost."
+      ]
+    }
+  ]
+};
+/* ===== END MEMO DATA ===== */
+</script>
+<style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --line: #e4e4e7;
+  --line-strong: #d4d4d8;
+  --ink: #18181b;
+  --body: #27272a;
+  --mute: #52525b;
+  --acc: #047857;
+  --acc-hover: #065f46;
+  --acc-soft: rgba(4, 120, 87, 0.08);
+  --acc-line: rgba(4, 120, 87, 0.35);
+  --on-acc: #ecfdf5;
+  --ok: #047857;
+  --ok-soft: rgba(4, 120, 87, 0.10);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.10);
+  --risk: #b91c1c;
+  --risk-soft: rgba(185, 28, 28, 0.10);
+  --info: #0369a1;
+  --info-soft: rgba(3, 105, 161, 0.10);
+  --bar-track: #e4e4e7;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #09090b;
+    --surface: #111113;
+    --surface-2: #18181b;
+    --line: #27272a;
+    --line-strong: #3f3f46;
+    --ink: #f4f4f5;
+    --body: #d4d4d8;
+    --mute: #a1a1aa;
+    --acc: #34d399;
+    --acc-hover: #6ee7b7;
+    --acc-soft: rgba(52, 211, 153, 0.10);
+    --acc-line: rgba(52, 211, 153, 0.38);
+    --on-acc: #022c22;
+    --ok: #6ee7b7;
+    --ok-soft: rgba(110, 231, 183, 0.12);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.12);
+    --risk: #f87171;
+    --risk-soft: rgba(248, 113, 113, 0.12);
+    --info: #7dd3fc;
+    --info-soft: rgba(125, 211, 252, 0.12);
+    --bar-track: #27272a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #09090b;
+  --surface: #111113;
+  --surface-2: #18181b;
+  --line: #27272a;
+  --line-strong: #3f3f46;
+  --ink: #f4f4f5;
+  --body: #d4d4d8;
+  --mute: #a1a1aa;
+  --acc: #34d399;
+  --acc-hover: #6ee7b7;
+  --acc-soft: rgba(52, 211, 153, 0.10);
+  --acc-line: rgba(52, 211, 153, 0.38);
+  --on-acc: #022c22;
+  --ok: #6ee7b7;
+  --ok-soft: rgba(110, 231, 183, 0.12);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.12);
+  --risk: #f87171;
+  --risk-soft: rgba(248, 113, 113, 0.12);
+  --info: #7dd3fc;
+  --info-soft: rgba(125, 211, 252, 0.12);
+  --bar-track: #27272a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--body);
+  font: 400 16px/1.7 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 24px 136px;
+}
+header.masthead {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  margin-bottom: 32px;
+}
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--acc);
+}
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.btn-ghost {
+  font: 500 13px/1 var(--font-sans);
+  background: var(--surface);
+  color: var(--mute);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-height: 36px;
+  cursor: pointer;
+  transition: background 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+}
+.btn-ghost:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+h1 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: clamp(1.65rem, 3.8vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.subtitle {
+  margin: 0 0 16px;
+  color: var(--mute);
+  font-size: 16px;
+  max-width: 66ch;
+}
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.meta-strip strong { color: var(--ink); font-weight: 600; }
+section {
+  margin: 0 0 40px;
+}
+.sec-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+.sec-num {
+  font: 700 11px/1 var(--font-mono);
+  color: var(--acc);
+  background: var(--acc-soft);
+  border: 1px solid var(--acc-line);
+  border-radius: 999px;
+  padding: 4px 8px;
+}
+h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.prose p {
+  margin: 0 0 14px;
+  max-width: 68ch;
+}
+.bluf-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--acc);
+  border-radius: 0 14px 14px 0;
+  padding: 20px 22px;
+}
+.bluf-ask {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+  margin: 0 0 10px;
+}
+.bluf-summary {
+  margin: 0 0 10px;
+  max-width: 68ch;
+}
+.bluf-why {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mute);
+}
+.signal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.signal {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.signal .sl {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mute);
+  margin-bottom: 4px;
+}
+.signal .sv {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.signal.tone-ok .sv { color: var(--ok); }
+.signal.tone-warn .sv { color: var(--warn); }
+.signal.tone-risk .sv { color: var(--risk); }
+.signal.tone-info .sv { color: var(--info); }
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+.fact-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.fact-card .fl {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--mute);
+  margin-bottom: 4px;
+}
+.fact-card .fv {
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.honest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.honest-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.honest-box h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.honest-box.worked h3 { color: var(--ok); }
+.honest-box.failed h3 { color: var(--risk); }
+.honest-box ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.honest-box li + li { margin-top: 6px; }
+.visual-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.visual-caption {
+  font-size: 13px;
+  color: var(--mute);
+  margin: 0 0 14px;
+}
+.svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.svg-wrap svg {
+  display: block;
+  width: 100%;
+  min-width: 620px;
+  height: auto;
+}
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--mute);
+  background: var(--surface-2);
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+}
+td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--body);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: 0; }
+tr.rec-row td { background: var(--acc-soft); color: var(--ink); font-weight: 500; }
+.options-list {
+  display: grid;
+  gap: 14px;
+}
+.opt-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: border-color 150ms ease-out, background 150ms ease-out;
+}
+.opt-card:hover {
+  border-color: var(--line-strong);
+}
+.opt-card.recommended {
+  border-color: var(--acc-line);
+}
+.opt-card:has(input:checked) {
+  border-color: var(--acc);
+  background: var(--acc-soft);
+}
+.opt-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.opt-head input[type="radio"] {
+  margin: 4px 0 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--acc);
+  flex: none;
+}
+.opt-title-wrap { flex: 1; min-width: 0; }
+.opt-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--mute);
+  border: 1px solid var(--line);
+}
+.badge.rec { background: var(--acc); color: var(--on-acc); border-color: transparent; }
+.badge.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.badge.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.badge.risk { background: var(--risk-soft); color: var(--risk); border-color: transparent; }
+.opt-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.opt-thesis {
+  margin: 0 0 14px 30px;
+  font-size: 15px;
+  color: var(--body);
+  max-width: 66ch;
+}
+.pc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  margin-left: 30px;
+}
+.pc-col {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 13px;
+}
+.pc-col h4 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.pc-col.pros h4 { color: var(--ok); }
+.pc-col.cons h4 { color: var(--risk); }
+.pc-col ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.pc-col li + li { margin-top: 4px; }
+.custom-card {
+  margin-top: 14px;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.custom-card:has(input:checked) {
+  border-style: solid;
+  border-color: var(--acc);
+  background: var(--acc-soft);
+}
+.custom-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.custom-label input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--acc);
+  margin: 0;
+}
+.custom-help {
+  margin: 0 0 10px 28px;
+  font-size: 13.5px;
+  color: var(--mute);
+}
+textarea#custom-notes {
+  width: 100%;
+  min-height: 92px;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 11px 13px;
+  font: 400 14.5px/1.55 var(--font-sans);
+  resize: vertical;
+}
+textarea#custom-notes:focus {
+  outline: 2px solid var(--acc);
+  outline-offset: 1px;
+  border-color: var(--acc);
+}
+.sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 20;
+}
+.sticky-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.selection-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.sel-main {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sel-meta {
+  font-size: 12px;
+  color: var(--mute);
+}
+.sel-meta.warn { color: var(--warn); font-weight: 600; }
+.btn-primary {
+  font: 600 14px/1 var(--font-sans);
+  background: var(--acc);
+  color: var(--on-acc);
+  border: 0;
+  border-radius: 10px;
+  padding: 0 18px;
+  min-height: 40px;
+  cursor: pointer;
+  transition: background 150ms ease-out;
+}
+.btn-primary:hover { background: var(--acc-hover); }
+.btn-primary:focus-visible, .btn-ghost:focus-visible, .opt-card:focus-within {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+#fallback-box {
+  display: none;
+  width: 100%;
+  margin-top: 10px;
+  min-height: 92px;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 10px;
+  font: 400 13px/1.45 var(--font-mono);
+}
+kbd {
+  font: 500 11px/1 var(--font-mono);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 2px 5px;
+  color: var(--mute);
+}
+@media (max-width: 640px) {
+  .page { padding: 20px 16px 156px; }
+  .opt-thesis, .pc-grid, .custom-help { margin-left: 0; }
+  .keys-hint { display: none; }
+}
+@media (max-width: 640px), (pointer: coarse) {
+  .btn-primary, .btn-ghost { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+@media print {
+  :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f4f4f5;
+    --line: #d4d4d8;
+    --line-strong: #a1a1aa;
+    --ink: #111111;
+    --body: #222222;
+    --mute: #52525b;
+    --acc: #047857;
+    --acc-hover: #065f46;
+    --acc-soft: rgba(4, 120, 87, 0.08);
+    --acc-line: rgba(4, 120, 87, 0.35);
+    --on-acc: #ffffff;
+    --ok: #047857;
+    --ok-soft: rgba(4, 120, 87, 0.10);
+    --warn: #b45309;
+    --warn-soft: rgba(180, 83, 9, 0.10);
+    --risk: #b91c1c;
+    --risk-soft: rgba(185, 28, 28, 0.10);
+    --info: #0369a1;
+    --info-soft: rgba(3, 105, 161, 0.10);
+    --bar-track: #e4e4e7;
+    color-scheme: light;
+  }
+  .controls, .sticky-bar, #fallback-box { display: none !important; }
+  .page { padding: 0; max-width: none; }
+  .svg-wrap svg { min-width: 0; }
+  .opt-card, .bluf-card, .visual-panel, .honest-box, .custom-card { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <div class="top-row">
+      <span class="kicker">Amazon Decision Memo</span>
+      <div class="controls">
+        <button type="button" class="btn-ghost" id="theme-btn">Dark mode</button>
+        <button type="button" class="btn-ghost" id="print-btn">Print / PDF</button>
+      </div>
+    </div>
+    <h1 id="m-title"></h1>
+    <p class="subtitle" id="m-sub"></p>
+    <div class="meta-strip" id="m-meta"></div>
+  </header>
+
+  <section id="sec-bluf">
+    <div class="sec-label"><span class="sec-num">01</span><h2>Executive BLUF &amp; Decision Ask</h2></div>
+    <div class="bluf-card">
+      <p class="bluf-ask" id="b-ask"></p>
+      <p class="bluf-summary" id="b-sum"></p>
+      <p class="bluf-why" id="b-why"></p>
+      <div class="signal-grid" id="b-signals"></div>
+    </div>
+  </section>
+
+  <section id="sec-state">
+    <div class="sec-label"><span class="sec-num">02</span><h2>Current State &amp; Hard Facts</h2></div>
+    <div class="prose" id="s-narrative"></div>
+    <div class="facts-grid" id="s-facts"></div>
+    <div class="honest-grid" id="s-honest"></div>
+  </section>
+
+  <section id="sec-compare">
+    <div class="sec-label"><span class="sec-num">03</span><h2>Visual Option Comparison &amp; Trade-Offs</h2></div>
+    <div class="visual-panel" id="c-visual">
+      <p class="visual-caption" id="c-caption"></p>
+      <div class="svg-wrap" id="c-svg"></div>
+    </div>
+    <div class="table-wrap" id="c-table"></div>
+  </section>
+
+  <section id="sec-options">
+    <div class="sec-label"><span class="sec-num">04</span><h2 id="options-heading">4 Proposed Best Ways to Solve the Problem</h2></div>
+    <div role="radiogroup" aria-labelledby="options-heading">
+      <div class="options-list" id="o-list"></div>
+      <div class="custom-card" id="o-custom-wrap">
+        <label class="custom-label" for="choice-5">
+          <input type="radio" name="memo-choice" value="5" id="choice-5" aria-labelledby="opt-title-5">
+          <span class="badge">#5 Custom</span>
+          <strong id="opt-title-5" style="color:var(--ink);font-size:16px">Write your own decision or add tweaks to #1–#4</strong>
+        </label>
+        <p class="custom-help">Select #5 for a brand-new direction, or pick #1–#4 above and type conditions/tweaks below — both copy cleanly together.</p>
+        <textarea id="custom-notes" placeholder="Type your custom decision, blend options (e.g., '#1 but ship #3 first this week'), or add constraints…"></textarea>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="sticky-bar">
+  <div class="sticky-inner">
+    <div class="selection-readout">
+      <span class="sel-main" id="sel-readout"></span>
+      <span class="sel-meta" id="save-status"></span>
+    </div>
+    <span class="sel-meta keys-hint"><kbd>1</kbd>–<kbd>5</kbd> pick · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> copy</span>
+    <button type="button" class="btn-primary" id="copy-btn">Copy Formatted Decision</button>
+    <textarea id="fallback-box" readonly aria-label="Copy formatted decision manually"></textarea>
+  </div>
+</footer>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const STORE_KEY = "sigmamemo:" + MEMO.title;
+const THEME_KEY = "sigmamemo:theme";
+
+const recOpt = (MEMO.options || []).find((o) => o.recommended) || (MEMO.options || [])[0];
+const recRank = String(recOpt?.rank ?? 1);
+
+function reversibilityTone(label) {
+  const s = String(label || "").toLowerCase();
+  if (s.includes("one-way")) return "risk";
+  if (s.includes("partial")) return "warn";
+  return "ok";
+}
+
+function truncateLabel(text, max = 24) {
+  const s = String(text ?? "").trim();
+  return s.length > max ? s.slice(0, max - 1).trimEnd() + "…" : s;
+}
+
+// Theme control (auto follows system until toggled)
+function applyTheme(t) {
+  if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  else document.documentElement.removeAttribute("data-theme");
+  const isDark = t === "dark" || (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  $("#theme-btn").textContent = isDark ? "Light mode" : "Dark mode";
+}
+try { applyTheme(localStorage.getItem(THEME_KEY)); } catch { applyTheme(null); }
+$("#theme-btn").onclick = () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const next = cur ? (cur === "dark" ? "light" : "dark") : (sysDark ? "light" : "dark");
+  applyTheme(next);
+  try { localStorage.setItem(THEME_KEY, next); } catch {}
+};
+$("#print-btn").onclick = () => window.print();
+
+// Masthead & BLUF
+document.title = MEMO.title + " — Decision Memo";
+$("#m-title").textContent = MEMO.title;
+$("#m-sub").textContent = MEMO.subtitle || "";
+const metaParts = [
+  ["Date", MEMO.meta?.date],
+  ["Author", MEMO.meta?.author],
+  ["Length", MEMO.meta?.scope],
+  ["Timing", MEMO.meta?.deadline]
+].filter(([, v]) => v);
+$("#m-meta").innerHTML = metaParts.map(([k, v]) => `<span><strong>${esc(k)}:</strong> ${esc(v)}</span>`).join("");
+
+$("#b-ask").textContent = MEMO.bluf.ask;
+$("#b-sum").textContent = MEMO.bluf.summary;
+$("#b-why").textContent = MEMO.bluf.whyNow ? "Why now: " + MEMO.bluf.whyNow : "";
+$("#b-signals").innerHTML = (MEMO.bluf.signals || []).map((s) =>
+  `<div class="signal tone-${esc(s.tone || "info")}"><span class="sl">${esc(s.label)}</span><span class="sv">${esc(s.value)}</span></div>`
+).join("");
+
+// Current state
+$("#s-narrative").innerHTML = (MEMO.currentState.narrative || []).map((p) => `<p>${esc(p)}</p>`).join("");
+$("#s-facts").innerHTML = (MEMO.currentState.facts || []).map((f) =>
+  `<div class="fact-card"><div class="fl">${esc(f.label)}</div><div class="fv">${esc(f.value)}</div></div>`
+).join("");
+const worked = MEMO.currentState.worked || [];
+const failed = MEMO.currentState.failed || [];
+$("#s-honest").innerHTML =
+  (worked.length ? `<div class="honest-box worked"><h3>What Worked</h3><ul>${worked.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "") +
+  (failed.length ? `<div class="honest-box failed"><h3>What Failed / Constraints</h3><ul>${failed.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "");
+
+// Visual comparison: bespoke SVG or auto-rendered trade-off bar chart
+$("#c-caption").textContent = MEMO.comparison.caption || "";
+function renderTradeoffSvg(comp) {
+  if (comp.diagramSvg && comp.diagramSvg.trim()) return comp.diagramSvg;
+  const metrics = comp.metrics || [];
+  const bars = comp.bars || [];
+  if (!metrics.length || !bars.length) return "";
+  const labelW = 190, padR = 24, colGap = 16;
+  const minColW = 120;
+  const W = Math.max(780, labelW + padR + metrics.length * minColW + (metrics.length - 1) * colGap);
+  const colW = Math.floor((W - labelW - padR - colGap * (metrics.length - 1)) / metrics.length);
+  const barMaxW = Math.max(24, colW - 34);
+  const rowH = 38, headH = 26, H = headH + bars.length * rowH + 8;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Option trade-off comparison chart" xmlns="http://www.w3.org/2000/svg">`;
+  metrics.forEach((m, mi) => {
+    const x = labelW + mi * (colW + colGap);
+    svg += `<text x="${x}" y="16" fill="var(--mute)" font-size="11" font-weight="700" font-family="var(--font-sans)">${esc(truncateLabel(m, 16).toUpperCase())}<title>${esc(m)}</title></text>`;
+  });
+  bars.forEach((b, ri) => {
+    const y = headH + ri * rowH;
+    const isRec = String(b.rank) === recRank;
+    const shown = truncateLabel(b.name, 24);
+    svg += `<text x="0" y="${y + 22}" fill="${isRec ? "var(--acc)" : "var(--ink)"}" font-size="13" font-weight="${isRec ? "700" : "500"}" font-family="var(--font-sans)">${esc(shown)}<title>${esc(b.name)}</title></text>`;
+    metrics.forEach((_, mi) => {
+      const raw = Number((b.scores || [])[mi]);
+      const val = Number.isFinite(raw) ? Math.max(0, Math.min(100, raw)) : 0;
+      const x = labelW + mi * (colW + colGap);
+      const bw = val > 0 ? Math.max(4, Math.round((barMaxW * val) / 100)) : 0;
+      const fill = isRec ? "var(--acc)" : (val >= 75 ? "var(--info)" : val >= 50 ? "var(--warn)" : "var(--risk)");
+      svg += `<rect x="${x}" y="${y + 11}" width="${barMaxW}" height="12" rx="6" fill="var(--bar-track)"/>`;
+      if (bw > 0) svg += `<rect x="${x}" y="${y + 11}" width="${bw}" height="12" rx="6" fill="${fill}"/>`;
+      svg += `<text x="${x + barMaxW + 6}" y="${y + 21}" fill="var(--mute)" font-size="11.5" font-weight="600" font-family="var(--font-mono)">${val}</text>`;
+    });
+  });
+  svg += "</svg>";
+  return svg;
+}
+const svgHtml = renderTradeoffSvg(MEMO.comparison);
+if (svgHtml) $("#c-svg").innerHTML = svgHtml;
+else $("#c-visual").style.display = "none";
+
+// Comparison matrix table
+const cols = MEMO.comparison.columns || [];
+const rows = MEMO.comparison.rows || [];
+if (cols.length && rows.length) {
+  $("#c-table").innerHTML = `<table><thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map((r) => {
+      const isRecRow = String(r[0] ?? "").trim().startsWith("#" + recRank);
+      return `<tr${isRecRow ? ' class="rec-row"' : ""}>${r.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`;
+    }).join("") +
+    "</tbody></table>";
+}
+
+// 4 ranked options
+$("#o-list").innerHTML = (MEMO.options || []).map((o) => {
+  const isRec = String(o.rank) === recRank;
+  const revTone = reversibilityTone(o.reversibility);
+  const titleId = `opt-title-${esc(o.rank)}`;
+  return `<div class="opt-card${isRec ? " recommended" : ""}" data-rank="${esc(o.rank)}">
+    <div class="opt-head">
+      <input type="radio" name="memo-choice" value="${esc(o.rank)}" aria-labelledby="${titleId}"${isRec ? " checked" : ""}>
+      <div class="opt-title-wrap">
+        <div class="opt-badges">
+          <span class="badge${isRec ? " rec" : ""}">#${esc(o.rank)}${isRec ? " Recommended" : ""}</span>
+          ${o.effort ? `<span class="badge">${esc(o.effort)}</span>` : ""}
+          ${o.cost ? `<span class="badge">${esc(o.cost)}</span>` : ""}
+          ${o.reversibility ? `<span class="badge ${revTone}">${esc(o.reversibility)}</span>` : ""}
+        </div>
+        <h3 class="opt-title" id="${titleId}">${esc(o.title)}</h3>
+      </div>
+    </div>
+    <p class="opt-thesis">${esc(o.thesis)}</p>
+    <div class="pc-grid">
+      <div class="pc-col pros"><h4>Pros</h4><ul>${(o.pros || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>
+      <div class="pc-col cons"><h4>Cons</h4><ul>${(o.cons || []).map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>
+    </div>
+  </div>`;
+}).join("");
+
+document.querySelectorAll(".opt-card").forEach((card) => {
+  card.addEventListener("click", (e) => {
+    if (e.target.tagName === "INPUT") return;
+    const radio = card.querySelector('input[type="radio"]');
+    if (radio) { radio.checked = true; updateReadout(false); }
+  });
+});
+
+// Selection, persistence, and copy formatting
+function selectedChoice() {
+  const checked = document.querySelector('input[name="memo-choice"]:checked');
+  return checked ? checked.value : recRank;
+}
+function formatDecision() {
+  const rank = selectedChoice();
+  const notes = $("#custom-notes").value.trim();
+  if (rank === "5") {
+    if (!notes) return null;
+    return `MEMO DECISION: ${MEMO.title}\nChoice: #5 — Custom Decision\nNotes / Tweaks: ${notes}`;
+  }
+  const opt = (MEMO.options || []).find((o) => String(o.rank) === rank);
+  const label = opt ? `#${opt.rank} — ${opt.title}${String(opt.rank) === recRank ? " (Recommended)" : ""}` : `#${rank}`;
+  return `MEMO DECISION: ${MEMO.title}\nChoice: ${label}${notes ? `\nNotes / Tweaks: ${notes}` : ""}`;
+}
+function setStatus(msg, warn) {
+  const st = $("#save-status");
+  st.textContent = msg;
+  st.className = warn ? "sel-meta warn" : "sel-meta";
+}
+function updateReadout(skipSave) {
+  const rank = selectedChoice();
+  const opt = (MEMO.options || []).find((o) => String(o.rank) === rank);
+  $("#sel-readout").textContent = rank === "5"
+    ? "Selected: #5 — Custom Decision"
+    : `Selected: #${rank} — ${opt ? opt.title : ""}${String(rank) === recRank ? " ★" : ""}`;
+  if (skipSave) return;
+  let saved = false;
+  try {
+    const payload = JSON.stringify({ choice: rank, notes: $("#custom-notes").value });
+    localStorage.setItem(STORE_KEY, payload);
+    saved = localStorage.getItem(STORE_KEY) === payload;
+  } catch {}
+  setStatus(saved ? "Draft saved " + new Date().toLocaleTimeString() : "Draft not saved in this frame — copy before closing", !saved);
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved) {
+    const radio = document.querySelector(`input[name="memo-choice"][value="${CSS.escape(String(saved.choice))}"]`);
+    if (radio) radio.checked = true;
+    if (typeof saved.notes === "string") $("#custom-notes").value = saved.notes;
+  }
+} catch {}
+document.querySelectorAll('input[name="memo-choice"]').forEach((r) => r.addEventListener("change", () => updateReadout(false)));
+$("#custom-notes").addEventListener("input", () => updateReadout(false));
+updateReadout(true);
+
+function flashCopied() {
+  const fb = $("#fallback-box");
+  fb.style.display = "none";
+  const btn = $("#copy-btn");
+  btn.textContent = "Copied Decision";
+  setTimeout(() => { btn.textContent = "Copy Formatted Decision"; }, 1800);
+}
+function showFallback(text) {
+  const fb = $("#fallback-box");
+  fb.style.display = "block";
+  fb.value = text;
+  fb.focus();
+  fb.select();
+  try {
+    if (document.execCommand && document.execCommand("copy")) {
+      flashCopied();
+      return;
+    }
+  } catch {}
+  setStatus("Press Ctrl+C (Cmd+C on Mac) to copy the selected decision", true);
+}
+$("#copy-btn").onclick = () => {
+  const text = formatDecision();
+  if (!text) {
+    setStatus("Enter your custom decision in #5 before copying", true);
+    $("#custom-notes").focus();
+    return;
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(flashCopied, () => showFallback(text));
+    else showFallback(text);
+  } catch { showFallback(text); }
+};
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); $("#copy-btn").click(); return; }
+  if (e.target && (e.target.tagName === "TEXTAREA" || (e.target.tagName === "INPUT" && e.target.type !== "radio"))) return;
+  if (!e.altKey && !e.ctrlKey && !e.metaKey && /^[1-5]$/.test(e.key)) {
+    const r = document.querySelector(`input[name="memo-choice"][value="${e.key}"]`);
+    if (r) { r.checked = true; updateReadout(false); if (e.key === "5") $("#custom-notes").focus(); }
+  }
+});
+</script>
+</body>
+</html>

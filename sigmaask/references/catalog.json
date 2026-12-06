@@ -3,7 +3,7 @@
    ["sigmareview","Find and prove every bug, security hole, and slow path"],
    ["sigmaimprove","Living per-category backlog of ideas versus the world's best"],
    ["sigmaship","Ship one planned ticket to a merged, cleaned-up PR"],
-   ["sigmawrite","Clear technical English, human-sounding text, and status boards"],
+   ["sigmawrite","Clear technical English, Amazon decision memos, human-sounding text, and status boards"],
    ["sigmaresearch","Read Reddit, X, HN, GitHub and more with scored evidence"],
    ["sigmadeeplook","Look inside video, speech, scans, binaries and odd containers"],
    ["sigmacorrect","Turn a correction given twice into a check that fails"],

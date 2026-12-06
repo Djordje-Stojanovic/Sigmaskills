@@ -26,7 +26,7 @@ Needs: an issue with acceptance criteria, git worktrees, `gh` with merge rights,
 
 ### sigmawrite
 
-Needs: nothing for plain use; the GUI option ("easy talk") needs a browser; the humanize mode optionally Python for `factcheck.py`. Setup: optional, paste its system-prompt block into the host's instructions.
+Needs: nothing for plain use or crisp questioning; the Amazon Memo and GUI ("easy talk") options need a browser; the humanize mode optionally Python for `factcheck.py`. Setup: optional, paste its system-prompt block into the host's instructions.
 
 ### sigmaresearch
 
