@@ -7,3 +7,4 @@ __pycache__/
 # the installer run inside this repo copies its own skills here; the tracked .agents/skills/* stay
 /.agents/skills/sigma*/
 /.claude/skills/
+.pytest_cache/
