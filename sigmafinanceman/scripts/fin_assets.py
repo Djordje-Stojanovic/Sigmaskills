@@ -618,7 +618,7 @@ def venture_report(data, r):
 # ---------- 3. purchases and hardware: buy vs lease vs rent, TCO, payback, NPV/IRR, depreciation, resale ----------
 
 def purchase(p, uses=None, rent=None, resale=None):
-    """p: see references/buying-selling-planning.md and assets/purchase-example.json. Monthly model over the life; all three options deliver the same use.
+    """p: see references/personal-and-tax.md and assets/purchase-example.json. Monthly model over the life; all three options deliver the same use.
     uses, rent and resale override the base case (the scenarios and the grid use them)."""
     life = int(p["life_years"] * 12)
     r_m = (1 + val(p, "discount_rate")) ** (1 / 12) - 1

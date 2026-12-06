@@ -6,7 +6,7 @@ The files this skill would load on demand follow the main text, each under a "Fi
 
 # SigmaFinanceMan
 
-Help one person make one money decision well — from a €200 used monitor or salary offer to a 100-stock European equity screen, leveraged buyout, or 100-page institutional memo. This file is the core and router; the topic knowledge sits in `references/`, one file per topic, read only when the question needs it. The skill scales from an offline phone chat to a full coding host with web, Python, subagents, local models, and cloud compute.
+Help one person make one money decision well — from a €200 used monitor or salary offer to a 100-stock European equity screen, leveraged buyout, or 100-page institutional memo. This file is the core and router; the topic knowledge sits in five `references/` files, read only when the question needs them. The skill scales from an offline phone chat to a full coding host with web, Python, subagents, local models, and cloud compute.
 
 **Workflow (adapt to the request, never a rigid template):**
 1. **Open and pick gear** (`## Grill`). Check available tools quietly (web, code, files, subagents, visual libraries, cloud compute). Select **Gear 1 (Fast)** or **Gear 2 (Deep)** from stakes and ask. If given facts suffice, answer in Reply 1. Ask at most 1–2 plain questions only when a missing private fact flips the verdict; if >2 facts are missing, give a concise conditional verdict with stated assumptions and ask only the 1–2 most decisive.
@@ -39,23 +39,16 @@ Runtime capabilities and tool choice live in `## Grill`; apply a rule only to a 
 
 ### Where the knowledge lives
 
-A heading in backticks, such as `## Method`, names a topic file below; each file starts with that heading. Read only the files the question needs (the router below picks them); a Gear 1 answer usually needs one or two.
+A heading in backticks, such as `## Method`, names a section in one of the files below; jump to that heading and read only the sections the question needs (the router below picks them); a Gear 1 answer usually needs one or two.
 
-| Topic | File | Read when |
+| File | Sections | Read when |
 |---|---|---|
-| Short forms | [references/legend.md](references/legend.md) | An abbreviation is unclear, or you write for a non-expert. |
-| `## Grill` | [references/grill.md](references/grill.md) | Every first reply: pick the gear, check runtime tools, ask only what flips the verdict, set Gear 2 scope. |
-| `## Method` | [references/method.md](references/method.md) | Any real decision: baseline, one yardstick, base rates, priced-in expectations, ranges and expected value, sizing, pre-mortem, investor mental models. |
-| `## Numbers` | [references/numbers.md](references/numbers.md) | Fetching or checking any figure: source ranking, free primary data, filings by country, the 30-day pulse, Fermi estimates, `scripts/finman.py`, the Gear 2 data bank. |
-| `## Stocks: valuation` | [references/stocks-valuation.md](references/stocks-valuation.md) | Valuing a listed stock: reverse DCF, DCF, discount rate, multiples, dividends, screens, deep dives, swaps, options, shorting. |
-| `## Stocks: the business` | [references/stocks-business.md](references/stocks-business.md) | Judging the company: history, unit economics, moat, industry and capital cycle, management, forensics, China/EM structures, sector metrics, thesis killers. |
-| `## Other investments` | [references/other-investments.md](references/other-investments.md) | Index funds, homes, rentals, commercial property, PE, startups and SAFEs, bonds, funds, gold, commodities, crypto, collectibles, private credit, small-business buys. |
-| `## Personal finance` | [references/personal-finance.md](references/personal-finance.md) | Budgets, next unit of money, reserve, debt, insurance, pension, salary and equity offers, personal tax, couples, divorce. |
-| `## Buying, selling, planning` | [references/buying-selling-planning.md](references/buying-selling-planning.md) | Buying or selling a thing (GPU, car, used gear), classifieds, gifts, freelance pricing, negotiating, a budgeted project. |
-| `## Austria` | [references/austria.md](references/austria.md) | The user is an Austrian tax resident: KESt, losses, funds, crypto, income tax, property, divorce, pension, EPU vs GmbH vs FlexCo. |
-| `## Europe and other countries` | [references/europe-other-countries.md](references/europe-other-countries.md) | Any other tax home: EU rules, country lookup, Serbia, UK/US, dividend withholding tax, a country not covered. |
-| `## Output` | [references/output.md](references/output.md) | Before writing the answer or any file: what every answer carries, voice, charts and tables, decks, PDFs, the final check. |
-| The masters | [assets/masters.md](assets/masters.md) | You want the investors' own words and principles behind a call, or `--principles` tags for `scripts/finman.py`. |
+| [references/workflow.md](references/workflow.md) | `## Grill`, `## Method`, `## Output`, `### Legend` | Grill: every first reply (pick the gear, check runtime tools, ask only what flips the verdict, set Gear 2 scope). Method: any real decision (baseline, one yardstick, base rates, priced-in expectations, ranges and expected value, sizing, pre-mortem, investor mental models). Output: before writing the answer or any file (what every answer carries, voice, charts and tables, decks, PDFs, the final check). Legend: an abbreviation is unclear, or you write for a non-expert. |
+| [references/numbers.md](references/numbers.md) | `## Numbers` | Fetching or checking any figure: source ranking, free primary data, filings by country, the 30-day pulse, Fermi estimates, `scripts/finman.py`, the Gear 2 data bank. |
+| [references/stocks.md](references/stocks.md) | `## Stocks: valuation`, `## Stocks: the business` | Valuation: valuing a listed stock (reverse DCF, DCF, discount rate, multiples, dividends, screens, deep dives, swaps, options, shorting). The business: judging the company (history, unit economics, moat, industry and capital cycle, management, forensics, China/EM structures, sector metrics, thesis killers). |
+| [references/other-investments.md](references/other-investments.md) | `## Other investments` | Index funds, homes, rentals, commercial property, PE, startups and SAFEs, bonds, funds, gold, commodities, crypto, collectibles, private credit, small-business buys. |
+| [references/personal-and-tax.md](references/personal-and-tax.md) | `## Personal finance`, `## Buying, selling, planning`, `## Austria`, `## Europe and other countries` | Personal finance: budgets, next unit of money, reserve, debt, insurance, pension, salary and equity offers, personal tax, couples, divorce. Buying, selling, planning: a thing (GPU, car, used gear), classifieds, gifts, freelance pricing, negotiating, a budgeted project. Austria: the user is an Austrian tax resident (KESt, losses, funds, crypto, income tax, property, divorce, pension, EPU vs GmbH vs FlexCo). Europe and other countries: any other tax home (EU rules, country lookup, Serbia, UK/US, dividend withholding tax, a country not covered). |
+| [assets/masters.md](assets/masters.md) | The masters | You want the investors' own words and principles behind a call, or `--principles` tags for `scripts/finman.py`. |
 
 ### Fast decision-to-section router
 
@@ -79,188 +72,7 @@ user_question,default_gear,primary_sections,secondary_sections
 
 ---
 
-# File: references/legend.md
-
-### Legend
-
-Short forms used in this skill. Spell a form out the first time you use it with a non-expert.
-
-```csv
-form,meaning
-ABGB,Austrian Civil Code (Allgemeines bürgerliches Gesetzbuch)
-ADV,average daily trading volume
-AISC,all-in sustaining cost (mining)
-AM,asset manager
-APR,"annual percentage rate of charge, the one yearly cost figure of a loan"
-ARPU,average revenue per user
-ARR,annual recurring revenue
-ASC,Accounting Standards Codification (US GAAP)
-ASP,average selling price
-ASVG,Austrian General Social Insurance Act (employees)
-ATR,average true range (volatility measure)
-AUM,assets under management
-BATNA,best alternative to a negotiated agreement
-BGB,German Civil Code (Bürgerliches Gesetzbuch)
-BMF,Austrian Federal Ministry of Finance (Bundesministerium für Finanzen)
-BMSVG,Austrian Corporate Staff and Self-Employment Provision Act (Abfertigung neu)
-BOE,barrel of oil equivalent
-bps,basis points; 100 bps = 1 percentage point
-CAGR,compound annual growth rate
-CAP,competitive advantage period
-capex,capital expenditure
-CEO,chief executive officer
-CET1,common equity tier 1 capital ratio of a bank
-CFADS,cash flow available for debt service
-CFO,"cash flow from operations; in a sentence about people, the chief financial officer"
-CFROI,cash flow return on investment
-CIK,Central Index Key: the SEC's number for a filer
-COE,cost of equity (the same as ke)
-COGS,cost of goods sold
-CPI,consumer price index (HICP: the EU's harmonised version)
-CSRC,China Securities Regulatory Commission
-D&A,depreciation and amortisation
-D/E,debt-to-equity ratio
-DAU,daily active users
-DCF,discounted cash flow valuation
-DDM,dividend discount model
-DMA,daily moving average
-DPI / TVPI,"cash paid out / total value, each over cash paid in (private funds)"
-DSCR,debt service cover ratio = NOI / yearly loan payments
-DSO / DIO / DPO,"days sales outstanding / days inventory outstanding / days payables outstanding"
-EBIT / EBITDA / EBITDAR,earnings before interest and tax / and before D&A / and before rent
-EBITDAX,"EBITDA plus exploration expense (energy)"
-EBT,earnings before tax
-ECB,European Central Bank
-EDGAR,"SEC Electronic Data Gathering, Analysis, and Retrieval filing database"
-EEA,European Economic Area
-EheG,Austrian Marriage Act (Ehegesetz)
-EM,emerging markets
-EPS,earnings per share
-EPU,Austrian one-person business (Ein-Personen-Unternehmen)
-EPV,"earnings power value = normalised after-tax operating earnings / WACC, no growth"
-ERP,equity risk premium
-ESIS,European Standardised Information Sheet of a mortgage offer
-ESMA,European Securities and Markets Authority
-EStG,Austrian Income Tax Act (Einkommensteuergesetz)
-ETF,exchange-traded fund
-EV,enterprise value = equity value + net debt + other claims
-EVA,economic value added = NOPAT minus WACC x invested capital
-FCA,UK Financial Conduct Authority
-FCF,free cash flow (FCFF: to all capital; FCFE: to equity only)
-FDIC,US Federal Deposit Insurance Corporation
-FFO / AFFO,funds from operations / adjusted FFO (REITs)
-FIRE,"financial independence, retire early"
-FlexKapGG,Austrian Flexible Company Act (FlexCo)
-FMSG,Austrian Financial Market Stability Board (Finanzmarktstabilitätsgremium)
-FRE,fee-related earnings (alternative asset managers)
-FRED,Federal Reserve Economic Data (St. Louis Fed)
-FSCS,UK Financial Services Compensation Scheme
-FX,foreign exchange
-FY,fiscal year
-GAAP,generally accepted accounting principles (US GAAP: the US rules)
-GDV,gross development value (real estate)
-GICS,Global Industry Classification Standard
-GMV,gross merchandise value
-GrESt / GrEStG,Austrian land transfer tax (Grunderwerbsteuer) / Land Transfer Tax Act
-GRR,gross revenue retention
-GSVG,Austrian social insurance act for the self-employed (paid to SVS)
-HFCAA,Holding Foreign Companies Accountable Act
-HHI,Herfindahl-Hirschman index of market concentration
-HIKrG,Austrian Mortgage and Real Estate Credit Act (Hypothekar- und Immobilienkreditgesetz)
-HMRC,HM Revenue & Customs (UK tax authority)
-IAS,International Accounting Standards (part of IFRS)
-IFRS,International Financial Reporting Standards
-ImmoESt,Austrian tax on gains from selling property (Immobilienertragsteuer)
-InvFG,Austrian Investment Fund Act (Investmentfondsgesetz)
-IPO,initial public offering
-IRA,US Individual Retirement Account
-IRR,internal rate of return
-IRS,US Internal Revenue Service
-ISA,UK Individual Savings Account
-ISIN,international securities identification number
-ke / kd,cost of equity / after-tax cost of debt
-KESt,Austrian tax on capital income (Kapitalertragsteuer)
-KID,key information document of a retail investment product (EU)
-KIM-V,"Austrian mortgage lending regulation, in force August 2022 to June 2025"
-KPI,key performance indicator
-KV,Kollektivvertrag (Austrian collective bargaining agreement)
-KöSt,Körperschaftsteuer (Austrian corporate income tax)
-LBO,leveraged buyout
-LTM,last twelve months
-LTV,loan to value
-MAU,monthly active users
-MD&A,Management's Discussion and Analysis (filing section)
-Meldefonds,a fund that reports its yearly tax figures in Austria (to OeKB)
-MiCA,the EU Markets in Crypto-Assets Regulation
-MiFID II,the EU directive on investment services (advice and suitability rules)
-MLR,medical loss ratio (managed care)
-MOIC,multiple on invested capital
-MSRP,manufacturer's suggested retail price (the sticker price)
-MW,megawatt (unit of electrical power capacity)
-NAV,net asset value
-NII,net interest income
-NIM,net interest margin
-NOI,net operating income of a property: rent less empty months and running costs
-NOL,net operating loss carryforward
-NOPAT,net operating profit after tax
-NPL,non-performing loan
-NPV,net present value
-NRR,net revenue retention
-OE,owner earnings (free cash flow less stock-based compensation)
-OeKB,Oesterreichische Kontrollbank (Austrian fund tax registry)
-OHLC,"open, high, low, close (price bar)"
-P/E / P/B,price to earnings / price to book value
-PE,private equity
-PEG,P/E divided by the growth rate
-PID,property income distribution (UK REIT dividend stream subject to 20% WHT)
-PIK,payment-in-kind (non-cash interest)
-PME,public market equivalent (private-equity benchmark)
-PoA,probability of approval (pharma pipeline)
-PPA,power purchase agreement
-PPE,"property, plant and equipment"
-PV,present value
-PVGO,present value of growth opportunities = price minus EPS / ke
-R&D,research and development
-REIT,real estate investment trust
-rf,risk-free rate
-RIS,Austrian federal legal information system (Rechtsinformationssystem)
-ROA,return on assets
-ROC,return on capital
-ROE / ROIC,return on equity / on invested capital
-ROIIC,return on incremental invested capital
-ROTCE,return on tangible common equity
-RPO,remaining performance obligations (contracted unearned revenue)
-RRSP,Canadian Registered Retirement Savings Plan
-RSD,Serbian dinar
-RSU,restricted stock unit
-SAFE,simple agreement for future equity
-SAM,serviceable addressable market
-SBC,stock-based compensation
-SDE,seller's discretionary earnings (small-business owner-operator cash flow)
-SEC,US Securities and Exchange Commission
-SOM,serviceable obtainable market
-SOTP,sum of the parts
-SSS,same-store sales
-SVS,Sozialversicherung der Selbständigen (Austrian self-employed social insurance)
-TBV,tangible book value
-TCO,total cost of ownership
-TFSA,Canadian Tax-Free Savings Account
-TRL,technology readiness level (1–9)
-TV,terminal value
-UCITS,the EU's standard retail fund form
-VAT,value added tax
-VIE,variable interest entity
-VIN,vehicle identification number
-VSOP,virtual stock option plan
-WACC,weighted average cost of capital
-WFOE,wholly foreign-owned enterprise
-WHT,withholding tax
-YTM,yield to maturity
-```
-
----
-
-# File: references/grill.md
+# File: references/workflow.md
 
 ## Grill
 
@@ -396,10 +208,6 @@ When a user asks an open-ended question ("review my whole portfolio", "am I on t
 3. **Holdings by wrapper:** taxable brokerage (with cost basis on large gains), pension/tax-sheltered accounts, property (value and loan), private equity, and illiquid assets.
 4. **Dated cash needs (`< 5y` and `5–10y`):** deposit, taxes, car, business launch, or tuition — keep cash needed inside 5 years out of equity volatility.
 5. **Binding limit:** maximum tolerable loss in money, target income/retirement date, or time available to manage holdings.
-
----
-
-# File: references/method.md
 
 ## Method
 
@@ -802,6 +610,357 @@ Upside never overrides survival: size an outlier from the loss budget (one posit
   - *Stage in 2–3 tranches:* when valuation is attractive but an observable catalyst (refinancing, regulatory ruling, earnings reset) sits within 3–9 months — write down exact dates or price levels for Tranches 2 and 3 in advance so fear does not freeze the plan.
   - *Wait with a hard trigger:* only when price exceeds your buy ceiling or a lethal balance-sheet/accounting question stays unresolved. Put a price or event trigger and an explicit review date on the wait, and state the exact annualized opportunity cost of waiting in cash (`€20,000` held in `2.0%` cash instead of a `7.0%` expected return costs `~€1,000/yr` or `€83/mo` pre-tax).
 
+## Output
+
+An answer is finished when the user can act on it and wants to read to the end. Verdict content comes from `## Method`; this section shapes presentation across phone chat, reports, HTML/PDF, slides, and spreadsheets.
+
+### What every answer carries
+
+Apply these five items whenever relevant to a decision (small arithmetic/filing lookups answer directly on line 1 with no forced blocks); carry every stated fact (country, currency, amount, horizon) through every branch:
+1. **Verdict once per decision state, with its number** (action, price/amount, date; staged buy = one plan); for an investment, always Buy / Hold / Sell / Pass.
+2. **Whole amount placed** (now, later + condition, stays put; sized vs holdings and loss budget).
+3. **Goal check in numbers** (plan vs stated target/deadline; lead if it misses).
+4. **Bear case and worst case in money** (plausible bad outcome with odds vs maximum loss — 100% for equity, >100% for guarantees/shorts).
+5. **What was not checked, and what flips the view**, beside the claim it touches.
+
+Length cuts method, diaries, background, and unasked options — never the relevant items above. Write for one busy, sharp reader in their language (keep local tax/account names with a short gloss).
+
+### The first screen & structure
+
+Lead with the decision, the amount, and the one or two reasons that decide it; add the bear-to-bull range, full placement, goal check, flip trigger, and gaps where they change the action. Below screen 1, answer next questions in pyramid order (Minto): finding headings ("Why the high case needs a rate rise", not "Valuation"), one point per paragraph, say each thing once, caveats beside claims, one verdict at the top (no trailing summary restatement), end on the fact or trigger that would change the call.
+
+```csv
+the user asks,lead with,then
+"yes or no (should I buy it, should I repay the loan)","yes, no, or the condition that decides it","the sum behind it, the bad case in money, the one thing to check"
+"which one (lease or buy, fund A or B)","the choice, and by how much it wins","both options on the same measures; when the other one would win"
+"how much (what is it worth, what can I afford)","the range, with the most likely figure","what moves it most; the figure not to go beyond"
+"what should I do (a plan, a budget, an order of steps)","the first step, with its amount and date","the remaining steps in order, until the whole amount is placed; what each depends on"
+"what does this mean (a report, a term, a news item)","the meaning for this user's decision in a sentence","the two or three facts behind it; whether to act"
+"what changed (an update after results or a price move)","whether the view changed, and the figure before and after","the cause; what to watch next"
+```
+
+If the question is the wrong one, say so first. In follow-ups, name only what moved; on self-caught errors, put wrong figure, right figure, and verdict impact on line 1. Length follows the user's ask, anywhere from a 5-line verdict to a 15k–25k+ word monograph; with no stated length, follow stakes: small reversible = 5–10 lines; medium = 0.5–1 page; large/irreversible = 1–3 pages; named report = standalone page 1 + scannable sections.
+
+### Writing, numbers & living human voice
+
+Write like a sharp, candid, engaging human guide talking to one intelligent friend — **narrative first, receipts second**, never like a press release, textbook, dry military briefing, or acronym-spitting robot. Make complex structures, debt, moats, and accounting genuinely enjoyable to read: explain the "why" behind the "what", use vivid analogies and concrete metaphors (a deep crocodile-infested river, a sticky web, a tree with branches vs hub with spokes, a mortgage on one building vs a corporate-level burden), spell out acronyms once in plain words, and anchor every claim in exact operator levers, linked receipts, and clean tables for numbers.
+
+**Tell it as a case worth finishing.** The call sits once at the top. The story behind it opens on what the price assumes (and where the evidence disagrees), lets each section answer the question the last one raised, turns on the decisive number, and closes on the fact or trigger that would change the call. A 5-line answer runs the same sequence in one paragraph: call, what the price assumes, the deciding number, the trigger. Build around the angle a consensus memo misses: the supplier filing that reveals volume, the footnote that moves the margin, the base rate nobody quoted, the Fermi chain that sizes the hidden segment. Vary the texture: a scene from the company's history, a sum the reader can redo, an everyday comparison, a table when the eye needs a rest. Humour is dry and earned: one wry line where the facts are absurd on their own beats a joke per paragraph, and even a 5-line verdict can carry one vivid line.
+
+**Three rules that stay unbroken:**
+1. **Source facts vs modeling assumptions:** preserve every verified name, number, date, quote, and ranking from sources or the user without inventing any. Whenever you model a missing input, label the assumption explicitly right beside the number it drives.
+2. **Distinguish evidence from judgment in the relevant paragraph:** state what the filing, contract, or price actually says before giving your interpretation or risk adjustment — skip generic boilerplate headings like "Objective Factual Summary" or "Critical Analysis."
+3. **Every sentence adds something:** cut staging, throat-clearing, and repetition so every line carries a fact, a number, a trade-off, or a next step.
+
+**Eliminate the six root AI tells (fix the five staging patterns below on a single sighting):**
+1. **Staging instead of stating:**
+   - *Not X, but Y* ("It's not just a loan, it's a trap"; "This does not mean X. It means Y."; clipped negative tails like "..., no guessing") -> state the real claim directly unless correcting a belief the reader actually stated.
+   - *One-line dramatic closers & fragment rows* ("That is the real win." / "Let that sink in." / "No guesswork. No filler.") -> cut any closing sentence that merely echoes the paragraph above.
+   - *Fake profundity* ("At its core", "what really matters", "the real question is", "fundamentally", "X is the currency of Y") -> name the specific mechanism instead.
+   - *Staged run-ups* ("Let's dive in", "Here's the thing", "Honestly?", "Here's what you need to know", "Let's break this down", "Here is why...") -> open directly with the answer.
+   - *Arguing with no one* ("To be clear", "I'm not saying X, but...", "One might be tempted to...") -> state your actual claim without defending against phantom objections.
+2. **Rhythm by rule:** break robotic three-item lists (`X, Y, and Z` in every paragraph) and heavy em-dash clusters. Let sentence length vary naturally to match the point instead of following a fixed word-count formula.
+3. **Inflation & buzzwords:** replace "robust growth", "compelling moat", "pivotal catalyst", "navigate the landscape", or "delve" with plain verbs and exact numbers (`revenue grew 14% to €420m`).
+4. **Formatting by rule:** avoid bold-label bullet walls (even 4–6 stacked `**Label:** ...` rows turn a reply into a template); use labels only where they help someone find or compare figures, use connected prose paragraphs for reasoning, and use tables when comparing options side by side.
+5. **Chatbot leftovers:** omit opening flattery ("Great question!"), meta-commentary about the answer itself, and closing wrappers ("I hope this helps", "Let me know if you'd like me to explore further"). End directly on the fact or trigger that would change the call, or the final action or number.
+6. **Wrong reader:** match the user's language, vocabulary, and stakes; keep one stable word for each concept (never synonym-hop between "free cash flow", "surplus liquidity", and "distributable cash generation" for the same line). Keep human texture where natural — plain directness ("I would pass at this price"), honest doubt stated once with its reason, and concrete comparisons.
+
+- **Readable numbers:** unit, period, date, and money/time consequence on every figure; precision matching inputs; price change separate from total return; one currency per comparison; local number format; redoable sums (`720 x 12 = 8,640/yr`).
+- **One number set & clean page:** list headline figures first and read from finished files. Keep commands, paths, render/tool notes, internal labels, and work diaries out of the body (only needed rerun/file notes in a brief tail block unless asked). Ask private questions plainly with an inline default.
+
+### Financial chart gallery (32 archetypes) & table gallery (16 archetypes)
+
+Use a table when exact lookup across multiple measures matters; use a chart when **shape, bridge, ranking, spread, or distribution** carries the insight (Few; Tufte). Pick the single form that answers the question — scale chart count organically to scope (`1–3` charts in short memos, `12–25` in 30–40p deep dives, `40–100+` in 100p institutional sector books).
+
+**32-Chart Financial Visual Gallery:**
+
+```csv
+category,chart_archetype,best_used_for,key_design_rule
+Valuation & Returns,Football field (range bars + price marker),Reconciling DCF / reverse DCF / comps / EPV / SOTP against live price,One horizontal axis with vertical dashed line for today's price
+Valuation & Returns,Value bridge / EV-to-equity waterfall,Bridging EV -> debt/cash/leases/minorities -> equity value per share,Sequential steps; distinct color for totals vs deltas
+Valuation & Returns,Owner-IRR decomposition waterfall,Breaking total IRR into cash yield + organic growth + dilution + multiple change,Label bps contribution directly on each step
+Valuation & Returns,Reverse-DCF implied growth bars,Comparing market-implied growth vs historical base-rate percentiles,Add horizontal reference line for industry median and 90th pct
+Valuation & Returns,Price ladder horizontal bands,Showing Buffett 10x EBT / >=15% IRR / >=10% IRR / Fair / Bull vs spot price,Mark spot price prominently with buy/wait zone shading
+Valuation & Returns,Sensitivity heatmap (2D matrix),DCF value or IRR across WACC x terminal g or margin x growth,Highlight base cell; shade cells below hurdle rate
+Valuation & Returns,Sensitivity tornado chart,Ranking which single input moves fair value or NPV most,Sort widest horizontal bar at top; label low/high input values
+Valuation & Returns,Monte Carlo percentile fan chart,Showing 10th/25th/50th/75th/90th wealth or DCF paths over 5–10y,Label exact percentile endpoints and % runs below price
+Fundamentals & Margins,Multi-year revenue & FCF trajectory line,Historical 5–10y actuals + 5y forecast revenue/FCF/EPS,Distinguish actual (solid) from forecast (dashed)
+Fundamentals & Margins,Margin bridge waterfall,Explaining YoY gross or EBIT margin change (price/mix/volume/cost/FX),Show bps impact per driver; tie exact start to end
+Fundamentals & Margins,DuPont ROE decomposition tree/bars,Splitting ROE into net margin x asset turnover x equity multiplier,Expose leverage-driven ROE vs operational ROE
+Fundamentals & Margins,Working-capital cycle grouped bars,Tracking DSO + DIO - DPO = cash conversion cycle over 5y,Plot net cycle line over stacked component bars
+Fundamentals & Margins,Capital allocation stacked bars,Showing 10y sources vs uses (capex / M&A / buybacks / dividends / debt),Put total capital deployed above each bar
+Fundamentals & Margins,Debt maturity wall stacked bar,Showing debt due by year split by fixed vs floating / senior vs sub,Overlay unrestricted cash + revolver line to spot refi cliffs
+Forensics & Moats,ROIC vs WACC spread evolution,Proving EVA value creation or fade over 10y against peers,Shade positive EVA green and negative EVA red
+Forensics & Moats,Forensic flag heatmap (Sloan / Beneish),Comparing 15 accounting signals & Beneish M-Score vs -1.78 cutoff across peers,Use exact -1.78 Beneish threshold; highlight red/amber/green
+Forensics & Moats,Cohort retention heatmap / curves,Tracking SaaS or consumer NRR/GRR decay by customer vintage year,One color scale; call out newest cohort drift
+Forensics & Moats,Moat strength radar / spider,Comparing 5–7 competitive power dimensions across top finalists,Limit to <=3 overlaid companies so polygons stay legible
+Market & Competition,TAM -> SAM -> SOM funnel,Top-down vs bottom-up addressable market reconciliation,Print exact currency figures and share % at every tier
+Market & Competition,2x2 competitive positioning quadrant,Plotting market share vs growth or ROIC vs EV/EBIT across peers,"Bubble size = market cap; direct company labels, zero legend hunt"
+Market & Competition,Megatrend S-curve & TRL timeline,Mapping adoption phase (TRL 1–9) and 5–10y revenue tailwind exposure,Annotate chasm / inflection milestones clearly
+Market & Competition,Tournament bracket & 3-analyst vote bar,Visualizing Stage 1->4 elimination funnel and Bull/Bear/Arbiter scores,Show exact count N -> 25 -> 10 -> 3 -> winners
+Price Action & Risk,Candlestick / OHLC + volume + DMA (mplfinance),"Technical regime, 50/200-DMA stage, and volume confirmation beside DCF",Strictly secondary to valuation; overlay DCF buy ceiling line
+Price Action & Risk,Drawdown / underwater curve,Showing peak-to-trough depth and recovery duration vs benchmark,Label max drawdown % and longest underwater months
+Price Action & Risk,Efficient frontier scatter,Comparing portfolio Sharpe/Sortino vs single-asset and 60/40 baselines,"Mark current portfolio, optimal mix, and risk-free tangent"
+Price Action & Risk,Correlation matrix heatmap,Exposing hidden cluster risk across holdings or multi-asset sleeves,Flag pairwise correlations >0.75 in bold
+Price Action & Risk,Factor attribution horizontal bars,Decomposing portfolio return/risk into Market / Value / Quality / Momentum / Size,Sort by contribution magnitude; show R-squared
+Fixed Income & Private,Yield curve & breakeven inflation line,Plotting sovereign term structure (3m to 30y) and nominal vs real yields,Mark inversion points and target holding horizon
+Fixed Income & Private,Cap-table & liquidation waterfall stacked bar,Showing proceeds to Preferred vs Common across exit valuations (1x–10x),Mark preference overhang and conversion inflection point
+Personal & Decisions,Dividend growth & yield-on-cost dual line,Projecting annual after-tax cash income vs capital compounding over 10–20y,Show exact currency income beside stated living-expense goal
+Personal & Decisions,Mortgage / loan amortization stacked area,Splitting monthly payment into interest vs principal and showing overpayment impact,Annotate break-even year and total interest saved
+Personal & Decisions,Small multiples (faceted grid),Comparing 4–12 peers or scenarios on one shared y-axis scale,Identical axis bounds across every panel so slopes compare honestly
+```
+
+**16-Table Financial & Decision Archetypes:**
+1. *Executive Decision Strip* (verdict, action, price/amount, range, Bear loss, flip trigger — screen 1).
+2. *Master Input & Provenance Table* (`Item | Value | Unit | Currency | Date | Source/Status`).
+3. *Bear / Base / Bull EV & Asymmetry Table* (`Scenario | Odds | Key Drivers | Fair Value | Return | Payoff Ratio`).
+4. *10-Year Clean Financial History* (`Year | Rev | GM% | EBIT% | Cash ROIC | FCF/sh | Diluted Shares | Net Debt | Event`).
+5. *Normalized Peer Comps & Peer IRR Scoreboard* (aligned GAAP/IFRS + 25th/50th/75th quartiles + expected 10y IRR).
+6. *3×3 or 5×5 Sensitivity Grid* (base cell bracketed, sub-hurdle cells shaded).
+7. *EV-to-Equity & Dilution Bridge* (EV -> net debt/leases/minorities/options -> diluted fair value per share).
+8. *Cap-Table & Exit Waterfall Matrix* (stakeholder proceeds across 4–6 exit values).
+9. *Debt Maturity & Covenant Headroom Table* (tranche, rate, fixed/float, maturity year, covenant limit vs actual).
+10. *Forensic Accounting & Shenanigans Scorecard* (Sloan accruals, Beneish M-Score, DSO/DIO, NI-to-FCF, SBC %, grade A–D).
+11. *Side-by-Side Rival Comparison & Trade-Off* (target vs #1 rival + explicit trade-off line).
+12. *Portfolio Swap Tax-Hurdle Matrix* (Hold Incumbent vs Buy Candidates across 1/3/5/7/10y net of capital gains tax).
+13. *Household Cash-Flow & Debt Avalanche Schedule* (net streams, needs/wants/saving, debt APR rank, payoff dates).
+14. *Total-Comp Job Offer Comparison* (gross, net via local brackets/14 salaries, RSU/options PV, commute/hours, €/hr).
+15. *Sold-Comps Resale Pricing Ladder* (5–15 sold items -> fast/normal/patient ask + net after platform/shipping fees).
+16. *Evidence, Contradictions & Access-Gaps Ledger* (sources read in full, disagreements resolved, blocked portals).
+
+**Static chart hygiene (print & 2D):** finding titles, bars from zero, direct value labels, light/no gridlines, zero decorative 3D pies/bars or shadows, avoid misleading dual y-axes (use small multiples or indexed lines), and print unit/period/source/date on the chart itself. In plain text without files, use `<40`-char monospace bars, range markers, column sums, or 3×3 sensitivity grids with the base cell in brackets.
+
+### Optional interactive `Three.js` (WebGL) and `HyperFrames` video tier
+
+- **Interactive `Three.js` / WebGL visuals (HTML deliverables only — keep static print/PDF charts strictly 2D):** when a coding host builds an interactive HTML explorer and the user's question genuinely benefits from rotating/slicing a 3-variable space (implied volatility or yield-curve term-structure surface, 3D DCF WACC × growth × terminal-margin terrain, interactive multi-asset portfolio risk/correlation space), embed a clean interactive `Three.js` WebGL canvas with readouts that hover, keyboard and touch all reach, preset camera buttons, keyboard/mouse/touch orbit controls, and a crisp 2D fallback table for print/mobile. Skip 3D for simple bar/line comparisons where 2D reads faster.
+- **Scripted `HyperFrames` video explainers (only when requested and `hyperframes` is locally installed):** compile key thesis slides, animated waterfalls, price ladders, and voiceover/caption scenes from the report's verified numbers (its `data_bank.json` only when a multi-subagent book made one), inspect rendered stills before final MP4 render, and verify every on-screen number matches the report.
+
+### Mediums, scripts, 3-page exec slides & 100-page PDF pipeline
+
+```csv
+medium,what it needs
+chat reply,"the first screen; short paragraphs; at most one small table or text chart; no headings under about fifteen lines; nothing that needs a file to make sense"
+"phone chat, no files","the same, narrower: tables of three columns, text charts, sums in lines; offer the longer version"
+one-page memo,"a title that states the verdict; the first screen; three or four reasons, each with its number; one table or chart; what to do and by when; readable printed in black and white"
+initiation coverage (10–15 pages; web chat or coding CLI),"verdict, price and bear-base-bull on page 1; company history; how it makes money; moat; management; numbers; valuation; risks and kill triggers; one pinned input table, no data_bank.json; one self-contained HTML page or print-ready PDF"
+long report (30–100+ pages),"standalone executive page 1; finding headings; one pinned input table (frozen data_bank.json + separate chart_manifest.json only when several subagents write chapters); persistent company colors; base64 charts next to text; print CSS; cross-chapter reconciliation"
+HTML page,"the verdict visible without scrolling; ~70-char column (or 1000px report container); tables scrolling inside their box on phones; charts with a narrow version; works offline; light/dark + print CSS"
+PDF,"fixed print pages (@page margins/footers, page numbers, break-inside: avoid on charts and table rows, long tables split with repeated headers, page-break-before on chapters, no orphan headings, embedded fonts)"
+3-page exec slides,"Slide 1: Verdict, price vs Bear-Base-Bull range & max loss; Slide 2: Core economic proof / moat / forensic visual; Slide 3: Sizing, entry ladder, catalysts & kill switches; sentence titles tell the whole story"
+spreadsheet,"inputs in one place (blue), formulas (black), cross-sheet links (green), negatives in brackets; one row per item, one column per period; units in headers; tie-out checks area; answer cell prominent"
+web workspace (canvas or artifact),"any medium above, built natively: sandbox Python for models and charts, the canvas for the document, native PDF or file export; one pinned input table in the canvas; each grilled answer updates numbers, charts and verdict together in the same document, turn after turn"
+```
+
+When the user explicitly asks for a command or file and runtime supports it, lead with it; otherwise open directly with the decision, the amount, and the reason it matters.
+- **Shell (`scripts/finman.py`):** `--formats xlsx,pptx,svg,html` (`fin_pptx.py` exports general report decks: opening, charts, tables, sources; for a strict **3-slide exec deck**, assemble 3 custom `python-pptx` slides: Decision & Economics, Evidence & Sensitivity, Sizing/Risks/Triggers). `audit FILE.xlsx` runs LibreOffice checks (and compares Python cells when `<stem>.cells.json` exists). `render FILE` writes PDF and page images (`pdftoppm`). Edit drafts to sentence headlines, full range + bear case, and finding titles.
+- **File-only HTML:** one offline HTML (inline CSS, system font, ~70-char column, tabular scrolling tables, inline SVG with values, light/dark + print CSS).
+- **100-Page Institutional PDF Pipeline (Gear 2 subagents):**
+  1. **Optional shared data file (`data_bank.json`):** when several subagents write chapters in parallel, you may optionally freeze verified numbers and clearly tagged `Fermi estimate` entries (decimal rates, single currency scale, sources/derivations) in one read-only `data_bank.json`; single-agent and web-chat reports skip it and use one pinned input table.
+  2. **Charts & optional `chart_manifest.json`:** keep one **session-persistent company color registry** (`250+ DPI` PNG or SVG via `matplotlib`/`mplfinance`/SVG); optionally log metadata in `chart_manifest.json` when using `data_bank.json`.
+  3. **Batched subagent chapters:** assign chapters in bounded batches; each writer reads the chapter spec plus the pinned input table (or optional `data_bank.json` + `chart_manifest.json`) and outputs HTML (`section_XX.html`) citing only verified numbers and clearly tagged `Fermi estimate` entries (`[MISSING DATA]` for unestimated gaps).
+  4. **Assembly & print CSS (`final_report.html` -> PDF):** concatenate cover, clickable TOC, chapters, and base64 charts with `@media print` (`@page { size: A4; margin: 18mm; }`, `break-inside: avoid` on figures and table rows, long tables split across pages with `thead { display: table-header-group; }` repeating the header, `page-break-before: always` on chapters, `orphans: 3; widows: 3`), then print via headless Chromium/Playwright or WeasyPrint.
+  5. **Reconciliation & Pre-Release Gate:** verify identical revenue, FCF, WACC, shares, fair value, buy ceilings, and verdict across summary, tables, charts, and appendix; confirm zero `[TBD]` markers, zero broken images, clean page breaks, and do one final prose read across assembled chapters to cut repeated openings, repeated verdicts, bold-label walls, and empty transitions.
+
+### Visual craft: HTML, PDF and interactive reports
+
+A report should look like a well-edited financial magazine, not a dashboard template:
+- **Typography:** one display face for headings and one text face for body (a serif and sans pair, or one family in two weights) from system font stacks, or embedded fonts where the host allows, so the page works offline; body `16–18px` at `1.5–1.65` line height, `60–75` characters per line; one type scale (about `1.25x` per step) for h1–h4; tabular figures (`font-variant-numeric: tabular-nums`), right-aligned numbers.
+- **Whitespace & hierarchy:** one spacing scale (multiples of `8px`), `48–96px` between sections; screen 1 = a verdict card (call, price, Bear–Base–Bull value, upside, maximum loss) plus a 3–5 figure key-number strip, then the story, appendices last. Headings and captions alone should tell the whole argument.
+- **Colour restraint:** calm ground, one ink, one accent for the subject, muted greys for peers; gain/loss colour only for direction, always paired with a sign or word, colour-blind safe; light and dark themes from one set of CSS variables; prints in black and white without losing meaning.
+- **Tables, charts & slides:** units in headers, hairline rules instead of boxes, the answer row highlighted, sticky headers on long tables; on top of the chart hygiene above, one annotation on each chart's turning point; ~6 lines per slide; zero decorative icons or gradients.
+- **Scale with the ask:** a quick verdict gets one chart or none. A deep dive or long report in a tool-capable host can run to `50+` tables, static and interactive charts, restrained motion (key numbers that count up, charts that draw in once, all off under `prefers-reduced-motion`), and interactive explorers (sortable, filterable peer tables; scenario sliders that recompute value and the call live; readouts that keyboard and touch reach as well as hover; a static print view). Keep the decisive visual beside its finding, link supporting exhibits from the chapter, and move full tables to the appendix. Each visual earns its place by showing a real driver or comparison; cut any that repeats a table.
+- **Mobile-safe `390px` CSS/SVG:** At `@media (max-width: 520px)`, stack multi-column KPI strips (`grid-template-columns: 1fr` or `repeat(2, minmax(0, 1fr))` with `clamp()` sizing — avoid 3 wide monetary figures in one `390px` row). Put `white-space: nowrap` on signed monetary figures so `-` stays attached to its number. On narrow charts (`<= 480px`), label bar ends directly instead of crowding x-axis ticks around zero (keep `>= 48px` between ticks or drop crowded intermediate ticks). Put totals outside/above narrow vertical stacked bars at `390px` with a legend so labels never clip. Give `390px` summary table cells `4–6px` horizontal padding (`padding: 4px 6px` or `6px`) so adjacent bold signed monetary totals stay legible.
+- **Visual HTML/PDF budget:** Gear 1 follows the Deliverable row of the gear table; where **files** run without code, write self-contained HTML directly inside the same Gear 1 budget. Multi-subagent Gear 2 books run the staged `data_bank.json` → chart suite → pure-assembly HTML/PDF → reconciliation QA pipeline; single-agent and web-chat reports write the HTML straight from one pinned input table. Never describe an unseen file's look.
+- **Rendered QA check:** verify gain/loss sign & colour match direction; one wide bear-to-bull range beside verdict on screen/slide 1; phone tables keep answer next to label without clipping; charts carry finding titles, calendar years, direct labels, readable scaled units (`$2.2T`, not `$2,174,410m`), zero overlapping axes/zero bars; identical rolled numbers across slides/pages with zero overflow. WebGL/`Three.js` canvas labels are invisible to DOM overlap checks: inspect the rendered PNG at `1280px` and `390px` by eye for label collisions and clipping.
+
+### Before sending
+
+1. **Relevant items present:** verdict once with its number, whole amount placed, goal/fact check, bear case + max loss, what was not checked (skip forced blocks on small arithmetic/filing lookups).
+2. **One consistent set of numbers:** identical across text, tables, charts, and files; one action and entry price following from value; redo key sums.
+3. **Explicit headline & bridge completeness:**
+   - Whenever a chart uses scaled units (`k`, `m`, `B`), print the exact unrounded headline figure explicitly in prose or a table beside it.
+   - Whenever a binding constraint (downside floor, DSCR, covenant, budget cap) sets the walk-away ceiling, state **both** the binding ceiling and the unconstrained base headline number side by side.
+   - Whenever stating total proceeds or total cost for shares or units, print the exact per-share or per-unit price right beside the total.
+   - Whenever recommending waiting, delaying or staging an action over a **measurable waiting window** (not an open-ended price trigger with no end date), state the exact currency cost or benefit of that window (and the annualized figure when relevant) when timing and inputs are known; when inputs or timing are missing, state a labelled estimate, range or `not obtained`.
+4. **Metadata, locale & final voice read:** unit, period, source, date, consequence; labeled modeling assumptions vs verified facts; user's language, currency, and country rules; price change separate from return; files rendered once at `1280px` + `390px` where ready. Do one final read on the finished reply or assembled report to cut repeated openings, repeated verdicts, bold-label walls (even 4–6 stacked rows), and transitions that add no information. Send with no filler closer.
+
+### Legend
+
+Short forms used in this skill. Spell a form out the first time you use it with a non-expert.
+
+```csv
+form,meaning
+ABGB,Austrian Civil Code (Allgemeines bürgerliches Gesetzbuch)
+ADV,average daily trading volume
+AISC,all-in sustaining cost (mining)
+AM,asset manager
+APR,"annual percentage rate of charge, the one yearly cost figure of a loan"
+ARPU,average revenue per user
+ARR,annual recurring revenue
+ASC,Accounting Standards Codification (US GAAP)
+ASP,average selling price
+ASVG,Austrian General Social Insurance Act (employees)
+ATR,average true range (volatility measure)
+AUM,assets under management
+BATNA,best alternative to a negotiated agreement
+BGB,German Civil Code (Bürgerliches Gesetzbuch)
+BMF,Austrian Federal Ministry of Finance (Bundesministerium für Finanzen)
+BMSVG,Austrian Corporate Staff and Self-Employment Provision Act (Abfertigung neu)
+BOE,barrel of oil equivalent
+bps,basis points; 100 bps = 1 percentage point
+CAGR,compound annual growth rate
+CAP,competitive advantage period
+capex,capital expenditure
+CEO,chief executive officer
+CET1,common equity tier 1 capital ratio of a bank
+CFADS,cash flow available for debt service
+CFO,"cash flow from operations; in a sentence about people, the chief financial officer"
+CFROI,cash flow return on investment
+CIK,Central Index Key: the SEC's number for a filer
+COE,cost of equity (the same as ke)
+COGS,cost of goods sold
+CPI,consumer price index (HICP: the EU's harmonised version)
+CSRC,China Securities Regulatory Commission
+D&A,depreciation and amortisation
+D/E,debt-to-equity ratio
+DAU,daily active users
+DCF,discounted cash flow valuation
+DDM,dividend discount model
+DMA,daily moving average
+DPI / TVPI,"cash paid out / total value, each over cash paid in (private funds)"
+DSCR,debt service cover ratio = NOI / yearly loan payments
+DSO / DIO / DPO,"days sales outstanding / days inventory outstanding / days payables outstanding"
+EBIT / EBITDA / EBITDAR,earnings before interest and tax / and before D&A / and before rent
+EBITDAX,"EBITDA plus exploration expense (energy)"
+EBT,earnings before tax
+ECB,European Central Bank
+EDGAR,"SEC Electronic Data Gathering, Analysis, and Retrieval filing database"
+EEA,European Economic Area
+EheG,Austrian Marriage Act (Ehegesetz)
+EM,emerging markets
+EPS,earnings per share
+EPU,Austrian one-person business (Ein-Personen-Unternehmen)
+EPV,"earnings power value = normalised after-tax operating earnings / WACC, no growth"
+ERP,equity risk premium
+ESIS,European Standardised Information Sheet of a mortgage offer
+ESMA,European Securities and Markets Authority
+EStG,Austrian Income Tax Act (Einkommensteuergesetz)
+ETF,exchange-traded fund
+EV,enterprise value = equity value + net debt + other claims
+EVA,economic value added = NOPAT minus WACC x invested capital
+FCA,UK Financial Conduct Authority
+FCF,free cash flow (FCFF: to all capital; FCFE: to equity only)
+FDIC,US Federal Deposit Insurance Corporation
+FFO / AFFO,funds from operations / adjusted FFO (REITs)
+FIRE,"financial independence, retire early"
+FlexKapGG,Austrian Flexible Company Act (FlexCo)
+FMSG,Austrian Financial Market Stability Board (Finanzmarktstabilitätsgremium)
+FRE,fee-related earnings (alternative asset managers)
+FRED,Federal Reserve Economic Data (St. Louis Fed)
+FSCS,UK Financial Services Compensation Scheme
+FX,foreign exchange
+FY,fiscal year
+GAAP,generally accepted accounting principles (US GAAP: the US rules)
+GDV,gross development value (real estate)
+GICS,Global Industry Classification Standard
+GMV,gross merchandise value
+GrESt / GrEStG,Austrian land transfer tax (Grunderwerbsteuer) / Land Transfer Tax Act
+GRR,gross revenue retention
+GSVG,Austrian social insurance act for the self-employed (paid to SVS)
+HFCAA,Holding Foreign Companies Accountable Act
+HHI,Herfindahl-Hirschman index of market concentration
+HIKrG,Austrian Mortgage and Real Estate Credit Act (Hypothekar- und Immobilienkreditgesetz)
+HMRC,HM Revenue & Customs (UK tax authority)
+IAS,International Accounting Standards (part of IFRS)
+IFRS,International Financial Reporting Standards
+ImmoESt,Austrian tax on gains from selling property (Immobilienertragsteuer)
+InvFG,Austrian Investment Fund Act (Investmentfondsgesetz)
+IPO,initial public offering
+IRA,US Individual Retirement Account
+IRR,internal rate of return
+IRS,US Internal Revenue Service
+ISA,UK Individual Savings Account
+ISIN,international securities identification number
+ke / kd,cost of equity / after-tax cost of debt
+KESt,Austrian tax on capital income (Kapitalertragsteuer)
+KID,key information document of a retail investment product (EU)
+KIM-V,"Austrian mortgage lending regulation, in force August 2022 to June 2025"
+KPI,key performance indicator
+KV,Kollektivvertrag (Austrian collective bargaining agreement)
+KöSt,Körperschaftsteuer (Austrian corporate income tax)
+LBO,leveraged buyout
+LTM,last twelve months
+LTV,loan to value
+MAU,monthly active users
+MD&A,Management's Discussion and Analysis (filing section)
+Meldefonds,a fund that reports its yearly tax figures in Austria (to OeKB)
+MiCA,the EU Markets in Crypto-Assets Regulation
+MiFID II,the EU directive on investment services (advice and suitability rules)
+MLR,medical loss ratio (managed care)
+MOIC,multiple on invested capital
+MSRP,manufacturer's suggested retail price (the sticker price)
+MW,megawatt (unit of electrical power capacity)
+NAV,net asset value
+NII,net interest income
+NIM,net interest margin
+NOI,net operating income of a property: rent less empty months and running costs
+NOL,net operating loss carryforward
+NOPAT,net operating profit after tax
+NPL,non-performing loan
+NPV,net present value
+NRR,net revenue retention
+OE,owner earnings (free cash flow less stock-based compensation)
+OeKB,Oesterreichische Kontrollbank (Austrian fund tax registry)
+OHLC,"open, high, low, close (price bar)"
+P/E / P/B,price to earnings / price to book value
+PE,private equity
+PEG,P/E divided by the growth rate
+PID,property income distribution (UK REIT dividend stream subject to 20% WHT)
+PIK,payment-in-kind (non-cash interest)
+PME,public market equivalent (private-equity benchmark)
+PoA,probability of approval (pharma pipeline)
+PPA,power purchase agreement
+PPE,"property, plant and equipment"
+PV,present value
+PVGO,present value of growth opportunities = price minus EPS / ke
+R&D,research and development
+REIT,real estate investment trust
+rf,risk-free rate
+RIS,Austrian federal legal information system (Rechtsinformationssystem)
+ROA,return on assets
+ROC,return on capital
+ROE / ROIC,return on equity / on invested capital
+ROIIC,return on incremental invested capital
+ROTCE,return on tangible common equity
+RPO,remaining performance obligations (contracted unearned revenue)
+RRSP,Canadian Registered Retirement Savings Plan
+RSD,Serbian dinar
+RSU,restricted stock unit
+SAFE,simple agreement for future equity
+SAM,serviceable addressable market
+SBC,stock-based compensation
+SDE,seller's discretionary earnings (small-business owner-operator cash flow)
+SEC,US Securities and Exchange Commission
+SOM,serviceable obtainable market
+SOTP,sum of the parts
+SSS,same-store sales
+SVS,Sozialversicherung der Selbständigen (Austrian self-employed social insurance)
+TBV,tangible book value
+TCO,total cost of ownership
+TFSA,Canadian Tax-Free Savings Account
+TRL,technology readiness level (1–9)
+TV,terminal value
+UCITS,the EU's standard retail fund form
+VAT,value added tax
+VIE,variable interest entity
+VIN,vehicle identification number
+VSOP,virtual stock option plan
+WACC,weighted average cost of capital
+WFOE,wholly foreign-owned enterprise
+WHT,withholding tax
+YTM,yield to maturity
+```
+
 ---
 
 # File: references/numbers.md
@@ -1035,7 +1194,7 @@ Optional, and only for Gear 2 books written by several subagents: lock verified 
 
 ---
 
-# File: references/stocks-valuation.md
+# File: references/stocks.md
 
 ## Stocks: valuation
 
@@ -1422,10 +1581,6 @@ A high headline yield often signals a coming cut rather than a bargain. Check fi
 ### Final valuation checks
 
 Run Output's checks (`bull > base > bear`, one currency, dated inputs, one action) plus four valuation guards: match cash flow to discount rate (`FCFF/WACC`, `FCFE/ke`); count SBC once and buybacks only below value; lead with NAV/AFFO for REITs (a properly built property cash-flow DCF is allowed, not an unadjusted corporate FCF DCF) and equity models for banks/insurers; never give a business verdict as a stock verdict.
-
----
-
-# File: references/stocks-business.md
 
 ## Stocks: the business
 
@@ -2035,7 +2190,7 @@ For any unlisted structure (wind park, private loan, crowd-investing, structured
 
 ---
 
-# File: references/personal-finance.md
+# File: references/personal-and-tax.md
 
 ## Personal finance
 
@@ -2186,10 +2341,6 @@ Set this up before the wedding or the first joint purchase; afterwards most prot
 7. **Watch for asset stripping before a split:** large withdrawals, new debts, transfers to relatives. Read joint statements monthly; set two-signature limits on joint accounts; Austrian law counts assets reduced without consent in the 2 years before filing or before separation, if earlier.
 8. **Joint account for shared bills only,** funded monthly by each partner's agreed share (the proportional pot above).
 
----
-
-# File: references/buying-selling-planning.md
-
 ## Buying, selling, planning
 
 Scale care to the sum (`150` buy = 5 lines; car/renovation = full sheet). Anchor on completed sales, count all costs over the full period, and compare with the next-best option. Follow Grill (`<= 2` deciding missing facts): **never quote a price range before exact model, variant, and condition are known** (ask, or show a condition-keyed ladder). Reconcile headline verdicts with sold comps; never invent prices from memory.
@@ -2263,10 +2414,6 @@ Peer-to-peer marketplaces (Willhaben, Kleinanzeigen, Facebook Marketplace, Ricar
 - **Contractor & SaaS contracts:** get `3` itemized quotes on one written scope (materials, VAT, milestones); take annual prepay discounts only with proven fit and capped renewals (`<= CPI` or `3–5%`); trade fast payment or off-peak scheduling for lower price; audit renewals `30–60d` before notice deadlines.
 
 **Final checks:** never quote a range before model/variant/condition are known; anchor on sold comps; price local warranty/inspection/repair and platform fee/tax bases cleanly; verify identity/papers before advising any offer.
-
----
-
-# File: references/austria.md
 
 ## Austria
 
@@ -2400,10 +2547,6 @@ Compute all three on the user's expected profit; the answer flips with the profi
 
 Official sources: **bmf.gv.at / FinanzOnline** (KESt, crypto, E 1/E 1kv), **ris.bka.gv.at** (EStG, InvFG, GrEStG, BMSVG), **usp.gv.at / oesterreich.gv.at** (bands, buying costs, severance), **my.oekb.at** (Meldefonds ISIN reports), **pv.at / neuespensionskonto.at** (pensions), **fma.gv.at / oenb.at** (lending, licences).
 
----
-
-# File: references/europe-other-countries.md
-
 ## Europe and other countries
 
 Money advice is local in four places: tax, tax-sheltered wrappers, state provision, and consumer protection. Everything else (valuation, loans, pricing a sale) travels. First establish tax residency, where the asset or account sits, and earning/spending currency; dual ties need both countries and their tax treaty checked.
@@ -2498,184 +2641,6 @@ Netherlands,15%,15% example,Matches 15% treaty cap; zero excess reclaim drag,Bel
 3. Check non-resident rules: account access, land ownership, capital controls, and foreign-account reporting often beat tax rates.
 4. Weigh currency and local inflation first in high-inflation currencies; compare after local inflation.
 5. Tag every figure with country, year, source, and gaps; name any legally required notary or registered tax adviser.
-
----
-
-# File: references/output.md
-
-## Output
-
-An answer is finished when the user can act on it and wants to read to the end. Verdict content comes from `## Method`; this section shapes presentation across phone chat, reports, HTML/PDF, slides, and spreadsheets.
-
-### What every answer carries
-
-Apply these five items whenever relevant to a decision (small arithmetic/filing lookups answer directly on line 1 with no forced blocks); carry every stated fact (country, currency, amount, horizon) through every branch:
-1. **Verdict once per decision state, with its number** (action, price/amount, date; staged buy = one plan); for an investment, always Buy / Hold / Sell / Pass.
-2. **Whole amount placed** (now, later + condition, stays put; sized vs holdings and loss budget).
-3. **Goal check in numbers** (plan vs stated target/deadline; lead if it misses).
-4. **Bear case and worst case in money** (plausible bad outcome with odds vs maximum loss — 100% for equity, >100% for guarantees/shorts).
-5. **What was not checked, and what flips the view**, beside the claim it touches.
-
-Length cuts method, diaries, background, and unasked options — never the relevant items above. Write for one busy, sharp reader in their language (keep local tax/account names with a short gloss).
-
-### The first screen & structure
-
-Lead with the decision, the amount, and the one or two reasons that decide it; add the bear-to-bull range, full placement, goal check, flip trigger, and gaps where they change the action. Below screen 1, answer next questions in pyramid order (Minto): finding headings ("Why the high case needs a rate rise", not "Valuation"), one point per paragraph, say each thing once, caveats beside claims, one verdict at the top (no trailing summary restatement), end on the fact or trigger that would change the call.
-
-```csv
-the user asks,lead with,then
-"yes or no (should I buy it, should I repay the loan)","yes, no, or the condition that decides it","the sum behind it, the bad case in money, the one thing to check"
-"which one (lease or buy, fund A or B)","the choice, and by how much it wins","both options on the same measures; when the other one would win"
-"how much (what is it worth, what can I afford)","the range, with the most likely figure","what moves it most; the figure not to go beyond"
-"what should I do (a plan, a budget, an order of steps)","the first step, with its amount and date","the remaining steps in order, until the whole amount is placed; what each depends on"
-"what does this mean (a report, a term, a news item)","the meaning for this user's decision in a sentence","the two or three facts behind it; whether to act"
-"what changed (an update after results or a price move)","whether the view changed, and the figure before and after","the cause; what to watch next"
-```
-
-If the question is the wrong one, say so first. In follow-ups, name only what moved; on self-caught errors, put wrong figure, right figure, and verdict impact on line 1. Length follows the user's ask, anywhere from a 5-line verdict to a 15k–25k+ word monograph; with no stated length, follow stakes: small reversible = 5–10 lines; medium = 0.5–1 page; large/irreversible = 1–3 pages; named report = standalone page 1 + scannable sections.
-
-### Writing, numbers & living human voice
-
-Write like a sharp, candid, engaging human guide talking to one intelligent friend — **narrative first, receipts second**, never like a press release, textbook, dry military briefing, or acronym-spitting robot. Make complex structures, debt, moats, and accounting genuinely enjoyable to read: explain the "why" behind the "what", use vivid analogies and concrete metaphors (a deep crocodile-infested river, a sticky web, a tree with branches vs hub with spokes, a mortgage on one building vs a corporate-level burden), spell out acronyms once in plain words, and anchor every claim in exact operator levers, linked receipts, and clean tables for numbers.
-
-**Tell it as a case worth finishing.** The call sits once at the top. The story behind it opens on what the price assumes (and where the evidence disagrees), lets each section answer the question the last one raised, turns on the decisive number, and closes on the fact or trigger that would change the call. A 5-line answer runs the same sequence in one paragraph: call, what the price assumes, the deciding number, the trigger. Build around the angle a consensus memo misses: the supplier filing that reveals volume, the footnote that moves the margin, the base rate nobody quoted, the Fermi chain that sizes the hidden segment. Vary the texture: a scene from the company's history, a sum the reader can redo, an everyday comparison, a table when the eye needs a rest. Humour is dry and earned: one wry line where the facts are absurd on their own beats a joke per paragraph, and even a 5-line verdict can carry one vivid line.
-
-**Three rules that stay unbroken:**
-1. **Source facts vs modeling assumptions:** preserve every verified name, number, date, quote, and ranking from sources or the user without inventing any. Whenever you model a missing input, label the assumption explicitly right beside the number it drives.
-2. **Distinguish evidence from judgment in the relevant paragraph:** state what the filing, contract, or price actually says before giving your interpretation or risk adjustment — skip generic boilerplate headings like "Objective Factual Summary" or "Critical Analysis."
-3. **Every sentence adds something:** cut staging, throat-clearing, and repetition so every line carries a fact, a number, a trade-off, or a next step.
-
-**Eliminate the six root AI tells (fix the five staging patterns below on a single sighting):**
-1. **Staging instead of stating:**
-   - *Not X, but Y* ("It's not just a loan, it's a trap"; "This does not mean X. It means Y."; clipped negative tails like "..., no guessing") -> state the real claim directly unless correcting a belief the reader actually stated.
-   - *One-line dramatic closers & fragment rows* ("That is the real win." / "Let that sink in." / "No guesswork. No filler.") -> cut any closing sentence that merely echoes the paragraph above.
-   - *Fake profundity* ("At its core", "what really matters", "the real question is", "fundamentally", "X is the currency of Y") -> name the specific mechanism instead.
-   - *Staged run-ups* ("Let's dive in", "Here's the thing", "Honestly?", "Here's what you need to know", "Let's break this down", "Here is why...") -> open directly with the answer.
-   - *Arguing with no one* ("To be clear", "I'm not saying X, but...", "One might be tempted to...") -> state your actual claim without defending against phantom objections.
-2. **Rhythm by rule:** break robotic three-item lists (`X, Y, and Z` in every paragraph) and heavy em-dash clusters. Let sentence length vary naturally to match the point instead of following a fixed word-count formula.
-3. **Inflation & buzzwords:** replace "robust growth", "compelling moat", "pivotal catalyst", "navigate the landscape", or "delve" with plain verbs and exact numbers (`revenue grew 14% to €420m`).
-4. **Formatting by rule:** avoid bold-label bullet walls (even 4–6 stacked `**Label:** ...` rows turn a reply into a template); use labels only where they help someone find or compare figures, use connected prose paragraphs for reasoning, and use tables when comparing options side by side.
-5. **Chatbot leftovers:** omit opening flattery ("Great question!"), meta-commentary about the answer itself, and closing wrappers ("I hope this helps", "Let me know if you'd like me to explore further"). End directly on the fact or trigger that would change the call, or the final action or number.
-6. **Wrong reader:** match the user's language, vocabulary, and stakes; keep one stable word for each concept (never synonym-hop between "free cash flow", "surplus liquidity", and "distributable cash generation" for the same line). Keep human texture where natural — plain directness ("I would pass at this price"), honest doubt stated once with its reason, and concrete comparisons.
-
-- **Readable numbers:** unit, period, date, and money/time consequence on every figure; precision matching inputs; price change separate from total return; one currency per comparison; local number format; redoable sums (`720 x 12 = 8,640/yr`).
-- **One number set & clean page:** list headline figures first and read from finished files. Keep commands, paths, render/tool notes, internal labels, and work diaries out of the body (only needed rerun/file notes in a brief tail block unless asked). Ask private questions plainly with an inline default.
-
-### Financial chart gallery (32 archetypes) & table gallery (16 archetypes)
-
-Use a table when exact lookup across multiple measures matters; use a chart when **shape, bridge, ranking, spread, or distribution** carries the insight (Few; Tufte). Pick the single form that answers the question — scale chart count organically to scope (`1–3` charts in short memos, `12–25` in 30–40p deep dives, `40–100+` in 100p institutional sector books).
-
-**32-Chart Financial Visual Gallery:**
-
-```csv
-category,chart_archetype,best_used_for,key_design_rule
-Valuation & Returns,Football field (range bars + price marker),Reconciling DCF / reverse DCF / comps / EPV / SOTP against live price,One horizontal axis with vertical dashed line for today's price
-Valuation & Returns,Value bridge / EV-to-equity waterfall,Bridging EV -> debt/cash/leases/minorities -> equity value per share,Sequential steps; distinct color for totals vs deltas
-Valuation & Returns,Owner-IRR decomposition waterfall,Breaking total IRR into cash yield + organic growth + dilution + multiple change,Label bps contribution directly on each step
-Valuation & Returns,Reverse-DCF implied growth bars,Comparing market-implied growth vs historical base-rate percentiles,Add horizontal reference line for industry median and 90th pct
-Valuation & Returns,Price ladder horizontal bands,Showing Buffett 10x EBT / >=15% IRR / >=10% IRR / Fair / Bull vs spot price,Mark spot price prominently with buy/wait zone shading
-Valuation & Returns,Sensitivity heatmap (2D matrix),DCF value or IRR across WACC x terminal g or margin x growth,Highlight base cell; shade cells below hurdle rate
-Valuation & Returns,Sensitivity tornado chart,Ranking which single input moves fair value or NPV most,Sort widest horizontal bar at top; label low/high input values
-Valuation & Returns,Monte Carlo percentile fan chart,Showing 10th/25th/50th/75th/90th wealth or DCF paths over 5–10y,Label exact percentile endpoints and % runs below price
-Fundamentals & Margins,Multi-year revenue & FCF trajectory line,Historical 5–10y actuals + 5y forecast revenue/FCF/EPS,Distinguish actual (solid) from forecast (dashed)
-Fundamentals & Margins,Margin bridge waterfall,Explaining YoY gross or EBIT margin change (price/mix/volume/cost/FX),Show bps impact per driver; tie exact start to end
-Fundamentals & Margins,DuPont ROE decomposition tree/bars,Splitting ROE into net margin x asset turnover x equity multiplier,Expose leverage-driven ROE vs operational ROE
-Fundamentals & Margins,Working-capital cycle grouped bars,Tracking DSO + DIO - DPO = cash conversion cycle over 5y,Plot net cycle line over stacked component bars
-Fundamentals & Margins,Capital allocation stacked bars,Showing 10y sources vs uses (capex / M&A / buybacks / dividends / debt),Put total capital deployed above each bar
-Fundamentals & Margins,Debt maturity wall stacked bar,Showing debt due by year split by fixed vs floating / senior vs sub,Overlay unrestricted cash + revolver line to spot refi cliffs
-Forensics & Moats,ROIC vs WACC spread evolution,Proving EVA value creation or fade over 10y against peers,Shade positive EVA green and negative EVA red
-Forensics & Moats,Forensic flag heatmap (Sloan / Beneish),Comparing 15 accounting signals & Beneish M-Score vs -1.78 cutoff across peers,Use exact -1.78 Beneish threshold; highlight red/amber/green
-Forensics & Moats,Cohort retention heatmap / curves,Tracking SaaS or consumer NRR/GRR decay by customer vintage year,One color scale; call out newest cohort drift
-Forensics & Moats,Moat strength radar / spider,Comparing 5–7 competitive power dimensions across top finalists,Limit to <=3 overlaid companies so polygons stay legible
-Market & Competition,TAM -> SAM -> SOM funnel,Top-down vs bottom-up addressable market reconciliation,Print exact currency figures and share % at every tier
-Market & Competition,2x2 competitive positioning quadrant,Plotting market share vs growth or ROIC vs EV/EBIT across peers,"Bubble size = market cap; direct company labels, zero legend hunt"
-Market & Competition,Megatrend S-curve & TRL timeline,Mapping adoption phase (TRL 1–9) and 5–10y revenue tailwind exposure,Annotate chasm / inflection milestones clearly
-Market & Competition,Tournament bracket & 3-analyst vote bar,Visualizing Stage 1->4 elimination funnel and Bull/Bear/Arbiter scores,Show exact count N -> 25 -> 10 -> 3 -> winners
-Price Action & Risk,Candlestick / OHLC + volume + DMA (mplfinance),"Technical regime, 50/200-DMA stage, and volume confirmation beside DCF",Strictly secondary to valuation; overlay DCF buy ceiling line
-Price Action & Risk,Drawdown / underwater curve,Showing peak-to-trough depth and recovery duration vs benchmark,Label max drawdown % and longest underwater months
-Price Action & Risk,Efficient frontier scatter,Comparing portfolio Sharpe/Sortino vs single-asset and 60/40 baselines,"Mark current portfolio, optimal mix, and risk-free tangent"
-Price Action & Risk,Correlation matrix heatmap,Exposing hidden cluster risk across holdings or multi-asset sleeves,Flag pairwise correlations >0.75 in bold
-Price Action & Risk,Factor attribution horizontal bars,Decomposing portfolio return/risk into Market / Value / Quality / Momentum / Size,Sort by contribution magnitude; show R-squared
-Fixed Income & Private,Yield curve & breakeven inflation line,Plotting sovereign term structure (3m to 30y) and nominal vs real yields,Mark inversion points and target holding horizon
-Fixed Income & Private,Cap-table & liquidation waterfall stacked bar,Showing proceeds to Preferred vs Common across exit valuations (1x–10x),Mark preference overhang and conversion inflection point
-Personal & Decisions,Dividend growth & yield-on-cost dual line,Projecting annual after-tax cash income vs capital compounding over 10–20y,Show exact currency income beside stated living-expense goal
-Personal & Decisions,Mortgage / loan amortization stacked area,Splitting monthly payment into interest vs principal and showing overpayment impact,Annotate break-even year and total interest saved
-Personal & Decisions,Small multiples (faceted grid),Comparing 4–12 peers or scenarios on one shared y-axis scale,Identical axis bounds across every panel so slopes compare honestly
-```
-
-**16-Table Financial & Decision Archetypes:**
-1. *Executive Decision Strip* (verdict, action, price/amount, range, Bear loss, flip trigger — screen 1).
-2. *Master Input & Provenance Table* (`Item | Value | Unit | Currency | Date | Source/Status`).
-3. *Bear / Base / Bull EV & Asymmetry Table* (`Scenario | Odds | Key Drivers | Fair Value | Return | Payoff Ratio`).
-4. *10-Year Clean Financial History* (`Year | Rev | GM% | EBIT% | Cash ROIC | FCF/sh | Diluted Shares | Net Debt | Event`).
-5. *Normalized Peer Comps & Peer IRR Scoreboard* (aligned GAAP/IFRS + 25th/50th/75th quartiles + expected 10y IRR).
-6. *3×3 or 5×5 Sensitivity Grid* (base cell bracketed, sub-hurdle cells shaded).
-7. *EV-to-Equity & Dilution Bridge* (EV -> net debt/leases/minorities/options -> diluted fair value per share).
-8. *Cap-Table & Exit Waterfall Matrix* (stakeholder proceeds across 4–6 exit values).
-9. *Debt Maturity & Covenant Headroom Table* (tranche, rate, fixed/float, maturity year, covenant limit vs actual).
-10. *Forensic Accounting & Shenanigans Scorecard* (Sloan accruals, Beneish M-Score, DSO/DIO, NI-to-FCF, SBC %, grade A–D).
-11. *Side-by-Side Rival Comparison & Trade-Off* (target vs #1 rival + explicit trade-off line).
-12. *Portfolio Swap Tax-Hurdle Matrix* (Hold Incumbent vs Buy Candidates across 1/3/5/7/10y net of capital gains tax).
-13. *Household Cash-Flow & Debt Avalanche Schedule* (net streams, needs/wants/saving, debt APR rank, payoff dates).
-14. *Total-Comp Job Offer Comparison* (gross, net via local brackets/14 salaries, RSU/options PV, commute/hours, €/hr).
-15. *Sold-Comps Resale Pricing Ladder* (5–15 sold items -> fast/normal/patient ask + net after platform/shipping fees).
-16. *Evidence, Contradictions & Access-Gaps Ledger* (sources read in full, disagreements resolved, blocked portals).
-
-**Static chart hygiene (print & 2D):** finding titles, bars from zero, direct value labels, light/no gridlines, zero decorative 3D pies/bars or shadows, avoid misleading dual y-axes (use small multiples or indexed lines), and print unit/period/source/date on the chart itself. In plain text without files, use `<40`-char monospace bars, range markers, column sums, or 3×3 sensitivity grids with the base cell in brackets.
-
-### Optional interactive `Three.js` (WebGL) and `HyperFrames` video tier
-
-- **Interactive `Three.js` / WebGL visuals (HTML deliverables only — keep static print/PDF charts strictly 2D):** when a coding host builds an interactive HTML explorer and the user's question genuinely benefits from rotating/slicing a 3-variable space (implied volatility or yield-curve term-structure surface, 3D DCF WACC × growth × terminal-margin terrain, interactive multi-asset portfolio risk/correlation space), embed a clean interactive `Three.js` WebGL canvas with readouts that hover, keyboard and touch all reach, preset camera buttons, keyboard/mouse/touch orbit controls, and a crisp 2D fallback table for print/mobile. Skip 3D for simple bar/line comparisons where 2D reads faster.
-- **Scripted `HyperFrames` video explainers (only when requested and `hyperframes` is locally installed):** compile key thesis slides, animated waterfalls, price ladders, and voiceover/caption scenes from the report's verified numbers (its `data_bank.json` only when a multi-subagent book made one), inspect rendered stills before final MP4 render, and verify every on-screen number matches the report.
-
-### Mediums, scripts, 3-page exec slides & 100-page PDF pipeline
-
-```csv
-medium,what it needs
-chat reply,"the first screen; short paragraphs; at most one small table or text chart; no headings under about fifteen lines; nothing that needs a file to make sense"
-"phone chat, no files","the same, narrower: tables of three columns, text charts, sums in lines; offer the longer version"
-one-page memo,"a title that states the verdict; the first screen; three or four reasons, each with its number; one table or chart; what to do and by when; readable printed in black and white"
-initiation coverage (10–15 pages; web chat or coding CLI),"verdict, price and bear-base-bull on page 1; company history; how it makes money; moat; management; numbers; valuation; risks and kill triggers; one pinned input table, no data_bank.json; one self-contained HTML page or print-ready PDF"
-long report (30–100+ pages),"standalone executive page 1; finding headings; one pinned input table (frozen data_bank.json + separate chart_manifest.json only when several subagents write chapters); persistent company colors; base64 charts next to text; print CSS; cross-chapter reconciliation"
-HTML page,"the verdict visible without scrolling; ~70-char column (or 1000px report container); tables scrolling inside their box on phones; charts with a narrow version; works offline; light/dark + print CSS"
-PDF,"fixed print pages (@page margins/footers, page numbers, break-inside: avoid on charts and table rows, long tables split with repeated headers, page-break-before on chapters, no orphan headings, embedded fonts)"
-3-page exec slides,"Slide 1: Verdict, price vs Bear-Base-Bull range & max loss; Slide 2: Core economic proof / moat / forensic visual; Slide 3: Sizing, entry ladder, catalysts & kill switches; sentence titles tell the whole story"
-spreadsheet,"inputs in one place (blue), formulas (black), cross-sheet links (green), negatives in brackets; one row per item, one column per period; units in headers; tie-out checks area; answer cell prominent"
-web workspace (canvas or artifact),"any medium above, built natively: sandbox Python for models and charts, the canvas for the document, native PDF or file export; one pinned input table in the canvas; each grilled answer updates numbers, charts and verdict together in the same document, turn after turn"
-```
-
-When the user explicitly asks for a command or file and runtime supports it, lead with it; otherwise open directly with the decision, the amount, and the reason it matters.
-- **Shell (`scripts/finman.py`):** `--formats xlsx,pptx,svg,html` (`fin_pptx.py` exports general report decks: opening, charts, tables, sources; for a strict **3-slide exec deck**, assemble 3 custom `python-pptx` slides: Decision & Economics, Evidence & Sensitivity, Sizing/Risks/Triggers). `audit FILE.xlsx` runs LibreOffice checks (and compares Python cells when `<stem>.cells.json` exists). `render FILE` writes PDF and page images (`pdftoppm`). Edit drafts to sentence headlines, full range + bear case, and finding titles.
-- **File-only HTML:** one offline HTML (inline CSS, system font, ~70-char column, tabular scrolling tables, inline SVG with values, light/dark + print CSS).
-- **100-Page Institutional PDF Pipeline (Gear 2 subagents):**
-  1. **Optional shared data file (`data_bank.json`):** when several subagents write chapters in parallel, you may optionally freeze verified numbers and clearly tagged `Fermi estimate` entries (decimal rates, single currency scale, sources/derivations) in one read-only `data_bank.json`; single-agent and web-chat reports skip it and use one pinned input table.
-  2. **Charts & optional `chart_manifest.json`:** keep one **session-persistent company color registry** (`250+ DPI` PNG or SVG via `matplotlib`/`mplfinance`/SVG); optionally log metadata in `chart_manifest.json` when using `data_bank.json`.
-  3. **Batched subagent chapters:** assign chapters in bounded batches; each writer reads the chapter spec plus the pinned input table (or optional `data_bank.json` + `chart_manifest.json`) and outputs HTML (`section_XX.html`) citing only verified numbers and clearly tagged `Fermi estimate` entries (`[MISSING DATA]` for unestimated gaps).
-  4. **Assembly & print CSS (`final_report.html` -> PDF):** concatenate cover, clickable TOC, chapters, and base64 charts with `@media print` (`@page { size: A4; margin: 18mm; }`, `break-inside: avoid` on figures and table rows, long tables split across pages with `thead { display: table-header-group; }` repeating the header, `page-break-before: always` on chapters, `orphans: 3; widows: 3`), then print via headless Chromium/Playwright or WeasyPrint.
-  5. **Reconciliation & Pre-Release Gate:** verify identical revenue, FCF, WACC, shares, fair value, buy ceilings, and verdict across summary, tables, charts, and appendix; confirm zero `[TBD]` markers, zero broken images, clean page breaks, and do one final prose read across assembled chapters to cut repeated openings, repeated verdicts, bold-label walls, and empty transitions.
-
-### Visual craft: HTML, PDF and interactive reports
-
-A report should look like a well-edited financial magazine, not a dashboard template:
-- **Typography:** one display face for headings and one text face for body (a serif and sans pair, or one family in two weights) from system font stacks, or embedded fonts where the host allows, so the page works offline; body `16–18px` at `1.5–1.65` line height, `60–75` characters per line; one type scale (about `1.25x` per step) for h1–h4; tabular figures (`font-variant-numeric: tabular-nums`), right-aligned numbers.
-- **Whitespace & hierarchy:** one spacing scale (multiples of `8px`), `48–96px` between sections; screen 1 = a verdict card (call, price, Bear–Base–Bull value, upside, maximum loss) plus a 3–5 figure key-number strip, then the story, appendices last. Headings and captions alone should tell the whole argument.
-- **Colour restraint:** calm ground, one ink, one accent for the subject, muted greys for peers; gain/loss colour only for direction, always paired with a sign or word, colour-blind safe; light and dark themes from one set of CSS variables; prints in black and white without losing meaning.
-- **Tables, charts & slides:** units in headers, hairline rules instead of boxes, the answer row highlighted, sticky headers on long tables; on top of the chart hygiene above, one annotation on each chart's turning point; ~6 lines per slide; zero decorative icons or gradients.
-- **Scale with the ask:** a quick verdict gets one chart or none. A deep dive or long report in a tool-capable host can run to `50+` tables, static and interactive charts, restrained motion (key numbers that count up, charts that draw in once, all off under `prefers-reduced-motion`), and interactive explorers (sortable, filterable peer tables; scenario sliders that recompute value and the call live; readouts that keyboard and touch reach as well as hover; a static print view). Keep the decisive visual beside its finding, link supporting exhibits from the chapter, and move full tables to the appendix. Each visual earns its place by showing a real driver or comparison; cut any that repeats a table.
-- **Mobile-safe `390px` CSS/SVG:** At `@media (max-width: 520px)`, stack multi-column KPI strips (`grid-template-columns: 1fr` or `repeat(2, minmax(0, 1fr))` with `clamp()` sizing — avoid 3 wide monetary figures in one `390px` row). Put `white-space: nowrap` on signed monetary figures so `-` stays attached to its number. On narrow charts (`<= 480px`), label bar ends directly instead of crowding x-axis ticks around zero (keep `>= 48px` between ticks or drop crowded intermediate ticks). Put totals outside/above narrow vertical stacked bars at `390px` with a legend so labels never clip. Give `390px` summary table cells `4–6px` horizontal padding (`padding: 4px 6px` or `6px`) so adjacent bold signed monetary totals stay legible.
-- **Visual HTML/PDF budget:** Gear 1 follows the Deliverable row of the gear table; where **files** run without code, write self-contained HTML directly inside the same Gear 1 budget. Multi-subagent Gear 2 books run the staged `data_bank.json` → chart suite → pure-assembly HTML/PDF → reconciliation QA pipeline; single-agent and web-chat reports write the HTML straight from one pinned input table. Never describe an unseen file's look.
-- **Rendered QA check:** verify gain/loss sign & colour match direction; one wide bear-to-bull range beside verdict on screen/slide 1; phone tables keep answer next to label without clipping; charts carry finding titles, calendar years, direct labels, readable scaled units (`$2.2T`, not `$2,174,410m`), zero overlapping axes/zero bars; identical rolled numbers across slides/pages with zero overflow. WebGL/`Three.js` canvas labels are invisible to DOM overlap checks: inspect the rendered PNG at `1280px` and `390px` by eye for label collisions and clipping.
-
-### Before sending
-
-1. **Relevant items present:** verdict once with its number, whole amount placed, goal/fact check, bear case + max loss, what was not checked (skip forced blocks on small arithmetic/filing lookups).
-2. **One consistent set of numbers:** identical across text, tables, charts, and files; one action and entry price following from value; redo key sums.
-3. **Explicit headline & bridge completeness:**
-   - Whenever a chart uses scaled units (`k`, `m`, `B`), print the exact unrounded headline figure explicitly in prose or a table beside it.
-   - Whenever a binding constraint (downside floor, DSCR, covenant, budget cap) sets the walk-away ceiling, state **both** the binding ceiling and the unconstrained base headline number side by side.
-   - Whenever stating total proceeds or total cost for shares or units, print the exact per-share or per-unit price right beside the total.
-   - Whenever recommending waiting, delaying or staging an action over a **measurable waiting window** (not an open-ended price trigger with no end date), state the exact currency cost or benefit of that window (and the annualized figure when relevant) when timing and inputs are known; when inputs or timing are missing, state a labelled estimate, range or `not obtained`.
-4. **Metadata, locale & final voice read:** unit, period, source, date, consequence; labeled modeling assumptions vs verified facts; user's language, currency, and country rules; price change separate from return; files rendered once at `1280px` + `390px` where ready. Do one final read on the finished reply or assembled report to cut repeated openings, repeated verdicts, bold-label walls (even 4–6 stacked rows), and transitions that add no information. Send with no filler closer.
 
 ---
 
