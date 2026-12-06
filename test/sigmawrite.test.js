@@ -169,3 +169,25 @@ test('sigmawrite has zero personal user paths and dump/ embeds both new referenc
   assert.ok(dump.includes('# File: references/amazon-memo.md\n'));
   assert.ok(dump.includes('# File: references/questioning.md\n'));
 });
+
+test('questioning.md defines Decision Card shape and writing/decision skills wire into sigmawrite references', () => {
+  const q = read('references/questioning.md');
+  for (const heading of ['Decision Card', '**Question:**', '**My recommendation:**', '**Context:**', '**History**', '**Media**', '**Choices:**', '~120 words']) {
+    assert.ok(q.includes(heading), `questioning.md missing ${heading}`);
+  }
+
+  const dbg = fs.readFileSync(path.join(ROOT, 'sigmadebug', 'SKILL.md'), 'utf8');
+  assert.ok(dbg.includes('references/questioning.md'));
+  assert.ok(dbg.includes('references/amazon-memo.md'));
+  assert.ok(dbg.includes('BLUF + Minto SCQA + 1-3-1 Decision Card'));
+  assert.doesNotMatch(dbg, /\*\*Why:\*\*|\*\*Done:\*\*|\*\*Left:\*\*|\*\*Pick:\*\*/);
+
+  const proxy = fs.readFileSync(path.join(ROOT, 'sigmadebug', 'references', 'proxy.md'), 'utf8');
+  assert.doesNotMatch(proxy, /Why, Done, Left, Pick/);
+  assert.ok(proxy.includes('Question, My recommendation, Context, History, Media, Choices'));
+
+  for (const skill of ['sigmareview', 'sigmaimprove', 'sigmataste', 'sigmaloop', 'sigmacourse', 'sigmaresearch', 'sigmafinanceman', 'sigmacreate', 'sigmamusk']) {
+    const body = fs.readFileSync(path.join(ROOT, skill, 'SKILL.md'), 'utf8');
+    assert.ok(body.includes('references/questioning.md'), `${skill}/SKILL.md should cross-reference references/questioning.md`);
+  }
+});

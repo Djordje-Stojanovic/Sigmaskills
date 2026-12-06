@@ -116,7 +116,7 @@ Each example shows the reasoning, so read for the method more than the answer.
 |---|---|---|
 | Read public sources (Reddit, X, HN, GitHub, YouTube, arXiv, SEC) | SigmaResearch | posting or replying |
 | Look inside video, audio, scans, odd Excel, sqlite, binaries | SigmaDeepLook | plain text, CSV, JSON, code |
-| Plain English, a draft that must read human, a script, status boards | SigmaWrite | rewriting code or APIs |
+| Plain English, a draft that must read human, a script, crisp BLUF decision cards, 1–4 page visual Amazon decision memos, or status boards | SigmaWrite | rewriting code or APIs |
 | A ranked plan of visible changes to a page, app, deck or film | SigmaTaste | building the changes |
 | A visual tour of a codebase | SigmaTour | reviewing it |
 | Make a score better, one kept-or-reverted change at a time | SigmaClimb | a goal nobody can score |

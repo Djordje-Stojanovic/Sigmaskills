@@ -779,6 +779,19 @@ Bring solutions, not bare problems:
 - **3 viable options:** distinct paths, each with its concrete trade-off, cost, and reversibility.
 - **1 recommendation:** your pick up front, with the single decisive reason why.
 
+### Decision Card (quick format, ~120 words)
+
+When asking a busy decision-maker to sign off or pick a direction on a single topic, present one scannable card in this exact order:
+
+1. **Question:** one plain, direct question ending in `?` (up front — never buried under history).
+2. **My recommendation:** your single pick (`A`) and the decisive reason why in 1–2 sentences.
+3. **Context:** 1–2 short sentences of plain status (what exists now, what changed, what matters).
+4. **History** *(folded / optional)*: earlier quotes, dates, or prior steps tucked out of the way.
+5. **Media** *(whenever showing beats telling)*: attach a screenshot, chart, or video clip directly on the card.
+6. **Choices:** 3 tailored options — **A (Recommended)**, **B**, **C** — each stating its trade-off, cost, and reversibility, plus **D: Other** (free-text box for their own answer).
+
+Keep quick cards under ~120 words. For complex choices with heavy trade-offs, multiple dimensions, or visual comparisons, escalate to [amazon-memo.md](amazon-memo.md) (`/sigmawrite amazon memo`, 1–4 page visual standalone HTML with 4 ranked solutions + 5th custom box).
+
 ## Questioning craft
 
 Ask only questions whose answer materially changes what gets built or decided. Pick the questioning lens that matches the gap:

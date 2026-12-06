@@ -17,7 +17,7 @@ There are two routes:
 
 Take the route from the request: publishing, "for everyone" or a skill repo as the target mean public; this repo, this machine, or a path or command of this place mean local. Ask only when nothing says which.
 
-Then find out before you ask: the chat first (a workflow already done here is the best draft, with every correction the person made), then the target repo's `AGENTS.md` or `CLAUDE.md` and two of its skills (house style, and the lists a new skill must join), then the skills already installed (when one already does the job, improve it instead). Ask one message at most, holding only what none of these showed: usually the words people will type to start it, and what done looks like.
+Then find out before you ask: the chat first (a workflow already done here is the best draft, with every correction the person made), then the target repo's `AGENTS.md` or `CLAUDE.md` and two of its skills (house style, and the lists a new skill must join), then the skills already installed (when one already does the job, improve it instead). Ask one message at most (BLUF + SCQA + 1-3-1 from SigmaWrite's `references/questioning.md`), holding only what none of these showed: usually the words people will type to start it, and what done looks like.
 
 **Done when** you can write the route, the name, three prompts that must start the skill, and one near prompt that must start a different one.
 

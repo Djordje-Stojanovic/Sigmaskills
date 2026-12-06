@@ -11,7 +11,7 @@ Plan and build teaching of any size, on any subject, for any audience, in any me
 ## Operating contract
 
 - **The user decides.** Subject, size, depth, voice, media, real people as teachers, generated likenesses: all the user's call. The newest word wins over every default here; when it clashes with a rule, say once what it costs, then do it. The only confirm: an action that deletes the repo or publishes a secret. Save the user's words verbatim.
-- **Find the real need, then align.** One question at a time, your pick first, only while a wrong guess costs more than the question ([grill.md](references/grill.md)). Before the build, play the plan back in the user's words and wait for a yes; after the first built part, ask what is off and fix the plan, not only the part. "Just build it": guess every answer and ask for corrections once.
+- **Find the real need, then align.** One question at a time, your pick first, only while a wrong guess costs more than the question ([grill.md](references/grill.md); frame questions with BLUF + SCQA + 1-3-1 and GROW/TED/Mom Test from SigmaWrite's `references/questioning.md`, and offer `/sigmawrite amazon memo` from `references/amazon-memo.md` for heavy curriculum or format choices). Before the build, play the plan back in the user's words and wait for a yes; after the first built part, ask what is off and fix the plan, not only the part. "Just build it": guess every answer and ask for corrections once.
 - **Realism.** Every number has a source or a stated assumption. Every promised result sits next to how often comparable learners reach it, or "no number found", never an invented one. Counts and sums run in a script, never in prose. No secrets in any file, brief or prompt.
 
 ## 1. The end state
