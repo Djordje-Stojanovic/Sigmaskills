@@ -8,17 +8,16 @@
 /* ===== MEMO DATA: edit only this block ===== */
 const MEMO = {
   title: "Choose the primary data-sync strategy for mobile clients",
-  subtitle: "A 2-page decision memo weighing reliability, engineering effort, and reversibility.",
+  subtitle: "A 2-page decision memo weighing reliability, engineering effort, cost, and reversibility.",
   meta: {
     date: "2026-12-06",
     author: "Engineering",
     scope: "2-page memo · 1 decision",
-    deadline: "Decision needed before Sprint 14 kickoff"
+    deadline: "Decision needed before next Tuesday's planning cutoff"
   },
   bluf: {
     ask: "Approve the offline-first sync architecture for v2 so mobile users stop losing edits on flaky connections.",
-    recommendedRank: 1,
-    summary: "Adopt a local SQLite write queue with batched background sync (#1). It eliminates silent data loss within three weeks, stays reversible behind one repository interface, and avoids the operational burden of running a custom real-time sync engine.",
+    summary: "Adopt a local SQLite write queue with batched background sync (#1). It eliminates silent data loss within three weeks, stays reversible behind one storage interface, and avoids the recurring fees or operational load of running a custom real-time sync engine.",
     whyNow: "Support tickets from dropped mobile drafts doubled last quarter as field usage expanded to low-signal areas.",
     signals: [
       { label: "Draft loss rate", value: "6.4% of offline sessions", tone: "risk" },
@@ -30,17 +29,17 @@ const MEMO = {
   currentState: {
     narrative: [
       "Mobile clients currently send every form edit directly to the REST API and hold unsaved changes only in memory. When a user enters an elevator or loses cellular reception mid-edit, the request times out and the app resets the draft on reload.",
-      "Two earlier mitigations fell short. Increasing HTTP retry timeouts from 10s to 30s froze the UI without recovering from app restarts. Adding a browser-style key-value cache helped single fields but corrupted multi-step records when two retries arrived out of order."
+      "Two earlier mitigations fell short. Increasing HTTP retry timeouts from 10s to 30s froze the UI without recovering from app restarts. Adding a flat key-value cache helped single fields but corrupted multi-step records when two retries arrived out of order."
     ],
     facts: [
       { label: "Affected users", value: "1,850 weekly active mobile sessions" },
       { label: "Current failure mode", value: "Silent draft wipe after 30s timeout or OS background kill" },
-      { label: "Hard constraint", value: "Must work with existing REST API; no backend schema freeze break" },
+      { label: "Hard constraint", value: "Must work with the existing REST API without changing backend tables" },
       { label: "Unknown / estimate", value: "Conflict rate when two devices edit one record simultaneously (est. <1%)" }
     ],
     worked: [
-      "Existing REST endpoints already accept idempotency keys on writes.",
-      "Users rarely edit the same record from two devices at the same minute."
+      "Existing REST endpoints already accept duplicate-safe retry tokens (idempotency keys) on writes.",
+      "Users rarely edit the same record from two devices during the same minute."
     ],
     failed: [
       "Longer HTTP timeouts blocked UI interaction without surviving app restarts.",
@@ -48,21 +47,21 @@ const MEMO = {
     ]
   },
   comparison: {
-    caption: "Relative fit across four deciding criteria (higher bar = stronger fit on that dimension).",
+    caption: "Relative fit across four deciding criteria (0–100; higher bar = stronger fit on that dimension).",
     metrics: ["Reliability", "Build Speed", "Low Maintenance", "Reversibility"],
     bars: [
       { rank: 1, name: "#1 Local SQLite Queue", scores: [92, 80, 86, 88] },
       { rank: 2, name: "#2 Managed Sync SDK", scores: [95, 72, 68, 42] },
-      { rank: 3, name: "#3 Patch Existing Cache", scores: [48, 95, 60, 92] },
-      { rank: 4, name: "#4 Custom CRDT Engine", scores: [96, 22, 34, 28] }
+      { rank: 3, name: "#3 Patch Draft Cache", scores: [48, 95, 60, 92] },
+      { rank: 4, name: "#4 Custom Live-Merge", scores: [96, 22, 34, 28] }
     ],
     diagramSvg: "",
     columns: ["Option", "Reliability", "Effort", "Ongoing Cost", "Reversibility"],
     rows: [
-      ["#1 Local SQLite Queue ★", "Survives restarts & offline", "3 weeks", "Low (standard SQLite)", "Two-way door"],
-      ["#2 Managed Sync SDK", "Real-time & offline", "4 weeks", "Vendor seat fee + lock-in", "One-way door"],
-      ["#3 Patch Existing Cache", "Partial; fragile ordering", "4 days", "Medium (bug churn)", "Two-way door"],
-      ["#4 Custom CRDT Engine", "Full multi-device merge", "12+ weeks", "High (dedicated infra)", "One-way door"]
+      ["#1 Local SQLite Queue ★", "Survives restarts & offline", "3 weeks", "$0 added infra", "Two-way door"],
+      ["#2 Managed Sync SDK", "Real-time & offline", "4 weeks", "~$400/mo vendor fee", "One-way door"],
+      ["#3 Patch Draft Cache", "Partial; fragile ordering", "4 days", "$0 infra; bug churn", "Two-way door"],
+      ["#4 Custom Live-Merge", "Full multi-device merge", "12+ weeks", "~$1.5k/mo sync servers", "One-way door"]
     ]
   },
   options: [
@@ -71,26 +70,26 @@ const MEMO = {
       recommended: true,
       title: "Local SQLite write queue with batched background sync",
       effort: "3 weeks · 1 engineer",
+      cost: "$0 added infra",
       reversibility: "Two-way door",
-      reversibilityTone: "ok",
-      thesis: "Write every edit locally to SQLite first, then drain queued mutations in order using the existing idempotent REST endpoints whenever connectivity returns.",
+      thesis: "Write every edit locally to SQLite first, then drain queued mutations in order using the existing duplicate-safe REST endpoints whenever connectivity returns.",
       pros: [
         "Eliminates silent draft loss across offline stretches and OS app kills.",
         "Reuses the current REST backend with zero new server infrastructure.",
-        "Encapsulated behind one storage adapter, so we can swap or extend later."
+        "Encapsulated behind one storage adapter, so you can swap or extend it later."
       ],
       cons: [
-        "Uses last-write-wins on rare same-record concurrent edits instead of live merging.",
-        "Requires writing and testing local schema migrations on mobile clients."
+        "Keeps whichever save lands newest when two devices edit the same record at once, instead of merging fields live.",
+        "Requires writing and testing local database migrations on mobile clients."
       ]
     },
     {
       rank: 2,
       recommended: false,
       title: "Adopt a managed third-party offline sync SDK",
-      effort: "4 weeks + vendor onboarding",
+      effort: "4 weeks + vendor setup",
+      cost: "~$400/mo vendor fee",
       reversibility: "One-way door",
-      reversibilityTone: "risk",
       thesis: "Replace direct REST writes with a hosted sync platform that replicates client tables automatically and handles conflict resolution out of the box.",
       pros: [
         "Delivers real-time multi-device sync and built-in conflict policies.",
@@ -106,8 +105,8 @@ const MEMO = {
       recommended: false,
       title: "Harden the existing key-value draft cache and retry banner",
       effort: "4 days",
+      cost: "$0 added infra",
       reversibility: "Two-way door",
-      reversibilityTone: "ok",
       thesis: "Keep direct REST calls, serialize full form payloads into the existing local cache with sequence numbers, and prompt users to retry failed saves manually.",
       pros: [
         "Ships in under a week with minimal code footprint.",
@@ -121,18 +120,18 @@ const MEMO = {
     {
       rank: 4,
       recommended: false,
-      title: "Build a custom CRDT real-time sync engine",
+      title: "Build a custom real-time merge engine (CRDT)",
       effort: "12+ weeks · 2 engineers",
+      cost: "~$1.5k/mo sync servers",
       reversibility: "One-way door",
-      reversibilityTone: "risk",
-      thesis: "Introduce conflict-free replicated data types and a WebSocket sync gateway so multiple devices merge field-level edits live without conflicts.",
+      thesis: "Introduce conflict-free replicated data types (CRDTs) and a WebSocket sync gateway so multiple devices merge field-level edits live without conflicts.",
       pros: [
         "Full ownership with zero third-party license fees.",
         "Handles simultaneous multi-device editing cleanly."
       ],
       cons: [
         "Delays relief for field users by a full quarter.",
-        "Solves a <1% concurrent-edit problem at a 4x engineering and maintenance cost."
+        "Solves a <1% concurrent-edit problem at 4x the engineering and maintenance cost."
       ]
     }
   ]
@@ -447,10 +446,12 @@ h2 {
 .svg-wrap {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .svg-wrap svg {
   display: block;
   width: 100%;
+  min-width: 620px;
   height: auto;
 }
 .table-wrap {
@@ -709,15 +710,17 @@ kbd {
 @media (max-width: 640px) {
   .page { padding: 20px 16px 156px; }
   .opt-thesis, .pc-grid, .custom-help { margin-left: 0; }
-  .btn-primary, .btn-ghost { min-height: 44px; }
   .keys-hint { display: none; }
+}
+@media (max-width: 640px), (pointer: coarse) {
+  .btn-primary, .btn-ghost { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
 @media print {
-  :root, :root[data-theme="dark"] {
+  :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
     --bg: #ffffff;
     --surface: #ffffff;
     --surface-2: #f4f4f5;
@@ -727,10 +730,24 @@ kbd {
     --body: #222222;
     --mute: #52525b;
     --acc: #047857;
+    --acc-hover: #065f46;
+    --acc-soft: rgba(4, 120, 87, 0.08);
+    --acc-line: rgba(4, 120, 87, 0.35);
     --on-acc: #ffffff;
+    --ok: #047857;
+    --ok-soft: rgba(4, 120, 87, 0.10);
+    --warn: #b45309;
+    --warn-soft: rgba(180, 83, 9, 0.10);
+    --risk: #b91c1c;
+    --risk-soft: rgba(185, 28, 28, 0.10);
+    --info: #0369a1;
+    --info-soft: rgba(3, 105, 161, 0.10);
+    --bar-track: #e4e4e7;
+    color-scheme: light;
   }
   .controls, .sticky-bar, #fallback-box { display: none !important; }
   .page { padding: 0; max-width: none; }
+  .svg-wrap svg { min-width: 0; }
   .opt-card, .bluf-card, .visual-panel, .honest-box, .custom-card { break-inside: avoid; }
 }
 </style>
@@ -741,7 +758,7 @@ kbd {
     <div class="top-row">
       <span class="kicker">Amazon Decision Memo</span>
       <div class="controls">
-        <button type="button" class="btn-ghost" id="theme-btn" aria-label="Toggle light or dark theme">Theme</button>
+        <button type="button" class="btn-ghost" id="theme-btn">Dark mode</button>
         <button type="button" class="btn-ghost" id="print-btn">Print / PDF</button>
       </div>
     </div>
@@ -777,16 +794,18 @@ kbd {
   </section>
 
   <section id="sec-options">
-    <div class="sec-label"><span class="sec-num">04</span><h2>4 Proposed Best Ways to Solve the Problem</h2></div>
-    <div class="options-list" id="o-list"></div>
-    <div class="custom-card" id="o-custom-wrap">
-      <label class="custom-label">
-        <input type="radio" name="memo-choice" value="5" id="choice-5">
-        <span class="badge">#5 Custom</span>
-        <strong style="color:var(--ink);font-size:16px">Write your own decision or add tweaks to #1–#4</strong>
-      </label>
-      <p class="custom-help">Select #5 for a brand-new direction, or pick #1–#4 above and type conditions/tweaks below — both copy cleanly together.</p>
-      <textarea id="custom-notes" placeholder="Type your custom decision, blend options (e.g., '#1 but ship #3 first this week'), or add constraints…"></textarea>
+    <div class="sec-label"><span class="sec-num">04</span><h2 id="options-heading">4 Proposed Best Ways to Solve the Problem</h2></div>
+    <div role="radiogroup" aria-labelledby="options-heading">
+      <div class="options-list" id="o-list"></div>
+      <div class="custom-card" id="o-custom-wrap">
+        <label class="custom-label" for="choice-5">
+          <input type="radio" name="memo-choice" value="5" id="choice-5" aria-labelledby="opt-title-5">
+          <span class="badge">#5 Custom</span>
+          <strong id="opt-title-5" style="color:var(--ink);font-size:16px">Write your own decision or add tweaks to #1–#4</strong>
+        </label>
+        <p class="custom-help">Select #5 for a brand-new direction, or pick #1–#4 above and type conditions/tweaks below — both copy cleanly together.</p>
+        <textarea id="custom-notes" placeholder="Type your custom decision, blend options (e.g., '#1 but ship #3 first this week'), or add constraints…"></textarea>
+      </div>
     </div>
   </section>
 </main>
@@ -808,6 +827,21 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const STORE_KEY = "sigmamemo:" + MEMO.title;
 const THEME_KEY = "sigmamemo:theme";
+
+const recOpt = (MEMO.options || []).find((o) => o.recommended) || (MEMO.options || [])[0];
+const recRank = String(recOpt?.rank ?? 1);
+
+function reversibilityTone(label) {
+  const s = String(label || "").toLowerCase();
+  if (s.includes("one-way")) return "risk";
+  if (s.includes("partial")) return "warn";
+  return "ok";
+}
+
+function truncateLabel(text, max = 24) {
+  const s = String(text ?? "").trim();
+  return s.length > max ? s.slice(0, max - 1).trimEnd() + "…" : s;
+}
 
 // Theme control (auto follows system until toggled)
 function applyTheme(t) {
@@ -863,26 +897,31 @@ function renderTradeoffSvg(comp) {
   const metrics = comp.metrics || [];
   const bars = comp.bars || [];
   if (!metrics.length || !bars.length) return "";
-  const W = 780, labelW = 185, padR = 24, colGap = 16;
+  const labelW = 190, padR = 24, colGap = 16;
+  const minColW = 120;
+  const W = Math.max(780, labelW + padR + metrics.length * minColW + (metrics.length - 1) * colGap);
   const colW = Math.floor((W - labelW - padR - colGap * (metrics.length - 1)) / metrics.length);
+  const barMaxW = Math.max(24, colW - 34);
   const rowH = 38, headH = 26, H = headH + bars.length * rowH + 8;
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Option trade-off comparison chart" xmlns="http://www.w3.org/2000/svg">`;
   metrics.forEach((m, mi) => {
     const x = labelW + mi * (colW + colGap);
-    svg += `<text x="${x}" y="16" fill="var(--mute)" font-size="11" font-weight="700" font-family="var(--font-sans)">${esc(m.toUpperCase())}</text>`;
+    svg += `<text x="${x}" y="16" fill="var(--mute)" font-size="11" font-weight="700" font-family="var(--font-sans)">${esc(truncateLabel(m, 16).toUpperCase())}<title>${esc(m)}</title></text>`;
   });
   bars.forEach((b, ri) => {
     const y = headH + ri * rowH;
-    const isRec = b.rank === (MEMO.bluf.recommendedRank || 1);
-    svg += `<text x="0" y="${y + 22}" fill="${isRec ? "var(--acc)" : "var(--ink)"}" font-size="13" font-weight="${isRec ? "700" : "500"}" font-family="var(--font-sans)">${esc(b.name)}</text>`;
+    const isRec = String(b.rank) === recRank;
+    const shown = truncateLabel(b.name, 24);
+    svg += `<text x="0" y="${y + 22}" fill="${isRec ? "var(--acc)" : "var(--ink)"}" font-size="13" font-weight="${isRec ? "700" : "500"}" font-family="var(--font-sans)">${esc(shown)}<title>${esc(b.name)}</title></text>`;
     metrics.forEach((_, mi) => {
-      const val = Math.max(0, Math.min(100, Number((b.scores || [])[mi] ?? 0)));
+      const raw = Number((b.scores || [])[mi]);
+      const val = Number.isFinite(raw) ? Math.max(0, Math.min(100, raw)) : 0;
       const x = labelW + mi * (colW + colGap);
-      const bw = Math.max(4, Math.round(((colW - 34) * val) / 100));
+      const bw = val > 0 ? Math.max(4, Math.round((barMaxW * val) / 100)) : 0;
       const fill = isRec ? "var(--acc)" : (val >= 75 ? "var(--info)" : val >= 50 ? "var(--warn)" : "var(--risk)");
-      svg += `<rect x="${x}" y="${y + 11}" width="${colW - 34}" height="12" rx="6" fill="var(--bar-track)"/>`;
-      svg += `<rect x="${x}" y="${y + 11}" width="${bw}" height="12" rx="6" fill="${fill}"/>`;
-      svg += `<text x="${x + colW - 28}" y="${y + 21}" fill="var(--mute)" font-size="11.5" font-weight="600" font-family="var(--font-mono)">${val}</text>`;
+      svg += `<rect x="${x}" y="${y + 11}" width="${barMaxW}" height="12" rx="6" fill="var(--bar-track)"/>`;
+      if (bw > 0) svg += `<rect x="${x}" y="${y + 11}" width="${bw}" height="12" rx="6" fill="${fill}"/>`;
+      svg += `<text x="${x + barMaxW + 6}" y="${y + 21}" fill="var(--mute)" font-size="11.5" font-weight="600" font-family="var(--font-mono)">${val}</text>`;
     });
   });
   svg += "</svg>";
@@ -897,25 +936,29 @@ const cols = MEMO.comparison.columns || [];
 const rows = MEMO.comparison.rows || [];
 if (cols.length && rows.length) {
   $("#c-table").innerHTML = `<table><thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>` +
-    rows.map((r, i) => `<tr${i === 0 ? ' class="rec-row"' : ""}>${r.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("") +
+    rows.map((r) => {
+      const isRecRow = String(r[0] ?? "").trim().startsWith("#" + recRank);
+      return `<tr${isRecRow ? ' class="rec-row"' : ""}>${r.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`;
+    }).join("") +
     "</tbody></table>";
 }
 
 // 4 ranked options
-const recDefault = String(MEMO.bluf.recommendedRank || 1);
 $("#o-list").innerHTML = (MEMO.options || []).map((o) => {
-  const isRec = Boolean(o.recommended);
-  const revTone = o.reversibilityTone || "info";
-  return `<label class="opt-card${isRec ? " recommended" : ""}">
+  const isRec = String(o.rank) === recRank;
+  const revTone = reversibilityTone(o.reversibility);
+  const titleId = `opt-title-${esc(o.rank)}`;
+  return `<div class="opt-card${isRec ? " recommended" : ""}" data-rank="${esc(o.rank)}">
     <div class="opt-head">
-      <input type="radio" name="memo-choice" value="${esc(o.rank)}"${String(o.rank) === recDefault ? " checked" : ""}>
+      <input type="radio" name="memo-choice" value="${esc(o.rank)}" aria-labelledby="${titleId}"${isRec ? " checked" : ""}>
       <div class="opt-title-wrap">
         <div class="opt-badges">
           <span class="badge${isRec ? " rec" : ""}">#${esc(o.rank)}${isRec ? " Recommended" : ""}</span>
           ${o.effort ? `<span class="badge">${esc(o.effort)}</span>` : ""}
-          ${o.reversibility ? `<span class="badge ${esc(revTone)}">${esc(o.reversibility)}</span>` : ""}
+          ${o.cost ? `<span class="badge">${esc(o.cost)}</span>` : ""}
+          ${o.reversibility ? `<span class="badge ${revTone}">${esc(o.reversibility)}</span>` : ""}
         </div>
-        <h3 class="opt-title">${esc(o.title)}</h3>
+        <h3 class="opt-title" id="${titleId}">${esc(o.title)}</h3>
       </div>
     </div>
     <p class="opt-thesis">${esc(o.thesis)}</p>
@@ -923,30 +966,44 @@ $("#o-list").innerHTML = (MEMO.options || []).map((o) => {
       <div class="pc-col pros"><h4>Pros</h4><ul>${(o.pros || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>
       <div class="pc-col cons"><h4>Cons</h4><ul>${(o.cons || []).map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>
     </div>
-  </label>`;
+  </div>`;
 }).join("");
+
+document.querySelectorAll(".opt-card").forEach((card) => {
+  card.addEventListener("click", (e) => {
+    if (e.target.tagName === "INPUT") return;
+    const radio = card.querySelector('input[type="radio"]');
+    if (radio) { radio.checked = true; updateReadout(false); }
+  });
+});
 
 // Selection, persistence, and copy formatting
 function selectedChoice() {
   const checked = document.querySelector('input[name="memo-choice"]:checked');
-  return checked ? checked.value : recDefault;
+  return checked ? checked.value : recRank;
 }
 function formatDecision() {
   const rank = selectedChoice();
   const notes = $("#custom-notes").value.trim();
   if (rank === "5") {
-    return `MEMO DECISION: ${MEMO.title}\nChoice: #5 — Custom Decision\nNotes / Tweaks: ${notes || "(enter custom decision text)"}`;
+    if (!notes) return null;
+    return `MEMO DECISION: ${MEMO.title}\nChoice: #5 — Custom Decision\nNotes / Tweaks: ${notes}`;
   }
   const opt = (MEMO.options || []).find((o) => String(o.rank) === rank);
-  const label = opt ? `#${opt.rank} — ${opt.title}${opt.recommended ? " (Recommended)" : ""}` : `#${rank}`;
+  const label = opt ? `#${opt.rank} — ${opt.title}${String(opt.rank) === recRank ? " (Recommended)" : ""}` : `#${rank}`;
   return `MEMO DECISION: ${MEMO.title}\nChoice: ${label}${notes ? `\nNotes / Tweaks: ${notes}` : ""}`;
+}
+function setStatus(msg, warn) {
+  const st = $("#save-status");
+  st.textContent = msg;
+  st.className = warn ? "sel-meta warn" : "sel-meta";
 }
 function updateReadout(skipSave) {
   const rank = selectedChoice();
   const opt = (MEMO.options || []).find((o) => String(o.rank) === rank);
   $("#sel-readout").textContent = rank === "5"
     ? "Selected: #5 — Custom Decision"
-    : `Selected: #${rank} — ${opt ? opt.title : ""}${opt?.recommended ? " ★" : ""}`;
+    : `Selected: #${rank} — ${opt ? opt.title : ""}${String(rank) === recRank ? " ★" : ""}`;
   if (skipSave) return;
   let saved = false;
   try {
@@ -954,9 +1011,7 @@ function updateReadout(skipSave) {
     localStorage.setItem(STORE_KEY, payload);
     saved = localStorage.getItem(STORE_KEY) === payload;
   } catch {}
-  const st = $("#save-status");
-  st.textContent = saved ? "Draft saved " + new Date().toLocaleTimeString() : "Draft not saved in this frame — copy before closing";
-  st.className = saved ? "sel-meta" : "sel-meta warn";
+  setStatus(saved ? "Draft saved " + new Date().toLocaleTimeString() : "Draft not saved in this frame — copy before closing", !saved);
 }
 try {
   const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
@@ -970,25 +1025,42 @@ document.querySelectorAll('input[name="memo-choice"]').forEach((r) => r.addEvent
 $("#custom-notes").addEventListener("input", () => updateReadout(false));
 updateReadout(true);
 
+function flashCopied() {
+  const fb = $("#fallback-box");
+  fb.style.display = "none";
+  const btn = $("#copy-btn");
+  btn.textContent = "Copied Decision";
+  setTimeout(() => { btn.textContent = "Copy Formatted Decision"; }, 1800);
+}
 function showFallback(text) {
   const fb = $("#fallback-box");
   fb.style.display = "block";
   fb.value = text;
   fb.focus();
   fb.select();
+  try {
+    if (document.execCommand && document.execCommand("copy")) {
+      flashCopied();
+      return;
+    }
+  } catch {}
+  setStatus("Press Ctrl+C (Cmd+C on Mac) to copy the selected decision", true);
 }
 $("#copy-btn").onclick = () => {
   const text = formatDecision();
-  const btn = $("#copy-btn");
-  const ok = () => { btn.textContent = "Copied Decision"; setTimeout(() => btn.textContent = "Copy Formatted Decision", 1800); };
+  if (!text) {
+    setStatus("Enter your custom decision in #5 before copying", true);
+    $("#custom-notes").focus();
+    return;
+  }
   try {
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, () => showFallback(text));
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(flashCopied, () => showFallback(text));
     else showFallback(text);
   } catch { showFallback(text); }
 };
 document.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); $("#copy-btn").click(); return; }
-  if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT")) return;
+  if (e.target && (e.target.tagName === "TEXTAREA" || (e.target.tagName === "INPUT" && e.target.type !== "radio"))) return;
   if (!e.altKey && !e.ctrlKey && !e.metaKey && /^[1-5]$/.test(e.key)) {
     const r = document.querySelector(`input[name="memo-choice"][value="${e.key}"]`);
     if (r) { r.checked = true; updateReadout(false); if (e.key === "5") $("#custom-notes").focus(); }

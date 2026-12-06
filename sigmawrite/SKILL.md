@@ -21,7 +21,7 @@ While active (until turned off), use this voice for explanations, summaries, pla
 
 The GUI option ("easy talk", "sigmawrite gui", a "SigmaWriteGUI board" or an `EASYTALK REPLY`) adds an interactive status board; read [references/gui.md](references/gui.md).
 
-A pick tree is for a decision he must make over many nested things with a size or a count (disks, models, projects, files to delete): read [references/picktree.md](references/picktree.md).
+A pick tree is for a decision you must make over many nested things with a size or a count (disks, models, projects, files to delete): read [references/picktree.md](references/picktree.md).
 
 ## Freedom (owner, 2026-10-17)
 

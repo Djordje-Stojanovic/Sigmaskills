@@ -20,7 +20,7 @@ While active (until turned off), use this voice for explanations, summaries, pla
 
 The GUI option ("easy talk", "sigmawrite gui", a "SigmaWriteGUI board" or an `EASYTALK REPLY`) adds an interactive status board; read [references/gui.md](references/gui.md).
 
-A pick tree is for a decision he must make over many nested things with a size or a count (disks, models, projects, files to delete): read [references/picktree.md](references/picktree.md).
+A pick tree is for a decision you must make over many nested things with a size or a count (disks, models, projects, files to delete): read [references/picktree.md](references/picktree.md).
 
 ## Freedom (owner, 2026-10-17)
 
@@ -75,7 +75,7 @@ Every memo combines three disciplines:
 2. **Musk — five-step anti-bloat.** Question the premise, delete filler ruthlessly, and simplify. **Never pad to six pages.** Scale length strictly to the weight of the choice:
    - **1 page (~400–600 words):** simple, focused decision.
    - **2–4 pages (~900–2,000 words):** complex choice with meaningful trade-offs.
-   - **4–5 pages (~2,000–2,600 words):** only for 10–20 tightly coupled items that cannot be decided separately.
+   - **5 pages (~2,100–2,600 words):** only for 10–20 tightly coupled items that cannot be decided separately.
    - **Hard split rule:** if a task holds **more than 10 independent decisions**, split it into two separate memos or tickets unless the user explicitly asks for all of them in one file.
 3. **Jensen — top-5 signal density + executive framing.** Lead with the bottom line, the decision ask, and the top 3–5 facts that swing the verdict. Pair with [questioning.md](questioning.md) (BLUF, Minto SCQA, 1-3-1) so the ask lands in the first 30 seconds.
 
@@ -87,7 +87,7 @@ Every memo combines three disciplines:
 
 ## The four required sections
 
-Adapt the Bezos six-pager into four tight sections (1–4 pages total):
+Adapt the Bezos six-pager into four tight sections (1–4 pages total; 5 pages only under the coupled-items rule above):
 
 1. **Executive BLUF & Decision Ask**
    - State the exact decision required right now, your `#1` recommendation, why it matters, and the cost of delaying.
@@ -118,7 +118,8 @@ Deliver **one self-contained HTML file** with zero external CDN requests, zero r
 - **Template:** resolve [memo-template.html](../memo-template.html) relative to this installed skill's directory (keep the installed template untouched). Copy it to the ephemeral path and replace only the `MEMO` object at the top of the file.
   - Escape quotes, backslashes, line breaks, and `<` as `\u003c` inside JS string literals so content cannot break the script block.
   - Give each memo a unique `title` so browser draft storage (`localStorage`) stays isolated per decision.
-  - Use `comparison.bars` for the auto-rendered inline SVG trade-off chart, and optionally `comparison.diagramSvg` for a bespoke agent-authored inline SVG diagram (timeline, architecture, or flow).
+  - Use `comparison.bars` for the auto-rendered inline SVG trade-off chart (keep `comparison.metrics` at 6 or fewer and `bars[].name` at 24 characters or fewer so labels stay crisp; longer names truncate with a tooltip), and optionally `comparison.diagramSvg` for a bespoke agent-authored inline SVG diagram (timeline, architecture, or flow).
+  - Set `recommended: true` on the single recommended entry in `options` (always `#1`); the template derives chart highlights, matrix row shading, and the default selection from that one flag. Include both `effort` and `cost` on every option card.
   - If the host environment cannot deliver local HTML files (for example a web chat using `dump/sigmawrite.md`), output the same standalone HTML document as an HTML artifact/canvas or emit the four structured sections cleanly in Markdown with the ranked `#1`–`#4` options and a prompt for `#5 Custom`.
 
 ### Chat handoff and reading replies
