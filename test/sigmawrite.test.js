@@ -179,7 +179,7 @@ test('questioning.md defines Decision Card shape and writing/decision skills wir
   const dbg = fs.readFileSync(path.join(ROOT, 'sigmadebug', 'SKILL.md'), 'utf8');
   assert.ok(dbg.includes('references/questioning.md'));
   assert.ok(dbg.includes('references/amazon-memo.md'));
-  assert.ok(dbg.includes('Question →') || dbg.includes('BLUF + Minto SCQA + 1-3-1 Decision Card'));
+  assert.ok(dbg.includes('BLUF + Minto SCQA + 1-3-1 Decision Card'));
   assert.doesNotMatch(dbg, /\*\*Why:\*\*|\*\*Done:\*\*|\*\*Left:\*\*|\*\*Pick:\*\*/);
 
   const proxy = fs.readFileSync(path.join(ROOT, 'sigmadebug', 'references', 'proxy.md'), 'utf8');

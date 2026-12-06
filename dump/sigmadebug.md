@@ -31,7 +31,7 @@ Question:          Which old disk images should I delete before tonight's backup
 My recommendation: Pick A — it clears 410 GB at once and keeps every photo untouched.
 Context:           The backup disk is 94% full and fails at 100%. Three old images take 410 GB; your photos stay safe.
 History (folded):  Earlier you asked to keep every photo.
-Media:             [attach disk-usage screenshot or chart when helpful]
+Media:             (attach disk-usage screenshot or chart in chat when helpful)
 Choices:
   A (Recommended): Delete all three images (frees 410 GB, irreversible).
   B:               Keep the newest image, delete two (frees 290 GB, irreversible).
@@ -60,7 +60,7 @@ Keep quick cards under ~120 words, with zero unexplained filenames, ticket IDs, 
 
 **Quoted replies.** The owner often answers by quoting bits of your text, each with a comment. Answer each one under its topic number, then go on with the current card. A bit that raises a new question becomes a new topic in the .txt.
 
-**Status pings.** Between topics, one line: `4 open: which port? (A ★ 8080)`.
+**Status pings.** Between topics, one line: `4 open: which port? (A rec. 8080)`.
 
 **Voice.** Every word the owner reads is plain English that sounds like a person wrote it (SigmaWrite's `references/questioning.md` and `references/human.md`, when installed). Say what a thing does before you name it; one idea per sentence, about 20 words; numbers, not adjectives; never a bare id ("PR #12, sessions last 3 months"); no "not X but Y", no one-line closers, no bold on every line.
 
