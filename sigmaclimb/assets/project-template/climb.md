@@ -25,15 +25,19 @@ Measure where the time or errors go. Update the table below. Rank pending ideas 
 
 ## The pass
 
-1. Take the top idea. Read past results and dead rows, then mark it trying. Start from the champion and make ONE change. Write the invariant check for this run.
+1. Take the top idea. Read past results and dead rows, then mark it trying. Start from the champion and make ONE change. With a yardstick, screen variants first (`python climb.py screen <change-file>`) and keep the best. Write the invariant check for this run.
 2. Run `python climb.py run runs/NNNN <change-file>`, then `python climb.py verdict runs/NNNN`. Only STAGE1-WIN earns a quality check during a normal pass.
 3. Append exactly one results row per pass with `python climb.py record --run runs/NNNN --idea ID --category C --work CODE --part P --desc "..."`. Select CODE, SETTING or TEXT. Describe the change, evidence and outcome.
 4. On KEEP, obtain any confirmation or held-out answer, run `python climb.py promote runs/NNNN` with the confirmation run if needed, then commit the promoted recipe. Otherwise restore the target to the current champion. Record a dead idea's failure and reopening condition in its notes. Capture a side quest as an ideas row.
 5. Run `python climb.py check`. At each promotion, refresh the progress section, draw `python progress.py` and profile again.
 
+## At the stop line
+
+Run the start and the champion once more with `--full`; `REPORT.md` quotes those two runs.
+
 ## Rules that decide
 
-Use the locked noise bands and the thresholds in `project.json`. Take trades to the owner and preserve their words with `promote --owner`. Keep three pending ideas. Change category after the configured streak. Fix an UNDER warning before the next idea.
+Use the locked noise bands and the thresholds in `project.json`. Take trades to the owner and preserve their words with `promote --owner`. Keep three pending ideas. Change category after the configured streak. Fix an UNDER warning before the next idea. On YARDSTICK DRIFTED, rebuild the yardstick before the next screen.
 
 ## Invariants
 

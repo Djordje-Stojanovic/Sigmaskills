@@ -31,7 +31,7 @@ The grill fills each part and writes it to `project.json`.
 | **Measurer** | what turns two versions into better, same or worse | a script when a number exists; blind pairs when not |
 | **Noise** | how much the measurer moves when nothing changed | 3 runs of the unchanged target |
 | **Budget** | the longest one command and one pass may run; the hours and money of the run | from one timed run, agreed before anything else runs |
-| **Stop rule** | when the loop ends | he writes a `STOP` file, or `run_hours` is used up; then `REPORT.md` |
+| **Stop rule** | when the loop ends | he writes a `STOP` file, or `run_hours` is used up; then a fresh run of the start and the champion, then `REPORT.md` |
 
 Every threshold is a setting in `project.json` with its reason, derived from measurement (the smallest gain is twice the measured spread); the owner may change any.
 
@@ -62,10 +62,10 @@ The owner picks, in the first grill question. In a crew, one orchestrator owns `
 
 ## The phases
 
-1. **Grill.** Time the unchanged target once, then one round with the owner: [grill.md](references/grill.md). It asks first for one agent or a crew and for how long, then for the time budget: the longest any test or scorer command may run, and the longest a pass may take. Done when he says "yes" to the written answers.
+1. **Grill.** Time the unchanged target once, then one round with the owner: [grill.md](references/grill.md). It asks first for one agent or a crew and for how long, then for the time budget, then what he cares about and which shortcuts are off-limits. Every number the loop uses is shown as a ruling he may change. Done when he says "yes" to the written answers.
 2. **Scaffold** one project folder from [assets/project-template/](assets/project-template/). The target's shell commands (start, warmup, score, quality, stop) go into `steps` of `project.json`; rename `_gitignore` to `.gitignore`; fill the scope anchor of `climb.md`.
 3. **Bring up and lock.** Run the unchanged target `repeats` times (`climb.py run ... --full`); `climb.py lock` then writes the noise bands and the hash lock. After the lock, an edit to the scorer is a migration: log it and measure the champion again.
-4. **Profile.** Measure where the score goes, part by part, and the ceiling from measured hardware when one exists. Write the table to `climb.md`; say early if a target sits above the ceiling. Every idea names the part it attacks. Refresh after each KEEP and at every plateau.
+4. **Profile.** Measure where the score goes, part by part, and the ceiling from measured hardware when one exists. Write the table to `climb.md`; say early if a target sits above the ceiling. Every idea names the part it attacks. Refresh after each KEEP and at every plateau. When a true score is slow, build a yardstick for the biggest part: a test that ranks changes in seconds (`steps.yardstick`, `climb.py screen`). `status` flags it when it stops ranking like the true score.
 5. **Loop** until the stop rule holds, then write `REPORT.md`. Ideas run in order of share x odds (the part's share of the profile times the odds it wins), and only `climb.py verdict` decides. The pass, the verdicts, how a run cheats and the block, the held-out check (off by default), steering, research and hand-off: [loop.md](references/loop.md).
 
 The grill and the lock come before pass 1: a scorer rebuilt later throws away every result measured before it.
