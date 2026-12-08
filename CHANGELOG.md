@@ -32,6 +32,14 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Added
+
+- **`sigmaclimb` yardstick.** An optional fast proxy step (`steps.yardstick`) and `climb.py screen <change>` rank candidates in seconds without a pass. `status` and `check` compare its order with the true score over every measured run (Kendall tau, pairs inside the smallest gain skipped) and print `YARDSTICK DRIFTED` under `yardstick.min_tau` (0.5). A broken yardstick never costs a pass, and it sits outside the hash lock so it can be rebuilt. (#478)
+
+### Changed
+
+- **`sigmaclimb` asks instead of hardcoding.** The grill asks what the owner cares about and which shortcuts are off-limits, offers a yardstick when a true score is slow, and shows the loop rhythm (`bold_every`, `category_switch_after`, `confirm_below`) as rulings he can change. The stop line re-measures the start and the champion fresh before `REPORT.md`; a crew re-measures a win on the current champion before promotion. `harnesses.md` records what Antigravity `/teamwork` does. (#478)
+
 ## [0.34.0] — 2026-12-06
 
 ### Added

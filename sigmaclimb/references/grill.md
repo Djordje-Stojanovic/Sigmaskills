@@ -50,20 +50,26 @@ Feeds for options 1–3:
 - **2:** Cap tuned to trial jitter and slowest stage (`warmup`, `score`, or `quality`).
 - **3:** Tight stage-1 probe cap for fast screening, longer cap for `--full` checks.
 
-## Questions 3–10: The seven parts and logistics
+## Question 3: What he cares about, in his words
 
-Skip questions the owner already answered; echo those for confirmation. Skip what loop rules decide (one change per pass, bold design change every third pass, category switch after 3 passes without a win, revert on `CRASH` or `REJECT`).
+Ask before any setting: what must get better, for whom, what may never get worse, and which shortcuts are off-limits (fewer test cases, lower precision, a cached answer, a looser tolerance). His answer feeds questions 4 to 7 and the cheat table in [loop.md](loop.md#4-how-a-run-cheats-and-the-block): every shortcut he names is a guard or an invariant. Specify what, never how: the loop finds the how.
+
+## Questions 4–11: The seven parts and logistics
+
+Skip questions the owner already answered; echo those for confirmation. The loop rhythm is not his to answer but his to change: show it as one block of `Ruling:` lines with the numbers from `project.json` (one change per pass, a code or design change every `bold_every` passes, a new category after `category_switch_after` passes without a win, a confirmation under `confirm_below` x the smallest gain), each with its reason. He edits a number or says yes.
 
 | # | Topic & key | Option 1 (Best-practice) | Option 2 (Project-fit) | Option 3 (Wildcard) |
 |---|---|---|---|---|
-| 3 | **Target & invariants** (`steps`) | Change only what the owner named; lock the rest | Files, flags, or sections found in the repo | Delete unused parts or steps first (Musk step 2) |
-| 4 | **Score** (`steps.score`) | Owner's goal made countable on real inputs; ranked weights, unranked probes are weight-0 guards | Workload, sizes, or probes from the trial run | Fresh-input probe changing every run |
-| 5 | **Guards** (`steps.quality`) | Quality holds within noise; check <= 25% of a pass | Existing tests, diff, or mechanical check in the repo | Fast proxy guard on stage 1, full check on `--full` |
-| 6 | **Measurer** (`measurer`) | `script` when a number exists; `pairs` when not | Existing benchmark, profiler, or blind-pair rubric | Mechanical script guards plus owner blind pairs |
-| 7 | **Noise & held-out** (`repeats`, `min_gain`, `heldout`) | `repeats: 3`, `min_gain` = 2x spread, `heldout: off` | Higher `repeats` if trials drifted; owner's machine as held-out | `heldout: advisory` on a second input set |
-| 8 | **Money budget** | Local ($0); if rented, spend cap plus meter command | Live `sigmacollab` rate times planned `run_hours` | Cost cap per KEEP |
-| 9 | **Stop rule** (`budget.run_hours`) | `STOP` file (or `run_hours` elapsed) and `REPORT.md` | Specific target score or wall-clock time | Stop after N passes without a KEEP |
-| 10 | **Keys & machines** | Secrets in `secrets/` (path only, never printed); owner's other machines untouched; git on | Host, branch, and credential paths in this workspace | Run timed passes on an isolated rented box (`sigmacollab`) |
+| 4 | **Target & invariants** (`steps`) | Change only what the owner named; lock the rest | Files, flags, or sections found in the repo | Delete unused parts or steps first (Musk step 2) |
+| 5 | **Score** (`steps.score`) | Owner's goal made countable on real inputs; ranked weights, unranked probes are weight-0 guards | Workload, sizes, or probes from the trial run | Fresh-input probe changing every run |
+| 6 | **Guards** (`steps.quality`) | Quality holds within noise; check <= 25% of a pass | Existing tests, diff, or mechanical check in the repo | Fast proxy guard on stage 1, full check on `--full` |
+| 7 | **Measurer** (`measurer`) | `script` when a number exists; `pairs` when not | Existing benchmark, profiler, or blind-pair rubric | Mechanical script guards plus owner blind pairs |
+| 8 | **Noise & held-out** (`repeats`, `min_gain`, `heldout`) | `repeats: 3`, `min_gain` = 2x spread, `heldout: off` | Higher `repeats` if trials drifted; owner's machine as held-out | `heldout: advisory` on a second input set |
+| 9 | **Money budget** | Local ($0); if rented, spend cap plus meter command | Live `sigmacollab` rate times planned `run_hours` | Cost cap per KEEP |
+| 10 | **Stop rule** (`budget.run_hours`) | `STOP` file (or `run_hours` elapsed) and `REPORT.md` | Specific target score or wall-clock time | Stop after N passes without a KEEP |
+| 11 | **Keys & machines** | Secrets in `secrets/` (path only, never printed); owner's other machines untouched; git on | Host, branch, and credential paths in this workspace | Run timed passes on an isolated rented box (`sigmacollab`) |
+
+When one true score takes more than a few minutes, add one row to the same message: **a fast yardstick** (`steps.yardstick`). Option 1: the loop builds it after the profile, for the biggest part (a hot-loop harness, reduced inputs, filtered tests), 20x faster or more. Option 2: a benchmark the repo already has. Option 3: none; every candidate pays the true score.
 
 ## When no number exists (blind pairs)
 

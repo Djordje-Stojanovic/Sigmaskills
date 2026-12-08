@@ -55,6 +55,7 @@ T3 Code drives other harnesses (Claude Code, Codex, Cursor, Antigravity, OpenCod
 
 - Never pass `--agent` to a worker or a reviewer, and never start a custom or plugin agent for routine work. The user names one, or it does not run.
 - `/swarm`, `/run-workflow`, `/teamwork` and `/boost` burn quota fast: only when the user names them.
+- `/teamwork <goal>` (docs, 2026-12): an interview (what, not how; a check per requirement; which shortcuts are off-limits, which sets the integrity mode), one approved prompt, then a Sentinel, an orchestrator, workers that never edit one file at once, a Critic, a Challenger, an Auditor that checks claims against real command output, and a Success Auditor that re-runs everything before the result. Its codebase-optimisation mode (blog, 2026-12-03) adds worker-built fast proxies checked by rank agreement (Kendall tau >= 0.5) against clean-room true runs. `sigmaclimb` holds the same loop on any host.
 - In a T3 thread, command-running workers are `delegate_task` children (1x, each with its own composer). Native `invoke_subagent` stays for short read-only lookups.
 - Skills: CLI 1.5.16+ and App 2.36.0+ read `~/.agents/skills`; `~/.gemini/config/skills` wins over it. On Windows the Antigravity copy must be a real folder, not a junction: `agy` lists no skill behind a junction.
 - Gemini CLI 0.71.0 has no sub-agents and no `/goal`: one job at a time, or `gemini -p` headless.
