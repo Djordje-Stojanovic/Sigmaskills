@@ -48,7 +48,7 @@
     "steps": {
       "start": "Apply CLIMB_CHANGE and start the target. Each command runs in the project folder. An empty command skips its step.",
       "warmup": "Bring the champion and candidate to the same state before scoring.",
-      "yardstick": "Optional fast proxy for one part of the score, seconds instead of minutes: write yardstick.json in CLIMB_OUT with value. climb.py screen runs start, warmup and this step only. It is not locked and its failure never costs a pass; status checks that it still ranks runs like the true score.",
+      "yardstick": "Optional fast proxy for one part of the score, seconds instead of minutes: write yardstick.json in CLIMB_OUT with value. climb.py screen runs start, warmup and this step only. It is not locked, and a failing one never costs a pass (a hung one still uses pass time). status checks that it still ranks runs like the true score; a rebuilt yardstick needs a new command, such as yardstick_v2.py.",
       "score": "Write score.json in CLIMB_OUT with probes or blind pair counts.",
       "quality": "Write quality.json in CLIMB_OUT with ok (true or false) and fails (reasons).",
       "stop": "Clean up the target after every pass, including a failure or timeout. End everything start began: a background process of a finished step runs until stop ends it."

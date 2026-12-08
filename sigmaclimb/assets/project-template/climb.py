@@ -70,8 +70,11 @@ def fidelity(p, lock):
         return None
     cfg, t = p.get("yardstick") or {}, lock["thresholds"]
     lower, base = set(p.get("lower_is_better", [])), t["baseline_probes"]
-    points = []
+    points, current = [], p["steps"].get("yardstick", "")
     for f in sorted(ROOT.glob("runs/*/raw/yardstick.json")):
+        # shortcut: a rebuild is spotted by its command only; give a rebuilt yardstick a new command (yardstick_v2.py)
+        if (jload(f.parent / "meta.json") or {}).get("yardstick", "") != current:
+            continue
         y, probes = (jload(f) or {}).get("value"), ((jload(f.parent / "score.json") or {}).get("probes"))
         true = probes and weighted(ratios(probes, base, lower), p.get("weights", {}))
         if positive(y) and true:
@@ -369,6 +372,9 @@ def run_pass(run, change, full, screen=False):
     if not all(positive(caps.get(k)) for k in ("step_seconds", "pass_seconds")):
         print("Set budget.step_seconds and budget.pass_seconds to positive numbers before running a pass.")
         return 2
+    if screen and not cfg["steps"].get("yardstick"):
+        print("Set steps.yardstick in project.json before screening.")
+        return 2
     change = (ROOT / change).resolve()
     if screen:  # a screen keeps its files as evidence but is never a pass
         run = "screens/" + time.strftime("%Y%m%dT%H%M%S")
@@ -386,7 +392,7 @@ def run_pass(run, change, full, screen=False):
     state = {"run": run, "started": time.time(), "pid": os.getpid(), "finished": False}
     save(PASS, state)
     deadline = time.monotonic() + caps["pass_seconds"]
-    meta = {"status": "OK", "stage_s": {}}
+    meta = {"status": "OK", "stage_s": {}, "yardstick": cfg["steps"].get("yardstick", "")}
 
     def step(name):
         started = time.monotonic()

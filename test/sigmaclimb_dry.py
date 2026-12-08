@@ -338,6 +338,8 @@ class Climb(unittest.TestCase):
         self.assertIn("YARDSTICK DRIFTED: tau -0.33 over 6 pairs < 0.5", self.py("climb.py", "status"))
         out = subprocess.run([sys.executable, "climb.py", "check"], cwd=self.proj, capture_output=True, text=True).stdout
         self.assertIn("YARDSTICK DRIFTED", out)
+        self.project(steps=dict(json.load(open(os.path.join(self.proj, "project.json"), encoding="utf-8"))["steps"], yardstick="python yardstick_v2.py"))
+        self.assertNotIn("YARDSTICK", self.py("climb.py", "status"))  # a rebuilt yardstick starts with a clean record
 
     def test_screen_runs_only_the_yardstick_and_a_broken_one_never_costs_the_pass(self):
         write = "import json,os;json.dump({'value':%s},open(os.path.join(os.environ['CLIMB_OUT'],'yardstick.json'),'w'))"
@@ -345,7 +347,8 @@ class Climb(unittest.TestCase):
         self.configure_steps(yardstick=write % 4.5, score=score)
         self.project(steps=dict(json.load(open(os.path.join(self.proj, "project.json"), encoding="utf-8"))["steps"], yardstick=command(write % 3.25)))
         r = subprocess.run([sys.executable, "climb.py", "screen", "change.patch"], cwd=self.proj, capture_output=True, text=True, timeout=10)
-        self.assertIn("YARDSTICK 3.25", r.stdout)  # the yardstick command is not locked: a worker may rebuild it
+        self.assertIn("YARDSTICK 3.25", r.stdout)
+        self.assertEqual(json.load(open(os.path.join(self.proj, "screens", os.listdir(os.path.join(self.proj, "screens"))[0], "raw", "meta.json")))["yardstick"], command(write % 3.25))  # the yardstick command is not locked: a worker may rebuild it
         self.assertFalse(os.path.exists(os.path.join(self.proj, "runs", "0009")))
         self.project(steps=dict(json.load(open(os.path.join(self.proj, "project.json"), encoding="utf-8"))["steps"], yardstick=command("import sys; sys.exit(3)")))
         self.project(invariants=False)
