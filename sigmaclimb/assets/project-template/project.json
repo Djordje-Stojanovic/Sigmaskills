@@ -14,9 +14,10 @@
   "invariants": true,
   "locked": [],
   "heldout": {"mode": "off", "share": 0.5, "dir": ""},
+  "yardstick": {"lower_is_better": true, "min_tau": 0.5},
   "cost_per_hour": 0,
   "machine": "",
-  "steps": {"start": "", "warmup": "", "score": "", "quality": "", "stop": ""},
+  "steps": {"start": "", "warmup": "", "yardstick": "", "score": "", "quality": "", "stop": ""},
   "budget": {"step_seconds": null, "pass_seconds": null, "run_hours": null},
   "notes": {
     "name": "Use the project name from the signed scope.",
@@ -38,11 +39,16 @@
       "share": "This fraction of the visible gain must repeat on private inputs.",
       "dir": "Keep check.py, its private inputs and its answers in this folder."
     },
+    "yardstick": {
+      "lower_is_better": "Direction of the yardstick value (seconds: true).",
+      "min_tau": "status and check flag the yardstick as drifted when it orders measured runs differently from the true score: rank agreement (Kendall tau, pairs inside the smallest gain skipped) under this value."
+    },
     "cost_per_hour": "Measured pass time times this hourly price gives the cost in USD. Zero covers free compute.",
     "machine": "Use the compute label from the scope so each results row identifies the measurement setup.",
     "steps": {
       "start": "Apply CLIMB_CHANGE and start the target. Each command runs in the project folder. An empty command skips its step.",
       "warmup": "Bring the champion and candidate to the same state before scoring.",
+      "yardstick": "Optional fast proxy for one part of the score, seconds instead of minutes: write yardstick.json in CLIMB_OUT with value. climb.py screen runs start, warmup and this step only. It is not locked and its failure never costs a pass; status checks that it still ranks runs like the true score.",
       "score": "Write score.json in CLIMB_OUT with probes or blind pair counts.",
       "quality": "Write quality.json in CLIMB_OUT with ok (true or false) and fails (reasons).",
       "stop": "Clean up the target after every pass, including a failure or timeout. End everything start began: a background process of a finished step runs until stop ends it."

@@ -55,8 +55,40 @@ def lock_problem(lock):
     for rel, digest in lock["files"].items():
         if sha(ROOT / rel) != digest:
             return f"scorer file changed: {rel}"
-    if lock.get("steps", project()["steps"]) != project()["steps"]:
+    if locked_steps(lock.get("steps", project()["steps"])) != locked_steps(project()["steps"]):
         return "the step commands in project.json changed since the lock"
+
+
+def locked_steps(steps):
+    """The yardstick is the worker's own fast proxy: it may be rebuilt, and fidelity() checks it instead of the lock."""
+    return {k: v for k, v in steps.items() if k != "yardstick"}
+
+
+def fidelity(p, lock):
+    """Kendall tau between the yardstick and the true score over measured runs; pairs inside the smallest gain skip."""
+    if p.get("measurer") == "pairs" or not lock:
+        return None
+    cfg, t = p.get("yardstick") or {}, lock["thresholds"]
+    lower, base = set(p.get("lower_is_better", [])), t["baseline_probes"]
+    points = []
+    for f in sorted(ROOT.glob("runs/*/raw/yardstick.json")):
+        y, probes = (jload(f) or {}).get("value"), ((jload(f.parent / "score.json") or {}).get("probes"))
+        true = probes and weighted(ratios(probes, base, lower), p.get("weights", {}))
+        if positive(y) and true:
+            points.append((true, -y if cfg.get("lower_is_better", True) else y))
+    mg, agree, pairs = min_gain(p, t), 0, 0
+    for i, (ta, ya) in enumerate(points):
+        for tb, yb in points[i + 1:]:
+            if abs(ta / tb - 1) < mg or ya == yb:
+                continue
+            pairs += 1
+            agree += 1 if (ta > tb) == (ya > yb) else -1
+    if pairs < 3:
+        return None
+    tau, floor = agree / pairs, cfg.get("min_tau", 0.5)
+    if tau < floor:
+        return f"YARDSTICK DRIFTED: tau {tau:.2f} over {pairs} pairs < {floor}: rebuild it or pick a sharper part before the next screen"
+    return f"yardstick agrees: tau {tau:.2f} over {pairs} pairs"
 
 
 def champion(lock):
@@ -331,13 +363,15 @@ def positive(value):
     return type(value) in (int, float) and math.isfinite(value) and value > 0
 
 
-def run_pass(run, change, full):
+def run_pass(run, change, full, screen=False):
     cfg = project()
     caps = cfg.get("budget") or {}
     if not all(positive(caps.get(k)) for k in ("step_seconds", "pass_seconds")):
         print("Set budget.step_seconds and budget.pass_seconds to positive numbers before running a pass.")
         return 2
     change = (ROOT / change).resolve()
+    if screen:  # a screen keeps its files as evidence but is never a pass
+        run = "screens/" + time.strftime("%Y%m%dT%H%M%S")
     out = ROOT / run / "raw"
     if (out / "DONE").exists():
         print(f"{run} already holds a finished run: take a new run id, its files are evidence.")
@@ -386,8 +420,17 @@ def run_pass(run, change, full):
             meta["stage_s"][name] = round(time.monotonic() - started, 4)
         return False
 
+    def soft(name):  # a broken yardstick never costs the true measurement
+        kept = {k: meta[k] for k in ("status", "reason") if k in meta}
+        step(name)
+        meta.pop("reason", None)
+        meta.update(kept)
+
     try:
-        if all(step(name) for name in ("start", "warmup", "score")):
+        if screen:
+            if step("start") and step("warmup") and step("yardstick"):
+                print(f"YARDSTICK {(jload(out / 'yardstick.json') or {}).get('value')}")
+        elif step("start") and step("warmup") and (soft("yardstick") or True) and step("score"):
             if (out / "status").exists():
                 meta["status"] = (out / "status").read_text().strip()
             save(out / "meta.json", meta)
@@ -403,6 +446,8 @@ def run_pass(run, change, full):
         save(out / "meta.json", meta)
         (out / "DONE").touch()
         save(PASS, {**state, "finished": True})
+    if screen:
+        return 0 if meta["status"] == "OK" else 1
     print(f"RUN {run}: {meta.get('reason', meta['status'])}")
 
 
@@ -470,6 +515,8 @@ def status():
     floor = cfg["score_share_min"]
     if share is not None and share < floor:
         tail += f" - UNDER {floor:.0%}: fix the loop before the next idea"
+    if (fid := fidelity(cfg, jload(LOCK))):
+        tail += f" | {fid}"
     hours = cfg["budget"].get("run_hours")
     stopped = (ROOT / "STOP").exists()
     if hours and rows and rows[0]["utc"]:
@@ -527,6 +574,8 @@ def check():
         stages = jload(path).get("stage_s", {})
         if stages.get("quality", 0) > cfg["quality_share_max"] * sum(stages.values()):
             problems.append(f"{path.parent.parent.name}: quality check exceeded {cfg['quality_share_max']:.0%} of a pass")
+    if (fid := fidelity(cfg, jload(LOCK))) and fid.startswith("YARDSTICK DRIFTED"):
+        problems.append(fid)
     n, b = cfg["category_switch_after"], cfg["bold_every"]
     tail = passes[-n:]
     if len(tail) == n and len({r["category"] for r in tail}) == 1 and not any(r["verdict"] == "KEEP" for r in tail):
@@ -544,6 +593,7 @@ def main():
     run.add_argument("run")
     run.add_argument("change")
     run.add_argument("--full", action="store_true")
+    commands.add_parser("screen").add_argument("change")
     commands.add_parser("verdict").add_argument("run")
     prom = commands.add_parser("promote")
     prom.add_argument("run")
@@ -565,6 +615,8 @@ def main():
     a = parser.parse_args()
     if a.cmd == "run":
         return run_pass(a.run, a.change, a.full)
+    if a.cmd == "screen":
+        return run_pass(None, a.change, False, screen=True)
     if a.cmd == "verdict":
         decide(a.run)
     elif a.cmd == "promote":

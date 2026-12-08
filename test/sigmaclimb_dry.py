@@ -320,6 +320,38 @@ class Climb(unittest.TestCase):
         self.assertTrue(png.startswith(b"\x89PNG\r\n\x1a\n"))
         self.assertGreater(len(png), 4096)
 
+    def yardstick_runs(self, pairs):
+        for i, (true_a, fast) in enumerate(pairs, 10):  # true score on probe a, yardstick seconds (lower is better)
+            name = f"00{i}"
+            self.run_dir(name, {"a": true_a, "b": 5.0}, quality=True)
+            put(os.path.join(self.proj, "runs", name, "raw", "yardstick.json"), {"value": fast})
+
+    def test_yardstick_that_ranks_like_the_true_score_is_trusted(self):
+        self.project(yardstick={"lower_is_better": True, "min_tau": 0.5})
+        self.yardstick_runs([(10.0, 9.0), (11.0, 8.0), (12.0, 7.0), (13.0, 6.5), (13.02, 6.6)])  # 13 vs 13.02 sits inside the noise: skipped
+        line = self.py("climb.py", "status")
+        self.assertIn("yardstick agrees: tau 1.00 over 9 pairs", line)
+
+    def test_yardstick_that_lies_is_flagged_drifted(self):
+        self.project(yardstick={"lower_is_better": True, "min_tau": 0.5})
+        self.yardstick_runs([(10.0, 6.0), (11.0, 7.0), (12.0, 8.0), (13.0, 6.5)])
+        self.assertIn("YARDSTICK DRIFTED: tau -0.33 over 6 pairs < 0.5", self.py("climb.py", "status"))
+        out = subprocess.run([sys.executable, "climb.py", "check"], cwd=self.proj, capture_output=True, text=True).stdout
+        self.assertIn("YARDSTICK DRIFTED", out)
+
+    def test_screen_runs_only_the_yardstick_and_a_broken_one_never_costs_the_pass(self):
+        write = "import json,os;json.dump({'value':%s},open(os.path.join(os.environ['CLIMB_OUT'],'yardstick.json'),'w'))"
+        score = "import json,os;json.dump({'probes':{'a':12.0,'b':5.0}},open(os.path.join(os.environ['CLIMB_OUT'],'score.json'),'w'))"
+        self.configure_steps(yardstick=write % 4.5, score=score)
+        self.project(steps=dict(json.load(open(os.path.join(self.proj, "project.json"), encoding="utf-8"))["steps"], yardstick=command(write % 3.25)))
+        r = subprocess.run([sys.executable, "climb.py", "screen", "change.patch"], cwd=self.proj, capture_output=True, text=True, timeout=10)
+        self.assertIn("YARDSTICK 3.25", r.stdout)  # the yardstick command is not locked: a worker may rebuild it
+        self.assertFalse(os.path.exists(os.path.join(self.proj, "runs", "0009")))
+        self.project(steps=dict(json.load(open(os.path.join(self.proj, "project.json"), encoding="utf-8"))["steps"], yardstick=command("import sys; sys.exit(3)")))
+        self.project(invariants=False)
+        self.run_pass("runs/0009")
+        self.assertRegex(self.verdict("runs/0009"), r"^VERDICT STAGE1-WIN")  # the score ran and counts
+
     def test_aa_refuses_a_band_from_nothing(self):
         for name in ("0001", "0002", "0003"):
             self.run_dir(name, {"a": None, "b": None})
