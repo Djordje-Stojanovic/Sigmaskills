@@ -160,6 +160,16 @@ test('fetcher: warm gets every source in parallel and fetch() then needs no remo
 
 // ---- design-md: one skill per DESIGN.md, three at a time -----------------------------------
 
+test('design-md: --latest finds a new brand without installing the whole pack', async (t) => {
+  const box = looksBox();
+  t.after(box.cleanup);
+  commitFiles(path.join(box.remotes, 'acme/designs'), { 'design-md/zeta/DESIGN.md': '# Zeta' });
+  const result = await run(box, ['install', '--latest', '--pack', 'lk', 'design-zeta']);
+  assert.equal(result.code, 0, result.err);
+  assert.equal(fs.readFileSync(skillFile(box, 'design-zeta', 'DESIGN.md'), 'utf8'), '# Zeta');
+  assert.ok(!fs.existsSync(skillFile(box, 'design-alpha')));
+});
+
 test('design-md: one pick becomes a skill with a generated SKILL.md, the DESIGN.md and the licence', async () => {
   const box = looksBox();
   try {
@@ -243,11 +253,11 @@ test('registry: the four new sets are pinned and listed, before Local', () => {
     for (const source of pack(id).sources) assert.match(source.ref, /^([0-9a-f]{40}|v\d+\.\d+\.\d+)$/, `${id} is pinned`);
   }
   assert.equal(pack('anthropic').sources[0].skills.length, 19);
-  assert.equal(pack('anthropic').sources[0].ref, '6e83444ffacecd38b93d1be8381967de84a427f6');
+  assert.equal(pack('anthropic').sources[0].ref, 'c82f95bc9d46711013adb11f692bcd915f559ce0');
   assert.deepEqual(pack('last30days').sources[0].skills.map((skill) => skill.id), ['last30days']);
-  assert.equal(pack('last30days').sources[0].ref, 'v4.9.0');
+  assert.ok(registry.packs.flatMap((p) => p.sources || []).filter((s) => s.type === 'git').every((s) => /^[0-9a-f]{40}$/.test(s.ref)));
   const design = pack('design-md');
-  assert.equal(design.sources[0].skills.length, 84);
+  assert.equal(design.sources[0].skills.length, 134);
   assert.equal(design.limit.max, 3);
   assert.equal(design.sources[0].transform, 'design-md');
   assert.ok(design.sources[0].skills.every((skill) => skill.description.length <= 200 && skill.group));

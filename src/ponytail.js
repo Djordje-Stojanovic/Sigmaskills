@@ -3,7 +3,7 @@ import path from 'node:path';
 
 // Ponytail (github.com/DietrichGebert/ponytail) turned on for one project, never machine-wide.
 // Claude Code, Codex and Pi each read a project file; T3 Code threads read the same files.
-export const PONYTAIL_TAG = 'v5.3.3';
+export const PONYTAIL_TAG = 'v5.4.0';
 const REPO = 'DietrichGebert/ponytail';
 const PLUGIN = 'ponytail@ponytail';
 const PI_PACKAGE = `git:github.com/${REPO}@${PONYTAIL_TAG}`;

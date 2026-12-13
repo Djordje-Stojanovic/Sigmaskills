@@ -32,11 +32,16 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.35.0] — 2026-12-13
+
 ### Removed
 
 - **Unused skills, owner 2026-12-13.** The Hallmark pack leaves the registry and the global set (`CORE_PACKS`); `leaving-pr-comments` leaves tstack and `animation-performance` leaves Emil Kowalski. `scripts/packs-snapshot.js` takes a `skip` list so a refresh does not bring them back. Machines drop them with `uninstall hallmark leaving-pr-comments animation-performance --global --yes`.
 
 ### Added
+
+- `install --latest --preset mattpocock` discovers new skills on the upstream default branch. `update --latest` refreshes installed skills. Both keep pack exclusions and use one checkout for discovery and installation.
+- Refreshed the external packs. New skills include tstack’s `catch-up`, Emil Kowalski’s `interrupt-ui`, pstack’s `no-prose`, `ponytail-task-to-pr` seven trading skills and 50 Design.md brands. MiniMax H3 now has a fixed commit.
 
 - **`sigmaclimb` yardstick.** An optional fast proxy step (`steps.yardstick`) and `climb.py screen <change>` rank candidates in seconds without a pass. `status` and `check` compare its order with the true score over every measured run (Kendall tau, pairs inside the smallest gain skipped) and print `YARDSTICK DRIFTED` under `yardstick.min_tau` (0.5). A broken yardstick never costs a pass, and it sits outside the hash lock so it can be rebuilt. (#478)
 
@@ -1160,7 +1165,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.34.0...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.35.0...HEAD
+[0.35.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.34.0...v0.35.0
 [0.34.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.33.0...v0.34.0
 [0.33.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.2...v0.33.0
 [0.32.2]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.32.1...v0.32.2

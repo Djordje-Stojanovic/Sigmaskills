@@ -1,4 +1,4 @@
-{"generatedBy":"scripts/sigmaask-catalog.js","release":"0.34.0","retired":{"sigmaperformance":"sigmareview","sigmawritegui":"sigmawrite","sigmafork":"sigmatour","sigmarefactor":"sigmamusk","sigmareset":"sigmamusk","sigmadesign":"frontend-design and the design-md pack, with sigmataste","sigmaspeedloop":"sigmaclimb","sigmabrief":"sigmaloop","sigmahuman":"sigmawrite","sigmaboat":"sigmacollab"},"packs":[
+{"generatedBy":"scripts/sigmaask-catalog.js","release":"0.35.0","retired":{"sigmaperformance":"sigmareview","sigmawritegui":"sigmawrite","sigmafork":"sigmatour","sigmarefactor":"sigmamusk","sigmareset":"sigmamusk","sigmadesign":"frontend-design and the design-md pack, with sigmataste","sigmaspeedloop":"sigmaclimb","sigmabrief":"sigmaloop","sigmahuman":"sigmawrite","sigmaboat":"sigmacollab"},"packs":[
   {"id":"sigma","title":"Sigma","blurb":"Review, improve, ship, research and write. The first-party Sigma skills.","refs":{},"sources":["Djordje-Stojanovic/Sigmaskills@main/"],"skills":[
    ["sigmareview","Find and prove every bug, security hole, and slow path"],
    ["sigmaimprove","Living per-category backlog of ideas versus the world's best"],
@@ -24,7 +24,7 @@
    ["sigmasetup","Set up a repo for the installed packs and sync your house rule files"],
    ["sigmaask","Which skill, and what next, from what is on this machine"]
   ]},
-  {"id":"mattpocock","title":"Matt Pocock","blurb":"Skills for real engineers: grill, spec, TDD, triage, deep modules.","refs":{"mattpocock/skills":"fe3b143d813e0d9f0b22531e4e4c5f239745d643"},"sources":["mattpocock/skills@fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills"],"skills":[
+  {"id":"mattpocock","title":"Matt Pocock","blurb":"Skills for real engineers: grill, spec, TDD, triage, deep modules.","refs":{"mattpocock/skills":"7dd7987c1ed67ba8703b93955830fc755546ec21"},"sources":["mattpocock/skills@7dd7987c1ed67ba8703b93955830fc755546ec21/skills"],"skills":[
    ["ask-matt","Ask which skill or flow fits your situation."],
    ["chief-of-staff","Pursue a long-running goal in a single session by co-ordinating subagents."],
    ["claude-handoff","Hand the current conversation off to a fresh background agent that picks up the work immediately."],
@@ -81,7 +81,7 @@
    ["threejs-shaders","Custom GLSL vertex and fragment shaders: uniforms, varyings, shader chunks, extending built-in"],
    ["threejs-textures","Three.js textures: image loading, color spaces, UV channels and transforms, texture types from"]
   ]},
-  {"id":"hyperframes","title":"HyperFrames","blurb":"HTML to video: the HyperFrames skill, CLI, registry, media and slideshows, plus the student kit.","refs":{"nateherkai/hyperframes-student-kit":"10511e5af86fc47756ea89803b397422e2d89284"},"sources":["heygen-com/hyperframes@v0.10.10/skills","nateherkai/hyperframes-student-kit@10511e5af86fc47756ea89803b397422e2d89284/.agents/skills"],"skills":[
+  {"id":"hyperframes","title":"HyperFrames","blurb":"HTML to video: the HyperFrames skill, CLI, registry, media and slideshows, plus the student kit.","refs":{"heygen-com/hyperframes":"e6813d38af67f53d463d8107223f3151f0635d1e","nateherkai/hyperframes-student-kit":"10511e5af86fc47756ea89803b397422e2d89284"},"sources":["heygen-com/hyperframes@e6813d38af67f53d463d8107223f3151f0635d1e/skills","nateherkai/hyperframes-student-kit@10511e5af86fc47756ea89803b397422e2d89284/.agents/skills"],"skills":[
    ["figma","Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames"],
    ["hyperframes","Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video),"],
    ["hyperframes-cli","HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project"],
@@ -103,7 +103,7 @@
    ["video-storytelling","Design and build the visual layer of a long-form talking-head video as one persistent world the",1],
    ["website-to-hyperframes","Capture a website and create a HyperFrames video from it.",1]
   ]},
-  {"id":"minimax-h3","title":"MiniMax H3","blurb":"Prompt writing and eight video recipes for the MiniMax H3 model.","refs":{},"sources":["MiniMax-AI/MiniMax-H3@HEAD/skills"],"skills":[
+  {"id":"minimax-h3","title":"MiniMax H3","blurb":"Prompt writing and eight video recipes for the MiniMax H3 model.","refs":{"MiniMax-AI/MiniMax-H3":"199b7d0e1fd95e7b3eafa8c15eca692534142427"},"sources":["MiniMax-AI/MiniMax-H3@199b7d0e1fd95e7b3eafa8c15eca692534142427/skills"],"skills":[
    ["3d-animation-short-generator","|"],
    ["brand-promo-video-generator","For marketers and creators producing promotional content for brands, products, websites, apps,"],
    ["co-op-game-intro-generator","For users creating a two-player co-op game menu or opening animation."],
@@ -114,7 +114,7 @@
    ["paper-collage-explainer-generator","|"],
    ["papercraft-stop-motion-explainer","For creators explaining science, education, or general knowledge through tactile handmade"]
   ]},
-  {"id":"anthropic","title":"Anthropic","blurb":"Anthropic's skills: document skills (docx, pdf, pptx, xlsx), Claude API reference, MCP builder, skill creator and more.","refs":{"anthropics/skills":"6e83444ffacecd38b93d1be8381967de84a427f6"},"sources":["anthropics/skills@6e83444ffacecd38b93d1be8381967de84a427f6/skills"],"skills":[
+  {"id":"anthropic","title":"Anthropic","blurb":"Anthropic's skills: document skills (docx, pdf, pptx, xlsx), Claude API reference, MCP builder, skill creator and more.","refs":{"anthropics/skills":"c82f95bc9d46711013adb11f692bcd915f559ce0"},"sources":["anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0/skills"],"skills":[
    ["academy-guide","Stop and check this skill before finishing any reply to a question about how to use Claude or a"],
    ["algorithmic-art","Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration."],
    ["brand-guidelines","Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit"],
@@ -135,17 +135,25 @@
    ["webapp-testing","Toolkit for interacting with and testing local web applications using Playwright."],
    ["xlsx","Use this skill any time a spreadsheet file is the primary input or output."]
   ]},
-  {"id":"design-md","title":"Design.md","blurb":"84 brand DESIGN.md files, each one a skill. Pick up to 3 at a time.","refs":{"VoltAgent/awesome-design-md":"dd50aa80080529ed23ef8e5a908e3fbd298ce625"},"sources":["VoltAgent/awesome-design-md@dd50aa80080529ed23ef8e5a908e3fbd298ce625/design-md"],"skills":[
+  {"id":"design-md","title":"Design.md","blurb":"One skill per brand DESIGN.md file. Pick up to 3 at a time.","refs":{"VoltAgent/awesome-design-md":"f263c872e7ca1d41581cfee762df0017ce9018cc"},"sources":["VoltAgent/awesome-design-md@f263c872e7ca1d41581cfee762df0017ce9018cc/design-md"],"skills":[
    ["design-1win","Use when building UI in the 1win look: Crypto casino and sportsbook. Near-black canvas, vivid green"],
    ["design-airbnb","Use when building UI in the Airbnb look: Travel marketplace. Warm coral accent, photography-driven,"],
    ["design-airtable","Use when building UI in the Airtable look: Spreadsheet-database hybrid. Colorful, friendly,"],
+   ["design-algolia","Use when building UI in the algolia look: follow the project's DESIGN.md."],
    ["design-aljazeera","Use when building UI in the Al Jazeera look: Global news network. Flat white paper, dense Roboto"],
+   ["design-anthropic","Use when building UI in the anthropic look: follow the project's DESIGN.md."],
    ["design-apple","Use when building UI in the Apple look: Consumer electronics. Premium white space, SF Pro,"],
+   ["design-arc","Use when building UI in the arc look: follow the project's DESIGN.md."],
+   ["design-basecamp","Use when building UI in the basecamp look: follow the project's DESIGN.md."],
    ["design-binance","Use when building UI in the Binance look: Crypto exchange. Bold Binance Yellow on monochrome,"],
+   ["design-bitbucket","Use when building UI in the bitbucket look: follow the project's DESIGN.md."],
    ["design-bmw","Use when building UI in the BMW look: Luxury automotive. Dark premium surfaces, precise German"],
    ["design-bmw-m","Use when building UI in the BMW M look: Performance automotive. Motorsport-inspired contrast, M"],
    ["design-bugatti","Use when building UI in the Bugatti look: Luxury hypercar. Cinema-black canvas, monochrome"],
    ["design-cal","Use when building UI in the Cal.com look: Open-source scheduling. Clean neutral UI,"],
+   ["design-character","Use when building UI in the character look: follow the project's DESIGN.md."],
+   ["design-chase","Use when building UI in the chase look: follow the project's DESIGN.md."],
+   ["design-circleci","Use when building UI in the circleci look: follow the project's DESIGN.md."],
    ["design-claude","Use when building UI in the Claude look: Anthropic's AI assistant. Warm terracotta accent, clean"],
    ["design-clay","Use when building UI in the Clay look: Creative agency. Organic shapes, soft gradients,"],
    ["design-clickhouse","Use when building UI in the ClickHouse look: Fast analytics database. Yellow-accented, technical"],
@@ -153,65 +161,106 @@
    ["design-coinbase","Use when building UI in the Coinbase look: Crypto exchange. Clean blue identity, trust-focused,"],
    ["design-composio","Use when building UI in the Composio look: Tool integration platform. Modern dark with colorful"],
    ["design-cursor","Use when building UI in the Cursor look: AI-first code editor. Sleek dark interface, gradient"],
+   ["design-databricks","Use when building UI in the databricks look: follow the project's DESIGN.md."],
+   ["design-deepseek","Use when building UI in the deepseek look: follow the project's DESIGN.md."],
    ["design-dell-1996","Use when building UI in the Dell (1996) look: Catalog-era enterprise web. Literal black page frame,"],
+   ["design-deloitte","Use when building UI in the deloitte look: follow the project's DESIGN.md."],
    ["design-dji","Use when building UI in the DJI look: Drone and camera maker. Studio product tiles,"],
+   ["design-docker","Use when building UI in the docker look: follow the project's DESIGN.md."],
+   ["design-dribbble","Use when building UI in the dribbble look: follow the project's DESIGN.md."],
    ["design-elevenlabs","Use when building UI in the ElevenLabs look: AI voice platform. Dark cinematic UI, audio-waveform"],
    ["design-expo","Use when building UI in the Expo look: React Native platform. Dark theme, tight letter-spacing,"],
    ["design-ferrari","Use when building UI in the Ferrari look: Luxury automotive. Chiaroscuro black-white editorial,"],
    ["design-figma","Use when building UI in the Figma look: Collaborative design tool. Vibrant multi-color, playful yet"],
    ["design-framer","Use when building UI in the Framer look: Website builder. Bold black and blue, motion-first,"],
+   ["design-gamma","Use when building UI in the gamma look: follow the project's DESIGN.md."],
+   ["design-gemini","Use when building UI in the gemini look: follow the project's DESIGN.md."],
+   ["design-ghost","Use when building UI in the ghost look: follow the project's DESIGN.md."],
+   ["design-gitbook","Use when building UI in the gitbook look: follow the project's DESIGN.md."],
+   ["design-github","Use when building UI in the github look: follow the project's DESIGN.md."],
+   ["design-gitlab","Use when building UI in the gitlab look: follow the project's DESIGN.md."],
    ["design-hashicorp","Use when building UI in the HashiCorp look: Infrastructure automation. Enterprise-clean, black and"],
    ["design-hp","Use when building UI in the HP look: PC and printer maker. Pure white canvas, HP Electric Blue"],
+   ["design-huggingface","Use when building UI in the huggingface look: follow the project's DESIGN.md."],
    ["design-ibm","Use when building UI in the IBM look: Enterprise technology. Carbon design system, structured blue"],
    ["design-intercom","Use when building UI in the Intercom look: Customer messaging. Friendly blue palette,"],
+   ["design-jenkins","Use when building UI in the jenkins look: follow the project's DESIGN.md."],
    ["design-jobright","Use when building UI in the Jobright look: AI job-hunting platform. Spring-mint green, black pill"],
    ["design-kraken","Use when building UI in the Kraken look: Crypto trading platform. Purple-accented dark UI,"],
    ["design-lamborghini","Use when building UI in the Lamborghini look: Luxury automotive. True black cathedral, gold accent,"],
+   ["design-langchain","Use when building UI in the langchain look: follow the project's DESIGN.md."],
    ["design-linear-app","Use when building UI in the Linear look: Project management for engineers. Ultra-minimal, precise,"],
+   ["design-loom","Use when building UI in the loom look: follow the project's DESIGN.md."],
    ["design-lovable","Use when building UI in the Lovable look: AI full-stack builder. Playful gradients, friendly dev"],
    ["design-mastercard","Use when building UI in the Mastercard look: Global payments network. Warm cream canvas, orbital"],
+   ["design-mckinsey","Use when building UI in the mckinsey look: follow the project's DESIGN.md."],
    ["design-mercury","Use when building UI in the Mercury look: Startup banking platform. Ink-violet night world, indigo"],
    ["design-meta","Use when building UI in the Meta look: Tech retail store. Photography-first, binary light/dark"],
+   ["design-midjourney","Use when building UI in the midjourney look: follow the project's DESIGN.md."],
    ["design-minimax","Use when building UI in the Minimax look: AI model provider. Bold dark interface with neon accents."],
    ["design-mintlify","Use when building UI in the Mintlify look: Documentation platform. Clean, green-accented,"],
    ["design-miro","Use when building UI in the Miro look: Visual collaboration. Bright yellow accent, infinite canvas"],
    ["design-mistral-ai","Use when building UI in the Mistral AI look: Open-weight LLM provider. French-engineered"],
+   ["design-mixpanel","Use when building UI in the mixpanel look: follow the project's DESIGN.md."],
+   ["design-monday","Use when building UI in the monday look: follow the project's DESIGN.md."],
    ["design-mongodb","Use when building UI in the MongoDB look: Document database. Green leaf branding, developer"],
    ["design-mydealz","Use when building UI in the mydealz look: German deals community. Dense white-card feed, hot and"],
    ["design-nerdwallet","Use when building UI in the NerdWallet look: Personal finance comparison platform. Deep spruce"],
+   ["design-netlify","Use when building UI in the netlify look: follow the project's DESIGN.md."],
    ["design-nike","Use when building UI in the Nike look: Athletic retail. Monochrome UI, massive uppercase Futura,"],
    ["design-nintendo-2001","Use when building UI in the Nintendo.com (2001) look: Y2K \"console chrome\" web. Brushed-periwinkle"],
    ["design-notion","Use when building UI in the Notion look: All-in-one workspace. Warm minimalism, serif headings,"],
+   ["design-nuxt","Use when building UI in the nuxt look: follow the project's DESIGN.md."],
    ["design-nvidia","Use when building UI in the NVIDIA look: GPU computing. Green-black energy, technical power"],
    ["design-ollama","Use when building UI in the Ollama look: Run LLMs locally. Terminal-first, monochrome simplicity."],
+   ["design-openai","Use when building UI in the openai look: follow the project's DESIGN.md."],
    ["design-opencode-ai","Use when building UI in the OpenCode AI look: AI coding platform. Developer-centric dark theme."],
    ["design-oracle","Use when building UI in the Oracle look: Enterprise cloud and database software. Warm neutral"],
    ["design-oura","Use when building UI in the Oura look: Smart ring wellness brand. Warm paper cream, editorial"],
+   ["design-palantir","Use when building UI in the palantir look: follow the project's DESIGN.md."],
+   ["design-paypal","Use when building UI in the paypal look: follow the project's DESIGN.md."],
+   ["design-perplexity","Use when building UI in the perplexity look: follow the project's DESIGN.md."],
    ["design-pinterest","Use when building UI in the Pinterest look: Visual discovery platform. Red accent, masonry grid,"],
+   ["design-planetscale","Use when building UI in the planetscale look: follow the project's DESIGN.md."],
    ["design-playstation","Use when building UI in the PlayStation look: Gaming console retail. Three-surface channel layout,"],
    ["design-posthog","Use when building UI in the PostHog look: Product analytics. Playful hedgehog branding,"],
+   ["design-prisma","Use when building UI in the prisma look: follow the project's DESIGN.md."],
+   ["design-ramp","Use when building UI in the ramp look: follow the project's DESIGN.md."],
    ["design-raycast","Use when building UI in the Raycast look: Productivity launcher. Sleek dark chrome, vibrant"],
    ["design-renault","Use when building UI in the Renault look: French automotive. Vivid aurora gradients, NouvelR"],
    ["design-replicate","Use when building UI in the Replicate look: Run ML models via API. Clean white canvas, code-forward."],
+   ["design-replit","Use when building UI in the replit look: follow the project's DESIGN.md."],
    ["design-resend","Use when building UI in the Resend look: Email API for developers. Minimal dark theme, monospace"],
+   ["design-retool","Use when building UI in the retool look: follow the project's DESIGN.md."],
    ["design-revolut","Use when building UI in the Revolut look: Digital banking. Sleek dark interface, gradient cards,"],
    ["design-runwayml","Use when building UI in the Runway look: AI creative-tools platform with an editorial film-festival"],
    ["design-sanity","Use when building UI in the Sanity look: Headless content platform with a dark-first editorial"],
    ["design-sap","Use when building UI in the SAP look: Enterprise business software. White canvas, flat blue bands,"],
    ["design-sentry","Use when building UI in the Sentry look: Error monitoring. Dark dashboard, data-dense, pink-purple"],
    ["design-shopify","Use when building UI in the Shopify look: E-commerce platform. Dark-first cinematic, neon green"],
+   ["design-sketch","Use when building UI in the sketch look: follow the project's DESIGN.md."],
    ["design-slack","Use when building UI in the Slack look: Workplace messaging. Deep aubergine primary, cream-lavender"],
+   ["design-snowflake","Use when building UI in the snowflake look: follow the project's DESIGN.md."],
    ["design-spacex","Use when building UI in the SpaceX look: Space technology. Stark black and white, full-bleed"],
    ["design-spotify","Use when building UI in the Spotify look: Music streaming. Vibrant green on dark, bold type,"],
+   ["design-squareup","Use when building UI in the squareup look: follow the project's DESIGN.md."],
    ["design-starbucks","Use when building UI in the Starbucks look: Coffee retail flagship. Four-tier earth-green system,"],
+   ["design-storybook","Use when building UI in the storybook look: follow the project's DESIGN.md."],
    ["design-stripe","Use when building UI in the Stripe look: Payment infrastructure. Signature purple gradients,"],
+   ["design-suno","Use when building UI in the suno look: follow the project's DESIGN.md."],
    ["design-supabase","Use when building UI in the Supabase look: Open-source Firebase alternative. Dark emerald theme,"],
    ["design-superhuman","Use when building UI in the Superhuman look: Fast email client. Premium dark UI, keyboard-first,"],
+   ["design-svelte","Use when building UI in the svelte look: follow the project's DESIGN.md."],
+   ["design-tailwindcss","Use when building UI in the tailwindcss look: follow the project's DESIGN.md."],
    ["design-tesla","Use when building UI in the Tesla look: Electric vehicles. Radical subtraction, cinematic"],
    ["design-theverge","Use when building UI in the The Verge look: Tech editorial media. Acid-mint and ultraviolet"],
+   ["design-threads","Use when building UI in the threads look: follow the project's DESIGN.md."],
+   ["design-todoist","Use when building UI in the todoist look: follow the project's DESIGN.md."],
    ["design-together-ai","Use when building UI in the Together AI look: Open-source AI infrastructure. Technical,"],
    ["design-uber","Use when building UI in the Uber look: Mobility platform. Bold black and white, tight type, urban"],
+   ["design-v0","Use when building UI in the v0 look: follow the project's DESIGN.md."],
    ["design-vercel","Use when building UI in the Vercel look: Frontend deployment platform. Black and white precision,"],
+   ["design-vite","Use when building UI in the vite look: follow the project's DESIGN.md."],
    ["design-vodafone","Use when building UI in the Vodafone look: Global telecom brand. Monumental uppercase display,"],
    ["design-voltagent","Use when building UI in the VoltAgent look: AI agent framework. Void-black canvas, emerald accent,"],
    ["design-warp","Use when building UI in the Warp look: Modern terminal. Dark IDE-like interface, block-based"],
@@ -219,9 +268,10 @@
    ["design-wired","Use when building UI in the WIRED look: Tech magazine. Paper-white broadsheet density, custom"],
    ["design-wise","Use when building UI in the Wise look: International money transfer. Bright green accent, friendly"],
    ["design-x-ai","Use when building UI in the xAI look: Elon Musk's AI lab. Stark monochrome, futuristic minimalism."],
+   ["design-ysl","Use when building UI in the ysl look: follow the project's DESIGN.md."],
    ["design-zapier","Use when building UI in the Zapier look: Automation platform. Warm orange, friendly"]
   ]},
-  {"id":"last30days","title":"Last 30 Days","blurb":"Research what people say about any topic in the last 30 days, across Reddit, X, YouTube, Hacker News and more.","refs":{},"sources":["mvanhorn/last30days-skill@v4.9.0/skills"],"skills":[
+  {"id":"last30days","title":"Last 30 Days","blurb":"Research what people say about any topic in the last 30 days, across Reddit, X, YouTube, Hacker News and more.","refs":{"mvanhorn/last30days-skill":"2f6d2437a734eb96b99efe5e6f6ae3c86ac461f7"},"sources":["mvanhorn/last30days-skill@2f6d2437a734eb96b99efe5e6f6ae3c86ac461f7/skills"],"skills":[
    ["last30days","Research what people actually say about any topic in the last 30 days."]
   ]},
   {"id":"financial-services","title":"Financial Services","blurb":"Anthropic finance plugins as skills: DCF, LBO, comps, pitch decks, earnings, fund admin, KYC.","refs":{"anthropics/financial-services":"18162e3e891fc005e5e44523e392e73a1a202da8"},"sources":["anthropics/financial-services@18162e3e891fc005e5e44523e392e73a1a202da8/plugins"],"skills":[
@@ -325,8 +375,9 @@
    ["variance-commentary","Write flux commentary for every P&L and balance-sheet line over threshold — current vs prior period"],
    ["xlsx-author","Produce a .xlsx file on disk (headless) instead of driving a live Excel workbook — for"]
   ]},
-  {"id":"tstack","title":"tstack","blurb":"Theo Browne's agent skills for shipping PRs: full-send, council, babysit-pr, file-pr and more.","refs":{"t3dotgg/tstack":"11e37a74d0a6868c121cd0910ab2b3bd9873b92a"},"sources":["t3dotgg/tstack@11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills"],"skills":[
+  {"id":"tstack","title":"tstack","blurb":"Theo Browne's agent skills for shipping PRs: full-send, council, babysit-pr, file-pr and more.","refs":{"t3dotgg/tstack":"1b7c50ecfdd85154180fa0282a75a7f635ea451e"},"sources":["t3dotgg/tstack@1b7c50ecfdd85154180fa0282a75a7f635ea451e/skills"],"skills":[
    ["babysit-pr","Monitor a pull request through review and CI."],
+   ["catch-up","Trigger this if the user says 'catch up' or 'catch me up'."],
    ["council","Trigger this if the user says 'council'."],
    ["file-pr","File a concise pull request."],
    ["full-send","Trigger this if the user says 'full send'."],
@@ -335,7 +386,7 @@
    ["sol-loop","Use when the user says \"sol loop\"."],
    ["takeover","Take over existing work."]
   ]},
-  {"id":"superpowers","title":"Superpowers","blurb":"Jesse Vincent's workflow skills: brainstorm, write a plan, execute it, TDD, debug, review, finish the branch.","refs":{"obra/superpowers":"22f0b463e7a5e579904dd6211a520321035526f7"},"sources":["obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7/skills"],"skills":[
+  {"id":"superpowers","title":"Superpowers","blurb":"Jesse Vincent's workflow skills: brainstorm, write a plan, execute it, TDD, debug, review, finish the branch.","refs":{"obra/superpowers":"522986dabe61efd8bee711a6ffe30df679cf6195"},"sources":["obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195/skills"],"skills":[
    ["brainstorming","You MUST use this before any creative work - creating features, building components, adding"],
    ["diagnosing-superpowers","Use when a superpowers session went wrong and your human partner wants to know why — repeated work,"],
    ["dispatching-parallel-agents","Use when facing 2+ independent tasks that can be worked on without shared state or sequential"],
@@ -352,30 +403,31 @@
    ["writing-plans","Use when you have a spec or requirements for a multi-step task, before touching code"],
    ["writing-skills","Use when creating new skills, editing existing skills, or verifying skills work before deployment"]
   ]},
-  {"id":"impeccable","title":"Impeccable","blurb":"Paul Bakaus's design vocabulary for agents: one skill with commands to audit, polish, critique and restyle a frontend.","refs":{"pbakaus/impeccable":"1f09754570b3c56441a3a6af2dfb7b8e7fbe7d56"},"sources":["pbakaus/impeccable@1f09754570b3c56441a3a6af2dfb7b8e7fbe7d56/plugin/skills"],"skills":[
+  {"id":"impeccable","title":"Impeccable","blurb":"Paul Bakaus's design vocabulary for agents: one skill with commands to audit, polish, critique and restyle a frontend.","refs":{"pbakaus/impeccable":"b6f94b3a206a42612e5550ddeb96342cd05ec9ff"},"sources":["pbakaus/impeccable@b6f94b3a206a42612e5550ddeb96342cd05ec9ff/plugin/skills"],"skills":[
    ["impeccable","Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages,"]
   ]},
-  {"id":"security-audit","title":"Security Audit","blurb":"Cloudflare's security audit skill: find vulnerabilities and verify each finding before it is reported.","refs":{"cloudflare/security-audit-skill":"c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"},"sources":["cloudflare/security-audit-skill@c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills"],"skills":[
+  {"id":"security-audit","title":"Security Audit","blurb":"Cloudflare's security audit skill: find vulnerabilities and verify each finding before it is reported.","refs":{"cloudflare/security-audit-skill":"b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6"},"sources":["cloudflare/security-audit-skill@b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6/skills"],"skills":[
    ["security-audit","Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and"]
   ]},
   {"id":"anatomy","title":"Anatomy","blurb":"Detailed, interactive isometric illustrations of real machines and how they work.","refs":{"wheresryan22/anatomy":"1482e8469b0a9e0d8cc18ea2740a01423d29ae80"},"sources":["wheresryan22/anatomy@1482e8469b0a9e0d8cc18ea2740a01423d29ae80/"],"skills":[
    ["anatomy","Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as"]
   ]},
-  {"id":"diagram-design","title":"Diagram Design","blurb":"Cathryn Lavery's editorial diagrams: architecture, flow, sequence and more as clean HTML and SVG.","refs":{"cathrynlavery/diagram-design":"8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6"},"sources":["cathrynlavery/diagram-design@8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6/skills"],"skills":[
+  {"id":"diagram-design","title":"Diagram Design","blurb":"Cathryn Lavery's editorial diagrams: architecture, flow, sequence and more as clean HTML and SVG.","refs":{"cathrynlavery/diagram-design":"d6783b4a0ea703f0b8f67df3c0295b6bd0fc49a8"},"sources":["cathrynlavery/diagram-design@d6783b4a0ea703f0b8f67df3c0295b6bd0fc49a8/skills"],"skills":[
    ["diagram-design","Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state"]
   ]},
   {"id":"taste-skill","title":"Taste","blurb":"Art direction for coding agents: reference images, a visual brief and a browser check, so a page does not look generated.","refs":{"Leonxlnx/taste-skill":"952435f63acece7d2fcb4b4d3c1786c1c43603e0"},"sources":["Leonxlnx/taste-skill@952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills"],"skills":[
    ["taste-skill","tasteskill 2.5.1, the anti-slop frontend skill."]
   ]},
-  {"id":"ponytail","title":"Ponytail","blurb":"The lazy senior developer: the smallest change that fully works, plus audit, review, debt and gain reports.","refs":{},"sources":["DietrichGebert/ponytail@v5.3.3/skills"],"skills":[
+  {"id":"ponytail","title":"Ponytail","blurb":"The lazy senior developer: the smallest change that fully works, plus audit, review, debt and gain reports.","refs":{"DietrichGebert/ponytail":"5cc61361772831d090f2f4c37129580d3be692ff"},"sources":["DietrichGebert/ponytail@5cc61361772831d090f2f4c37129580d3be692ff/skills"],"skills":[
    ["ponytail","Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human"],
    ["ponytail-audit","Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky code"],
    ["ponytail-debt","List every `shortcut:` comment (and older `ponytail:` ones) as a debt ledger."],
    ["ponytail-gain","Show ponytail's measured savings (code, cost, speed) from the benchmark."],
    ["ponytail-help","Quick reference for ponytail levels, skills and commands."],
-   ["ponytail-review","Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky"]
+   ["ponytail-review","Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky"],
+   ["ponytail-task-to-pr","Turn a task into a pull request, then review and fix it."]
   ]},
-  {"id":"anthropic-engineering","title":"Anthropic Engineering","blurb":"Anthropic's engineering plugin as skills: architecture, code review, debugging, incidents, standups, system design, tech debt, testing.","refs":{"anthropics/knowledge-work-plugins":"7c79abd1e3d642ae1c56c128d65c9e818d121c33"},"sources":["anthropics/knowledge-work-plugins@7c79abd1e3d642ae1c56c128d65c9e818d121c33/engineering/skills"],"skills":[
+  {"id":"anthropic-engineering","title":"Anthropic Engineering","blurb":"Anthropic's engineering plugin as skills: architecture, code review, debugging, incidents, standups, system design, tech debt, testing.","refs":{"anthropics/knowledge-work-plugins":"ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25"},"sources":["anthropics/knowledge-work-plugins@ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/engineering/skills"],"skills":[
    ["architecture","Create or evaluate an architecture decision record (ADR)."],
    ["debug","Structured debugging session — reproduce, isolate, diagnose, and fix."],
    ["deploy-checklist","Pre-deployment verification checklist."],
@@ -386,7 +438,7 @@
    ["tech-debt","Identify, categorize, and prioritize technical debt."],
    ["testing-strategy","Design test strategies and test plans."]
   ]},
-  {"id":"agent-skills","title":"Agent Skills","blurb":"Addy Osmani's engineering workflow: spec, plan, build in small steps, test, review, harden and ship.","refs":{"addyosmani/agent-skills":"e997ac5b9a74eab332d5e9793bb38a38c8cfdd74"},"sources":["addyosmani/agent-skills@e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills"],"skills":[
+  {"id":"agent-skills","title":"Agent Skills","blurb":"Addy Osmani's engineering workflow: spec, plan, build in small steps, test, review, harden and ship.","refs":{"addyosmani/agent-skills":"57d90c8b288b6d87787e6451f24af6e095ef4488"},"sources":["addyosmani/agent-skills@57d90c8b288b6d87787e6451f24af6e095ef4488/skills"],"skills":[
    ["accessibility-engineering","Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found."],
    ["api-and-interface-design","Guides stable API and interface design."],
    ["browser-testing-with-devtools","Tests in real browsers via Chrome DevTools MCP."],
@@ -413,7 +465,7 @@
    ["spec-driven-development","Creates specs before coding."],
    ["using-agent-skills","Discovers and invokes agent skills."]
   ]},
-  {"id":"caveman","title":"Caveman","blurb":"Terse answers that keep every fact, plus lean build, patch, refactor and verify skills.","refs":{"JuliusBrussee/caveman":"41d4d9afb04a62a4ced3285326998b44895493b1"},"sources":["JuliusBrussee/caveman@41d4d9afb04a62a4ced3285326998b44895493b1/skills"],"skills":[
+  {"id":"caveman","title":"Caveman","blurb":"Terse answers that keep every fact, plus lean build, patch, refactor and verify skills.","refs":{"JuliusBrussee/caveman":"c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97"},"sources":["JuliusBrussee/caveman@c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97/skills"],"skills":[
    ["caveman","Terse caveman voice: answer first, fluff gone, every technical fact kept."],
    ["caveman-commit","Write a Conventional Commits message compressed to intent only."],
    ["caveman-compress","Compress a memory file such as CLAUDE.md or a todo list into caveman format to save input tokens,"],
@@ -513,7 +565,7 @@
   {"id":"dev-browser","title":"Dev Browser","blurb":"The agent drives a real Chrome through short scripts, with named pages that persist between runs.","refs":{"SawyerHood/dev-browser":"520ba5cb4fa2856a501376cd8a62fe54a6576549"},"sources":["SawyerHood/dev-browser@520ba5cb4fa2856a501376cd8a62fe54a6576549/skills"],"skills":[
    ["dev-browser","Browser automation with persistent named pages via the dev-browser CLI."]
   ]},
-  {"id":"emil-kowalski","title":"Emil Kowalski","blurb":"Design engineering from the maker of Sonner: animation, gestures, Apple-style design, taste and UI reviews.","refs":{"emilkowalski/skills":"f2a50de0df80919bea4a498af1c7d2b38bce5ebf"},"sources":["emilkowalski/skills@f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills"],"skills":[
+  {"id":"emil-kowalski","title":"Emil Kowalski","blurb":"Design engineering from the maker of Sonner: animation, gestures, Apple-style design, taste and UI reviews.","refs":{"emilkowalski/skills":"8660acef2380863cd8a6f40febd208e4f396d0d2"},"sources":["emilkowalski/skills@8660acef2380863cd8a6f40febd208e4f396d0d2/skills"],"skills":[
    ["animate","Build an animation from scratch, making the decisions in the order that determines whether it feels"],
    ["animate-expo","Build animations in React Native and Expo, making the decisions in the order that determines"],
    ["animation-vocabulary","Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its"],
@@ -527,6 +579,7 @@
    ["fix-layout-shift","Find and fix every layout shift in an app — content that jumps when fonts, images, or data arrive,"],
    ["gestures","Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible."],
    ["improve-animations","Survey a codebase's animation and motion code as a senior motion advisor, then produce a"],
+   ["interrupt-ui","Make every animation interruptible — interrupt each one halfway, find the ones that jump, restart,"],
    ["learn-taste","Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a"],
    ["mobile-native","Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website"],
    ["pick-ui-library","Pick the library for a frontend task from a curated list — primitives, toasts, drawers, command"],
@@ -534,7 +587,7 @@
    ["review-animations","Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design"],
    ["write-swift","How to write modern Swift well — modeling with value types, Swift 6 data-race safety and"]
   ]},
-  {"id":"marketingskills","title":"Marketing Skills","blurb":"Corey Haines's marketing skills: copy, SEO, CRO, ads, email, pricing, launches, analytics and more.","refs":{"coreyhaines31/marketingskills":"68882ca594fc09dccb6385118df4b06ded66a26e"},"sources":["coreyhaines31/marketingskills@68882ca594fc09dccb6385118df4b06ded66a26e/skills"],"skills":[
+  {"id":"marketingskills","title":"Marketing Skills","blurb":"Corey Haines's marketing skills: copy, SEO, CRO, ads, email, pricing, launches, analytics and more.","refs":{"coreyhaines31/marketingskills":"64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1"},"sources":["coreyhaines31/marketingskills@64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1/skills"],"skills":[
    ["ab-testing","When the user wants to plan, run, or read A/B tests, or asks a judgement call on one: is the result"],
    ["ad-creative","When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill:"],
    ["ads","When the user wants to plan, run, or fix paid ads on Google, Meta, and LinkedIn, or asks a"],
@@ -589,7 +642,7 @@
    ["social","When the user wants organic social content for LinkedIn, X, Instagram, TikTok, or Facebook, or asks"],
    ["video","When the user wants to create video with AI tools or code, or asks which approach to use (screen"]
   ]},
-  {"id":"linkedin","title":"LinkedIn","blurb":"LinkedIn posts, comments, replies, hooks, profiles and analytics, each drafted for your approval.","refs":{"sergebulaev/linkedin-skills":"c6a9c4183d6d9d3136e7b887e485361f0406a27b"},"sources":["sergebulaev/linkedin-skills@c6a9c4183d6d9d3136e7b887e485361f0406a27b/skills"],"skills":[
+  {"id":"linkedin","title":"LinkedIn","blurb":"LinkedIn posts, comments, replies, hooks, profiles and analytics, each drafted for your approval.","refs":{"sergebulaev/linkedin-skills":"5fee38cb1736ff6e28d6cb2360fd04239622517f"},"sources":["sergebulaev/linkedin-skills@5fee38cb1736ff6e28d6cb2360fd04239622517f/skills"],"skills":[
    ["linkedin-comment-drafter","Draft a LinkedIn comment on someone else's post from its URL, or reshare (repost) it to your feed"],
    ["linkedin-content-planner","Generate a 7-day LinkedIn content plan from a theme, audience, and pillars."],
    ["linkedin-employee-advocacy","Stand up and run a LinkedIn employee advocacy program for a marketing or sales team."],
@@ -603,7 +656,7 @@
    ["linkedin-repurposer","Repurpose existing content into a native LinkedIn post."],
    ["linkedin-thread-monitor","Track which of your LinkedIn comments earned author replies."]
   ]},
-  {"id":"i-have-adhd","title":"I Have ADHD","blurb":"Answers shaped for a reader with ADHD: next action first, numbered steps, no tangents, visible wins.","refs":{"ayghri/i-have-adhd":"08ef2113990e2578f5f3097763211f0d53dc0f87"},"sources":["ayghri/i-have-adhd@08ef2113990e2578f5f3097763211f0d53dc0f87/skills"],"skills":[
+  {"id":"i-have-adhd","title":"I Have ADHD","blurb":"Answers shaped for a reader with ADHD: next action first, numbered steps, no tangents, visible wins.","refs":{"ayghri/i-have-adhd":"658a9d0ff51e087300d864d8fa3569426337f997"},"sources":["ayghri/i-have-adhd@658a9d0ff51e087300d864d8fa3569426337f997/skills"],"skills":[
    ["i-have-adhd","Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate"]
   ]},
   {"id":"baoyu","title":"Baoyu","blurb":"Baoyu's content skills: cover images, infographics, comics, slides, diagrams, translation and posting to X, WeChat and Weibo.","refs":{"Djordje-Stojanovic/baoyu-skills":"5847f0ac444300bc9457122301ff6685a9011e09"},"sources":["Djordje-Stojanovic/baoyu-skills@5847f0ac444300bc9457122301ff6685a9011e09/skills"],"skills":[
@@ -629,7 +682,7 @@
    ["baoyu-xhs-images","Generates infographic image card series with 12 visual styles, 8 layouts, and 3 color palettes."],
    ["baoyu-youtube-transcript","Downloads YouTube video transcripts/subtitles and cover images by URL or video ID."]
   ]},
-  {"id":"gamedev","title":"Game Dev","blurb":"Make games in the engine you use: 79 skills for 12 engines and a router that loads the right 2 or 3.","refs":{"gamedev-skills/awesome-gamedev-agent-skills":"93d39af1870675611f2542b4aa417cd42b2314a0"},"sources":["gamedev-skills/awesome-gamedev-agent-skills@93d39af1870675611f2542b4aa417cd42b2314a0/"],"skills":[
+  {"id":"gamedev","title":"Game Dev","blurb":"Make games in the engine you use: 79 skills for 12 engines and a router that loads the right 2 or 3.","refs":{"gamedev-skills/awesome-gamedev-agent-skills":"88cd631ecabee53d1a5d0bdb3e05bfab095249a8"},"sources":["gamedev-skills/awesome-gamedev-agent-skills@88cd631ecabee53d1a5d0bdb3e05bfab095249a8/"],"skills":[
    ["ai-behavior-trees-utility-ai","Engine-neutral behavior tree and utility AI code for NPCs in any language: Blackboard, reactive"],
    ["audio-design","Engine-neutral game audio technique: bus layout, volume sliders in decibels, loudness, ducking"],
    ["bevy-ecs","Builds and debugs Bevy 0.20 games in Rust: components, Query and Commands systems, schedules,"],
@@ -711,23 +764,23 @@
    ["unreal-packaging","Packages and ships Unreal Engine 5 (UE 5.8) projects: Shipping builds, cooking, pak/IoStore and"],
    ["visual-novel","Builds visual novels and choice-driven stories in Ren'Py or any engine: routes and endings,"]
   ]},
-  {"id":"monorepo-doctor","title":"Monorepo Doctor","blurb":"Read-only audit of a JS/TS monorepo (Nx, Turborepo, pnpm, yarn, npm, bun) and a cleanup flow for what it finds.","refs":{"santoshyadavdev/monorepo-doctor":"2bf5bf21bc53011119e47dced93422fc389163f1"},"sources":["santoshyadavdev/monorepo-doctor@2bf5bf21bc53011119e47dced93422fc389163f1/skills"],"skills":[
+  {"id":"monorepo-doctor","title":"Monorepo Doctor","blurb":"Read-only audit of a JS/TS monorepo (Nx, Turborepo, pnpm, yarn, npm, bun) and a cleanup flow for what it finds.","refs":{"santoshyadavdev/monorepo-doctor":"2371471aec9c183144888cc2133f18218c4b15ae"},"sources":["santoshyadavdev/monorepo-doctor@2371471aec9c183144888cc2133f18218c4b15ae/skills"],"skills":[
    ["monorepo-boundaries-cleanup","Use when a monorepo boundary linter (turbo boundaries, Nx enforce-module-boundaries,"],
    ["monorepo-doctor","Use when a user asks for a JS/TS monorepo audit, or Bazel target visibility or testonly issues in a"],
    ["polyrepo-tax","Use when a user wants to know what their polyrepo setup costs - bugs from version drift and"]
   ]},
-  {"id":"design-kit","title":"Design Kit","blurb":"Logos from brief to production files, and editorial charts, decks and reports from your data.","refs":{"kaankiziltug/logo-design-skill":"e9eaddc07895575253d6663320354a708f53e955","larashero3-dotcom/lieflat-charts":"4b4e75bde11cbef44263de769f3705db54bbb277"},"sources":["kaankiziltug/logo-design-skill@e9eaddc07895575253d6663320354a708f53e955/skills","larashero3-dotcom/lieflat-charts@4b4e75bde11cbef44263de769f3705db54bbb277/"],"skills":[
+  {"id":"design-kit","title":"Design Kit","blurb":"Logos from brief to production files, and editorial charts, decks and reports from your data.","refs":{"kaankiziltug/logo-design-skill":"9e92d677c1c4b971c13f492d62d81a3de7d27442","larashero3-dotcom/lieflat-charts":"4b4e75bde11cbef44263de769f3705db54bbb277"},"sources":["kaankiziltug/logo-design-skill@9e92d677c1c4b971c13f492d62d81a3de7d27442/skills","larashero3-dotcom/lieflat-charts@4b4e75bde11cbef44263de769f3705db54bbb277/"],"skills":[
    ["logo-design","Professional logo and brand-mark design, from brief to production files."],
    ["lieflat-charts","一套模板驱动的数据可视化、PPT 演示与整页报告生成 skill，既能严格从 Lupi、Basics、Glance、Maps 与 Interactive gallery 的真实实现生成 HTML",1]
   ]},
-  {"id":"motion-kit","title":"Motion Kit","blurb":"A raster logo turned into a clean SVG and a logo animation; animated line-art scenes in SVG, exported to video.","refs":{"nolangz/pixel2motion":"e9faedb28930df0da2acf17da00c80730a78cfe8","JDhruv14/line-art-animation":"f9be468823ce9efa763be038dca1a90077d2404e"},"sources":["nolangz/pixel2motion@e9faedb28930df0da2acf17da00c80730a78cfe8/","JDhruv14/line-art-animation@f9be468823ce9efa763be038dca1a90077d2404e/"],"skills":[
+  {"id":"motion-kit","title":"Motion Kit","blurb":"A raster logo turned into a clean SVG and a logo animation; animated line-art scenes in SVG, exported to video.","refs":{"nolangz/pixel2motion":"79e1304f1e6f8bebcb89ea31ca014c4ff0964d4c","JDhruv14/line-art-animation":"f9be468823ce9efa763be038dca1a90077d2404e"},"sources":["nolangz/pixel2motion@79e1304f1e6f8bebcb89ea31ca014c4ff0964d4c/","JDhruv14/line-art-animation@f9be468823ce9efa763be038dca1a90077d2404e/"],"skills":[
    ["pixel2motion","Turn a raster logo (PNG/JPG/WebP/screenshot) into a clean minimal SVG with edge smoothness as the"],
    ["line-art-animation","Build animated line-art components in SVG and TypeScript — thin ink lines on paper, people and",1]
   ]},
   {"id":"engineering-kit","title":"Engineering Kit","blurb":"Single-skill engineering tools: local LLM inference hill-climbing under a memory cap.","refs":{"sybil-solutions/inference-optimisation-skill":"fda968e7fc1996aa23c67139c755fe541c9d4be0"},"sources":["sybil-solutions/inference-optimisation-skill@fda968e7fc1996aa23c67139c755fe541c9d4be0/skills"],"skills":[
    ["inference-optimisation","Hill-climb the serving speed of a local LLM on any hardware (NVIDIA, AMD, Intel, Apple,"]
   ]},
-  {"id":"threejs-graphics","title":"Three.js Graphics","blurb":"Scott Stts's graphics vocabulary for three.js: lighting, shadows, water, clouds, terrain, procedural worlds and post-processing, with a router.","refs":{"scottstts/Threejs-Awesome-Graphics-Agent-Skills":"3bd9528cd38c957b213692e1919d8282f1af59be"},"sources":["scottstts/Threejs-Awesome-Graphics-Agent-Skills@3bd9528cd38c957b213692e1919d8282f1af59be/skills"],"skills":[
+  {"id":"threejs-graphics","title":"Three.js Graphics","blurb":"Scott Stts's graphics vocabulary for three.js: lighting, shadows, water, clouds, terrain, procedural worlds and post-processing, with a router.","refs":{"scottstts/Threejs-Awesome-Graphics-Agent-Skills":"9384ecd3073733427b21748eb07d10b288142392"},"sources":["scottstts/Threejs-Awesome-Graphics-Agent-Skills@9384ecd3073733427b21748eb07d10b288142392/skills"],"skills":[
    ["threejs-atmosphere-aerial-perspective","Implement physically motivated sky and aerial-perspective systems in Three.js."],
    ["threejs-bloom","Implement production bloom in advanced Three.js scenes."],
    ["threejs-camera-direction","Direct advanced Three.js camera systems and solve reference-matched lenses."],
@@ -757,7 +810,7 @@
    ["threejs-volumetric-clouds","Implement volumetric cloud systems in Three.js."],
    ["threejs-water-optics","Build production analytic and bounded water in Three.js."]
   ]},
-  {"id":"threejs-games","title":"Three.js Games","blurb":"Playable, polished three.js browser games: a director skill routes gameplay, graphics, UI, assets, audio, debugging and release QA.","refs":{"majidmanzarpour/threejs-game-skills":"8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2"},"sources":["majidmanzarpour/threejs-game-skills@8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2/skills"],"skills":[
+  {"id":"threejs-games","title":"Three.js Games","blurb":"Playable, polished three.js browser games: a director skill routes gameplay, graphics, UI, assets, audio, debugging and release QA.","refs":{"majidmanzarpour/threejs-game-skills":"def2d5b2525bde4cfc1a4f4be33049f7a09c60c9"},"sources":["majidmanzarpour/threejs-game-skills@def2d5b2525bde4cfc1a4f4be33049f7a09c60c9/skills"],"skills":[
    ["threejs-3d-generator","Generate, texture, rig, animate, stylize, convert, and download 3D assets for Three.js games via"],
    ["threejs-aaa-graphics-builder","Upgrade Three.js games from prototype visuals to premium browser graphics: art-direction critique,"],
    ["threejs-aaa-vfx-builder","Author AAA real-time Three.js game VFX: combat abilities, spells, weapon fire, melee slashes,"],
@@ -769,7 +822,7 @@
    ["threejs-image-generator","Generate and edit 2D image assets for Three.js games with Google's Gemini image API: concept"],
    ["threejs-qa-release","Verify and release Three.js browser games: playtest QA, automated bot playtests, mobile and"]
   ]},
-  {"id":"pstack","title":"pstack","blurb":"Lauren Tan's rigorous engineering workflows: poteto-mode playbooks, 23 principles, review, verification and investigation skills.","refs":{"cursor/plugins":"2c2c4f1991c216e7e861971c072ce52c1fb5a8e0"},"sources":["cursor/plugins@2c2c4f1991c216e7e861971c072ce52c1fb5a8e0/harness/pstack/claude-code/skills"],"skills":[
+  {"id":"pstack","title":"pstack","blurb":"Lauren Tan's rigorous engineering workflows: poteto-mode playbooks, 23 principles, review, verification and investigation skills.","refs":{"cursor/plugins":"67f6abcbeaa4b549c30f7fd7074424b3f747dcab"},"sources":["cursor/plugins@67f6abcbeaa4b549c30f7fd7074424b3f747dcab/harness/pstack/claude-code/skills"],"skills":[
    ["architect","Sketch types, signatures, and module structure before code, then stay in the loop while"],
    ["arena","Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers"],
    ["automate-me","Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or"],
@@ -789,6 +842,7 @@
    ["maintain-verification-skill","Periodic pass that keeps a project's verification skill and feature map honest: parallel source"],
    ["make-bot-ui","Use when building a custom UI (page, dashboard, buttons) that should wake a Grok Bot over a"],
    ["no-comments","Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints."],
+   ["no-prose","Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and"],
    ["poteto-help","Guides users through pstack setup, /poteto-mode, and picking the skill, playbook, or principle for"],
    ["poteto-mode","poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple"],
    ["principle-attack-the-premise","Apply when two or more fixes that share one premise have failed the same gate."],
@@ -844,7 +898,7 @@
    ["comfyui-node-outputs","ComfyUI node output types - NodeOutput, UI outputs, PreviewImage, PreviewMask, SavedImages,"],
    ["comfyui-node-packaging","ComfyUI custom node project structure - directory layout, __init__.py, registration,"]
   ]},
-  {"id":"claude-plugins","title":"Claude Plugins","blurb":"The skills of Anthropic's official Claude Code plugins: plugin and MCP server development, Claude Security, manufacturing, champion kit, math and more.","refs":{"anthropics/claude-plugins-official":"e599fbcef8b361848e833ec5e3f5de10f450dac7"},"sources":["anthropics/claude-plugins-official@e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins","anthropics/claude-plugins-official@e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-security/skills","anthropics/claude-plugins-official@e599fbcef8b361848e833ec5e3f5de10f450dac7/external_plugins/discord/skills","anthropics/claude-plugins-official@e599fbcef8b361848e833ec5e3f5de10f450dac7/external_plugins/imessage/skills","anthropics/claude-plugins-official@e599fbcef8b361848e833ec5e3f5de10f450dac7/external_plugins/telegram/skills"],"skills":[
+  {"id":"claude-plugins","title":"Claude Plugins","blurb":"The skills of Anthropic's official Claude Code plugins: plugin and MCP server development, Claude Security, manufacturing, champion kit, math and more.","refs":{"anthropics/claude-plugins-official":"c976f697a0dd0ea98e9836908c6954f490674239"},"sources":["anthropics/claude-plugins-official@c976f697a0dd0ea98e9836908c6954f490674239/plugins","anthropics/claude-plugins-official@c976f697a0dd0ea98e9836908c6954f490674239/plugins/claude-security/skills","anthropics/claude-plugins-official@c976f697a0dd0ea98e9836908c6954f490674239/external_plugins/discord/skills","anthropics/claude-plugins-official@c976f697a0dd0ea98e9836908c6954f490674239/external_plugins/imessage/skills","anthropics/claude-plugins-official@c976f697a0dd0ea98e9836908c6954f490674239/external_plugins/telegram/skills"],"skills":[
    ["agent-development","This skill should be used when the user asks to \"create an agent\", \"add an agent\", \"write a"],
    ["breakdown-diagnosis","When a machine goes down, reads the sensor window before the failure, the asset's maintenance"],
    ["breakdown-to-next-report","Runs the chain from a machine going down to the diagnosis landing in tomorrow's production report:"],
@@ -905,9 +959,10 @@
    ["telegram-access","Manage Telegram channel access — approve pairings, edit allowlists, set DM/group policy.",4],
    ["telegram-configure","Set up the Telegram channel — save the bot token and review access policy.",4]
   ]},
-  {"id":"trading","title":"Trading Skills","blurb":"TraderMonty's trading skills: market breadth, screeners, earnings, options, backtests, position sizing and trade plans.","refs":{"tradermonty/claude-trading-skills":"9d83e780186940c9e2fff093c8eb5aa9a76ad2c2"},"sources":["tradermonty/claude-trading-skills@9d83e780186940c9e2fff093c8eb5aa9a76ad2c2/skills"],"skills":[
+  {"id":"trading","title":"Trading Skills","blurb":"TraderMonty's trading skills: market breadth, screeners, earnings, options, backtests, position sizing and trade plans.","refs":{"tradermonty/claude-trading-skills":"314ee8b3d4a604d0440cb7c068f694ed18471706"},"sources":["tradermonty/claude-trading-skills@314ee8b3d4a604d0440cb7c068f694ed18471706/skills"],"skills":[
    ["backtest-expert","Expert guidance for systematic backtesting of trading strategies."],
    ["breadth-chart-analyst","This skill should be used when analyzing market breadth charts, specifically the S&P 500 Breadth"],
+   ["breakout-breadth-analyzer","Measure how often recent US-stock 63-session high-update breakouts kept a gain five sessions later"],
    ["breakout-trade-planner","Generate Minervini-style breakout trade plans from VCP screener output with worst-case risk"],
    ["canslim-screener","Screen US stocks using William O'Neil's CANSLIM growth stock methodology."],
    ["contrarian-setup-gate","Synthesize the three Jason Shapiro contrarian-pipeline verdicts (COT crowding, news-reaction"],
@@ -915,6 +970,7 @@
    ["crypto-regime-analyzer","Quantifies crypto market regime health using free, keyless public data (CoinGecko + Binance"],
    ["data-quality-checker","Validate data quality in market analysis documents and blog articles before publication."],
    ["dividend-growth-pullback-screener","Use this skill to find high-quality dividend growth stocks (12%+ annual dividend growth, 1.5%+"],
+   ["dividend-growth-ranker","Screen and rank US dividend growers using the researched G1 rules: four completed calendar years of"],
    ["downtrend-duration-analyzer","Analyze historical downtrend durations and generate interactive HTML histograms showing typical"],
    ["drawdown-circuit-breaker","Evaluate account-level drawdown circuit breaker rules from trader-memory-core state and decide"],
    ["dual-axis-skill-reviewer","Review skills in any project using a dual-axis method: (1) deterministic code-based checks"],
@@ -928,6 +984,7 @@
    ["edge-signal-aggregator","Aggregate and rank signals from multiple edge-finding skills (edge-candidate-agent, theme-detector,"],
    ["edge-strategy-designer","Convert abstract edge concepts into strategy draft variants and optional exportable ticket YAMLs"],
    ["edge-strategy-reviewer","Critically review strategy drafts from edge-strategy-designer for edge plausibility, overfitting"],
+   ["exit-manager","Evaluate exit rules for saved long positions without placing broker orders."],
    ["exposure-coach","Generate a one-page Market Posture summary with net exposure ceiling, growth-vs-value bias,"],
    ["finviz-screener","Build and open FinViz screener URLs from natural language requests."],
    ["ftd-detector","Detects Follow-Through Day (FTD) signals for market bottom confirmation using William O'Neil's"],
@@ -953,6 +1010,8 @@
    ["portfolio-manager","Comprehensive portfolio analysis using Alpaca MCP Server integration to fetch holdings and"],
    ["position-sizer","Calculate risk-based position sizes for long stock trades."],
    ["pre-trade-discipline-gate","Evaluate a local pre-trade checklist before manual order entry, blocking planless, oversized,"],
+   ["quant-method-selector","Choose and combine statistical analysis, feature diagnostics, machine learning, and validation"],
+   ["relative-strength-ranker","Rank an explicitly defined US-stock universe by multi-period Relative Strength using actual"],
    ["residual-edge-analyzer","Separate a strategy return series into declared baseline exposure and residual edge with"],
    ["scenario-analyzer","Skill that analyzes 18-month scenarios from a news headline."],
    ["sector-analyst","This skill should be used when analyzing sector rotation patterns and market cycle positioning."],
@@ -978,7 +1037,9 @@
    ["us-stock-analysis","Comprehensive US stock analysis including fundamental analysis (financial metrics, business"],
    ["us-undervalued-growth-screener","Autonomously screen NYSE, Nasdaq, and NYSE American operating-company stocks for"],
    ["value-dividend-screener","Screen US stocks for high-quality dividend opportunities combining value characteristics (P/E ratio"],
+   ["vcp-intraday-entry","Check a frozen daily VCP trade plan against completed US regular-session 5-minute bars and"],
    ["vcp-screener","Screen S&P 500 stocks for Mark Minervini's Volatility Contraction Pattern (VCP) and detect"],
+   ["volatility-target-sizer","Compute a volatility-targeted holding weight and the trade quantity needed to reach it, from a"],
    ["weekly-performance-digest","Generate a weekly performance summary from closed trader-memory-core theses — win rate, expectancy,"]
   ]},
   {"id":"frontend","title":"Frontend","blurb":"Adam Holter's frontend skill: pulls your own past design feedback before building UI, then checks four widths.","refs":{"adamholter/frontend-skill":"196f27ee8a2388a8bb36bd0087747d9d7c596846"},"sources":["adamholter/frontend-skill@196f27ee8a2388a8bb36bd0087747d9d7c596846/"],"skills":[

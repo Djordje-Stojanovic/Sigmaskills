@@ -40,6 +40,7 @@ const USER_SRC_FILES = [
   'update.js',
   'agents.js',
   'install-run.js',
+  'pack-discovery.js',
   'pack-install.js',
   'pack-source.js',
   'pack-transform.js',

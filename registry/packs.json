@@ -26,7 +26,7 @@
           "type": "git",
           "repo": "mattpocock/skills",
           "path": "skills",
-          "ref": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+          "ref": "7dd7987c1ed67ba8703b93955830fc755546ec21",
           "skills": [
             {
               "id": "ask-matt",
@@ -276,7 +276,7 @@
           "type": "git",
           "repo": "heygen-com/hyperframes",
           "path": "skills",
-          "ref": "v0.10.10",
+          "ref": "e6813d38af67f53d463d8107223f3151f0635d1e",
           "skills": [
             {
               "id": "figma",
@@ -366,6 +366,19 @@
               "id": "website-to-hyperframes",
               "description": "Capture a website and create a HyperFrames video from it."
             }
+          ],
+          "only": [
+            "cut-mistakes",
+            "cut-silences",
+            "edit-video",
+            "gsap",
+            "hyperframes-video-beats",
+            "make-a-video",
+            "motion-showreel",
+            "short-form-edit",
+            "style-library",
+            "video-storytelling",
+            "website-to-hyperframes"
           ]
         }
       ]
@@ -421,7 +434,8 @@
               "id": "papercraft-stop-motion-explainer",
               "description": "For creators explaining science, education, or general knowledge through tactile handmade papercraft visuals."
             }
-          ]
+          ],
+          "ref": "199b7d0e1fd95e7b3eafa8c15eca692534142427"
         }
       ]
     },
@@ -437,7 +451,7 @@
         {
           "type": "git",
           "repo": "anthropics/skills",
-          "ref": "6e83444ffacecd38b93d1be8381967de84a427f6",
+          "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
           "path": "skills",
           "skills": [
             {
@@ -523,7 +537,7 @@
     {
       "id": "design-md",
       "title": "Design.md",
-      "blurb": "84 brand DESIGN.md files, each one a skill. Pick up to 3 at a time.",
+      "blurb": "One skill per brand DESIGN.md file. Pick up to 3 at a time.",
       "category": "Design",
       "aliases": [
         "design",
@@ -538,7 +552,7 @@
         {
           "type": "git",
           "repo": "VoltAgent/awesome-design-md",
-          "ref": "dd50aa80080529ed23ef8e5a908e3fbd298ce625",
+          "ref": "f263c872e7ca1d41581cfee762df0017ce9018cc",
           "path": "design-md",
           "transform": "design-md",
           "skills": [
@@ -558,9 +572,19 @@
               "group": "Design & Creative Tools"
             },
             {
+              "id": "design-algolia",
+              "description": "Use when building UI in the algolia look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-aljazeera",
               "description": "Use when building UI in the Al Jazeera look: Global news network. Flat white paper, dense Roboto headlines, orange signature and live red.",
               "group": "Media & Consumer Tech"
+            },
+            {
+              "id": "design-anthropic",
+              "description": "Use when building UI in the anthropic look: follow the project's DESIGN.md.",
+              "group": "Other"
             },
             {
               "id": "design-apple",
@@ -568,9 +592,24 @@
               "group": "Media & Consumer Tech"
             },
             {
+              "id": "design-arc",
+              "description": "Use when building UI in the arc look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
+              "id": "design-basecamp",
+              "description": "Use when building UI in the basecamp look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-binance",
               "description": "Use when building UI in the Binance look: Crypto exchange. Bold Binance Yellow on monochrome, trading-floor urgency.",
               "group": "Fintech & Crypto"
+            },
+            {
+              "id": "design-bitbucket",
+              "description": "Use when building UI in the bitbucket look: follow the project's DESIGN.md.",
+              "group": "Other"
             },
             {
               "id": "design-bmw",
@@ -591,6 +630,21 @@
               "id": "design-cal",
               "description": "Use when building UI in the Cal.com look: Open-source scheduling. Clean neutral UI, developer-oriented simplicity.",
               "group": "Productivity & SaaS"
+            },
+            {
+              "id": "design-character",
+              "description": "Use when building UI in the character look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
+              "id": "design-chase",
+              "description": "Use when building UI in the chase look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
+              "id": "design-circleci",
+              "description": "Use when building UI in the circleci look: follow the project's DESIGN.md.",
+              "group": "Other"
             },
             {
               "id": "design-claude",
@@ -628,14 +682,39 @@
               "group": "Developer Tools & IDEs"
             },
             {
+              "id": "design-databricks",
+              "description": "Use when building UI in the databricks look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
+              "id": "design-deepseek",
+              "description": "Use when building UI in the deepseek look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-dell-1996",
               "description": "Use when building UI in the Dell (1996) look: Catalog-era enterprise web. Literal black page frame, flat color-block \"ribbon cards\", chunky Helvetica-Black titles over Times Roman body.",
               "group": "Retro Web"
             },
             {
+              "id": "design-deloitte",
+              "description": "Use when building UI in the deloitte look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-dji",
               "description": "Use when building UI in the DJI look: Drone and camera maker. Studio product tiles, engineering-blue pills, tight Open Sans.",
               "group": "Media & Consumer Tech"
+            },
+            {
+              "id": "design-docker",
+              "description": "Use when building UI in the docker look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
+              "id": "design-dribbble",
+              "description": "Use when building UI in the dribbble look: follow the project's DESIGN.md.",
+              "group": "Other"
             },
             {
               "id": "design-elevenlabs",
@@ -663,6 +742,36 @@
               "group": "Design & Creative Tools"
             },
             {
+              "id": "design-gamma",
+              "description": "Use when building UI in the gamma look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
+              "id": "design-gemini",
+              "description": "Use when building UI in the gemini look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
+              "id": "design-ghost",
+              "description": "Use when building UI in the ghost look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
+              "id": "design-gitbook",
+              "description": "Use when building UI in the gitbook look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
+              "id": "design-github",
+              "description": "Use when building UI in the github look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
+              "id": "design-gitlab",
+              "description": "Use when building UI in the gitlab look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-hashicorp",
               "description": "Use when building UI in the HashiCorp look: Infrastructure automation. Enterprise-clean, black and white.",
               "group": "Backend, Database & DevOps"
@@ -673,6 +782,11 @@
               "group": "Media & Consumer Tech"
             },
             {
+              "id": "design-huggingface",
+              "description": "Use when building UI in the huggingface look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-ibm",
               "description": "Use when building UI in the IBM look: Enterprise technology. Carbon design system, structured blue palette.",
               "group": "Media & Consumer Tech"
@@ -681,6 +795,11 @@
               "id": "design-intercom",
               "description": "Use when building UI in the Intercom look: Customer messaging. Friendly blue palette, conversational UI patterns.",
               "group": "Productivity & SaaS"
+            },
+            {
+              "id": "design-jenkins",
+              "description": "Use when building UI in the jenkins look: follow the project's DESIGN.md.",
+              "group": "Other"
             },
             {
               "id": "design-jobright",
@@ -698,9 +817,19 @@
               "group": "Automotive"
             },
             {
+              "id": "design-langchain",
+              "description": "Use when building UI in the langchain look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-linear-app",
               "description": "Use when building UI in the Linear look: Project management for engineers. Ultra-minimal, precise, purple accent.",
               "group": "Productivity & SaaS"
+            },
+            {
+              "id": "design-loom",
+              "description": "Use when building UI in the loom look: follow the project's DESIGN.md.",
+              "group": "Other"
             },
             {
               "id": "design-lovable",
@@ -713,6 +842,11 @@
               "group": "Fintech & Crypto"
             },
             {
+              "id": "design-mckinsey",
+              "description": "Use when building UI in the mckinsey look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-mercury",
               "description": "Use when building UI in the Mercury look: Startup banking platform. Ink-violet night world, indigo action pill, light custom sans.",
               "group": "Fintech & Crypto"
@@ -721,6 +855,11 @@
               "id": "design-meta",
               "description": "Use when building UI in the Meta look: Tech retail store. Photography-first, binary light/dark surfaces, Meta Blue CTAs.",
               "group": "E-commerce & Retail"
+            },
+            {
+              "id": "design-midjourney",
+              "description": "Use when building UI in the midjourney look: follow the project's DESIGN.md.",
+              "group": "Other"
             },
             {
               "id": "design-minimax",
@@ -743,6 +882,16 @@
               "group": "AI & LLM Platforms"
             },
             {
+              "id": "design-mixpanel",
+              "description": "Use when building UI in the mixpanel look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
+              "id": "design-monday",
+              "description": "Use when building UI in the monday look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-mongodb",
               "description": "Use when building UI in the MongoDB look: Document database. Green leaf branding, developer documentation focus.",
               "group": "Backend, Database & DevOps"
@@ -756,6 +905,11 @@
               "id": "design-nerdwallet",
               "description": "Use when building UI in the NerdWallet look: Personal finance comparison platform. Deep spruce green, mint washes, near-square corners.",
               "group": "Fintech & Crypto"
+            },
+            {
+              "id": "design-netlify",
+              "description": "Use when building UI in the netlify look: follow the project's DESIGN.md.",
+              "group": "Other"
             },
             {
               "id": "design-nike",
@@ -773,6 +927,11 @@
               "group": "Productivity & SaaS"
             },
             {
+              "id": "design-nuxt",
+              "description": "Use when building UI in the nuxt look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-nvidia",
               "description": "Use when building UI in the NVIDIA look: GPU computing. Green-black energy, technical power aesthetic.",
               "group": "Media & Consumer Tech"
@@ -781,6 +940,11 @@
               "id": "design-ollama",
               "description": "Use when building UI in the Ollama look: Run LLMs locally. Terminal-first, monochrome simplicity.",
               "group": "AI & LLM Platforms"
+            },
+            {
+              "id": "design-openai",
+              "description": "Use when building UI in the openai look: follow the project's DESIGN.md.",
+              "group": "Other"
             },
             {
               "id": "design-opencode-ai",
@@ -798,9 +962,29 @@
               "group": "Media & Consumer Tech"
             },
             {
+              "id": "design-palantir",
+              "description": "Use when building UI in the palantir look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
+              "id": "design-paypal",
+              "description": "Use when building UI in the paypal look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
+              "id": "design-perplexity",
+              "description": "Use when building UI in the perplexity look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-pinterest",
               "description": "Use when building UI in the Pinterest look: Visual discovery platform. Red accent, masonry grid, image-first.",
               "group": "Media & Consumer Tech"
+            },
+            {
+              "id": "design-planetscale",
+              "description": "Use when building UI in the planetscale look: follow the project's DESIGN.md.",
+              "group": "Other"
             },
             {
               "id": "design-playstation",
@@ -811,6 +995,16 @@
               "id": "design-posthog",
               "description": "Use when building UI in the PostHog look: Product analytics. Playful hedgehog branding, developer-friendly dark UI.",
               "group": "Backend, Database & DevOps"
+            },
+            {
+              "id": "design-prisma",
+              "description": "Use when building UI in the prisma look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
+              "id": "design-ramp",
+              "description": "Use when building UI in the ramp look: follow the project's DESIGN.md.",
+              "group": "Other"
             },
             {
               "id": "design-raycast",
@@ -828,9 +1022,19 @@
               "group": "AI & LLM Platforms"
             },
             {
+              "id": "design-replit",
+              "description": "Use when building UI in the replit look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-resend",
               "description": "Use when building UI in the Resend look: Email API for developers. Minimal dark theme, monospace accents.",
               "group": "Productivity & SaaS"
+            },
+            {
+              "id": "design-retool",
+              "description": "Use when building UI in the retool look: follow the project's DESIGN.md.",
+              "group": "Other"
             },
             {
               "id": "design-revolut",
@@ -863,9 +1067,19 @@
               "group": "E-commerce & Retail"
             },
             {
+              "id": "design-sketch",
+              "description": "Use when building UI in the sketch look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-slack",
               "description": "Use when building UI in the Slack look: Workplace messaging. Deep aubergine primary, cream-lavender hero gradients, pill CTAs.",
               "group": "Uncategorised"
+            },
+            {
+              "id": "design-snowflake",
+              "description": "Use when building UI in the snowflake look: follow the project's DESIGN.md.",
+              "group": "Other"
             },
             {
               "id": "design-spacex",
@@ -878,14 +1092,29 @@
               "group": "Media & Consumer Tech"
             },
             {
+              "id": "design-squareup",
+              "description": "Use when building UI in the squareup look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-starbucks",
               "description": "Use when building UI in the Starbucks look: Coffee retail flagship. Four-tier earth-green system, warm cream canvas, proprietary SoDoSans typography.",
               "group": "E-commerce & Retail"
             },
             {
+              "id": "design-storybook",
+              "description": "Use when building UI in the storybook look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-stripe",
               "description": "Use when building UI in the Stripe look: Payment infrastructure. Signature purple gradients, weight-300 elegance.",
               "group": "Fintech & Crypto"
+            },
+            {
+              "id": "design-suno",
+              "description": "Use when building UI in the suno look: follow the project's DESIGN.md.",
+              "group": "Other"
             },
             {
               "id": "design-supabase",
@@ -898,6 +1127,16 @@
               "group": "Developer Tools & IDEs"
             },
             {
+              "id": "design-svelte",
+              "description": "Use when building UI in the svelte look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
+              "id": "design-tailwindcss",
+              "description": "Use when building UI in the tailwindcss look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-tesla",
               "description": "Use when building UI in the Tesla look: Electric vehicles. Radical subtraction, cinematic full-viewport photography, Universal Sans.",
               "group": "Automotive"
@@ -906,6 +1145,16 @@
               "id": "design-theverge",
               "description": "Use when building UI in the The Verge look: Tech editorial media. Acid-mint and ultraviolet accents, Manuka display type.",
               "group": "Media & Consumer Tech"
+            },
+            {
+              "id": "design-threads",
+              "description": "Use when building UI in the threads look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
+              "id": "design-todoist",
+              "description": "Use when building UI in the todoist look: follow the project's DESIGN.md.",
+              "group": "Other"
             },
             {
               "id": "design-together-ai",
@@ -918,9 +1167,19 @@
               "group": "Media & Consumer Tech"
             },
             {
+              "id": "design-v0",
+              "description": "Use when building UI in the v0 look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-vercel",
               "description": "Use when building UI in the Vercel look: Frontend deployment platform. Black and white precision, Geist font.",
               "group": "Developer Tools & IDEs"
+            },
+            {
+              "id": "design-vite",
+              "description": "Use when building UI in the vite look: follow the project's DESIGN.md.",
+              "group": "Other"
             },
             {
               "id": "design-vodafone",
@@ -958,6 +1217,11 @@
               "group": "AI & LLM Platforms"
             },
             {
+              "id": "design-ysl",
+              "description": "Use when building UI in the ysl look: follow the project's DESIGN.md.",
+              "group": "Other"
+            },
+            {
               "id": "design-zapier",
               "description": "Use when building UI in the Zapier look: Automation platform. Warm orange, friendly illustration-driven.",
               "group": "Productivity & SaaS"
@@ -978,7 +1242,7 @@
         {
           "type": "git",
           "repo": "mvanhorn/last30days-skill",
-          "ref": "v4.9.0",
+          "ref": "2f6d2437a734eb96b99efe5e6f6ae3c86ac461f7",
           "path": "skills",
           "skills": [
             {
@@ -1518,11 +1782,15 @@
           "type": "git",
           "repo": "t3dotgg/tstack",
           "path": "skills",
-          "ref": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a",
+          "ref": "1b7c50ecfdd85154180fa0282a75a7f635ea451e",
           "skills": [
             {
               "id": "babysit-pr",
               "description": "Monitor a pull request through review and CI."
+            },
+            {
+              "id": "catch-up",
+              "description": "Trigger this if the user says 'catch up' or 'catch me up'."
             },
             {
               "id": "council",
@@ -1552,6 +1820,9 @@
               "id": "takeover",
               "description": "Take over existing work."
             }
+          ],
+          "skip": [
+            "leaving-pr-comments"
           ]
         }
       ]
@@ -1569,7 +1840,7 @@
           "type": "git",
           "repo": "obra/superpowers",
           "path": "skills",
-          "ref": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
           "skills": [
             {
               "id": "brainstorming",
@@ -1648,7 +1919,7 @@
           "type": "git",
           "repo": "pbakaus/impeccable",
           "path": "plugin/skills",
-          "ref": "1f09754570b3c56441a3a6af2dfb7b8e7fbe7d56",
+          "ref": "b6f94b3a206a42612e5550ddeb96342cd05ec9ff",
           "skills": [
             {
               "id": "impeccable",
@@ -1672,7 +1943,7 @@
           "type": "git",
           "repo": "cloudflare/security-audit-skill",
           "path": "skills",
-          "ref": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+          "ref": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
           "skills": [
             {
               "id": "security-audit",
@@ -1720,7 +1991,7 @@
           "type": "git",
           "repo": "cathrynlavery/diagram-design",
           "path": "skills",
-          "ref": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6",
+          "ref": "d6783b4a0ea703f0b8f67df3c0295b6bd0fc49a8",
           "skills": [
             {
               "id": "diagram-design",
@@ -1767,7 +2038,7 @@
           "type": "git",
           "repo": "DietrichGebert/ponytail",
           "path": "skills",
-          "ref": "v5.3.3",
+          "ref": "5cc61361772831d090f2f4c37129580d3be692ff",
           "skills": [
             {
               "id": "ponytail",
@@ -1792,6 +2063,10 @@
             {
               "id": "ponytail-review",
               "description": "Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every lin..."
+            },
+            {
+              "id": "ponytail-task-to-pr",
+              "description": "Turn a task into a pull request, then review and fix it."
             }
           ]
         }
@@ -1810,7 +2085,7 @@
           "type": "git",
           "repo": "anthropics/knowledge-work-plugins",
           "path": "engineering/skills",
-          "ref": "7c79abd1e3d642ae1c56c128d65c9e818d121c33",
+          "ref": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
           "skills": [
             {
               "id": "architecture",
@@ -1866,7 +2141,7 @@
           "type": "git",
           "repo": "addyosmani/agent-skills",
           "path": "skills",
-          "ref": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+          "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
           "skills": [
             {
               "id": "accessibility-engineering",
@@ -1985,7 +2260,7 @@
           "type": "git",
           "repo": "JuliusBrussee/caveman",
           "path": "skills",
-          "ref": "41d4d9afb04a62a4ced3285326998b44895493b1",
+          "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
           "skills": [
             {
               "id": "caveman",
@@ -2043,6 +2318,22 @@
               "id": "verify-and-stop",
               "description": "Prove existing work meets acceptance conditions without expanding scope."
             }
+          ],
+          "only": [
+            "caveman",
+            "caveman-commit",
+            "caveman-compress",
+            "caveman-explore",
+            "caveman-help",
+            "caveman-review",
+            "investigate-first",
+            "lean-build",
+            "megacave",
+            "migration",
+            "safe-refactor",
+            "surgical-patch",
+            "ultracave",
+            "verify-and-stop"
           ]
         }
       ]
@@ -2419,7 +2710,7 @@
           "type": "git",
           "repo": "emilkowalski/skills",
           "path": "skills",
-          "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+          "ref": "8660acef2380863cd8a6f40febd208e4f396d0d2",
           "skills": [
             {
               "id": "animate",
@@ -2474,6 +2765,10 @@
               "description": "Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans..."
             },
             {
+              "id": "interrupt-ui",
+              "description": "Make every animation interruptible \u2014 interrupt each one halfway, find the ones that jump, restart, ignore clicks, or block the page, and fix the ca..."
+            },
+            {
               "id": "learn-taste",
               "description": "Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check."
             },
@@ -2497,6 +2792,9 @@
               "id": "write-swift",
               "description": "How to write modern Swift well \u2014 modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-defau..."
             }
+          ],
+          "skip": [
+            "animation-performance"
           ]
         }
       ]
@@ -2515,7 +2813,7 @@
           "type": "git",
           "repo": "coreyhaines31/marketingskills",
           "path": "skills",
-          "ref": "68882ca594fc09dccb6385118df4b06ded66a26e",
+          "ref": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
           "skills": [
             {
               "id": "ab-testing",
@@ -2746,7 +3044,7 @@
           "type": "git",
           "repo": "sergebulaev/linkedin-skills",
           "path": "skills",
-          "ref": "c6a9c4183d6d9d3136e7b887e485361f0406a27b",
+          "ref": "5fee38cb1736ff6e28d6cb2360fd04239622517f",
           "skills": [
             {
               "id": "linkedin-comment-drafter",
@@ -2813,7 +3111,7 @@
           "type": "git",
           "repo": "ayghri/i-have-adhd",
           "path": "skills",
-          "ref": "08ef2113990e2578f5f3097763211f0d53dc0f87",
+          "ref": "658a9d0ff51e087300d864d8fa3569426337f997",
           "skills": [
             {
               "id": "i-have-adhd",
@@ -2941,7 +3239,7 @@
           "type": "git",
           "repo": "gamedev-skills/awesome-gamedev-agent-skills",
           "path": "",
-          "ref": "93d39af1870675611f2542b4aa417cd42b2314a0",
+          "ref": "88cd631ecabee53d1a5d0bdb3e05bfab095249a8",
           "licenses": [
             "LICENSE",
             "NOTICE"
@@ -3287,7 +3585,7 @@
           "type": "git",
           "repo": "santoshyadavdev/monorepo-doctor",
           "path": "skills",
-          "ref": "2bf5bf21bc53011119e47dced93422fc389163f1",
+          "ref": "2371471aec9c183144888cc2133f18218c4b15ae",
           "licenses": [
             "LICENSE"
           ],
@@ -3322,7 +3620,7 @@
           "type": "git",
           "repo": "kaankiziltug/logo-design-skill",
           "path": "skills",
-          "ref": "e9eaddc07895575253d6663320354a708f53e955",
+          "ref": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
           "skills": [
             {
               "id": "logo-design",
@@ -3360,7 +3658,7 @@
           "repo": "nolangz/pixel2motion",
           "path": "",
           "rootSkill": "pixel2motion",
-          "ref": "e9faedb28930df0da2acf17da00c80730a78cfe8",
+          "ref": "79e1304f1e6f8bebcb89ea31ca014c4ff0964d4c",
           "skills": [
             {
               "id": "pixel2motion",
@@ -3420,7 +3718,7 @@
           "type": "git",
           "repo": "scottstts/Threejs-Awesome-Graphics-Agent-Skills",
           "path": "skills",
-          "ref": "3bd9528cd38c957b213692e1919d8282f1af59be",
+          "ref": "9384ecd3073733427b21748eb07d10b288142392",
           "licenses": [
             "LICENSE"
           ],
@@ -3555,7 +3853,7 @@
           "type": "git",
           "repo": "majidmanzarpour/threejs-game-skills",
           "path": "skills",
-          "ref": "8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2",
+          "ref": "def2d5b2525bde4cfc1a4f4be33049f7a09c60c9",
           "licenses": [
             "LICENSE"
           ],
@@ -3618,7 +3916,7 @@
           "type": "git",
           "repo": "cursor/plugins",
           "path": "harness/pstack/claude-code/skills",
-          "ref": "2c2c4f1991c216e7e861971c072ce52c1fb5a8e0",
+          "ref": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab",
           "licenses": [
             "harness/pstack/claude-code/LICENSE"
           ],
@@ -3702,6 +4000,10 @@
             {
               "id": "no-comments",
               "description": "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints."
+            },
+            {
+              "id": "no-prose",
+              "description": "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation."
             },
             {
               "id": "poteto-help",
@@ -3964,7 +4266,7 @@
           "type": "git",
           "repo": "anthropics/claude-plugins-official",
           "path": "plugins",
-          "ref": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+          "ref": "c976f697a0dd0ea98e9836908c6954f490674239",
           "skills": [
             {
               "id": "agent-development",
@@ -4160,7 +4462,7 @@
           "type": "git",
           "repo": "anthropics/claude-plugins-official",
           "path": "plugins/claude-security/skills",
-          "ref": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+          "ref": "c976f697a0dd0ea98e9836908c6954f490674239",
           "licenses": [
             "plugins/claude-security/LICENSE",
             "plugins/claude-security/NOTICE.md"
@@ -4196,7 +4498,7 @@
           "type": "git",
           "repo": "anthropics/claude-plugins-official",
           "path": "external_plugins/discord/skills",
-          "ref": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+          "ref": "c976f697a0dd0ea98e9836908c6954f490674239",
           "licenses": [
             "external_plugins/discord/LICENSE"
           ],
@@ -4219,7 +4521,7 @@
           "type": "git",
           "repo": "anthropics/claude-plugins-official",
           "path": "external_plugins/imessage/skills",
-          "ref": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+          "ref": "c976f697a0dd0ea98e9836908c6954f490674239",
           "licenses": [
             "external_plugins/imessage/LICENSE"
           ],
@@ -4242,7 +4544,7 @@
           "type": "git",
           "repo": "anthropics/claude-plugins-official",
           "path": "external_plugins/telegram/skills",
-          "ref": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+          "ref": "c976f697a0dd0ea98e9836908c6954f490674239",
           "licenses": [
             "external_plugins/telegram/LICENSE"
           ],
@@ -4277,7 +4579,7 @@
           "type": "git",
           "repo": "tradermonty/claude-trading-skills",
           "path": "skills",
-          "ref": "9d83e780186940c9e2fff093c8eb5aa9a76ad2c2",
+          "ref": "314ee8b3d4a604d0440cb7c068f694ed18471706",
           "licenses": [
             "LICENSE"
           ],
@@ -4289,6 +4591,10 @@
             {
               "id": "breadth-chart-analyst",
               "description": "This skill should be used when analyzing market breadth charts, specifically the S&P 500 Breadth Index (200-Day MA based) and the US Stock Market U..."
+            },
+            {
+              "id": "breakout-breadth-analyzer",
+              "description": "Measure how often recent US-stock 63-session high-update breakouts kept a gain five sessions later (the breakout success rate, series s5_20), poole..."
             },
             {
               "id": "breakout-trade-planner",
@@ -4317,6 +4623,10 @@
             {
               "id": "dividend-growth-pullback-screener",
               "description": "Use this skill to find high-quality dividend growth stocks (12%+ annual dividend growth, 1.5%+ yield) that are experiencing temporary pullbacks, id..."
+            },
+            {
+              "id": "dividend-growth-ranker",
+              "description": "Screen and rank US dividend growers using the researched G1 rules: four completed calendar years of regular dividends, at least 5% three-year DPS g..."
             },
             {
               "id": "downtrend-duration-analyzer",
@@ -4369,6 +4679,10 @@
             {
               "id": "edge-strategy-reviewer",
               "description": "Critically review strategy drafts from edge-strategy-designer for edge plausibility, overfitting risk, sample size adequacy, and execution realism."
+            },
+            {
+              "id": "exit-manager",
+              "description": "Evaluate exit rules for saved long positions without placing broker orders."
             },
             {
               "id": "exposure-coach",
@@ -4471,6 +4785,14 @@
               "description": "Evaluate a local pre-trade checklist before manual order entry, blocking planless, oversized, revenge-risk, market-regime-blocked, or circuit-break..."
             },
             {
+              "id": "quant-method-selector",
+              "description": "Choose and combine statistical analysis, feature diagnostics, machine learning, and validation methods for trading edge discovery and backtest rese..."
+            },
+            {
+              "id": "relative-strength-ranker",
+              "description": "Rank an explicitly defined US-stock universe by multi-period Relative Strength using actual cross-sectional percentiles and common dated, adjusted..."
+            },
+            {
               "id": "residual-edge-analyzer",
               "description": "Separate a strategy return series into declared baseline exposure and residual edge with returns-based OLS attribution, HAC inference, rolling stab..."
             },
@@ -4571,8 +4893,16 @@
               "description": "Screen US stocks for high-quality dividend opportunities combining value characteristics (P/E ratio under 20, P/B ratio under 2), attractive yields..."
             },
             {
+              "id": "vcp-intraday-entry",
+              "description": "Check a frozen daily VCP trade plan against completed US regular-session 5-minute bars and same-slot relative volume."
+            },
+            {
               "id": "vcp-screener",
               "description": "Screen S&P 500 stocks for Mark Minervini's Volatility Contraction Pattern (VCP) and detect historical VCPs in a single ticker's price path."
+            },
+            {
+              "id": "volatility-target-sizer",
+              "description": "Compute a volatility-targeted holding weight and the trade quantity needed to reach it, from a user-supplied price CSV."
             },
             {
               "id": "weekly-performance-digest",

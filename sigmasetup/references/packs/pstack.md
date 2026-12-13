@@ -1,6 +1,6 @@
 # pstack pack setup
 
-Source: Lauren Tan's (poteto) pstack in [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), installed from its generated Claude Code tree `harness/pstack/claude-code/skills`, pinned to one commit. 59 skills: `poteto-mode` with its playbooks, 23 `principle-*` skills, review, verification and investigation skills. License: MIT; each skill folder gets `harness/pstack/claude-code/LICENSE`.
+Source: Lauren Tan's (poteto) pstack in [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), installed from its generated Claude Code tree `harness/pstack/claude-code/skills`, pinned to one commit. 60 skills: `poteto-mode` with its playbooks, 23 `principle-*` skills, review, verification and investigation skills. License: MIT; each skill folder gets `harness/pstack/claude-code/LICENSE`.
 
 - Matt Pocock's pack owns `tdd` and `teach`, so pstack's install as `pstack-tdd` and `pstack-teach`, and every call to them in the pack is renamed with them. The plain verb "teach" in prose stays.
 - **Subagents.** The playbooks of `poteto-mode` spawn the `poteto-agent` subagent, and `no-comments` uses `comment-sicko`. Both are agent files in `harness/pstack/claude-code/agents/`, not skills, so this pack does not install them. In Claude Code they come with the upstream plugin: `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins` (its skills are prefixed `pstack:`, so they do not clash with this pack's).

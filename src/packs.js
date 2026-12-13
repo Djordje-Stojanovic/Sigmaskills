@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseSkillFrontmatter } from './catalog.js';
 import { findSkillDirs } from './pack-source.js';
+import { checkSource } from './pack-discovery.js';
 
 const USER_CONFIG_DIR = '.sigmaskills';
 const USER_CONFIG_FILE = 'packs.json';
@@ -143,6 +144,29 @@ export function findPack(packCatalog, name) {
   return packCatalog.packs.find((pack) => pack.id === needle || pack.aliases.includes(needle)) || null;
 }
 
+/** Rebuild only the requested Git sources, using the same checkout for discovery and install. */
+export async function refreshPacks(catalog, packs, fetcher) {
+  const sources = [...new Set(packs)].flatMap((pack) => pack.sources
+    .filter((source) => source.type === 'git').map((source) => ({ pack, source })));
+  for (const { source } of sources) delete source.ref;
+  await fetcher.warm(sources.map(({ source }) => source));
+  for (const { pack, source } of sources) {
+    const { root, repoRoot, label } = fetcher.fetch(source);
+    const owned = (_, id) => catalog.skills.has(id) && catalog.skills.get(id).source !== source;
+    const result = checkSource(source, root, pack.sources, repoRoot, owned);
+    if (result.problems) throw new Error(`${label}: ${result.problems.join('; ')}`);
+    for (const skill of pack.skills) {
+      if (skill.source === source) catalog.skills.delete(skill.id);
+    }
+    pack.skills = pack.skills.filter((skill) => skill.source !== source);
+    for (const item of result.skills) {
+      const skill = { ...item, title: item.id, pack: pack.id, kind: 'external', source };
+      catalog.skills.set(item.id, skill);
+      pack.skills.push(skill);
+    }
+  }
+}
+
 /**
  * Turn `--preset` names and skill ids into one install list.
  *
@@ -158,6 +182,7 @@ export function findPack(packCatalog, name) {
  */
 export function resolveSelection(packCatalog, { presets = [], skillIds = [] }) {
   const chosen = new Map();
+  const selectedPacks = new Set();
   const unknownPresets = [];
   const unavailable = [];
   const unknownSkills = [];
@@ -165,32 +190,36 @@ export function resolveSelection(packCatalog, { presets = [], skillIds = [] }) {
   const add = (skill) => {
     if (!chosen.has(skill.id)) chosen.set(skill.id, skill);
   };
+  const addPack = (pack) => {
+    selectedPacks.add(pack);
+    pack.skills.forEach(add);
+  };
   for (const raw of presets.flatMap((value) => String(value).split(','))) {
     const name = raw.trim().toLowerCase();
     if (!name) continue;
     if (name === 'all') {
       for (const pack of packCatalog.packs) {
-        if (pack.available && !pack.limit) pack.skills.forEach(add);
+        if (pack.available && !pack.limit) addPack(pack);
       }
       continue;
     }
     if (BUNDLES[name]) {
       // `core` is the default install: every Sigma skill, the whole Matt Pocock pack and Theo Browne's tstack pack. Every other pack is per project.
-      packCatalog.packs.filter((pack) => BUNDLES[name].includes(pack.id)).forEach((pack) => pack.skills.forEach(add));
+      packCatalog.packs.filter((pack) => BUNDLES[name].includes(pack.id)).forEach(addPack);
       continue;
     }
     const pack = findPack(packCatalog, name);
     if (!pack) unknownPresets.push(raw.trim());
     else if (!pack.available) unavailable.push(pack);
     else if (pack.limit) wholeLimited.push(pack);
-    else pack.skills.forEach(add);
+    else addPack(pack);
   }
   for (const id of skillIds) {
     const skill = packCatalog.skills.get(id);
     if (skill) add(skill);
     else unknownSkills.push(id);
   }
-  return { skills: [...chosen.values()], unknownPresets, unavailable, unknownSkills, wholeLimited };
+  return { skills: [...chosen.values()], selectedPacks, unknownPresets, unavailable, unknownSkills, wholeLimited };
 }
 
 /**

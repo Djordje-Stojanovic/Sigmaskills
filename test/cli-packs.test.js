@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { buildHelpText, parseCliArgs, runCli } from '../src/cli.js';
 import { getCatalog } from '../src/catalog.js';
-import { ACME_PACK, createMockIo, createRemote, createSandbox, writeUserConfig } from './pack-fixtures.js';
+import { ACME_PACK, commitAll, createMockIo, createRemote, createSandbox, headSha, writeSkills, writeUserConfig } from './pack-fixtures.js';
 
 async function run(box, args) {
   const io = createMockIo(box.env);
@@ -52,6 +52,37 @@ test('list --packs: prints every pack, and --json prints the same data', async (
   } finally {
     box.cleanup();
   }
+});
+
+test('--latest discovers new skills at HEAD, respects exclusions and leaves the pin intact', async (t) => {
+  const box = createSandbox();
+  t.after(box.cleanup);
+  const dir = createRemote(box.remotes, 'acme/skills', { alpha: 'Old', beta: 'Beta' });
+  const pack = structuredClone(ACME_PACK);
+  pack.sources[0].ref = headSha(dir);
+  pack.sources[0].skip = ['excluded'];
+  writeUserConfig(box.home, { packs: [pack] });
+  writeSkills(dir, { alpha: 'Fresh', gamma: 'New', excluded: 'Excluded', sigmawrite: 'Collision' });
+  commitAll(dir);
+  const read = (id) => fs.readFileSync(path.join(box.project, '.agents/skills', id, 'SKILL.md'), 'utf8');
+  const install = ['install', '--preset', 'ac'];
+  assert.equal((await run(box, install)).code, 0);
+  assert.match(read('alpha'), /Old/);
+  const latest = await run(box, [...install, '--latest']);
+  assert.equal(latest.code, 0, latest.err);
+  assert.match(read('alpha'), /Fresh/);
+  assert.match(read('gamma'), /New/);
+  const status = JSON.parse((await run(box, ['status', '--json'])).out);
+  assert.equal(status.packs.find((row) => row.id === 'beta').revision, headSha(dir));
+  assert.throws(() => read('excluded'), /ENOENT/);
+  assert.throws(() => read('sigmawrite'), /ENOENT/);
+  writeSkills(dir, { gamma: 'Newer' });
+  commitAll(dir);
+  const update = await run(box, ['update', '--latest', '--yes']);
+  assert.equal(update.code, 0, update.err);
+  assert.match(read('gamma'), /Newer/);
+  assert.equal((await run(box, install)).code, 0);
+  assert.match(read('alpha'), /Old/);
 });
 
 test('install: an unknown preset names the choices', async () => {

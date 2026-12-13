@@ -16,7 +16,7 @@ import {
 } from './purge.js';
 import { executeProjectInstall, executeProjectInstallBatch } from './transaction.js';
 import { listGlobalDestinationGroups, listProjectDestinationGroups, loadHostRegistry, resolveHomeDir } from './destinations.js';
-import { BUNDLES, CORE_PACKS, checkLimits, loadPackCatalog, resolveSelection } from './packs.js';
+import { BUNDLES, CORE_PACKS, checkLimits, loadPackCatalog, refreshPacks, resolveSelection } from './packs.js';
 import { createSourceFetcher } from './pack-source.js';
 import { packStatus, uninstallPackSkills, updatePackSkills } from './pack-install.js';
 import { COPY_ONLY_ROOTS, detectPopularAgents, resolveAgentRoots, suggestAgents } from './agents.js';
@@ -71,6 +71,7 @@ Options:
                     (repeatable, or comma-separated; '*' for every host; 'detected' for each host found in your home; .agents/skills always)
   --force           Replace pack skills that have local edits or a folder in the way, after a private backup
   --packs           With 'list': show every pack and its skills
+  --latest          Install or update from upstream Git HEAD. A preset includes newly added skills.
   --classic         Use the line-by-line installer instead of the full-screen wizard
   --dry-run         Preview install, update, restore, uninstall, or purge without writing files
   --confirm-purge <phrase>
@@ -146,6 +147,7 @@ const FLAGS = [
   { name: '--list', key: 'list' },
   { name: '--force', key: 'force' },
   { name: '--classic', key: 'classic' },
+  { name: '--latest', key: 'latest' },
   { name: '--packs', key: 'packs' },
   { name: '--remove', key: 'remove' },
   { name: '--check', key: 'check' },
@@ -284,11 +286,15 @@ export async function runCli(args = process.argv.slice(2), io = { stdout: proces
 }
 
 async function runCliCommand(args, io) {
+  let latestFetcher;
   const writeOut = (str) => io.stdout.write(str.endsWith('\n') ? str : `${str}\n`);
   const writeErr = (str) => io.stderr.write(str.endsWith('\n') ? str : `${str}\n`);
 
   try {
     const opts = parseCliArgs(args);
+    if (opts.latest && opts.command && !['install', 'add', 'update'].includes(opts.command)) {
+      throw new Error('--latest requires install, add or update');
+    }
     const rootDir = findPackageRoot();
     const catalog = getCatalog(rootDir);
 
@@ -338,6 +344,26 @@ async function runCliCommand(args, io) {
       return packCatalogCache;
     };
     const stateParams = () => ({ scope: scopeName, projectRoot: projectBase, homeDir, customStateDir: opts.stateDir });
+    // A Global Installation that names no pack, no skill and no --all gets the default pack.
+    if (installing && opts.global && !opts.all && opts.presets.length === 0 && opts.skillIds.length === 0 && (opts.yes || opts.dryRun)) opts.presets.push('core');
+    if (opts.latest) {
+      if (!installing && opts.command !== 'update') throw new Error('--latest requires install or update');
+      const packs = getPacks();
+      const { selectedPacks, unknownPresets, wholeLimited } = resolveSelection(packs, opts);
+      if (unknownPresets.length) throw new Error(`unknown preset '${unknownPresets[0]}'`);
+      if (opts.skillIds.length) wholeLimited.forEach((pack) => selectedPacks.add(pack));
+      const wanted = new Set(opts.skillIds.map((id) => packs.skills.get(id)?.pack));
+      if (opts.command === 'update') {
+        if (opts.presets.length) throw new Error('use install --latest --preset to include new skills');
+        for (const row of packStatus(stateParams())) {
+          if (!opts.skillIds.length || opts.skillIds.includes(row.id)) wanted.add(row.pack);
+        }
+      } else if (!opts.presets.length && !opts.skillIds.length && !opts.all) {
+        throw new Error('choose a pack with --preset or name a skill for --latest');
+      }
+      latestFetcher = createSourceFetcher({ env });
+      await refreshPacks(packs, packs.packs.filter((pack) => selectedPacks.has(pack) || wanted.has(pack.id)), latestFetcher);
+    }
     const bundledIds = new Set(catalog.skills.map((skill) => skill.id).concat(installing ? [] : catalog.manifest.retired || []));
     const packable = installing || ['update', 'uninstall'].includes(opts.command);
     let unknownId;
@@ -431,8 +457,8 @@ async function runCliCommand(args, io) {
       });
       const recorded = packStatus(stateParams());
       let packEntries = [];
-      if (onlyExternal || (opts.skillIds.length === 0 && recorded.length > 0)) {
-        const fetcher = createSourceFetcher({ env });
+      if (externalIds.length || (opts.skillIds.length === 0 && recorded.length > 0)) {
+        const fetcher = latestFetcher || createSourceFetcher({ env });
         try {
           const wanted = externalIds.length > 0 ? externalIds : recorded.map((row) => row.id);
           await fetcher.warm(wanted.map((id) => getPacks().skills.get(id)?.source).filter(Boolean));
@@ -658,9 +684,6 @@ async function runCliCommand(args, io) {
       return 0;
     }
 
-    // A Global Installation that names no pack, no skill and no --all gets the default pack.
-    if (installing && opts.global && !opts.all && opts.presets.length === 0 && opts.skillIds.length === 0 && (opts.yes || opts.dryRun)) opts.presets.push('core');
-
     if (installing && (opts.presets.length > 0 || opts.agents.length > 0 || externalIdsOf(opts.skillIds).length > 0)) {
       if (opts.all && opts.skillIds.length > 0) {
         writeErr('sigmaskills error: install --all cannot be combined with skill ids');
@@ -675,7 +698,7 @@ async function runCliCommand(args, io) {
         return 1;
       }
       const packs = getPacks();
-      const picked = resolveSelection(packs, { presets: opts.presets, skillIds: opts.skillIds });
+      const picked = resolveSelection(packs, opts);
       if (picked.unknownPresets.length > 0) {
         writeErr(`sigmaskills error: unknown preset '${picked.unknownPresets[0]}'`);
         writeErr(`Presets: ${[...Object.keys(BUNDLES), ...packs.packs.map((pack) => pack.id)].join(', ')}, all. Run 'sigmaskills list --packs' for details.`);
@@ -685,8 +708,8 @@ async function runCliCommand(args, io) {
         writeErr(`sigmaskills error: pack '${picked.unavailable[0].id}' is not available on this machine: ${picked.unavailable[0].note}`);
         return 1;
       }
-      if (picked.wholeLimited.length > 0) {
-        const pack = picked.wholeLimited[0];
+      for (const pack of picked.wholeLimited) {
+        if (opts.latest && picked.skills.some((skill) => skill.pack === pack.id)) continue;
         const sample = pack.skills.slice(0, pack.limit.max).map((skill) => skill.id).join(' ');
         writeErr(`sigmaskills error: ${pack.title} has ${pack.skills.length} skills and installs at most ${pack.limit.max} at a time. Pick up to ${pack.limit.max} by name.`);
         writeErr(`Example: sigmaskills install ${sample}   (see them with 'sigmaskills list --packs')`);
@@ -733,7 +756,7 @@ async function runCliCommand(args, io) {
         return 1;
       }
       const method = opts.method || 'link';
-      const fetcher = createSourceFetcher({ env });
+      const fetcher = latestFetcher || createSourceFetcher({ env });
       const started = Date.now();
       let run;
       let dropped = [];
@@ -915,5 +938,7 @@ async function runCliCommand(args, io) {
       writeErr('The installer did not change method. Re-run with --copy to install a complete managed copy at this destination.');
     }
     return 1;
+  } finally {
+    latestFetcher?.close();
   }
 }

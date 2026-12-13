@@ -177,6 +177,11 @@ function applySkill({ ctx, state, skill, sourceDir, index, result, hostRoots, me
 
   const hostsOk = wantRoots.every((host) => hostInPlace(host.destination, canonical.destination, host.method));
   if (kind === 'current' && hostsOk && sameRoots(record, wantRoots)) {
+    // The source can advance without changing this skill's bytes.
+    if (!dryRun && record.revision !== index.revision) {
+      Object.assign(record, { pack: skill.pack, source: index.label, revision: index.revision, installer: version });
+      savePackState(ctx, state);
+    }
     result.status = 'current';
     return;
   }

@@ -176,6 +176,18 @@ npx @djordje-stojanovic/sigmaskills install grill-me tdd sigmawrite --project .
 
 You can also name a pack skill by its id, next to Sigma skills. `--all` keeps its old meaning (every bundled Sigma skill); `--preset all` means every pack.
 
+### Get the newest upstream skills
+
+```bash
+npx @djordje-stojanovic/sigmaskills@latest install --preset mattpocock --latest --project . --dry-run
+npx @djordje-stojanovic/sigmaskills@latest install --preset core --latest --global --yes
+npx @djordje-stojanovic/sigmaskills@latest update --latest --global --yes
+```
+
+Remove `--dry-run` to install. Replace `mattpocock` with any Git pack ID or alias. A preset discovers new skills. For a pack with an install limit, name the picks too, as in `install --latest --pack design-md design-github`. Name a listed skill to install just that one. Update refreshes installed skills and leaves retired copies in place. Pack exclusions, name ownership, install limits and local edit checks still apply.
+
+`@latest` selects the published installer and its bundled Sigma skills. `--latest` fetches the current default branch of each selected Git source, including sources normally pinned to tags. It needs a network connection and leaves the saved pins alone. A later command without the flag uses the release pins again. Local folders still come from disk.
+
 How pack skills install:
 
 - The group list ships with the package in `registry/packs.json`, so the picker needs no network. Installing a pack skill downloads only the folder it needs (a shallow, sparse `git` fetch), so `git` must be on the path. `--dry-run` also downloads, to compare content.
