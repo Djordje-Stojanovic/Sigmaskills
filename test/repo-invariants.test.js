@@ -327,3 +327,17 @@ test('no tracked file outside the history names a private repository, host or pa
   const hits = files.filter((f) => fs.existsSync(path.join(ROOT, f)) && PRIVATE_PARTS.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
   assert.deepEqual(hits, []);
 });
+
+test('sigmacollab/references/cards.md is the single centralized compute card table', () => {
+  const cards = read('sigmacollab/references/cards.md');
+  assert.match(cards, /TPU v6e-1/);
+  assert.match(cards, /794\.84/);
+  assert.match(cards, /111\.95/);
+  assert.match(cards, /COLAB_CLI_REQUEST_TIMEOUT=600/);
+  assert.match(cards, /COLAB_CLI_ASSIGN_RETRIES=0/);
+  assert.match(cards, /torch_tpu 0\.2\.0/);
+  assert.match(cards, /client\.unassign/);
+  assert.match(read('sigmacollab/SKILL.md'), /COLAB_CLI_REQUEST_TIMEOUT=600/);
+  assert.match(read('sigmaclimb/SKILL.md'), /sigmacollab\/references\/cards\.md/);
+  assert.match(read('sigmaloop/SKILL.md'), /sigmacollab\/references\/cards\.md/);
+});

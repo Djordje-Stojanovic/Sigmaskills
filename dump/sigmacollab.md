@@ -58,11 +58,12 @@ A long job never hangs on one open connection. A dropped socket can kill a block
 - A crew of parallel workers gets one runtime each (`-s JOB-1`, `-s JOB-2`), so no two wait on one build lock; each sends its work back as a `git bundle`. Drive a runtime with `colab exec`: a runtime takes a limited number of SSH sessions, set by the plan, and answers `429` past it.
 - Name every runtime of the job; touch only those names. Other workers' runtimes are not yours: never `stop --all`.
 - Before a big card, stop your own idle runtimes: they burn units, and it may clear a 412.
+- **TPU v6e-1 boot & timeout orphans:** set `COLAB_CLI_REQUEST_TIMEOUT=600 COLAB_CLI_ASSIGN_RETRIES=0` (~156 s allocate, ~158 s kernel). After any timeout, check `colab --auth adc sessions` and release any unnamed `[?]` endpoint via `colab_cli`'s `client.unassign` (all card specs, rates and quick picks: [references/cards.md](references/cards.md)).
 - A refusal: record the exact text and read it ([the CLI's own skill](https://github.com/googlecolab/google-colab-cli/blob/main/skills/colab-operator/SKILL.md), its `commands/session.py`, [#73](https://github.com/googlecolab/google-colab-cli/issues/73)):
   - `400`: this account may not use the card. Take one `usage` lists as eligible.
   - `412` "Allocation refused": too many active runtimes, or a temporary usage or capacity limit for that card; the answer does not say which. Stop your own idle runtimes, ask once more, then the next card.
   - `503` "Service Unavailable": on the first request or after the CLI's own retries; the answer says neither which nor why. Ask once more at most, then the next card.
-  - "Bad Gateway", or a start that times out: the next card. The CLI can hang for minutes: give the request a long timeout (`colab --help` names it) and pick the second card before you start.
+  - "Bad Gateway", or a start that times out: check for `[?]` orphans, then move to the next card you picked before starting.
 - Ask for a refused card once more at most, never in a loop. One user reported an account blocked for "suspected abusive activity" after an agent retried a refused G4 all night ([colabtools#6288](https://github.com/googlecolab/colabtools/issues/6288), 22 Nov 2026, no answer from Google). When the cards run out: Vast, or stop and report.
 
 ## 6. Run on Vast
@@ -219,32 +220,37 @@ version when it starts (`environments/versions.md`).
 
 # File: references/cards.md
 
-# Cards and prices: Colab rates, the one-minute test, Vast
+# Cards, rates and boot notes (Colab & Vast.ai)
 
-What one Google AI Ultra account saw. A dated record, not a promise: Colab changes cards, rates and capacity without notice, so read `colab --auth adc usage` live and add what you measure here.
+Single source of truth for rented-compute cards. Colab changes rates and capacity without notice; verify live with `colab --auth adc usage`. Measured on a Google AI Ultra account (2026-12-13 TPU runs; 2026-11-23/24 GPU & CPU baselines).
 
-Units per hour: the change in `usage`'s rate when the runtime started. Start: from `colab new` to a ready runtime. Test: one minute of device list and a timed matrix multiply per card, then `stop` and `colab sessions` without the name. 23 Nov 2026, Vienna, with six runtimes of other jobs on the account; 24 Nov 2026 for the cards marked so. On 24 Nov `usage` listed every card as eligible (GPUs H100, G4, A100, L4, T4; TPUs V6E1, V5E1), balance 2559.91 units.
+## Quick pick
 
-| Card | Units/h | Started | Start | Memory | One minute |
-|---|---:|---|---:|---|---|
-| CPU | 0.08 | yes | 19.7 s | 2 cores, 12 GiB | 48 GFLOP/s fp32 |
-| CPU High-RAM | 0.26 | yes | 7.9 s | 8 cores, 50 GiB | 319 GFLOP/s fp32 |
-| T4 | 1.15 | yes | 7.8 s | 15 GiB GPU, 12 GiB host | 22.3 TFLOP/s fp16 |
-| T4 High-RAM | 1.57 | yes (24 Nov) | 6 s | | 21.8 TFLOP/s fp16 |
-| L4 | 1.94 | yes (24 Nov) | 6 s | | 54.6 TFLOP/s fp16 |
-| A100 40 GB | 6.73 | no (24 Nov): "Service Unavailable", gave up at 196 s, also with `--public-api` | | | |
-| A100 High-RAM (`--high-mem`) | 8.88 | no (24 Nov): "Service Unavailable", gave up at 196 s, also with `--public-api` | | | |
-| A100 80 GB | | not tried | | | |
-| H100 | unknown | no (24 Nov): "Service Unavailable", gave up at 196 s, also with `--public-api` | | | |
-| G4 (RTX PRO 6000 Blackwell) | 10.05 | yes (24 Nov) | 6 s | 95 GiB GPU | 404.5 TFLOP/s fp16 |
-| TPU v5e-1 | 3.09 | yes | 277 s | 15.7 GiB HBM, 47 GiB host | 177.5 TFLOP/s bf16 |
-| TPU v6e-1 | 5.09 | no (24 Nov): no answer in 330 s; with a 300 s request timeout, "Bad Gateway" after 493 s | | | |
+- **BF16 / JAX / PyTorch-TPU (≤31 GiB):** **TPU v6e-1** (best TFLOP/s per CU), or **TPU v5e-1** for instant `5.2 s` boot when ≤15.75 GiB fits.
+- **CUDA / NVENC / >32 GiB VRAM:** **L4** (everyday CUDA/TTS) or **G4** (`95 GiB` VRAM); try A100 once and fall back to TPU/G4/L4 on HTTP `503`.
+- **CPU renders or exact local GPU match:** **CPU High-RAM** for CPU/browser/FFmpeg renders; **Vast.ai** when matching a specific local chip (e.g. ARM64 GB10) or a card Colab refuses.
 
-The A100s and the H100 answered "Service Unavailable" and the CLI gave up after 196 s; the cause is not established. `usage` listed them as eligible, and a card the plan lacks gets a 400 instead. The CLI can hang for minutes on a card that does not come: give the request a long timeout, and pick a second card before you start. Rates of A100 40 GB, A100 High-RAM and v6e-1 are from 20 Nov 2026 runs on the same account. The four cards that started on 23 Nov cost about 0.34 units together.
+## Google Colab cards
 
-## vast.ai
+| Card | CU/h | Memory / CPUs | Measured throughput | TFLOP/s per CU/h | Boot & notes |
+|---|---:|---|---:|---:|---|
+| **TPU v6e-1** | 7.10 | 31.24 GiB HBM, 172.95 GiB host, 44 CPUs | 794.84 BF16 (`4096²`) · 725.88 (`8192²`) · 719.27 (`16384²`) | **111.95** | ~156 s alloc / ~158 s kernel (`2.03×` v5e-1, `2.78×` G4, `3.98×` L4, `91.02×` High-RAM CPU per CU); batch-16 Transformer: `2.98M` fwd / `818k` train tok/s; JAX `0.11.2` + native PyTorch on `tpu:0` via `torch_tpu 0.2.0` (no `torch_xla`) |
+| **TPU v5e-1** | 3.43 | 15.75 GiB HBM, 47.05 GiB host, 24 CPUs | 189.6 BF16 | **55.28** | `5.2 s` boot; batch-16 Transformer: `1.23M` fwd / `409k` train tok/s; JAX + `torch_tpu 0.2.0` |
+| **G4** (RTX PRO 6000 Blackwell) | 10.05 | 95 GiB GPU | 404.5 FP16 | **40.25** | ~6 s boot; heavy CUDA / >32 GiB VRAM |
+| **A100 40 GB** / **High-RAM 80 GB** | 6.73 / 8.88 | 40 / 80 GiB GPU | — | — | Often HTTP `503`; try once, then fall back to TPU/G4/L4 |
+| **L4** | 1.94 | 24 GiB GPU | 54.6 FP16 | **28.14** | ~6 s boot; everyday CUDA / TTS |
+| **T4** / **T4 High-RAM** | 1.15 / 1.57 | 15 GiB GPU | 22.3 FP16 | **19.39** | ~6–8 s boot; light FP16 only, avoid heavy renders |
+| **CPU High-RAM** | 0.26 | 8 cores, 50 GiB | 0.319 FP32 | **1.23** | ~8 s boot; best for CPU/browser/FFmpeg renders |
+| **CPU** | 0.08 | 2 cores, 12 GiB | 0.048 FP32 | **0.60** | ~20 s boot; tiny scripts only |
 
-Seen in October 2026, a speed loop on one GB10 (`cpu_arch=arm64`): $0.28-0.42 per hour; a 40-minute experiment cost about $0.20. Read live prices with `vastai search offers ... -o dph_total`.
+## Boot flags & `[?]` orphan cleanup
+
+- **TPU v6e-1 boot fix:** `COLAB_CLI_REQUEST_TIMEOUT=600 COLAB_CLI_ASSIGN_RETRIES=0` (~156 s allocation, ~158 s kernel ready).
+- **Orphan check after any timeout:** the CLI saves a session name only after allocation returns. Run `colab --auth adc sessions`; if an unnamed `[?]` endpoint appears, release it via `colab_cli`'s `client.unassign(endpoint)` before retrying so it does not keep burning units.
+
+## Vast.ai
+
+Use when Colab refuses a card or a run needs a specific chip (e.g. ARM64 GB10 at ~$0.28–0.42/h). Read live prices with `vastai search offers ... -o dph_total`.
 
 ---
 
