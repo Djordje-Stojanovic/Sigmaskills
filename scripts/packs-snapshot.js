@@ -21,7 +21,7 @@ import { findSkillDirs } from '../src/pack-source.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const HYPERFRAMES_COMMIT = '7633c505e8a94cc202b6a0d49d931bbc167e20fa';
+const HYPERFRAMES_COMMIT = '881a2e55f37e5dd7cb527e8d5f1089b4774704ea';
 
 // Theo Browne's tstack (MIT) is pinned to one commit. To move it, clone that commit, change this line, and re-run.
 const TSTACK_COMMIT = '1b7c50ecfdd85154180fa0282a75a7f635ea451e';

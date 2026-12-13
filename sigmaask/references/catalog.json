@@ -81,7 +81,7 @@
    ["threejs-shaders","Custom GLSL vertex and fragment shaders: uniforms, varyings, shader chunks, extending built-in"],
    ["threejs-textures","Three.js textures: image loading, color spaces, UV channels and transforms, texture types from"]
   ]},
-  {"id":"hyperframes","title":"HyperFrames","blurb":"HTML to video: the HyperFrames skill, CLI, registry, media and slideshows, plus the student kit.","refs":{"heygen-com/hyperframes":"7633c505e8a94cc202b6a0d49d931bbc167e20fa","nateherkai/hyperframes-student-kit":"10511e5af86fc47756ea89803b397422e2d89284"},"sources":["heygen-com/hyperframes@7633c505e8a94cc202b6a0d49d931bbc167e20fa/skills","nateherkai/hyperframes-student-kit@10511e5af86fc47756ea89803b397422e2d89284/.agents/skills"],"skills":[
+  {"id":"hyperframes","title":"HyperFrames","blurb":"HTML to video: the HyperFrames skill, CLI, registry, media and slideshows, plus the student kit.","refs":{"heygen-com/hyperframes":"881a2e55f37e5dd7cb527e8d5f1089b4774704ea","nateherkai/hyperframes-student-kit":"10511e5af86fc47756ea89803b397422e2d89284"},"sources":["heygen-com/hyperframes@881a2e55f37e5dd7cb527e8d5f1089b4774704ea/skills","nateherkai/hyperframes-student-kit@10511e5af86fc47756ea89803b397422e2d89284/.agents/skills"],"skills":[
    ["figma","Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames"],
    ["hyperframes","Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video),"],
    ["hyperframes-cli","HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project"],
