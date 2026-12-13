@@ -60,7 +60,7 @@ The right column is what the owner hears.
 
 ## 5. The yardstick and its drift
 
-A yardstick is a fast proxy for one part of the score: the agent builds it after the profile, and rebuilds it when it drifts. It need not match the score's scale, only its order. It is not under the hash lock. Each pass also runs it, so `status` compares its order with the true score over every measured run (rank agreement, Kendall tau; pairs inside the smallest gain are skipped). Under `yardstick.min_tau`, `status` and `check` print `YARDSTICK DRIFTED`: stop screening, rebuild it or pick a sharper part, keep the branch and the lessons. A yardstick never decides: only `verdict` on a true run does.
+Only when the owner chose one in the grill. A yardstick is a fast proxy for one part of the score: the agent builds it after the profile, and rebuilds it when it drifts. It need not match the score's scale, only its order. It is not under the hash lock. Each pass also runs it, so `status` compares its order with the true score over every measured run (rank agreement, Kendall tau; pairs inside the smallest gain are skipped). Under `yardstick.min_tau`, `status` and `check` print `YARDSTICK DRIFTED`: stop screening, rebuild it or pick a sharper part, keep the branch and the lessons. A yardstick never decides: only `verdict` on a true run does.
 
 ## 6. The held-out check
 
@@ -93,9 +93,11 @@ Start one when fewer than 3 ideas are `pending`, when the profile changed, after
 - Each row: the part it attacks and its share, the exact change, the risk to the guards, the evidence URL, the odds. One in three is a code or design change.
 - A gain someone else measured is worth a test, not an expected gain; such gains do not add up.
 
-## 9. Final audit
+## 9. How often a change is measured
 
-Before `REPORT.md` quotes a number, measure the start and the champion once more, fresh, with `--full`, in the same state: the report quotes these two runs and the quality check they passed. A champion that loses its gain there is not reported as a gain; the loop resumes from the finding.
+A clear win (gain at or above `confirm_below` x the smallest gain) is measured once. A small win is measured twice: the run and one confirmation. Nothing re-measures it after that, unless the champion changed under a crew worker (one run, [run.md](run.md)) or the owner chose the final re-run.
+
+The final re-run, only when the owner chose it in the grill: before `REPORT.md` quotes a number, measure the start and the champion once more, fresh, with `--full`, in the same state: the report quotes these two runs and the quality check they passed. A champion that loses its gain there is not reported as a gain; the loop resumes from the finding.
 
 ## 10. Hand-off
 

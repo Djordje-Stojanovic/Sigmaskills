@@ -38,6 +38,7 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ### Changed
 
+- **`sigmaclimb`: the yardstick and the final re-run are grill choices, not defaults.** A clear win is measured once, a small win twice; a crew re-measures a win only when the champion changed since. (owner, 2026-12-13)
 - **`sigmaclimb` asks instead of hardcoding.** The grill asks what the owner cares about and which shortcuts are off-limits, offers a yardstick when a true score is slow, and shows the loop rhythm (`bold_every`, `category_switch_after`, `confirm_below`) as rulings he can change. The stop line re-measures the start and the champion fresh before `REPORT.md`; a crew re-measures a win on the current champion before promotion. `harnesses.md` records what Antigravity `/teamwork` does. (#478)
 
 ## [0.34.0] — 2026-12-06

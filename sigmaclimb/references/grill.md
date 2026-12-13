@@ -66,10 +66,10 @@ Skip questions the owner already answered; echo those for confirmation. The loop
 | 7 | **Measurer** (`measurer`) | `script` when a number exists; `pairs` when not | Existing benchmark, profiler, or blind-pair rubric | Mechanical script guards plus owner blind pairs |
 | 8 | **Noise & held-out** (`repeats`, `min_gain`, `heldout`) | `repeats: 3`, `min_gain` = 2x spread, `heldout: off` | Higher `repeats` if trials drifted; owner's machine as held-out | `heldout: advisory` on a second input set |
 | 9 | **Money budget** | Local ($0); if rented, spend cap plus meter command | Live `sigmacollab` rate times planned `run_hours` | Cost cap per KEEP |
-| 10 | **Stop rule** (`budget.run_hours`) | `STOP` file (or `run_hours` elapsed) and `REPORT.md` | Specific target score or wall-clock time | Stop after N passes without a KEEP |
+| 10 | **Stop rule** (`budget.run_hours`) | `STOP` file (or `run_hours` elapsed) and `REPORT.md` from the runs already measured | Specific target score or wall-clock time | A final re-run of the start and the champion, once each, before `REPORT.md` (worth it after a long run on a drifting machine) |
 | 11 | **Keys & machines** | Secrets in `secrets/` (path only, never printed); owner's other machines untouched; git on | Host, branch, and credential paths in this workspace | Run timed passes on an isolated rented box (`sigmacollab`) |
 
-When one true score takes more than a few minutes, add one row to the same message: **a fast yardstick** (`steps.yardstick`). Option 1: the loop builds it after the profile, for the biggest part (a hot-loop harness, reduced inputs, filtered tests), 20x faster or more. Option 2: a benchmark the repo already has. Option 3: none; every candidate pays the true score.
+When one true score takes more than a few minutes, add one row to the same message: **a fast yardstick** (`steps.yardstick`). Option 1: the loop builds it after the profile, for the biggest part (a hot-loop harness, reduced inputs, filtered tests), 20x faster or more. Option 2: a benchmark the repo already has. Option 3: none; every candidate pays the true score. Recommend none when one true score takes under a few minutes.
 
 ## When no number exists (blind pairs)
 
