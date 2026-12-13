@@ -55,10 +55,4 @@ Limits: protect Target invariants and Guards; one change per pass; only `python 
 
 ## Compute
 
-Run **locally first** when the machine holds the target and quality check cleanly. Otherwise rent via `sigmacollab` in order:
-
-1. **Google Colab**: CPU, High-RAM, GPU, or TPU in plan units (`colab`; 12 h cap, 24 h with background execution; stop by name).
-2. **boat.dev**: CPU Linux sandboxes (`boat`) for runs outliving Colab or one box per worker (`--ttl` deadline; `boat delete ID --yes`).
-3. **vast.ai**: a GPU (`vastai`) when Colab refuses or excludes the job (`--onstart-cmd` deadline running `vastai destroy instance $CONTAINER_ID --api-key $CONTAINER_API_KEY`).
-
-Show estimated price before starting and prove teardown at the end: your names absent from `colab --auth adc sessions`, `boat list --all`, or `vastai show instances --raw` (filtered to id and label).
+Run **locally first** when the machine holds the target and quality check cleanly. Otherwise rent via `sigmacollab` and pick the card from `sigmacollab/references/cards.md`: Google Colab first for best compute-per-CU (TPU v6e-1/v5e-1, G4, L4, High-RAM CPU), `boat.dev` for persistent CPU/multi-worker sandboxes, or `vast.ai` when matching a specific local chip (e.g. GB10) or a card Colab lacks. Show estimated price before starting and prove teardown at the end.

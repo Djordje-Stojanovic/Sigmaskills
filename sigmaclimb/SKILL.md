@@ -58,7 +58,7 @@ An unattended run dies from a command that never returns, or a turn that ends wi
 
 ## One agent or a crew
 
-The owner picks, in the first grill question. In a crew, one orchestrator owns `climb.md`, `results.tsv`, `ideas.tsv` and the champion; each worker returns one candidate; two measurements never overlap on one machine; only the orchestrator promotes. Compute is the local machine first, else the skill `sigmacollab`. Crew shapes and the long-run prompt: run.md.
+The owner picks, in the first grill question. In a crew, one orchestrator owns `climb.md`, `results.tsv`, `ideas.tsv` and the champion; each worker returns one candidate; two measurements never overlap on one machine; only the orchestrator promotes. For rented compute, use `sigmacollab` and `sigmacollab/references/cards.md` (Google Colab first for best compute-per-CU — TPU v6e-1/v5e-1, G4, L4, High-RAM CPU — or Vast.ai when matching a specific local chip like GB10 or a card Colab lacks). Crew shapes and the long-run prompt: [run.md](references/run.md).
 
 ## The phases
 

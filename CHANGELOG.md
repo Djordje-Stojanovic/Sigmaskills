@@ -32,6 +32,12 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.35.2] — 2026-12-13
+
+### Changed
+
+- **`sigmacollab`, `sigmaclimb`, `sigmaloop`: centralized Colab card table.** `sigmacollab/references/cards.md` is now the single source of truth for measured Colab cards (TPU v6e-1/v5e-1, G4, A100, L4, T4, High-RAM CPU), quick picks, the `COLAB_CLI_REQUEST_TIMEOUT=600 COLAB_CLI_ASSIGN_RETRIES=0` v6e-1 boot fix, and `[?]` orphan cleanup via `client.unassign`. `sigmacollab`, `sigmaclimb`, and `sigmaloop` point there with concise 1–2 line references instead of duplicating card details.
+
 ## [0.35.1] — 2026-12-13
 
 ### Fixed
@@ -1172,7 +1178,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.35.1...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.35.2...HEAD
+[0.35.2]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.35.1...v0.35.2
 [0.35.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.35.0...v0.35.1
 [0.35.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.34.0...v0.35.0
 [0.34.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.33.0...v0.34.0
