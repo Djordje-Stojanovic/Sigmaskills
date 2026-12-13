@@ -331,7 +331,6 @@
    ["file-pr","File a concise pull request."],
    ["full-send","Trigger this if the user says 'full send'."],
    ["full-stop","Trigger this if the user says 'full stop', even as a closing \"Full stop.\" that reads like emphasis."],
-   ["leaving-pr-comments","Use whenever leaving comments on GitHub."],
    ["modernize","For getting old prs up to date."],
    ["sol-loop","Use when the user says \"sol loop\"."],
    ["takeover","Take over existing work."]
@@ -367,9 +366,6 @@
   ]},
   {"id":"taste-skill","title":"Taste","blurb":"Art direction for coding agents: reference images, a visual brief and a browser check, so a page does not look generated.","refs":{"Leonxlnx/taste-skill":"952435f63acece7d2fcb4b4d3c1786c1c43603e0"},"sources":["Leonxlnx/taste-skill@952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills"],"skills":[
    ["taste-skill","tasteskill 2.5.1, the anti-slop frontend skill."]
-  ]},
-  {"id":"hallmark","title":"Hallmark","blurb":"A design skill that refuses the AI look: new pages, audits, redesigns and design extraction.","refs":{"Nutlope/hallmark":"04977e15f3dfd6ee4b74c887dac3eb52665d6c92"},"sources":["Nutlope/hallmark@04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills"],"skills":[
-   ["hallmark","Design skill for websites and new pages that look designed, not generated."]
   ]},
   {"id":"ponytail","title":"Ponytail","blurb":"The lazy senior developer: the smallest change that fully works, plus audit, review, debt and gain reports.","refs":{},"sources":["DietrichGebert/ponytail@v5.3.3/skills"],"skills":[
    ["ponytail","Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human"],
@@ -520,7 +516,6 @@
   {"id":"emil-kowalski","title":"Emil Kowalski","blurb":"Design engineering from the maker of Sonner: animation, gestures, Apple-style design, taste and UI reviews.","refs":{"emilkowalski/skills":"f2a50de0df80919bea4a498af1c7d2b38bce5ebf"},"sources":["emilkowalski/skills@f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills"],"skills":[
    ["animate","Build an animation from scratch, making the decisions in the order that determines whether it feels"],
    ["animate-expo","Build animations in React Native and Expo, making the decisions in the order that determines"],
-   ["animation-performance","Keep web animations inside the frame budget — animate composite-only properties, keep motion off"],
    ["animation-vocabulary","Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its"],
    ["apple-design","Apple's approach to interface design and fluid, physical motion, translated for the web."],
    ["ask-emil","Ask which skill or flow fits your situation."],

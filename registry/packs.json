@@ -1541,10 +1541,6 @@
               "description": "Trigger this if the user says 'full stop', even as a closing \"Full stop.\" that reads like emphasis."
             },
             {
-              "id": "leaving-pr-comments",
-              "description": "Use whenever leaving comments on GitHub."
-            },
-            {
               "id": "modernize",
               "description": "For getting old prs up to date."
             },
@@ -1753,29 +1749,6 @@
             {
               "id": "taste-skill",
               "description": "tasteskill 2.5.1, the anti-slop frontend skill."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "hallmark",
-      "title": "Hallmark",
-      "blurb": "A design skill that refuses the AI look: new pages, audits, redesigns and design extraction.",
-      "category": "Design",
-      "aliases": [
-        "nutlope"
-      ],
-      "sources": [
-        {
-          "type": "git",
-          "repo": "Nutlope/hallmark",
-          "path": "skills",
-          "ref": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
-          "skills": [
-            {
-              "id": "hallmark",
-              "description": "Design skill for websites and new pages that look designed, not generated."
             }
           ]
         }
@@ -2455,10 +2428,6 @@
             {
               "id": "animate-expo",
               "description": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right \u2014 should it animate, which thr..."
-            },
-            {
-              "id": "animation-performance",
-              "description": "Keep web animations inside the frame budget \u2014 animate composite-only properties, keep motion off the main thread when the page is busy, and find th..."
             },
             {
               "id": "animation-vocabulary",

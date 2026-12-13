@@ -6,7 +6,7 @@
  *
  * <clones-dir> holds one shallow clone per repo, named by the repo name
  * (skills, threejs-skills, hyperframes, hyperframes-student-kit, MiniMax-H3, tstack, superpowers, impeccable,
- * security-audit-skill, anatomy, diagram-design, taste-skill, hallmark, ponytail, logo-design-skill, lieflat-charts,
+ * security-audit-skill, anatomy, diagram-design, taste-skill, ponytail, logo-design-skill, lieflat-charts,
  * pixel2motion, line-art-animation, inference-optimisation-skill). The hyperframes
  * clone must be at the tag named in HYPERFRAMES_RELEASE: `git clone --branch <tag> --depth 1`. A pack with
  * a `ref` must be cloned at that commit or tag.
@@ -86,7 +86,7 @@ const PACKS = [
     blurb: "Theo Browne's agent skills for shipping PRs: full-send, council, babysit-pr, file-pr and more.",
     category: 'Engineering',
     aliases: ['theo'],
-    sources: [{ repo: 't3dotgg/tstack', clone: 'tstack', path: 'skills', ref: TSTACK_COMMIT }],
+    sources: [{ repo: 't3dotgg/tstack', clone: 'tstack', path: 'skills', ref: TSTACK_COMMIT, skip: ['leaving-pr-comments'] }],
   },
   // The fastest-growing skill repos of October 2026 (#273). Each is pinned to one commit, ponytail to its release tag.
   {
@@ -137,14 +137,6 @@ const PACKS = [
     category: 'Design',
     aliases: ['taste', 'leonxlnx'],
     sources: [{ repo: 'Leonxlnx/taste-skill', clone: 'taste-skill', path: 'skills', ref: '952435f63acece7d2fcb4b4d3c1786c1c43603e0' }],
-  },
-  {
-    id: 'hallmark',
-    title: 'Hallmark',
-    blurb: 'A design skill that refuses the AI look: new pages, audits, redesigns and design extraction.',
-    category: 'Design',
-    aliases: ['nutlope'],
-    sources: [{ repo: 'Nutlope/hallmark', clone: 'hallmark', path: 'skills', ref: '04977e15f3dfd6ee4b74c887dac3eb52665d6c92' }],
   },
   {
     id: 'ponytail',
@@ -210,7 +202,7 @@ const PACKS = [
     blurb: 'Design engineering from the maker of Sonner: animation, gestures, Apple-style design, taste and UI reviews.',
     category: 'Design',
     aliases: ['emil'],
-    sources: [{ repo: 'emilkowalski/skills', clone: 'emil-skills', path: 'skills', ref: 'f2a50de0df80919bea4a498af1c7d2b38bce5ebf' }],
+    sources: [{ repo: 'emilkowalski/skills', clone: 'emil-skills', path: 'skills', ref: 'f2a50de0df80919bea4a498af1c7d2b38bce5ebf', skip: ['animation-performance'] }],
   },
   {
     id: 'marketingskills',
@@ -341,7 +333,7 @@ for (const pack of PACKS) {
       }
       const found = source.rootSkill ? new Map([[source.rootSkill, root]]) : findSkillDirs(path.join(root, source.path));
       const skills = [...found.entries()]
-        .filter(([id]) => !source.only || source.only.includes(id))
+        .filter(([id]) => (!source.only || source.only.includes(id)) && !source.skip?.includes(id)) // skip: unused, owner 2026-12-13
         .sort(([a], [b]) => a.localeCompare(b))
         .map(([id, dir]) => ({ id, description: shortDescription(readDescription(dir)) }));
       entry.sources.push({

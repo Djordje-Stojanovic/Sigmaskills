@@ -281,18 +281,6 @@ Source: [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev
 
 ---
 
-# File: references/packs/hallmark.md
-
-# Hallmark pack setup
-
-Source: [Nutlope/hallmark](https://github.com/Nutlope/hallmark) pinned to one commit. License: MIT.
-
-- **Node 18 or later.** Check with `node --version`.
-- **Browser checks** (`sloplint --render`, screenshots) also need `npm i -g puppeteer-core` and Chrome. That is a machine-wide install: ask first. Without them the static checks still run.
-- Optional `TOGETHER_API_KEY`: `scripts/imagegen.mjs` sends prompts to api.together.xyz for generated stills (the comp step). An Inspo MCP server is used when one is connected. Library photos come from Wikimedia Commons.
-
----
-
 # File: references/packs/hyperframes.md
 
 # HyperFrames pack setup
@@ -696,7 +684,7 @@ Source: [tradermonty/claude-trading-skills](https://github.com/tradermonty/claud
 
 Source: [t3dotgg/tstack](https://github.com/t3dotgg/tstack) by Theo Browne, pinned to one commit. License: MIT, copyright (c) 2026 Theo Browne (the `LICENSE` file in that repo).
 
-- **GitHub CLI.** Most skills (`full-send`, `full-stop`, `file-pr`, `babysit-pr`, `modernize`, `takeover`, `leaving-pr-comments`, and `sol-loop` for PRs) need `gh`, signed in. Check with `gh auth status`. The owner signs in himself; the agent never types a token.
+- **GitHub CLI.** Most skills (`full-send`, `full-stop`, `file-pr`, `babysit-pr`, `modernize`, `takeover`, and `sol-loop` for PRs) need `gh`, signed in. Check with `gh auth status`. The owner signs in himself; the agent never types a token.
 - **Python 3.** `babysit-pr` runs its `scripts/pr-wait` with `python3`. Check with `python3 --version`.
 - **Reviewers on other models.** `council` and `sol-loop` ask reviewers on other providers' models. In T3 Code they use its delegation tool. Elsewhere they need a host that can run those models. Without one, tell the owner that these two skills will not run here.
 - **Model choices.** The upstream skills say to keep personal choices, such as which models sit on the council, in `CLAUDE.md` or `AGENTS.md`. Ask the owner before writing any of them there.
