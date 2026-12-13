@@ -33,7 +33,7 @@ Measure where the time or errors go. Update the table below. Rank pending ideas 
 
 ## At the stop line
 
-Run the start and the champion once more with `--full`; `REPORT.md` quotes those two runs.
+Only if the owner chose a final re-run: run the start and the champion once more with `--full`, and `REPORT.md` quotes those two runs. Else it quotes the runs already measured.
 
 ## Rules that decide
 

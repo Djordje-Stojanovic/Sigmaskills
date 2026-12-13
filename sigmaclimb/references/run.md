@@ -50,7 +50,7 @@ Limits: protect Target invariants and Guards; one change per pass; only `python 
 - **One candidate per worker.** Each worker returns one change file and its `runs/NNNN` folder.
 - **No overlapping measurements.** Two measurements never overlap on one machine. A shared machine parallelises research and building while measurements queue one at a time.
 - **Remote compute per worker.** Separate remote machines let measurements run in parallel. Compare a worker's score only with a champion run on that same machine.
-- **Combine pass.** A worker's win measured against an older champion is re-measured on the current champion before promotion: champion plus that one change, a normal pass. Two wins that touch separate parts each get their own pass; a win that loses on the new champion turns `dead` with that reason.
+- **Combine pass.** Only when the champion changed since the worker measured its win: one run of the current champion plus that one change. A win measured against the current champion is promoted as it is; no extra run. Two wins that touch separate parts each get their own pass; a win that loses on the new champion turns `dead` with that reason.
 - **Orchestrator promotes.** Only the orchestrator calls `python climb.py promote`, after a confirming run on the reference machine.
 
 ## Compute
