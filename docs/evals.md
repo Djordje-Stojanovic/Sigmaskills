@@ -2,11 +2,9 @@
 
 A skill is a set of instructions, so an edit can quietly break what it produces. The evals catch that in two layers.
 
-## Layer 1: contract checks (`scripts/eval-contracts.js`; the `npm test` file for them was cut on 2026-11-08)
+## Layer 1: contract checks (`scripts/eval-contracts.js`)
 
-- `scripts/eval-contracts.js` holds one check per skill. A check reads what a run left behind (the files and the final chat reply) and lists every way it breaks the skill's documented output. An empty list is a pass.
-- `test/fixtures/eval-samples/<skill>/good` and `bad` hold small sample outputs. The test asserts that each check accepts the good sample and rejects the bad one. A new skill fails this test until it has a check and samples.
-- `test/fixtures/skill-triggers.json` holds near-miss prompts: each one names the skill it should reach and the neighbour it must not reach. The test routes each prompt with a simple keyword score over the skill descriptions: a prompt word counts for a skill when it appears before "Do not use", and against it when it appears after. This is a deterministic stand-in for the host's model-based routing. It fails when a description edit drops the words that separate two skills.
+`scripts/eval-contracts.js` holds one check per skill. A check reads what a run left behind (the files and the final chat reply) and lists every way it breaks the skill's documented output. An empty list is a pass. Only the live runner below calls it: its `npm test` file, sample outputs and near-miss trigger prompts were cut on 2026-11-08.
 
 What each check requires:
 
@@ -55,7 +53,7 @@ Tokens include cache reads. A full six-skill run took about 13 minutes and $3.10
 
 Environment limits: `laloc` is not installed here, and the restricted Bash rules denied some compound commands (`a && b`). So SigmaImprove could not start the game, and SigmaShip ran each verify command on its own.
 
-Near-miss triggers (in `npm test`). Score = prompt words found in the "Use when" part minus words found in the "Do not use" part of each description.
+Near-miss triggers (the `npm test` check of that time). Score = prompt words found in the "Use when" part minus words found in the "Do not use" part of each description.
 
 | Prompt | Expected skill, score | Near miss, score | Result |
 |---|---|---|---|
@@ -74,8 +72,4 @@ Near-miss triggers (in `npm test`). Score = prompt words found in the "Use when"
 
 ## Recommendation
 
-Keep the live runs on demand. Keep the contract and trigger checks as the Layer 1 samples.
-
-- The contract checks already stop the failure that SC-015 names: an edit that breaks a skill's documented output shape and nobody notices. They are free, fast, and deterministic.
-- A live run costs about $3 and 13 minutes, and model output changes from run to run. The first run had one false failure. A gate would need an API key and would turn model noise into red builds.
-- Run `node scripts/eval-skills.js` before each Release, and after any edit to a skill's workflow or output contract.
+Run `node scripts/eval-skills.js` before each Release, and after any edit to a skill's workflow or output contract. Keep it out of `npm test`: model output changes from run to run, and a gate would need an API key and would turn that noise into red builds.

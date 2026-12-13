@@ -1,1 +1,0 @@
-Rented a GPU and started the baseline.

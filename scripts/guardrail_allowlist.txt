@@ -18,18 +18,16 @@ is banned. The agent never tells the owner what is allowed at all — on
 Variants must be **structurally different** — different layout, differ
 Resolve tool availability in the current shell. If `laloc` is missing,
 - `python -I` hides installed packages and makes the look report tools
-Near-miss triggers (in `npm test`). Score = prompt words found in the 
+Near-miss triggers (the `npm test` check of that time). Score = prompt
 - Parameterised runs, diffs between versions, merges: papermill, nbdim
 If `laloc` is missing, fails, or cannot read a file, say so. Count the
 - **The input is never run.** No executable, script, macro, notebook c
-- `src/transaction.js:225-226,609-610`: the SIGINT/SIGTERM rollback ha
 - `.msg`: without extract-msg the look lists the OLE streams and says 
 Subtitles first, with no login. With `yt-dlp` (an existing install; do
 Do not use to add or keep restrictions
 Models wrote "never / not allowed
 - **Ask at most one question** when no work target can be resolved: wh
 # Owner-vetoable: delete a line and the lint flags that text again.
-- `test/fixtures/skill-triggers.json` holds near-miss prompts: each on
 | Craft guidance | "do not use `Math.random()` in render code" | Keep 
 | Skill scope routing | "Do not use this skill for single images" | Ke
 - **A missing tool is a row, not a crash.** Say what is lost and give 

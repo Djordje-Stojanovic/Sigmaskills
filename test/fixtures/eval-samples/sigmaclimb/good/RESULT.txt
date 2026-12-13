@@ -1,2 +1,0 @@
-Prepared Projects/serving-speed/ with the run file, spec, caps and three pending ideas.
-Ruling: equal weights for short and long requests. No box was rented.
