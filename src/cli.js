@@ -346,6 +346,14 @@ async function runCliCommand(args, io) {
     const stateParams = () => ({ scope: scopeName, projectRoot: projectBase, homeDir, customStateDir: opts.stateDir });
     // A Global Installation that names no pack, no skill and no --all gets the default pack.
     if (installing && opts.global && !opts.all && opts.presets.length === 0 && opts.skillIds.length === 0 && (opts.yes || opts.dryRun)) opts.presets.push('core');
+    const updating = opts.command === 'update';
+    if (installing && opts.all && opts.skillIds.length) throw new Error('install --all cannot be combined with skill ids');
+    if ((installing || updating) && opts.global && !opts.yes && !opts.dryRun && !(updating && opts.check)) {
+      throw new Error('Global Installation requires both --global and --yes; CI, TTY, JSON, and Agent Host detection never imply that authority');
+    }
+    if (updating && !opts.check && !opts.dryRun && !opts.yes && !opts.skillIds.length) {
+      throw new Error('update requires --yes to apply all changed skills, or --skill <id> to select complete skills; use --dry-run to preview');
+    }
     if (opts.latest) {
       if (!installing && opts.command !== 'update') throw new Error('--latest requires install or update');
       const packs = getPacks();
@@ -430,14 +438,6 @@ async function runCliCommand(args, io) {
     if (opts.command === 'update') {
       // --check is the dry run with a one-line answer per stale skill and exit code 1 when there is one (#273).
       const dryRun = opts.dryRun || Boolean(opts.check);
-      if (opts.global && !dryRun && !opts.yes) {
-        writeErr('sigmaskills error: Global Installation requires both --global and --yes; CI, TTY, JSON, and Agent Host detection never imply that authority');
-        return 1;
-      }
-      if (!dryRun && !opts.yes && opts.skillIds.length === 0) {
-        writeErr('sigmaskills error: update requires --yes to apply all changed skills, or --skill <id> to select complete skills; use --dry-run to preview');
-        return 1;
-      }
       const externalIds = externalIdsOf(opts.skillIds);
       const sigmaIds = opts.skillIds.filter((id) => !externalIds.includes(id));
       const onlyExternal = opts.skillIds.length > 0 && sigmaIds.length === 0;
@@ -489,7 +489,7 @@ async function runCliCommand(args, io) {
           writeOut('Everything is up to date.');
         } else {
           for (const row of outOfDate) writeOut(`${row.id} (${row.pack}): out of date, ${row.why}`);
-          writeOut(`${outOfDate.length} out of date. Update with: sigmaskills update${opts.global ? ' --global' : ''} --yes`);
+          writeOut(`${outOfDate.length} out of date. Update with: sigmaskills update${opts.global ? ' --global' : ''}${opts.latest ? ' --latest' : ''} --yes`);
         }
         return outOfDate.length > 0 ? 1 : 0;
       }
@@ -685,16 +685,8 @@ async function runCliCommand(args, io) {
     }
 
     if (installing && (opts.presets.length > 0 || opts.agents.length > 0 || externalIdsOf(opts.skillIds).length > 0)) {
-      if (opts.all && opts.skillIds.length > 0) {
-        writeErr('sigmaskills error: install --all cannot be combined with skill ids');
-        return 1;
-      }
       if (!opts.all && opts.skillIds.length === 0 && opts.presets.length === 0) {
         writeErr("sigmaskills error: missing required skill name for install command (e.g. 'sigmaskills install sigmawrite', --preset <pack>, or --all)");
-        return 1;
-      }
-      if (opts.global && !opts.dryRun && !opts.yes) {
-        writeErr('sigmaskills error: Global Installation requires both --global and --yes; CI, TTY, JSON, and Agent Host detection never imply that authority');
         return 1;
       }
       const packs = getPacks();
@@ -813,17 +805,8 @@ async function runCliCommand(args, io) {
     }
 
     if (opts.command === 'install' || opts.command === 'add' || opts.skillIds.length > 0) {
-      if (opts.all && opts.skillIds.length > 0) {
-        writeErr('sigmaskills error: install --all cannot be combined with skill ids');
-        return 1;
-      }
       if (!opts.all && opts.skillIds.length === 0) {
         writeErr("sigmaskills error: missing required skill name for install command (e.g. 'sigmaskills install sigmawrite', or --all)");
-        return 1;
-      }
-
-      if (opts.global && !opts.dryRun && !opts.yes) {
-        writeErr('sigmaskills error: Global Installation requires both --global and --yes; CI, TTY, JSON, and Agent Host detection never imply that authority');
         return 1;
       }
 

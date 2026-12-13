@@ -404,7 +404,7 @@ function publishWithTools(preview, recovery, rootDir) {
     const artifact = preview.tarball?.path;
     const publishArgs = ['publish', ...(artifact ? [artifact] : []), '--access', 'public', '--tag', RELEASE_DIST_TAG, '--provenance'];
     try {
-      execNpm(publishArgs, { cwd: rootDir, encoding: 'utf8', stdio: 'pipe' });
+      execNpm(publishArgs, { cwd: rootDir, encoding: 'utf8', stdio: ['ignore', 'inherit', 'pipe'] });
     } catch (err) {
       const detail = `${err.message || ''}\n${err.stderr || ''}\n${err.stdout || ''}`;
       if (/ENEEDAUTH|unable to authenticate|not authorized/i.test(detail)) {

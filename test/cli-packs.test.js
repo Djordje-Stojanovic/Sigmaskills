@@ -78,11 +78,24 @@ test('--latest discovers new skills at HEAD, respects exclusions and leaves the 
   assert.throws(() => read('sigmawrite'), /ENOENT/);
   writeSkills(dir, { gamma: 'Newer' });
   commitAll(dir);
+  const check = await run(box, ['update', '--latest', '--check']);
+  assert.match(check.out, /sigmaskills update --latest --yes/);
   const update = await run(box, ['update', '--latest', '--yes']);
   assert.equal(update.code, 0, update.err);
   assert.match(read('gamma'), /Newer/);
   assert.equal((await run(box, install)).code, 0);
   assert.match(read('alpha'), /Old/);
+});
+
+test('--latest rejects invalid requests before contacting an unreachable source', async (t) => {
+  const box = createSandbox();
+  t.after(box.cleanup);
+  writeUserConfig(box.home, { packs: [ACME_PACK] });
+  for (const command of ['install', 'update']) {
+    const result = await run(box, [command, '--global', '--latest', 'alpha']);
+    assert.match(result.err, /requires both --global and --yes/);
+  }
+  assert.match((await run(box, ['install', '--all', '--latest', 'alpha'])).err, /cannot be combined/);
 });
 
 test('install: an unknown preset names the choices', async () => {

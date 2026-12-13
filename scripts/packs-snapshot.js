@@ -21,7 +21,7 @@ import { findSkillDirs } from '../src/pack-source.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const HYPERFRAMES_COMMIT = 'e6813d38af67f53d463d8107223f3151f0635d1e';
+const HYPERFRAMES_COMMIT = '7633c505e8a94cc202b6a0d49d931bbc167e20fa';
 
 // Theo Browne's tstack (MIT) is pinned to one commit. To move it, clone that commit, change this line, and re-run.
 const TSTACK_COMMIT = '1b7c50ecfdd85154180fa0282a75a7f635ea451e';
@@ -41,7 +41,7 @@ const PACKS = [
     blurb: 'Skills for real engineers: grill, spec, TDD, triage, deep modules.',
     category: 'Engineering',
     aliases: ['matt', 'pocock'],
-    sources: [{ repo: 'mattpocock/skills', clone: 'matt', path: 'skills', ref: '7dd7987c1ed67ba8703b93955830fc755546ec21' }],
+    sources: [{ repo: 'mattpocock/skills', clone: 'matt', path: 'skills', ref: 'dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf' }],
   },
   {
     id: 'threejs',
