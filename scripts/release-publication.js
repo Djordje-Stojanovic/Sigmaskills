@@ -4,7 +4,7 @@ export const RELEASE_ENVIRONMENT = 'release';
 export const RELEASE_DIST_TAG = 'latest';
 export const RELEASE_PACKAGE_NAME = '@djordje-stojanovic/sigmaskills';
 export const CHECKOUT_ACTION_PIN = '3d3c42e5aac5ba805825da76410c181273ba90b1';
-export const SETUP_NODE_ACTION_PIN = '949feb2413d6458794dcd2491c4babbbce0c15c1';
+export const SETUP_NODE_ACTION_PIN = '8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce';
 
 export const TRUSTED_PUBLISHER_SETUP =
   'Configure an npm trusted publisher for this GitHub repository, workflow filename `release.yml`, and environment `release`. Publication cannot start until that one-time setup exists.';

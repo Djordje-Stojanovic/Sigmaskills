@@ -38,6 +38,7 @@ const FLAG_CASES = {
   '--remove': [['ponytail', '--remove'], { remove: true }],
   '--check': [['ponytail', '--check'], { check: true }],
   '--classic': [['--classic'], { classic: true }],
+  '--latest': [['install', '--latest'], { latest: true }],
   '--packs': [['list', '--packs'], { packs: true }],
   '--preset': [['--preset', 'sigma,mattpocock', '--preset=threejs'], { presets: ['sigma,mattpocock', 'threejs'] }],
   '--pack': [['install', '--pack', 'hyperframes', '--pack=threejs'], { presets: ['hyperframes', 'threejs'] }],

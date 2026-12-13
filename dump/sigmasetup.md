@@ -456,10 +456,10 @@ Sources: [nolangz/pixel2motion](https://github.com/nolangz/pixel2motion) and [JD
 
 # Ponytail pack setup
 
-Source: [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) by Dietrich Gebert, pinned to the release tag `v5.3.3`. License: MIT.
+Source: [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) by Dietrich Gebert, pinned to one commit. The separate project plugin uses `v5.4.0`. License: MIT.
 
 - Setup: none. An optional `~/.config/ponytail/config.json` or `PONYTAIL_DEFAULT_MODE` sets the default level; nothing is required.
-- **Plugin extras.** The pack installs the six skills. The band above the prompt and the session-start mode come from the plugin: `npx @djordje-stojanovic/sigmaskills ponytail --project .` turns it on for one project (Claude Code, Codex, Pi). Offer it; do not run it unasked.
+- **Plugin extras.** The pack installs the seven skills. The band above the prompt and the session-start mode come from the plugin: `npx @djordje-stojanovic/sigmaskills ponytail --project .` turns it on for one project (Claude Code, Codex, Pi). Offer it; do not run it unasked.
 - Keys and MCP servers: none stated.
 
 ---
@@ -468,7 +468,7 @@ Source: [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) by
 
 # pstack pack setup
 
-Source: Lauren Tan's (poteto) pstack in [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), installed from its generated Claude Code tree `harness/pstack/claude-code/skills`, pinned to one commit. 59 skills: `poteto-mode` with its playbooks, 23 `principle-*` skills, review, verification and investigation skills. License: MIT; each skill folder gets `harness/pstack/claude-code/LICENSE`.
+Source: Lauren Tan's (poteto) pstack in [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), installed from its generated Claude Code tree `harness/pstack/claude-code/skills`, pinned to one commit. 60 skills: `poteto-mode` with its playbooks, 23 `principle-*` skills, review, verification and investigation skills. License: MIT; each skill folder gets `harness/pstack/claude-code/LICENSE`.
 
 - Matt Pocock's pack owns `tdd` and `teach`, so pstack's install as `pstack-tdd` and `pstack-teach`, and every call to them in the pack is renamed with them. The plain verb "teach" in prose stays.
 - **Subagents.** The playbooks of `poteto-mode` spawn the `poteto-agent` subagent, and `no-comments` uses `comment-sicko`. Both are agent files in `harness/pstack/claude-code/agents/`, not skills, so this pack does not install them. In Claude Code they come with the upstream plugin: `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins` (its skills are prefixed `pstack:`, so they do not clash with this pack's).
@@ -667,7 +667,7 @@ Source: [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills).
 
 # Trading Skills pack setup
 
-Source: [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) (`skills/`), pinned to one commit. 74 skills: market breadth and regime, screeners, earnings, options, backtests, position sizing, trade plans, a trade journal. License: MIT; each skill folder gets `LICENSE`.
+Source: [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) (`skills/`), pinned to one commit. 81 skills: market breadth and regime, screeners, earnings, options, backtests, position sizing, trade plans, a trade journal. License: MIT; each skill folder gets `LICENSE`.
 
 - **Use free sources where a skill asks for a paid key.** The skills name `FMP_API_KEY` (Financial Modeling Prep), `FINVIZ_API_KEY` (FINVIZ Elite) and `ALPACA_API_KEY` (a broker account). The source calls all three optional. When a key is not set, do not stop and do not ask the owner to buy one: get the same numbers from a free source (company filings on SEC EDGAR, rates and macro series on FRED, public price history, the skill's own public CSV files, web search), name the source and its date beside each number, and say which number you could not get.
 - The source's own start without keys: `market-breadth-analyzer` and `uptrend-analyzer` read public CSV files and need no key. `trading-skills-navigator` says which skill fits a goal.

@@ -92,8 +92,10 @@ function designMd({ repoRoot, sourcePath, outDir, revision = '', repo = '', skil
     const design = path.join(base, entry.name, 'DESIGN.md');
     if (!fs.existsSync(design)) continue;
     const id = `design-${entry.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
-    const known = registry.get(id);
-    if (!known) continue;
+    const known = registry.get(id) || {
+      description: `Use when building UI in the ${entry.name} look: follow the project's DESIGN.md.`,
+      group: 'Other',
+    };
     const brand = (known.description.match(/in the (.+?) look:/) || [])[1] || entry.name;
     const dir = path.join(outDir, id);
     fs.mkdirSync(dir, { recursive: true });

@@ -36,7 +36,7 @@ test('packs: the registry lists the bundled Sigma pack and the forty-one outside
     assert.ok(findPack(packs, 'hyperframes').skills.some((skill) => skill.id === 'cut-silences'), 'the student kit is part of the HyperFrames pack');
     // #273: the top-10 packs of October 2026, each pinned; anatomy is the one whose skill is the repo root
     assert.equal(findPack(packs, 'superpowers').skills.length, 15);
-    assert.equal(findPack(packs, 'ponytail').skills.length, 6);
+    assert.equal(findPack(packs, 'ponytail').skills.length, 7);
     for (const id of ['impeccable', 'security-audit', 'anatomy', 'diagram-design', 'taste-skill', 'frontend']) assert.equal(findPack(packs, id).skills.length, 1, id);
     assert.equal(findPack(packs, 'anatomy').skills[0].source.rootSkill, 'anatomy');
     assert.equal(findPack(packs, 'obra').id, 'superpowers');
@@ -54,12 +54,12 @@ test('packs: the registry lists the bundled Sigma pack and the forty-one outside
     assert.ok(pstack.includes('poteto-mode') && pstack.includes('pstack-tdd') && pstack.includes('pstack-teach') && !pstack.includes('tdd'));
     assert.deepEqual(findPack(packs, 'karpathy').skills.map((skill) => skill.id), ['karpathy-guidelines']);
     // N709: ComfyUI custom nodes (9), Anthropic's official plugins (62 upstream: three names stay with their first owner,
-    // and the three chat plugins' access and configure get the plugin's name in front), trading skills (74)
+    // and the three chat plugins' access and configure get the plugin's name in front), trading skills (81)
     assert.equal(findPack(packs, 'comfyui').skills.length, 9);
     const plugins = findPack(packs, 'claude-plugins-official').skills.map((skill) => skill.id);
     assert.equal(plugins.length, 59);
     assert.ok(plugins.includes('telegram-access') && plugins.includes('claude-security') && !plugins.includes('access') && !plugins.includes('skill-creator'));
-    assert.equal(findPack(packs, 'tradermonty').skills.length, 74);
+    assert.equal(findPack(packs, 'tradermonty').skills.length, 81);
     assert.equal(findPack(packs, 'nope'), null);
   } finally {
     box.cleanup();
@@ -86,7 +86,7 @@ test('tstack pack: pinned to one upstream commit, found by its alias, and lists 
     const packs = load(box);
     assert.equal(findPack(packs, 'theo').id, 'tstack');
     assert.deepEqual(findPack(packs, 'tstack').skills.map((skill) => skill.id), [
-      'babysit-pr', 'council', 'file-pr', 'full-send', 'full-stop', 'modernize', 'sol-loop', 'takeover',
+      'babysit-pr', 'catch-up', 'council', 'file-pr', 'full-send', 'full-stop', 'modernize', 'sol-loop', 'takeover',
     ]);
     const entry = JSON.parse(fs.readFileSync(path.join(packageRoot, 'registry', 'packs.json'), 'utf8')).packs.find((pack) => pack.id === 'tstack');
     assert.match(entry.sources[0].ref, /^[0-9a-f]{40}$/, 'a full commit, never the head');

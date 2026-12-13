@@ -7,9 +7,8 @@
  * <clones-dir> holds one shallow clone per repo, named by the repo name
  * (skills, threejs-skills, hyperframes, hyperframes-student-kit, MiniMax-H3, tstack, superpowers, impeccable,
  * security-audit-skill, anatomy, diagram-design, taste-skill, ponytail, logo-design-skill, lieflat-charts,
- * pixel2motion, line-art-animation, inference-optimisation-skill). The hyperframes
- * clone must be at the tag named in HYPERFRAMES_RELEASE: `git clone --branch <tag> --depth 1`. A pack with
- * a `ref` must be cloned at that commit or tag.
+ * pixel2motion, line-art-animation, inference-optimisation-skill).
+ * A pack with a `ref` must be cloned at that commit or tag.
  * The snapshot lets the installer show every group at once, without cloning.
  * Packs this script does not list are kept as they are. So is a pack whose clone is not in <clones-dir>:
  * to refresh one pack, clone only that one.
@@ -22,12 +21,10 @@ import { findSkillDirs } from '../src/pack-source.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-// The HyperFrames skills change shape often (14 were folded into `hyperframes` at once). The pack
-// is pinned to one release tag; to move it, clone that tag, change this line, and re-run.
-const HYPERFRAMES_RELEASE = 'v0.10.10';
+const HYPERFRAMES_COMMIT = 'e6813d38af67f53d463d8107223f3151f0635d1e';
 
 // Theo Browne's tstack (MIT) is pinned to one commit. To move it, clone that commit, change this line, and re-run.
-const TSTACK_COMMIT = '11e37a74d0a6868c121cd0910ab2b3bd9873b92a';
+const TSTACK_COMMIT = '1b7c50ecfdd85154180fa0282a75a7f635ea451e';
 
 const PACKS = [
   {
@@ -44,7 +41,7 @@ const PACKS = [
     blurb: 'Skills for real engineers: grill, spec, TDD, triage, deep modules.',
     category: 'Engineering',
     aliases: ['matt', 'pocock'],
-    sources: [{ repo: 'mattpocock/skills', clone: 'matt', path: 'skills', ref: 'fe3b143d813e0d9f0b22531e4e4c5f239745d643' }],
+    sources: [{ repo: 'mattpocock/skills', clone: 'matt', path: 'skills', ref: '7dd7987c1ed67ba8703b93955830fc755546ec21' }],
   },
   {
     id: 'threejs',
@@ -61,7 +58,7 @@ const PACKS = [
     category: 'Media',
     aliases: ['hf'],
     sources: [
-      { repo: 'heygen-com/hyperframes', clone: 'hyperframes', path: 'skills', ref: HYPERFRAMES_RELEASE },
+      { repo: 'heygen-com/hyperframes', clone: 'hyperframes', path: 'skills', ref: HYPERFRAMES_COMMIT },
       {
         repo: 'nateherkai/hyperframes-student-kit',
         clone: 'hyperframes-student-kit',
@@ -78,7 +75,7 @@ const PACKS = [
     blurb: 'Prompt writing and eight video recipes for the MiniMax H3 model.',
     category: 'Media',
     aliases: ['minimax', 'h3'],
-    sources: [{ repo: 'MiniMax-AI/MiniMax-H3', clone: 'MiniMax-H3', path: 'skills' }],
+    sources: [{ repo: 'MiniMax-AI/MiniMax-H3', clone: 'MiniMax-H3', path: 'skills', ref: '199b7d0e1fd95e7b3eafa8c15eca692534142427' }],
   },
   {
     id: 'tstack',
@@ -95,7 +92,7 @@ const PACKS = [
     blurb: "Jesse Vincent's workflow skills: brainstorm, write a plan, execute it, TDD, debug, review, finish the branch.",
     category: 'Engineering',
     aliases: ['obra'],
-    sources: [{ repo: 'obra/superpowers', clone: 'superpowers', path: 'skills', ref: '22f0b463e7a5e579904dd6211a520321035526f7' }],
+    sources: [{ repo: 'obra/superpowers', clone: 'superpowers', path: 'skills', ref: '522986dabe61efd8bee711a6ffe30df679cf6195' }],
   },
   {
     id: 'impeccable',
@@ -103,7 +100,7 @@ const PACKS = [
     blurb: "Paul Bakaus's design vocabulary for agents: one skill with commands to audit, polish, critique and restyle a frontend.",
     category: 'Design',
     aliases: ['pbakaus'],
-    sources: [{ repo: 'pbakaus/impeccable', clone: 'impeccable', path: 'plugin/skills', ref: '1f09754570b3c56441a3a6af2dfb7b8e7fbe7d56' }],
+    sources: [{ repo: 'pbakaus/impeccable', clone: 'impeccable', path: 'plugin/skills', ref: 'b6f94b3a206a42612e5550ddeb96342cd05ec9ff' }],
   },
   {
     id: 'security-audit',
@@ -111,7 +108,7 @@ const PACKS = [
     blurb: "Cloudflare's security audit skill: find vulnerabilities and verify each finding before it is reported.",
     category: 'Engineering',
     aliases: ['cloudflare', 'audit'],
-    sources: [{ repo: 'cloudflare/security-audit-skill', clone: 'security-audit-skill', path: 'skills', ref: 'c1c8a8c1471069fb0e188eeaff69b8e8db6564a8' }],
+    sources: [{ repo: 'cloudflare/security-audit-skill', clone: 'security-audit-skill', path: 'skills', ref: 'b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6' }],
   },
   {
     id: 'anatomy',
@@ -128,7 +125,7 @@ const PACKS = [
     blurb: "Cathryn Lavery's editorial diagrams: architecture, flow, sequence and more as clean HTML and SVG.",
     category: 'Design',
     aliases: ['diagram', 'diagrams'],
-    sources: [{ repo: 'cathrynlavery/diagram-design', clone: 'diagram-design', path: 'skills', ref: '8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6' }],
+    sources: [{ repo: 'cathrynlavery/diagram-design', clone: 'diagram-design', path: 'skills', ref: 'd6783b4a0ea703f0b8f67df3c0295b6bd0fc49a8' }],
   },
   {
     id: 'taste-skill',
@@ -144,7 +141,7 @@ const PACKS = [
     blurb: 'The lazy senior developer: the smallest change that fully works, plus audit, review, debt and gain reports.',
     category: 'Engineering',
     aliases: ['lazy'],
-    sources: [{ repo: 'DietrichGebert/ponytail', clone: 'ponytail', path: 'skills', ref: 'v5.3.3' }],
+    sources: [{ repo: 'DietrichGebert/ponytail', clone: 'ponytail', path: 'skills', ref: '5cc61361772831d090f2f4c37129580d3be692ff' }],
   },
   // The owner's November 2026 list (#338). Each is pinned to one commit.
   {
@@ -153,7 +150,7 @@ const PACKS = [
     blurb: "Anthropic's engineering plugin as skills: architecture, code review, debugging, incidents, standups, system design, tech debt, testing.",
     category: 'Engineering',
     aliases: ['anthropic-eng'],
-    sources: [{ repo: 'anthropics/knowledge-work-plugins', clone: 'knowledge-work-plugins', path: 'engineering/skills', ref: '7c79abd1e3d642ae1c56c128d65c9e818d121c33' }],
+    sources: [{ repo: 'anthropics/knowledge-work-plugins', clone: 'knowledge-work-plugins', path: 'engineering/skills', ref: 'ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25' }],
   },
   {
     id: 'agent-skills',
@@ -161,7 +158,7 @@ const PACKS = [
     blurb: "Addy Osmani's engineering workflow: spec, plan, build in small steps, test, review, harden and ship.",
     category: 'Engineering',
     aliases: ['addy', 'addyosmani'],
-    sources: [{ repo: 'addyosmani/agent-skills', clone: 'agent-skills', path: 'skills', ref: 'e997ac5b9a74eab332d5e9793bb38a38c8cfdd74' }],
+    sources: [{ repo: 'addyosmani/agent-skills', clone: 'agent-skills', path: 'skills', ref: '57d90c8b288b6d87787e6451f24af6e095ef4488' }],
   },
   {
     id: 'caveman',
@@ -175,7 +172,7 @@ const PACKS = [
       repo: 'JuliusBrussee/caveman',
       clone: 'caveman',
       path: 'skills',
-      ref: '41d4d9afb04a62a4ced3285326998b44895493b1',
+      ref: 'c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97',
       only: ['caveman', 'caveman-commit', 'caveman-compress', 'caveman-explore', 'caveman-help', 'caveman-review', 'investigate-first',
         'lean-build', 'megacave', 'migration', 'safe-refactor', 'surgical-patch', 'ultracave', 'verify-and-stop'],
     }],
@@ -202,7 +199,7 @@ const PACKS = [
     blurb: 'Design engineering from the maker of Sonner: animation, gestures, Apple-style design, taste and UI reviews.',
     category: 'Design',
     aliases: ['emil'],
-    sources: [{ repo: 'emilkowalski/skills', clone: 'emil-skills', path: 'skills', ref: 'f2a50de0df80919bea4a498af1c7d2b38bce5ebf', skip: ['animation-performance'] }],
+    sources: [{ repo: 'emilkowalski/skills', clone: 'emil-skills', path: 'skills', ref: '8660acef2380863cd8a6f40febd208e4f396d0d2', skip: ['animation-performance'] }],
   },
   {
     id: 'marketingskills',
@@ -210,7 +207,7 @@ const PACKS = [
     blurb: "Corey Haines's marketing skills: copy, SEO, CRO, ads, email, pricing, launches, analytics and more.",
     category: 'Marketing',
     aliases: ['corey', 'coreyhaines'],
-    sources: [{ repo: 'coreyhaines31/marketingskills', clone: 'marketingskills', path: 'skills', ref: '68882ca594fc09dccb6385118df4b06ded66a26e' }],
+    sources: [{ repo: 'coreyhaines31/marketingskills', clone: 'marketingskills', path: 'skills', ref: '64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1' }],
   },
   {
     id: 'linkedin',
@@ -218,7 +215,7 @@ const PACKS = [
     blurb: 'LinkedIn posts, comments, replies, hooks, profiles and analytics, each drafted for your approval.',
     category: 'Marketing',
     aliases: ['linkedin-skills'],
-    sources: [{ repo: 'sergebulaev/linkedin-skills', clone: 'linkedin-skills', path: 'skills', ref: 'c6a9c4183d6d9d3136e7b887e485361f0406a27b' }],
+    sources: [{ repo: 'sergebulaev/linkedin-skills', clone: 'linkedin-skills', path: 'skills', ref: '5fee38cb1736ff6e28d6cb2360fd04239622517f' }],
   },
   {
     id: 'baoyu',
@@ -235,7 +232,7 @@ const PACKS = [
     blurb: 'Answers shaped for a reader with ADHD: next action first, numbered steps, no tangents, visible wins.',
     category: 'Productivity',
     aliases: ['adhd'],
-    sources: [{ repo: 'ayghri/i-have-adhd', clone: 'i-have-adhd', path: 'skills', ref: '08ef2113990e2578f5f3097763211f0d53dc0f87' }],
+    sources: [{ repo: 'ayghri/i-have-adhd', clone: 'i-have-adhd', path: 'skills', ref: '658a9d0ff51e087300d864d8fa3569426337f997' }],
   },
   // The owner's 24 Nov list (#408): one pack per category, several one-skill repos in it, each pinned to one commit.
   {
@@ -245,7 +242,7 @@ const PACKS = [
     category: 'Design',
     aliases: ['logo', 'charts'],
     sources: [
-      { repo: 'kaankiziltug/logo-design-skill', clone: 'logo-design-skill', path: 'skills', ref: 'e9eaddc07895575253d6663320354a708f53e955' },
+      { repo: 'kaankiziltug/logo-design-skill', clone: 'logo-design-skill', path: 'skills', ref: '9e92d677c1c4b971c13f492d62d81a3de7d27442' },
       // The skill is the repo root itself, as in anatomy.
       { repo: 'larashero3-dotcom/lieflat-charts', clone: 'lieflat-charts', path: '', rootSkill: 'lieflat-charts', ref: '4b4e75bde11cbef44263de769f3705db54bbb277' },
     ],
@@ -257,7 +254,7 @@ const PACKS = [
     category: 'Media',
     aliases: ['animation', 'motion'],
     sources: [
-      { repo: 'nolangz/pixel2motion', clone: 'pixel2motion', path: '', rootSkill: 'pixel2motion', ref: 'e9faedb28930df0da2acf17da00c80730a78cfe8' },
+      { repo: 'nolangz/pixel2motion', clone: 'pixel2motion', path: '', rootSkill: 'pixel2motion', ref: '79e1304f1e6f8bebcb89ea31ca014c4ff0964d4c' },
       { repo: 'JDhruv14/line-art-animation', clone: 'line-art-animation', path: '', rootSkill: 'line-art-animation', ref: 'f9be468823ce9efa763be038dca1a90077d2404e' },
     ],
   },
@@ -338,6 +335,7 @@ for (const pack of PACKS) {
         .map(([id, dir]) => ({ id, description: shortDescription(readDescription(dir)) }));
       entry.sources.push({
         type: 'git', repo: source.repo, path: source.path, ...(source.rootSkill ? { rootSkill: source.rootSkill } : {}), ...(source.ref ? { ref: source.ref } : {}), skills,
+        ...(source.only ? { only: source.only } : {}), ...(source.skip ? { skip: source.skip } : {}),
       });
     }
   }

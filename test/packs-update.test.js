@@ -37,15 +37,15 @@ test('packs-update: a passing pack moves its pin and skill list; a failing pack 
     const good = createRemote(box.remotes, 'acme/good', { alpha: 'Alpha.' });
     const bad = createRemote(box.remotes, 'acme/bad', { beta: 'Beta.' });
     createRemote(box.remotes, 'acme/head', { gamma: 'Gamma.' });
-    const goodOld = headSha(good);
+    const goodOld = 'v1.0.0';
     const badOld = headSha(bad);
-    writeSkills(good, { delta: 'Delta.' });
+    writeSkills(good, { delta: 'Delta.', excluded: 'Do not restore.' });
     commitAll(good, 'add delta');
     fs.writeFileSync(path.join(bad, 'skills', 'beta', 'SKILL.md'), '---\nname: beta\n---\n');
     commitAll(bad, 'break beta');
     const file = setup(box, [
       { id: 'sigma', title: 'Sigma', blurb: 'x', aliases: [], bundled: true },
-      pack('good', 'acme/good', goodOld, ['alpha']),
+      pack('good', 'acme/good', goodOld, ['alpha'], { skip: ['excluded'] }),
       pack('bad', 'acme/bad', badOld, ['beta']),
       pack('head', 'acme/head', null, ['gamma']),
     ]);
