@@ -18,24 +18,7 @@ Sigmaskills/
 ├── .github/                  Issue forms · PR template · Release and Registry sync workflows
 ├── .agents/skills/           Vendored dev skills for people who work here (not shipped)
 ├── skills-lock.json          Pins those dev skills; see below
-├── sigmareview/              SKILL.md · agents/ · references/
-├── sigmaimprove/             SKILL.md · agents/ · references/
-├── sigmaship/                SKILL.md · agents/ · references/
-├── sigmaloop/                SKILL.md · agents/ · references/
-├── sigmataste/               SKILL.md · agents/ · references/ (lenses/)
-├── sigmatour/                SKILL.md · agents/ · references/ · assets/ (tour template) · scripts/ (sigmatour.py)
-├── sigmawrite/               SKILL.md · agents/ · references/ · template.html
-├── sigmaresearch/             SKILL.md · agents/ · references/ · scripts/ (readers, source-log counter)
-├── sigmadeeplook/             SKILL.md · agents/ · references/ · scripts/ (look.py and its type modules)
-├── sigmadebug/               SKILL.md · agents/
-├── sigmacorrect/             SKILL.md · agents/
-├── sigmacreate/              SKILL.md · agents/
-├── sigmacourse/              SKILL.md · agents/ · references/
-├── sigmafinanceman/          SKILL.md · references/ · agents/ · assets/ · scripts/ (finman.py and its fin_* modules)
-├── sigmagamemaster/          SKILL.md · agents/ · references/ (one knowledge file per game design area)
-├── sigmasetup/               SKILL.md · agents/ · references/ · scripts/
-├── sigmaask/                 SKILL.md · agents/ · references/ · scripts/
-└── sigmacreatearena/ SKILL.md · agents/ · references/ · kit/
+└── sigma*/                   One folder per skill: SKILL.md · agents/ · references/, plus scripts/ or assets/ where it needs them
 ```
 
 Each top-level folder with a `SKILL.md` is one installable skill. The folder name, the frontmatter `name`, and the `--skill` id are the same.
@@ -62,7 +45,7 @@ To run the skills themselves on a small fixture game, use `node scripts/eval-ski
 
 No GitHub workflow runs tests (owner 2026-11-08: the failure mails). Run `npm test` locally before every merge; `package.json` requires Node.js 22 or newer (`engines.node`). Only the Release and Registry sync workflows remain, both started by hand.
 
-The land step of a pull request ends with one line in the toolkit checkout: pull it, then run `python3 scripts/project_skills.py --global` (AGENTS.md has the exact line). It installs `main` on the PC, the dev box and the Spark. If a machine is off, its line says FAIL and the other machines still update. This line is the only install of a merge: no hook or timer installs skills. A machine that was off, or a PC whose owner was logged off, catches up at the next land step, or when you run the command again.
+The land step of a pull request ends with the global install line in AGENTS.md (**Merging**): it installs `main` on the PC, the dev box and the Spark.
 
 ### Adding, renaming, or removing a skill
 

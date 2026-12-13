@@ -52,7 +52,7 @@ In a color terminal it opens the full-screen wizard, drawn in the [DESIGN.md](ht
 
 The summary groups the result by pack, lists each destination with its method, names every skill it kept and why, and ends with the call syntax for Claude Code, Codex, and Pi.
 
-`--classic` opens the older line-by-line installer instead. It also opens for `--static`, `--no-color`, `--json`, `NO_COLOR`, `TERM=dumb`, `CI`, redirected output, or a session that is not a TTY. The rest of this section describes that installer.
+`--classic` opens the older line-by-line installer instead. It also opens wherever the wizard cannot draw, in [plain mode](#plain-mode). The rest of this section describes that installer.
 
 ### Classic installer
 
@@ -321,7 +321,7 @@ Your personal instructions for a skill live in one file outside every skill fold
 
 - Edit your lines in that file: `~/.agents/.sigmaskills/custom/<id>.md`. The block in each `SKILL.md` is rewritten from it on every run. A line typed into a block is not lost: the next run takes it into the file.
 - The file keeps your lines without the blank lines around them and without trailing spaces, so a change that is only such whitespace is not taken in.
-- Delete the file, and the next run rebuilds it from the blocks. Leave it empty, and the copies' blocks go empty.
+- Delete the file, and the next run rebuilds it from the blocks.
 - When the file and a block both changed since the last run, the file wins. The block's lines are saved beside it, byte for byte and once, as `<id>.saved-<date>-<n>.md`, and the run prints that path.
 - The first run after an upgrade moves each non-empty block into its file. A second, different block is saved the same way. Nothing is deleted.
 - A file that holds a marker (`<sigmaskills-custom>` or `</sigmaskills-custom>`) is not written into any skill. The run prints the file's path.
