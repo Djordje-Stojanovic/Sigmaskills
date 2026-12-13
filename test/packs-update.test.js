@@ -40,6 +40,7 @@ test('packs-update: a passing pack moves its pin and skill list; a failing pack 
     const goodOld = 'v1.0.0';
     const badOld = headSha(bad);
     writeSkills(good, { delta: 'Delta.', excluded: 'Do not restore.' });
+    fs.writeFileSync(path.join(good, 'skills', 'excluded', 'SKILL.md'), 'No frontmatter');
     commitAll(good, 'add delta');
     fs.writeFileSync(path.join(bad, 'skills', 'beta', 'SKILL.md'), '---\nname: beta\n---\n');
     commitAll(bad, 'break beta');

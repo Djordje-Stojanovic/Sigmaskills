@@ -1,4 +1,4 @@
-{"generatedBy":"scripts/sigmaask-catalog.js","release":"0.35.0","retired":{"sigmaperformance":"sigmareview","sigmawritegui":"sigmawrite","sigmafork":"sigmatour","sigmarefactor":"sigmamusk","sigmareset":"sigmamusk","sigmadesign":"frontend-design and the design-md pack, with sigmataste","sigmaspeedloop":"sigmaclimb","sigmabrief":"sigmaloop","sigmahuman":"sigmawrite","sigmaboat":"sigmacollab"},"packs":[
+{"generatedBy":"scripts/sigmaask-catalog.js","release":"0.35.1","retired":{"sigmaperformance":"sigmareview","sigmawritegui":"sigmawrite","sigmafork":"sigmatour","sigmarefactor":"sigmamusk","sigmareset":"sigmamusk","sigmadesign":"frontend-design and the design-md pack, with sigmataste","sigmaspeedloop":"sigmaclimb","sigmabrief":"sigmaloop","sigmahuman":"sigmawrite","sigmaboat":"sigmacollab"},"packs":[
   {"id":"sigma","title":"Sigma","blurb":"Review, improve, ship, research and write. The first-party Sigma skills.","refs":{},"sources":["Djordje-Stojanovic/Sigmaskills@main/"],"skills":[
    ["sigmareview","Find and prove every bug, security hole, and slow path"],
    ["sigmaimprove","Living per-category backlog of ideas versus the world's best"],
@@ -24,7 +24,7 @@
    ["sigmasetup","Set up a repo for the installed packs and sync your house rule files"],
    ["sigmaask","Which skill, and what next, from what is on this machine"]
   ]},
-  {"id":"mattpocock","title":"Matt Pocock","blurb":"Skills for real engineers: grill, spec, TDD, triage, deep modules.","refs":{"mattpocock/skills":"7dd7987c1ed67ba8703b93955830fc755546ec21"},"sources":["mattpocock/skills@7dd7987c1ed67ba8703b93955830fc755546ec21/skills"],"skills":[
+  {"id":"mattpocock","title":"Matt Pocock","blurb":"Skills for real engineers: grill, spec, TDD, triage, deep modules.","refs":{"mattpocock/skills":"dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf"},"sources":["mattpocock/skills@dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills"],"skills":[
    ["ask-matt","Ask which skill or flow fits your situation."],
    ["chief-of-staff","Pursue a long-running goal in a single session by co-ordinating subagents."],
    ["claude-handoff","Hand the current conversation off to a fresh background agent that picks up the work immediately."],
@@ -81,7 +81,7 @@
    ["threejs-shaders","Custom GLSL vertex and fragment shaders: uniforms, varyings, shader chunks, extending built-in"],
    ["threejs-textures","Three.js textures: image loading, color spaces, UV channels and transforms, texture types from"]
   ]},
-  {"id":"hyperframes","title":"HyperFrames","blurb":"HTML to video: the HyperFrames skill, CLI, registry, media and slideshows, plus the student kit.","refs":{"heygen-com/hyperframes":"e6813d38af67f53d463d8107223f3151f0635d1e","nateherkai/hyperframes-student-kit":"10511e5af86fc47756ea89803b397422e2d89284"},"sources":["heygen-com/hyperframes@e6813d38af67f53d463d8107223f3151f0635d1e/skills","nateherkai/hyperframes-student-kit@10511e5af86fc47756ea89803b397422e2d89284/.agents/skills"],"skills":[
+  {"id":"hyperframes","title":"HyperFrames","blurb":"HTML to video: the HyperFrames skill, CLI, registry, media and slideshows, plus the student kit.","refs":{"heygen-com/hyperframes":"881a2e55f37e5dd7cb527e8d5f1089b4774704ea","nateherkai/hyperframes-student-kit":"10511e5af86fc47756ea89803b397422e2d89284"},"sources":["heygen-com/hyperframes@881a2e55f37e5dd7cb527e8d5f1089b4774704ea/skills","nateherkai/hyperframes-student-kit@10511e5af86fc47756ea89803b397422e2d89284/.agents/skills"],"skills":[
    ["figma","Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames"],
    ["hyperframes","Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video),"],
    ["hyperframes-cli","HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project"],

@@ -32,8 +32,11 @@ export function checkSource(source, root, siblings, repoRoot, ownedElsewhere) {
     for (const id of findSkillDirs(path.join(repoRoot, sub)).keys()) found.delete(id);
   }
   if (found.size === 0) return { problems: ['no SKILL.md found'] };
+  const { only, skip } = source;
+  const selected = [...found.entries()]
+    .filter(([id]) => (!only || only.includes(id)) && !skip?.includes(id) && !ownedElsewhere(source, id));
   const problems = [];
-  for (const [id, dir] of found) {
+  for (const [id, dir] of selected) {
     try {
       parseSkillFrontmatter(fs.readFileSync(path.join(dir, 'SKILL.md'), 'utf8'));
     } catch (err) {
@@ -42,9 +45,7 @@ export function checkSource(source, root, siblings, repoRoot, ownedElsewhere) {
   }
   if (problems.length > 0) return { problems };
   const old = new Map((source.skills || []).map((skill) => [skill.id, skill]));
-  const { only, skip } = source;
-  const skills = [...found.entries()]
-    .filter(([id]) => (!only || only.includes(id)) && !skip?.includes(id) && !ownedElsewhere(source, id))
+  const skills = selected
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([id, dir]) => old.get(id) || {
       id, description: describe(dir), ...(source.transform === 'design-md' ? { group: 'Other' } : {}),

@@ -26,7 +26,7 @@
           "type": "git",
           "repo": "mattpocock/skills",
           "path": "skills",
-          "ref": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+          "ref": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
           "skills": [
             {
               "id": "ask-matt",
@@ -276,7 +276,7 @@
           "type": "git",
           "repo": "heygen-com/hyperframes",
           "path": "skills",
-          "ref": "e6813d38af67f53d463d8107223f3151f0635d1e",
+          "ref": "881a2e55f37e5dd7cb527e8d5f1089b4774704ea",
           "skills": [
             {
               "id": "figma",
