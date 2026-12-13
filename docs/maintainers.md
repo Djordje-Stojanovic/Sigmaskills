@@ -18,7 +18,7 @@ Sigmaskills/
 ├── .github/                  Issue forms · PR template · Release and Registry sync workflows
 ├── .agents/skills/           Vendored dev skills for people who work here (not shipped)
 ├── skills-lock.json          Pins those dev skills; see below
-└── sigma*/                   One folder per skill: SKILL.md · agents/ · references/, plus scripts/ or assets/ where it needs them
+└── sigma*/                   One folder per skill: SKILL.md · agents/, plus the references/, scripts/, assets/ or templates it needs
 ```
 
 Each top-level folder with a `SKILL.md` is one installable skill. The folder name, the frontmatter `name`, and the `--skill` id are the same.

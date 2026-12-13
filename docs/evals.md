@@ -4,7 +4,7 @@ A skill is a set of instructions, so an edit can quietly break what it produces.
 
 ## Layer 1: contract checks (`scripts/eval-contracts.js`)
 
-`scripts/eval-contracts.js` holds one check per skill. A check reads what a run left behind (the files and the final chat reply) and lists every way it breaks the skill's documented output. An empty list is a pass. Only the live runner below calls it: its `npm test` file, sample outputs and near-miss trigger prompts were cut on 2026-11-08.
+`scripts/eval-contracts.js` holds one check per skill. A check reads what a run left behind (the files and the final chat reply) and lists every way it breaks the skill's documented output. An empty list is a pass. Only the live runner below calls it: its `npm test` file was cut on 2026-11-08, and the sample outputs and near-miss prompts that file read on 2026-12-13 (#482).
 
 What each check requires:
 
