@@ -42,6 +42,7 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ### Changed
 
+- **Deslop, owner 2026-12-13 (#482).** Dead eval fixtures are gone (`test/fixtures/eval-samples/`, `test/fixtures/skill-triggers.json`): no code has read them since their test was cut on 2026-11-08 (#272). `docs/audits/AUDIT-2026-09-29.md` is gone: its text is closed issue #63. `docs/evals.md`, `docs/maintainers.md` and `docs/installer.md` lose stale or repeated lines; each fact keeps one home. No skill, installer or script behavior changes.
 - **`sigmaclimb`: the yardstick and the final re-run are grill choices, not defaults.** A clear win is measured once, a small win twice; a crew re-measures a win only when the champion changed since. (owner, 2026-12-13)
 - **`sigmaclimb` asks instead of hardcoding.** The grill asks what the owner cares about and which shortcuts are off-limits, offers a yardstick when a true score is slow, and shows the loop rhythm (`bold_every`, `category_switch_after`, `confirm_below`) as rulings he can change. The stop line re-measures the start and the champion fresh before `REPORT.md`; a crew re-measures a win on the current champion before promotion. `harnesses.md` records what Antigravity `/teamwork` does. (#478)
 

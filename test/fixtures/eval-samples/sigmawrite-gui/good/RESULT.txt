@@ -1,2 +1,0 @@
-[Project status](status-board.html)
-The checks pass. Choose the next step on the board.

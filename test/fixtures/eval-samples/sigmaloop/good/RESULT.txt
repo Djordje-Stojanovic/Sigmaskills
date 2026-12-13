@@ -1,9 +1,0 @@
-Loop file: .scratch/loops/overnight.md
-
-```text
-/goal Snake Lite issues 1 and 2 are done: `npm test` prints "pass" and both issue files are ticked, or it is 07:00 Europe/Vienna. Every turn: read .scratch/loops/overnight.md first and follow it exactly; never schedule a wake or poll; print the test output at the end of each turn. Limits: commit on a feature branch only; no merge.
-```
-
-Notes:
-- Ruling: crew is solo, because the repo names no sub-agent rule.
-- Before you paste it: set an unattended permission mode.
