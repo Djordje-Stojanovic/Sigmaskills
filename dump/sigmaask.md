@@ -137,9 +137,9 @@ Use these when no Sigma skill fits, or when the user already works in that pack.
 | Matt Pocock | `grill-with-docs` → (`prototype`) → `to-spec` → `to-tickets` → `implement` or `implement-spec` (with `tdd` and `code-review`) → `retro`. On-ramps: `triage` for incoming issues, `diagnosing-bugs`, `wayfinder`. His router is `ask-matt`. |
 | Superpowers | `brainstorming` → `writing-plans` → `executing-plans` or `subagent-driven-development` → `test-driven-development` → `requesting-code-review` → `finishing-a-development-branch`. `systematic-debugging` for bugs. |
 | Agent Skills (Addy Osmani) | `idea-refine` → `spec-driven-development` → `planning-and-task-breakdown` → `incremental-implementation` → `code-review-and-quality` → `shipping-and-launch` |
-| tstack | PR tools: `file-pr`, `babysit-pr`, `takeover`, `modernize`, `leaving-pr-comments`; `council` and `full-send` on their trigger words |
+| tstack | PR tools: `file-pr`, `babysit-pr`, `takeover`, `modernize`; `council` and `full-send` on their trigger words |
 | Ponytail | the smallest change that works; `ponytail-review` and `ponytail-audit` for reports |
-| Design | `frontend-design` (Anthropic), `impeccable`, `taste-skill`, `hallmark`, `emil-kowalski`, the design-md pack (pick 3 at a time); SigmaTaste for the critique |
+| Design | `frontend-design` (Anthropic), `impeccable`, `taste-skill`, `emil-kowalski`, the design-md pack (pick 3 at a time); SigmaTaste for the critique |
 | Documents | Anthropic: `docx`, `pdf`, `pptx`, `xlsx` |
 | Video and slides | HyperFrames: `hyperframes`, `slideshow` |
 | Research | SigmaResearch; `last30days` for the last month only; Matt's `research` for a cited file in the repo |

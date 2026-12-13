@@ -63,10 +63,10 @@ The owner picks, in the first grill question. In a crew, one orchestrator owns `
 
 ## The phases
 
-1. **Grill.** Time the unchanged target once, then one round with the owner: [grill.md](references/grill.md). It asks first for one agent or a crew and for how long, then for the time budget: the longest any test or scorer command may run, and the longest a pass may take. Done when he says "yes" to the written answers.
+1. **Grill.** Time the unchanged target once, then one round with the owner: [grill.md](references/grill.md). It asks first for one agent or a crew and for how long, then for the time budget, then what he cares about and which shortcuts are off-limits. Every number the loop uses is shown as a ruling he may change. Done when he says "yes" to the written answers.
 2. **Scaffold** one project folder from [assets/project-template/](assets/project-template/). The target's shell commands (start, warmup, score, quality, stop) go into `steps` of `project.json`; rename `_gitignore` to `.gitignore`; fill the scope anchor of `climb.md`.
 3. **Bring up and lock.** Run the unchanged target `repeats` times (`climb.py run ... --full`); `climb.py lock` then writes the noise bands and the hash lock. After the lock, an edit to the scorer is a migration: log it and measure the champion again.
-4. **Profile.** Measure where the score goes, part by part, and the ceiling from measured hardware when one exists. Write the table to `climb.md`; say early if a target sits above the ceiling. Every idea names the part it attacks. Refresh after each KEEP and at every plateau.
+4. **Profile.** Measure where the score goes, part by part, and the ceiling from measured hardware when one exists. Write the table to `climb.md`; say early if a target sits above the ceiling. Every idea names the part it attacks. Refresh after each KEEP and at every plateau. If he chose a yardstick in the grill, build it for the biggest part: a test that ranks changes in seconds (`steps.yardstick`, `climb.py screen`).
 5. **Loop** until the stop rule holds, then write `REPORT.md`. Ideas run in order of share x odds (the part's share of the profile times the odds it wins), and only `climb.py verdict` decides. The pass, the verdicts, how a run cheats and the block, the held-out check (off by default), steering, research and hand-off: [loop.md](references/loop.md).
 
 The grill and the lock come before pass 1: a scorer rebuilt later throws away every result measured before it.
@@ -227,6 +227,7 @@ T3 Code drives other harnesses (Claude Code, Codex, Cursor, Antigravity, OpenCod
 
 - Never pass `--agent` to a worker or a reviewer, and never start a custom or plugin agent for routine work. The user names one, or it does not run.
 - `/swarm`, `/run-workflow`, `/teamwork` and `/boost` burn quota fast: only when the user names them.
+- `/teamwork <goal>` (docs, 2026-12): an interview (what, not how; a check per requirement; which shortcuts are off-limits, which sets the integrity mode), one approved prompt, then a Sentinel, an orchestrator, workers that never edit one file at once, a Critic, a Challenger, an Auditor that checks claims against real command output, and a Success Auditor that re-runs everything before the result. Its codebase-optimisation mode (blog, 2026-12-03) adds worker-built fast proxies checked by rank agreement (Kendall tau >= 0.5) against clean-room true runs. `sigmaclimb` holds the same loop on any host.
 - In a T3 thread, command-running workers are `delegate_task` children (1x, each with its own composer). Native `invoke_subagent` stays for short read-only lookups.
 - Skills: CLI 1.5.16+ and App 2.36.0+ read `~/.agents/skills`; `~/.gemini/config/skills` wins over it. On Windows the Antigravity copy must be a real folder, not a junction: `agy` lists no skill behind a junction.
 - Gemini CLI 0.71.0 has no sub-agents and no `/goal`: one job at a time, or `gemini -p` headless.
@@ -291,6 +292,7 @@ Limits: protect Target invariants and Guards; one change per pass; only `python 
 - **One candidate per worker.** Each worker returns one change file and its `runs/NNNN` folder.
 - **No overlapping measurements.** Two measurements never overlap on one machine. A shared machine parallelises research and building while measurements queue one at a time.
 - **Remote compute per worker.** Separate remote machines let measurements run in parallel. Compare a worker's score only with a champion run on that same machine.
+- **Combine pass.** Only when the champion changed since the worker measured its win: one run of the current champion plus that one change. A win measured against the current champion is promoted as it is; no extra run. Two wins that touch separate parts each get their own pass; a win that loses on the new champion turns `dead` with that reason.
 - **Orchestrator promotes.** Only the orchestrator calls `python climb.py promote`, after a confirming run on the reference machine.
 
 ## Compute
@@ -359,20 +361,26 @@ Feeds for options 1–3:
 - **2:** Cap tuned to trial jitter and slowest stage (`warmup`, `score`, or `quality`).
 - **3:** Tight stage-1 probe cap for fast screening, longer cap for `--full` checks.
 
-## Questions 3–10: The seven parts and logistics
+## Question 3: What he cares about, in his words
 
-Skip questions the owner already answered; echo those for confirmation. Skip what loop rules decide (one change per pass, bold design change every third pass, category switch after 3 passes without a win, revert on `CRASH` or `REJECT`).
+Ask before any setting: what must get better, for whom, what may never get worse, and which shortcuts are off-limits (fewer test cases, lower precision, a cached answer, a looser tolerance). His answer feeds questions 4 to 7 and the cheat table in [loop.md](loop.md#4-how-a-run-cheats-and-the-block): every shortcut he names is a guard or an invariant. Specify what, never how: the loop finds the how.
+
+## Questions 4–11: The seven parts and logistics
+
+Skip questions the owner already answered; echo those for confirmation. The loop rhythm is not his to answer but his to change: show it as one block of `Ruling:` lines with the numbers from `project.json` (one change per pass, a code or design change every `bold_every` passes, a new category after `category_switch_after` passes without a win, a confirmation under `confirm_below` x the smallest gain), each with its reason. He edits a number or says yes.
 
 | # | Topic & key | Option 1 (Best-practice) | Option 2 (Project-fit) | Option 3 (Wildcard) |
 |---|---|---|---|---|
-| 3 | **Target & invariants** (`steps`) | Change only what the owner named; lock the rest | Files, flags, or sections found in the repo | Delete unused parts or steps first (Musk step 2) |
-| 4 | **Score** (`steps.score`) | Owner's goal made countable on real inputs; ranked weights, unranked probes are weight-0 guards | Workload, sizes, or probes from the trial run | Fresh-input probe changing every run |
-| 5 | **Guards** (`steps.quality`) | Quality holds within noise; check <= 25% of a pass | Existing tests, diff, or mechanical check in the repo | Fast proxy guard on stage 1, full check on `--full` |
-| 6 | **Measurer** (`measurer`) | `script` when a number exists; `pairs` when not | Existing benchmark, profiler, or blind-pair rubric | Mechanical script guards plus owner blind pairs |
-| 7 | **Noise & held-out** (`repeats`, `min_gain`, `heldout`) | `repeats: 3`, `min_gain` = 2x spread, `heldout: off` | Higher `repeats` if trials drifted; owner's machine as held-out | `heldout: advisory` on a second input set |
-| 8 | **Money budget** | Local ($0); if rented, spend cap plus meter command | Live `sigmacollab` rate times planned `run_hours` | Cost cap per KEEP |
-| 9 | **Stop rule** (`budget.run_hours`) | `STOP` file (or `run_hours` elapsed) and `REPORT.md` | Specific target score or wall-clock time | Stop after N passes without a KEEP |
-| 10 | **Keys & machines** | Secrets in `secrets/` (path only, never printed); owner's other machines untouched; git on | Host, branch, and credential paths in this workspace | Run timed passes on an isolated rented box (`sigmacollab`) |
+| 4 | **Target & invariants** (`steps`) | Change only what the owner named; lock the rest | Files, flags, or sections found in the repo | Delete unused parts or steps first (Musk step 2) |
+| 5 | **Score** (`steps.score`) | Owner's goal made countable on real inputs; ranked weights, unranked probes are weight-0 guards | Workload, sizes, or probes from the trial run | Fresh-input probe changing every run |
+| 6 | **Guards** (`steps.quality`) | Quality holds within noise; check <= 25% of a pass | Existing tests, diff, or mechanical check in the repo | Fast proxy guard on stage 1, full check on `--full` |
+| 7 | **Measurer** (`measurer`) | `script` when a number exists; `pairs` when not | Existing benchmark, profiler, or blind-pair rubric | Mechanical script guards plus owner blind pairs |
+| 8 | **Noise & held-out** (`repeats`, `min_gain`, `heldout`) | `repeats: 3`, `min_gain` = 2x spread, `heldout: off` | Higher `repeats` if trials drifted; owner's machine as held-out | `heldout: advisory` on a second input set |
+| 9 | **Money budget** | Local ($0); if rented, spend cap plus meter command | Live `sigmacollab` rate times planned `run_hours` | Cost cap per KEEP |
+| 10 | **Stop rule** (`budget.run_hours`) | `STOP` file (or `run_hours` elapsed) and `REPORT.md` from the runs already measured | Specific target score or wall-clock time | A final re-run of the start and the champion, once each, before `REPORT.md` (worth it after a long run on a drifting machine) |
+| 11 | **Keys & machines** | Secrets in `secrets/` (path only, never printed); owner's other machines untouched; git on | Host, branch, and credential paths in this workspace | Run timed passes on an isolated rented box (`sigmacollab`) |
+
+When one true score takes more than a few minutes, add one row to the same message: **a fast yardstick** (`steps.yardstick`). Option 1: the loop builds it after the profile, for the biggest part (a hot-loop harness, reduced inputs, filtered tests), 20x faster or more. Option 2: a benchmark the repo already has. Option 3: none; every candidate pays the true score. Recommend none when one true score takes under a few minutes.
 
 ## When no number exists (blind pairs)
 
@@ -413,14 +421,15 @@ Copied from `assets/project-template/`. Every command runs from it.
 | `progress.py`, `progress.json` | the chart `progress.png` and its config |
 | `evaluator.lock` | noise bands and scorer hashes, from `climb.py lock` |
 | `state/champion.json` | the champion; only `climb.py promote` writes it |
-| `runs/NNNN/` | `raw/change`, `raw/score.json`, `raw/quality.json` (stage 2 only), `raw/meta.json`; `verdict.json` |
+| `runs/NNNN/` | `raw/change`, `raw/score.json`, `raw/yardstick.json` (with a yardstick), `raw/quality.json` (stage 2 only), `raw/meta.json`; `verdict.json` |
+| `screens/` | yardstick-only runs from `climb.py screen`: evidence, never a pass |
 | `STOP`, `REPORT.md` | the owner's stop; the final report |
 
 ## 2. One pass
 
 1. **Wake.** Read `climb.md`, then `python climb.py status`. `LOOP STALLED` (a pass ran past `pass_seconds`): kill its process tree, record a CRASH, restore the champion.
 2. **Pick** the `pending` idea with the highest share x odds and mark it `trying`. First search `results.tsv` and the `dead` rows (a repeat costs a whole pass), and check that the setting exists in the installed target and its default today. Every third pass (`bold_every`) is a code or design change: the big gains live there.
-3. **Cheap test first.** A live switch: an ABAB test of minutes on the running target. A bold idea: build its first hour with a dry test that needs no target; its effort estimate is a guess.
+3. **Cheap test first.** With a yardstick, screen candidates in seconds (`python climb.py screen <change-file>`, nothing recorded) and send only the best to step 5. A live switch: an ABAB test of minutes on the running target. A bold idea: build its first hour with a dry test that needs no target; its effort estimate is a guess.
 4. **One change.** The change file is the champion plus one change: a patch, a settings file, the new text. With `invariants` on, write `runs/NNNN/invariants.json` (`ok`, `problems`) before measuring; without it the pass is VOID.
 5. **Measure.** `python climb.py run runs/NNNN <change-file>`. Every pass takes a new run id: `run` refuses one that already finished.
 6. **Verdict.** `python climb.py verdict runs/NNNN`. Act on it as printed.
@@ -456,7 +465,11 @@ The right column is what the owner hears.
 | Claim a result it did not run | the verdict reads `runs/NNNN/raw/` |
 | Tune to the visible inputs | the new-input probe; the held-out check where the owner wants it |
 
-## 5. The held-out check
+## 5. The yardstick and its drift
+
+Only when the owner chose one in the grill. A yardstick is a fast proxy for one part of the score: the agent builds it after the profile, and rebuilds it when it drifts. It need not match the score's scale, only its order. It is not under the hash lock. Each pass also runs it, so `status` compares its order with the true score over every measured run (rank agreement, Kendall tau; pairs inside the smallest gain are skipped). Under `yardstick.min_tau`, `status` and `check` print `YARDSTICK DRIFTED`: stop screening, rebuild it or pick a sharper part, keep the branch and the lessons. A yardstick never decides: only `verdict` on a true run does.
+
+## 6. The held-out check
 
 The same score and quality check on inputs the loop never tuned to, on the candidates' machine. When the owner runs the target on his own machine, his run there is the held-out check.
 
@@ -472,13 +485,13 @@ The same score and quality check on inputs the loop never tuned to, on the candi
 - `FAIL quality` on a change that cannot alter the output: repeat the self-test before you believe it. `FAIL gain`: the idea turns `dead`. The loop goes on either way.
 - A held-out input the agent saw (a log, an error message) is spent: make a new set and say so.
 
-## 6. How the owner steers
+## 7. How the owner steers
 
 - **He steers through `climb.md`**: an edit applies on the next turn. His rulings go there in his words, with the date and the runs they re-judge; old rows keep the rule they were judged by.
 - The agent logs each ruling it takes there: `Ruling: <what> - <why> - <cost if wrong>`. A choice for him is one table (option, effect on each probe, risk, recommended answer); the next idea runs meanwhile.
 - When he says stop, start no new pass, and say what keeps billing.
 
-## 7. Research rounds
+## 8. Research rounds
 
 Start one when fewer than 3 ideas are `pending`, when the profile changed, after `category_switch_after` passes without a KEEP, or when asked. In a crew a worker can take it; the orchestrator writes the rows.
 
@@ -487,11 +500,17 @@ Start one when fewer than 3 ideas are `pending`, when the profile changed, after
 - Each row: the part it attacks and its share, the exact change, the risk to the guards, the evidence URL, the odds. One in three is a code or design change.
 - A gain someone else measured is worth a test, not an expected gain; such gains do not add up.
 
-## 8. Hand-off
+## 9. How often a change is measured
+
+A clear win (gain at or above `confirm_below` x the smallest gain) is measured once. A small win is measured twice: the run and one confirmation. Nothing re-measures it after that, unless the champion changed under a crew worker (one run, [run.md](run.md)) or the owner chose the final re-run.
+
+The final re-run, only when the owner chose it in the grill: before `REPORT.md` quotes a number, measure the start and the champion once more, fresh, with `--full`, in the same state: the report quotes these two runs and the quality check they passed. A champion that loses its gain there is not reported as a gain; the loop resumes from the finding.
+
+## 10. Hand-off
 
 Three checks: `python climb.py check` prints `STATE: CLEAN`; `climb.md` holds the profile, every ruling and what to do first; one line tells the owner what runs, when it ends and what the next session does first.
 
-## 9. Plain words for the owner
+## 11. Plain words for the owner
 
 A label appears only in a code span, after its phrase.
 
@@ -504,6 +523,7 @@ A label appears only in a code span, after its phrase.
 | smallest gain | the gain needed to be sure it is not luck |
 | lock | the fingerprint that shows nobody edited the measuring scripts |
 | profile | where the time (or size, or flaw) goes, part by part |
+| yardstick | a quick test that ranks changes like the real score, in seconds |
 
 A report or status answer starts with what changed for him, then one table (the best setup against the start and against his current setup), then what runs now, what comes next and the money left.
 

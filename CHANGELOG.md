@@ -32,6 +32,10 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Removed
+
+- **Unused skills, owner 2026-12-13.** The Hallmark pack leaves the registry and the global set (`CORE_PACKS`); `leaving-pr-comments` leaves tstack and `animation-performance` leaves Emil Kowalski. `scripts/packs-snapshot.js` takes a `skip` list so a refresh does not bring them back. Machines drop them with `uninstall hallmark leaving-pr-comments animation-performance --global --yes`.
+
 ### Added
 
 - **`sigmaclimb` yardstick.** An optional fast proxy step (`steps.yardstick`) and `climb.py screen <change>` rank candidates in seconds without a pass. `status` and `check` compare its order with the true score over every measured run (Kendall tau, pairs inside the smallest gain skipped) and print `YARDSTICK DRIFTED` under `yardstick.min_tau` (0.5). A broken yardstick never costs a pass, and it sits outside the hash lock so it can be rebuilt. (#478)
