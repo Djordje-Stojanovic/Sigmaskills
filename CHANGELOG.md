@@ -32,6 +32,17 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.36.0] — 2026-12-14
+
+### Added
+
+- **First-class 8-harness support across `registry/harnesses.md`, `sigmaloop`, `sigmaclimb`, and the installer:** adds **DeepSeek Harness (`dsh`)** (`0.3.0-rc.2`) as a first-class harness in the installer (`--agent dsh` / `deepseek-harness`) and alongside **Codex** (`0.177.4`), **Claude Code** (`2.1.346`), **Antigravity** (`CLI 1.5.30` / `App 2.40.0`), **T3 Code** (`0.1.16` / `0.1.17-nightly`), **Cursor / Grok Build** (`agent` `2026.12.14` / unified `grok` `2.0.13` / `@cursor/sdk` `1.5.4`), **OpenCode** (`2.5.1`), and **Pi** (`1.10.0`), all verified against the last 8 weeks of official changelogs and live installs.
+- **Self-maintaining mechanical freshness check (`npm run harnesses:check`):** adds `registry/harnesses.json` (official changelog URLs, docs URLs, version commands, verified versions, and `lastChecked` dates) and `scripts/check-harnesses.mjs` to catch synced-copy drift, stale harness metadata (> 60 days), missing cross-doc coverage, or leaked private paths on demand without cron jobs or background timers (optional `--live` compares locally installed CLI versions).
+
+### Changed
+
+- **`sigmaloop`, `sigmaclimb`, `sigmasetup`, and synced skill copies:** updated `sigmaloop/SKILL.md`, `sigmaloop/references/hosts.md`, `sigmaclimb/references/run.md`, `sigmasetup/references/packs/sigma.md`, and all 7 synced `references/harnesses.md` copies via `npm run harnesses:sync` to be 100% harness-agnostic across all 8 maintained harnesses.
+
 ## [0.35.2] — 2026-12-13
 
 ### Changed
@@ -1178,7 +1189,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.35.2...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.36.0...HEAD
+[0.36.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.35.2...v0.36.0
 [0.35.2]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.35.1...v0.35.2
 [0.35.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.35.0...v0.35.1
 [0.35.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.34.0...v0.35.0

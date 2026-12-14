@@ -50,7 +50,7 @@ Needs: Python. Setup: it is the setup. On a yes it copies `guardrail_lint.py` in
 
 ### sigmaloop
 
-Needs: one long-run host (Claude Code, Codex, Antigravity, pi with lapi, or T3 Code). Reads `docs/agents/issue-tracker.md`. Its briefs point to `/grilling` and `/tdd`, its loop file to `to-spec` (Matt Pocock pack). Shape L rents machines through `sigmacollab`; the gate that looks at real output uses `sigmadeeplook` when installed. Setup: the tracker file above.
+Needs: any of the 8 first-class harnesses (Claude Code, Codex, DeepSeek Harness `dsh`, Antigravity `agy`, Pi, T3 Code, Cursor / Grok Build, or OpenCode 2; see `sigmaloop/references/hosts.md`). Reads `docs/agents/issue-tracker.md`. Its briefs point to `/grilling` and `/tdd`, its loop file to `to-spec` (Matt Pocock pack). Shape L rents machines through `sigmacollab`; the gate that looks at real output uses `sigmadeeplook` when installed. In the Sigmaskills repo, refresh harness facts on demand with `npm run harnesses:check` (add `-- --live` for local CLI versions) and `npm run harnesses:sync` — no cron jobs. Setup: the tracker file above.
 
 ### sigmataste
 

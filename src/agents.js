@@ -12,6 +12,9 @@ export const AGENT_ALIASES = Object.freeze({
   kimi: 'kimi-code-cli',
   gpt: 'codex',
   openai: 'codex',
+  dsh: 'deepseek-harness',
+  deepseek: 'deepseek-harness',
+  grok: 'cursor',
 });
 
 /**
@@ -80,8 +83,9 @@ export const POPULAR_AGENTS = Object.freeze([
   { id: 'gemini-cli', markers: ['.gemini'] },
   { id: 'antigravity-cli', markers: ['.antigravity', '.gemini/antigravity'] },
   { id: 'pi', markers: ['.pi'] },
-  { id: 'cursor', markers: ['.cursor'] },
+  { id: 'cursor', markers: ['.cursor', '.grok'] },
   { id: 'opencode', markers: ['.config/opencode', '.opencode'] },
+  { id: 'deepseek-harness', markers: ['.dsh'] },
   { id: 'github-copilot', markers: ['.copilot'] },
   { id: 'kimi-code-cli', markers: ['.kimi'] },
   { id: 'windsurf', markers: ['.codeium/windsurf'] },
