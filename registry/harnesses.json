@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "maxAgeDays": 60,
+  "sourceDoc": "registry/harnesses.md",
+  "harnesses": [
+    {
+      "id": "codex",
+      "displayName": "Codex",
+      "aliases": ["openai", "gpt"],
+      "changelogUrl": "https://github.com/openai/codex/releases",
+      "docsUrl": "https://learn.chatgpt.com/docs/codex/cli",
+      "versionCmd": "codex --version",
+      "verifiedVersion": "0.177.4",
+      "lastChecked": "2026-12-14",
+      "skillDirs": {
+        "project": [".agents/skills", ".codex/skills"],
+        "global": ["~/.agents/skills", "~/.codex/skills"]
+      },
+      "invokeSyntax": "$<skill>",
+      "headlessCmd": "codex exec \"...\" < /dev/null",
+      "loopSupport": "native /goal (CLI/app/IDE; Persistent mode on gpt-6.3-astra; Stop hook or resume loop for codex exec)",
+      "subagentSupport": "native spawn_agent / wait_agent / send_input / close_agent (V2 opt-in)"
+    },
+    {
+      "id": "deepseek-harness",
+      "displayName": "DeepSeek Harness",
+      "aliases": ["dsh", "deepseek"],
+      "changelogUrl": "https://github.com/deepseek-ai/deepseek-harness/releases",
+      "docsUrl": "https://deepseek-harness.github.io/deepseek-harness/",
+      "versionCmd": "dsh --version",
+      "verifiedVersion": "0.3.0-rc.2",
+      "lastChecked": "2026-12-14",
+      "skillDirs": {
+        "project": [".dsh/skills", ".agents/skills"],
+        "global": ["~/.dsh/skills", "~/.agents/skills"]
+      },
+      "invokeSyntax": "/<skill>",
+      "headlessCmd": "dsh --profile headless \"...\" < /dev/null",
+      "loopSupport": "native /goal in Web/Desktop; create_goal tool + opt-in ralph loop; headless --session-id",
+      "subagentSupport": "native subagent / subagent_fork / send_message / interrupt_agent / wait_agent"
+    },
+    {
+      "id": "pi",
+      "displayName": "Pi",
+      "aliases": ["lapi"],
+      "changelogUrl": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/CHANGELOG.md",
+      "docsUrl": "https://github.com/earendil-works/pi/tree/main/packages/coding-agent/docs",
+      "versionCmd": "pi --version",
+      "verifiedVersion": "1.10.0",
+      "lastChecked": "2026-12-14",
+      "skillDirs": {
+        "project": [".agents/skills", ".pi/skills"],
+        "global": ["~/.agents/skills", "~/.pi/agent/skills"]
+      },
+      "invokeSyntax": "/skill:<skill>",
+      "headlessCmd": "pi -p \"...\" < /dev/null",
+      "loopSupport": "none built in (RPC follow_up, agent_before_settle extension, or lapi workflow plan boxes)",
+      "subagentSupport": "none built in (extension-based)"
+    },
+    {
+      "id": "claude-code",
+      "displayName": "Claude Code",
+      "aliases": ["claude"],
+      "changelogUrl": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+      "docsUrl": "https://code.claude.com/docs/en/",
+      "versionCmd": "claude --version",
+      "verifiedVersion": "2.1.346",
+      "lastChecked": "2026-12-14",
+      "skillDirs": {
+        "project": [".claude/skills"],
+        "global": ["~/.claude/skills"]
+      },
+      "invokeSyntax": "/<skill>",
+      "headlessCmd": "claude -p \"...\" --permission-mode auto < /dev/null",
+      "loopSupport": "native /goal (interactive & -p) and /loop (CronCreate / ScheduleWakeup / Monitor)",
+      "subagentSupport": "native Agent (isolation: worktree) / SendMessage / TaskStop / /batch"
+    },
+    {
+      "id": "t3-code",
+      "displayName": "T3 Code",
+      "aliases": ["t3"],
+      "changelogUrl": "https://github.com/pingdotgg/t3code/releases",
+      "docsUrl": "https://t3.codes/docs",
+      "versionCmd": "t3 --version",
+      "verifiedVersion": "0.1.16",
+      "lastChecked": "2026-12-14",
+      "skillDirs": {
+        "project": [".agents/skills"],
+        "global": ["~/.agents/skills"]
+      },
+      "invokeSyntax": "$<skill> or /<skill> (provider syntax)",
+      "headlessCmd": "t3 thread start . \"...\" --wait",
+      "loopSupport": "provider /goal (Claude, Codex, Antigravity, OpenCode 2.2.5+); schedule_task or durable Workflows on all providers",
+      "subagentSupport": "orchestrator delegate_task (worktree/async/linked environments) / t3_thread_send / task_cancel"
+    },
+    {
+      "id": "antigravity",
+      "displayName": "Antigravity",
+      "aliases": ["agy", "antigravity-cli"],
+      "changelogUrl": "https://antigravity.google/docs/changelog/",
+      "docsUrl": "https://antigravity.google/docs/",
+      "versionCmd": "agy --version",
+      "verifiedVersion": "CLI 1.5.30 / App 2.40.0",
+      "lastChecked": "2026-12-14",
+      "skillDirs": {
+        "project": [".agents/skills"],
+        "global": ["~/.gemini/config/skills", "~/.agents/skills"]
+      },
+      "invokeSyntax": "/<skill>",
+      "headlessCmd": "agy -p \"...\" < /dev/null",
+      "loopSupport": "native /goal (interactive & -p) and schedule tool (DurationSeconds/TimerCondition or CronExpression)",
+      "subagentSupport": "native invoke_subagent / define_subagent / send_message / manage_subagents / run_workflow / swarm"
+    },
+    {
+      "id": "cursor",
+      "displayName": "Cursor",
+      "aliases": ["agent", "cursor-agent", "grok", "grok-build"],
+      "changelogUrl": "https://cursor.com/changelog",
+      "docsUrl": "https://cursor.com/build/overview",
+      "versionCmd": "agent --version",
+      "verifiedVersion": "2026.12.14 (grok CLI 2.0.13 / @cursor/sdk 1.5.4)",
+      "lastChecked": "2026-12-14",
+      "skillDirs": {
+        "project": [".agents/skills", ".cursor/skills", ".grok/skills"],
+        "global": ["~/.agents/skills", "~/.cursor/skills", "~/.grok/skills"]
+      },
+      "invokeSyntax": "/<skill>",
+      "headlessCmd": "agent -p \"...\" --force --trust < /dev/null",
+      "loopSupport": "unified grok v2.0+: /goal and /loop; legacy agent/Agents Window: /loop skill or .cursor/hooks.json stop hook",
+      "subagentSupport": "Task sub-agents (.cursor/agents/*.md, worktrees); unified grok v2.0+ adds send_subagent_message and JS workflows"
+    },
+    {
+      "id": "opencode",
+      "displayName": "OpenCode",
+      "aliases": ["opencode-cli"],
+      "changelogUrl": "https://github.com/anomalyco/opencode/releases",
+      "docsUrl": "https://opencode.ai/docs/",
+      "versionCmd": "opencode --version",
+      "verifiedVersion": "2.5.1",
+      "lastChecked": "2026-12-14",
+      "skillDirs": {
+        "project": [".opencode/skills", ".agents/skills", ".claude/skills"],
+        "global": ["~/.config/opencode/skills", "~/.agents/skills", "~/.claude/skills"]
+      },
+      "invokeSyntax": "@<skill> (or skill tool; $<skill> or /<skill> in T3 Code)",
+      "headlessCmd": "opencode run \"...\" < /dev/null",
+      "loopSupport": "native /goal (v2.2.1+; 50 rounds, 3 stalls, 30-min idle wait) and /automation (at/every/cron/event)",
+      "subagentSupport": "native background subagent tool (sessionID follow-up, cancel / session.interrupt)"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: sigmaloop
-description: Use when asked for sigmaloop, sigmabrief, briefs, handoffs, spawn prompts or a paste-ready unattended-run prompt (Claude Code, Codex, Antigravity, pi, T3) and loop file from open work. Do not use to do the work or start the run.
+description: Use when asked for sigmaloop, sigmabrief, briefs, handoffs, spawn prompts or a paste-ready unattended-run prompt (Claude Code, Codex, DeepSeek Harness, Antigravity, Pi, T3 Code, Cursor, OpenCode) and loop file from open work. Do not use to do the work or start the run.
 ---
 
 # SigmaLoop
@@ -49,7 +49,7 @@ The prompt must use what the user's harness can really do: a prompt that calls a
 
 1. **Detect.** The harness the user named wins. Else look at where you run: your own tool names, the slash commands you were given, environment variables, the skill folder you loaded from, the repo's steering files.
 2. **Ask** when that does not settle it, as one more question of the round.
-3. **Learn it.** [hosts.md](references/hosts.md) holds tested facts and prompt skeletons for the harnesses met so far (Claude Code, Codex, Antigravity, Gemini CLI, pi, T3 Code): read its first three sections and the section of the user's harness, and [harnesses.md](references/harnesses.md) for how that harness starts and messages agents. For any other harness, or a fact the file does not hold or may have outgrown, read the harness's own docs: the context7 MCP, a web search, a fast sigmaresearch subagent, or nothing when you already know it well. Find out how it runs to a done condition, how it wakes on a clock, whether it runs headless, and how it starts and messages sub-agents.
+3. **Learn it.** [hosts.md](references/hosts.md) holds tested facts and prompt skeletons for all 8 first-class harnesses (Claude Code, Codex, DeepSeek Harness `dsh`, Antigravity `agy`, Pi, T3 Code, Cursor / Grok Build, OpenCode; plus legacy Gemini CLI): read its first three sections and the section of the user's harness, and [harnesses.md](references/harnesses.md) for how that harness starts and messages agents. For any other harness, or a fact the file does not hold or may have outgrown, read the harness's own docs (the context7 MCP, a web search, or a fast sigmaresearch subagent) or run the on-demand freshness check (`npm run harnesses:check` in Sigmaskills). Find out how it runs to a done condition, how it wakes on a clock, whether it runs headless, and how it starts and messages sub-agents.
 
 **Done when** you can name the harness, its run-to-done or wake mechanism, and the source of each fact (hosts.md, docs URL, or your own knowledge).
 

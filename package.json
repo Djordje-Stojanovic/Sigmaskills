@@ -1,6 +1,6 @@
 {
   "name": "@djordje-stojanovic/sigmaskills",
-  "version": "0.35.2",
+  "version": "0.36.0",
   "description": "Portable Agent Skills monorepo and first-party Sigma Installer",
   "type": "module",
   "license": "MIT",
@@ -75,6 +75,7 @@
     "registry:sync": "node ./scripts/registry/sync.js",
     "registry:validate": "node ./test/registry-validate-cli.mjs",
     "harnesses:sync": "node ./scripts/sync-harnesses.js",
+    "harnesses:check": "node ./scripts/check-harnesses.mjs",
     "dump:build": "node ./scripts/build-dump.js"
   }
 }

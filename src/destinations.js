@@ -41,6 +41,28 @@ export const HOST_GLOBAL_OVERRIDES = Object.freeze({
   'antigravity-cli': '.gemini/config/skills',
 });
 
+/**
+ * First-class hosts not yet present in the pinned upstream `vercel-labs/skills` snapshot.
+ * Added only when absent so upstream additions take over cleanly on `registry:sync`.
+ */
+export const HOST_ADDITIONS = Object.freeze([
+  Object.freeze({
+    id: 'deepseek-harness',
+    name: 'deepseek-harness',
+    displayName: 'DeepSeek Harness',
+    universal: true,
+    universalPrompt: true,
+    destinations: {
+      project: { kind: 'literal', path: '.agents/skills', raw: "'.agents/skills'" },
+      global: { kind: 'join', base: 'home', segments: ['.agents', 'skills'], raw: "join(home, '.agents', 'skills')" },
+    },
+    aliases: ['dsh'],
+    platforms: [],
+    detection: { envVars: ['DSH_HOME'] },
+    attribution: { upstreamFile: 'src/destinations.js', upstreamLine: 1 },
+  }),
+]);
+
 function applyHostOverrides(snapshot) {
   const hosts = snapshot.hosts.map((host) => {
     const folder = HOST_GLOBAL_OVERRIDES[host.id];
@@ -53,6 +75,10 @@ function applyHostOverrides(snapshot) {
       },
     };
   });
+  const seen = new Set(hosts.map((host) => host.id));
+  for (const extra of HOST_ADDITIONS) {
+    if (!seen.has(extra.id)) hosts.push(extra);
+  }
   return { ...snapshot, hosts };
 }
 
