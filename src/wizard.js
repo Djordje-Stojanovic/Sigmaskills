@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { KeyInput } from './key-input.js';
-import { SIGMA_PALETTE as C, TerminalRenderer, createStyler, wrapWords } from './terminal.js';
+import { SIGMA_PALETTE as C, TerminalRenderer, createStyler, sanitizeTerminalText, wrapWords } from './terminal.js';
+import { targetsGlobalSkillsDir } from './paths.js';
 import {
   UNIVERSAL_PROJECT_DESTINATION,
   listGlobalDestinationGroups,
@@ -81,7 +82,7 @@ export function buildPackRows(packs, expanded, query) {
  * indent kept, and the scroll offset clamped to the text. Pure, so tests can check it.
  */
 export function previewFrame(text, width, height, offset) {
-  const lines = String(text).split(/\r?\n/).flatMap((line) => {
+  const lines = sanitizeTerminalText(text, { multiline: true }).split(/\r?\n/).flatMap((line) => {
     const flat = line.replace(/\t/g, '  ').trimEnd();
     const indent = flat.match(/^ */)[0].slice(0, Math.max(0, width - 10));
     return flat.trim() ? wrapWords(flat.trim(), width - indent.length).map((part) => indent + part) : [''];
@@ -176,11 +177,11 @@ class Screen {
    * The top of every screen: the brand badge (the one loud thing), each finished step on one line,
    * then the active step. A `title` replaces the step title and its counter (the u and x flows).
    */
-  header(step, done = [], title = '') {
+  header(step, done = [], title = '', showStep = !title) {
     const lines = [this.row([['┌  ', C.mute], [' Σ SIGMA SKILLS ', C.onPrimary, true, C.primary], [`  v${this.version}`, C.mute]]), this.rail()];
     done.forEach((text, index) => lines.push(this.row([['◇  ', C.mute], [STEPS[index].padEnd(8), C.mute], [text, C.text]])));
     if (done.length) lines.push(this.rail());
-    lines.push(this.row([['◆  ', C.primary, true], [title || TITLES[step], C.ink, true]], title ? undefined : [`step ${step + 1} of ${STEPS.length}`, C.mute]));
+    lines.push(this.row([['◆  ', C.primary, true], [title || TITLES[step], C.ink, true]], showStep ? [`step ${step + 1} of ${STEPS.length}`, C.mute] : undefined));
     return lines;
   }
 
@@ -258,14 +259,18 @@ export async function runWizard(params) {
   const screen = new Screen(renderer, version);
   const registry = loadHostRegistry(packageRoot);
 
+  const singleSkill = Boolean(params.singleSkill);
+  const onlyPack = singleSkill ? packCatalog.packs[0] : null;
+  const onlySkill = onlyPack?.skills?.[0] || null;
+
   const state = {
     scope: params.initialScope === 'global' ? 'global' : 'project',
-    selected: new Set(),
-    expanded: new Set(),
+    selected: new Set(onlySkill ? [onlySkill.id] : []),
+    expanded: new Set(onlyPack ? [onlyPack.id] : []),
     roots: new Set(),
-    method: 'link',
+    method: params.initialMethod === 'copy' ? 'copy' : 'link',
     resolution: null,
-    notice: '',
+    notice: sanitizeTerminalText(params.initialNotice || ''),
     drop: new Set(),
     pendingDrop: null,
     // '' for the install flow, or 'update' / 'remove' after u / x.
@@ -344,11 +349,13 @@ export async function runWizard(params) {
 
   // ---- step 1: what ------------------------------------------------------------------------
   async function stepWhat() {
-    let cursor = 0;
-    let move = 1;
     let query = '';
     let searching = false;
     const packs = orderPacks(packCatalog.packs);
+    const initialRows = buildPackRows(packs, state.expanded, query);
+    const initialSkillIndex = singleSkill ? initialRows.findIndex((row) => row.type === 'skill') : -1;
+    let cursor = initialSkillIndex >= 0 ? initialSkillIndex : 0;
+    let move = 1;
     const nameWidth = Math.max(14, ...packs.map((pack) => pack.title.length + 2));
     while (true) {
       const rows = buildPackRows(packs, state.expanded, query);
@@ -356,24 +363,26 @@ export async function runWizard(params) {
       // A heading is not a stop: the cursor walks past it in the direction it was moving.
       while (rows[cursor]?.type === 'group') cursor = (cursor + move + rows.length) % rows.length;
       const focus = rows[cursor];
-      const installed = [...installedNow()];
+      const installed = singleSkill ? [...installedNow()].filter((id) => packCatalog.skills.has(id)) : [...installedNow()];
       const updatable = installed.filter((id) => packOf(id));
       const other = state.scope === 'global' ? 'project' : 'global';
       // The other scope is counted too, so a forgotten Global Installation shows up from any project.
-      const elsewhere = installedNow(other).size;
+      const elsewhere = singleSkill ? [...installedNow(other)].filter((id) => packCatalog.skills.has(id)).length : installedNow(other).size;
       const tones = { ok: C.ok, warn: C.warn, primary: C.primary, mute: C.mute };
       const paint = () => {
-        const lines = screen.header(0);
+        const lines = singleSkill ? screen.header(0, [], 'Install skill from GitHub', true) : screen.header(0);
         lines.push(screen.rail([[scopeName(), C.ink, true], ['  ', C.mute], [scopeRoot(), C.mute]], [`s switch to ${scopeName(state.scope === 'global' ? 'project' : 'global')}`, C.mute]));
         lines.push(screen.rail(installed.length
-          ? [[`${installed.length} installed here`, C.ok], [`   u update ${updatable.length === installed.length ? 'them' : updatable.length} · x uninstall them`, C.mute]]
+          ? singleSkill
+            ? [['Already installed here (will update)', C.ok]]
+            : [[`${installed.length} installed here`, C.ok], [`   u update ${updatable.length === installed.length ? 'them' : updatable.length} · x uninstall them`, C.mute]]
           : [['Nothing installed here yet', C.mute]]));
         if (elsewhere) lines.push(screen.rail([[`${elsewhere} more in ${scopeName(other)}: s to see them`, C.warn]]));
         lines.push(screen.rail(searching || query ? [['Filter  ', C.mute], [`${query}${searching ? '▏' : ''}`, C.ink]] : []));
         // The footer is built first, so the list knows how much room it has.
         const chosenCount = state.selected.size;
         const chosenPacks = packCatalog.packs.filter((pack) => pack.skills.some((skill) => state.selected.has(skill.id))).length;
-        const about = focus ? (focus.type === 'pack' ? (focus.pack.available ? focus.pack.blurb : focus.pack.note) : focus.skill.description) : '';
+        const about = sanitizeTerminalText(focus ? (focus.type === 'pack' ? (focus.pack.available ? focus.pack.blurb : focus.pack.note) : focus.skill.description) : '');
         const wrapped = wrapWords(about || '', screen.width - 4).slice(0, 2).filter(Boolean);
         const hints = [
           [],
@@ -478,13 +487,15 @@ export async function runWizard(params) {
         if (pack) togglePack(pack);
       } else if (key.name === 's') {
         switchScope();
-        state.notice = `Now in ${scopeName()}: u and x act on what is installed here.`;
-      } else if (key.name === 'u' && updatable.length) {
+        state.notice = singleSkill
+          ? `Now in ${scopeName()}: the skill will install here.`
+          : `Now in ${scopeName()}: u and x act on what is installed here.`;
+      } else if (!singleSkill && key.name === 'u' && updatable.length) {
         // u and x are their own short flows: they replace the picks and go straight to the review.
         state.selected = new Set(updatable);
         state.drop.clear();
         return 'update';
-      } else if (key.name === 'x' && installed.length) {
+      } else if (!singleSkill && key.name === 'x' && installed.length) {
         state.selected.clear();
         state.drop = new Set(installed);
         return 'remove';
@@ -578,6 +589,11 @@ export async function runWizard(params) {
   }
 
   function toggleSkill(id) {
+    if (singleSkill) {
+      if (state.selected.has(id)) state.selected.delete(id);
+      else state.selected.add(id);
+      return;
+    }
     if (state.selected.has(id)) {
       state.selected.delete(id);
       return;
@@ -758,7 +774,13 @@ export async function runWizard(params) {
   async function stepReview() {
     const skills = selectedSkills();
     const plan = planBundled(skills);
-    const sources = [...new Set(skills.filter((skill) => skill.kind === 'external').map((skill) => skill.source.repo || skill.source.path || skill.source.env))];
+    if (singleSkill && state.scope === 'project' && targetsGlobalSkillsDir(projectRoot, homeDir) && !plan.error) {
+      plan.error = 'Project folder resolves to your global ~/.agents/skills folder. Press b then s to switch to Global, or run inside a project folder.';
+    }
+    if (singleSkill && onlySkill?.source?.partial && installedNow().has(onlySkill.id) && !plan.error) {
+      plan.error = 'GitHub API was rate-limited; cannot replace an existing skill with a SKILL.md-only download. Set GITHUB_TOKEN and retry.';
+    }
+    const sources = [...new Set(skills.filter((skill) => skill.kind === 'external').map((skill) => skill.source.label || skill.source.repo || skill.source.path || skill.source.env))];
     const names = describeRoots(groups);
     while (true) {
       const needsChoice = plan.pending > 0 && !state.resolution;
@@ -791,6 +813,12 @@ export async function runWizard(params) {
         if (sources.length) {
           lines.push(screen.rail());
           lines.push(screen.rail([['Downloads  ', C.info, true], [sources.join(', '), C.mute]]));
+        }
+        if (params.initialNotice) {
+          lines.push(screen.rail());
+          for (const line of wrapWords(sanitizeTerminalText(params.initialNotice), screen.width - 4)) {
+            lines.push(screen.rail([[line, C.warn]]));
+          }
         }
         if (state.scope === 'global') {
           lines.push(screen.rail());
@@ -880,7 +908,7 @@ export async function runWizard(params) {
     let dropped = [];
     let stuck = [];
     try {
-      const sources = skills.filter((skill) => skill.kind === 'external').map((skill) => skill.source);
+      const sources = skills.filter((skill) => skill.kind === 'external' && skill.source.type !== 'dir').map((skill) => skill.source);
       if (sources.length > 0) {
         renderer.line(`  ${s('·', C.mute)} ${s(`fetching ${new Set(sources.map((source) => JSON.stringify(source))).size} source${sources.length === 1 ? '' : 's'}…`, C.mute)}`);
         await fetcher.warm(sources);
@@ -912,6 +940,7 @@ export async function runWizard(params) {
       }
       if (skills.length > 0) run = runInstall({
         catalog, skills, scope: state.scope, projectRoot, homeDir, customStateDir, packageRoot, env,
+        force: Boolean(params.force),
         roots: [...state.roots], method: state.roots.size ? state.method : undefined, adopt, fetcher, version,
         packTitles: new Map(packCatalog.packs.map((pack) => [pack.id, pack.title])),
         onProgress: (event) => {
@@ -942,7 +971,12 @@ export async function runWizard(params) {
       seconds: (Date.now() - started) / 1000,
     });
     for (const line of lines) renderer.line(line);
-    renderer.line(`  ${s('Run it again to update or remove:', C.mute)} ${s('npx @djordje-stojanovic/sigmaskills', C.ink)}`);
+    if (singleSkill && onlySkill?.source?.sourceUrl) {
+      const rerun = `npx @djordje-stojanovic/sigmaskills ${sanitizeTerminalText(onlySkill.source.sourceUrl)}${state.scope === 'global' ? ' --global --yes' : ' --yes'}`;
+      renderer.line(`  ${s('Run again to update:', C.mute)} ${s(rerun, C.ink)}`);
+    } else {
+      renderer.line(`  ${s('Run it again to update or remove:', C.mute)} ${s('npx @djordje-stojanovic/sigmaskills', C.ink)}`);
+    }
     renderer.line('');
     return stuck.length > 0 || run.entries.some((entry) => entry.status === 'failed') ? 1 : 0;
   }

@@ -1,3 +1,14 @@
+/** Strip ANSI escape sequences and control characters from untrusted text before printing. */
+export function sanitizeTerminalText(value, { multiline = false } = {}) {
+  const cleaned = String(value ?? '')
+    .replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, '')
+    .replace(/\x1b\[[0-?]*[ -/]*[@-~]/g, '')
+    .replace(/\x1b[@-Z\\-_]/g, '');
+  return multiline
+    ? cleaned.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]/g, '')
+    : cleaned.replace(/[\x00-\x1f\x7f-\x9f]+/g, ' ').trim();
+}
+
 /**
  * CI counts only when the variable is set and is not empty, '0', or 'false' in any case.
  *

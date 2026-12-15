@@ -23,9 +23,11 @@ import { COPY_ONLY_ROOTS, detectPopularAgents, resolveAgentRoots, suggestAgents 
 import { runInstall } from './install-run.js';
 import { describeRoots } from './agents.js';
 import { formatPackList, formatSummary, packSourceLabels } from './report.js';
-import { createStyler } from './terminal.js';
+import { createStyler, sanitizeTerminalText } from './terminal.js';
 import { runWizard, wizardAvailable } from './wizard.js';
 import { ponytailCheck, ponytailOff, ponytailOn } from './ponytail.js';
+import { createGitHubUrlPack, fetchGitHubSkill, isSkillUrl } from './github-skill.js';
+import { targetsGlobalSkillsDir } from './paths.js';
 
 /**
  * Format and print help message.
@@ -44,6 +46,7 @@ Portable Agent Skills monorepo and first-party Sigma Installer
 
 Usage:
   sigmaskills [options] [command]
+  sigmaskills <github-skill-url> [options]
 
 Commands:
   install <skill...> Install skills (Sigma or from a pack) in one run (.agents/skills/<skill>)
@@ -113,6 +116,7 @@ Options:
 Run without a command to start the interactive installer.
 
 Examples:
+  sigmaskills https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md
   sigmaskills install --preset sigma --preset mattpocock --agent claude --project .
   sigmaskills install --preset all --global --yes
   sigmaskills update --global --yes
@@ -198,6 +202,7 @@ export function parseCliArgs(args) {
   const parsed = {
     command: null,
     skillIds: [],
+    skillUrls: [],
     drops: [],
     destinations: [],
     presets: [],
@@ -229,6 +234,8 @@ export function parseCliArgs(args) {
       parsed[flag.key] = true;
     } else if (!parsed.command && COMMANDS.includes(arg)) {
       parsed.command = arg;
+    } else if ((!parsed.command || parsed.command === 'install' || parsed.command === 'add') && isSkillUrl(arg)) {
+      parsed.skillUrls.push(arg);
     } else if (SKILL_COMMANDS.includes(parsed.command) && !arg.startsWith('-')) {
       parsed.skillIds.push(arg);
     } else {
@@ -332,12 +339,116 @@ async function runCliCommand(args, io) {
       return Object.values(state).every((v) => v === want) ? 0 : 1;
     }
 
-    const installing = opts.command === 'install' || opts.command === 'add'
-      || (!opts.command && (opts.skillIds.length > 0 || opts.presets.length > 0));
     const env = io.env || process.env;
     const homeDir = resolveHomeDir(env);
     const scopeName = opts.global ? 'global' : 'project';
     const projectBase = opts.projectRoot || process.cwd();
+    const hostGroups = () => {
+      const registry = loadHostRegistry(rootDir);
+      return scopeName === 'global'
+        ? listGlobalDestinationGroups({ registry, homeDir, env })
+        : listProjectDestinationGroups({ registry, projectRoot: projectBase, env });
+    };
+
+    if (opts.skillUrls.length > 0) {
+      if (opts.skillUrls.length > 1) throw new Error('pass one GitHub skill URL at a time');
+      if (opts.skillIds.length > 0 || opts.presets.length > 0) throw new Error('a GitHub skill URL cannot be combined with skill ids or --preset');
+      if (opts.latest) throw new Error('--latest cannot be combined with a GitHub skill URL');
+
+      const nonInteractive = Boolean(
+        opts.command === 'install' || opts.command === 'add' || opts.yes || opts.dryRun
+        || opts.json || opts.all || opts.agents.length > 0 || opts.destinations.length > 0,
+      );
+      if (nonInteractive && opts.global && !opts.yes && !opts.dryRun) {
+        throw new Error('Global Installation requires both --global and --yes; CI, TTY, JSON, and Agent Host detection never imply that authority');
+      }
+      if (nonInteractive && scopeName === 'project' && targetsGlobalSkillsDir(projectBase, homeDir)) {
+        throw new Error('refusing Project Installation in your home directory (it would write to global ~/.agents/skills); run inside a project folder, pass --project <dir>, or pass --global --yes');
+      }
+
+      const hostRoots = new Set(opts.destinations);
+      const groups = nonInteractive ? hostGroups() : null;
+      if (nonInteractive && opts.agents.length > 0) {
+        const agentRoots = resolveAgentRoots(opts.agents, groups, detectPopularAgents(homeDir));
+        if (agentRoots.unknown.length > 0) {
+          const near = suggestAgents(agentRoots.unknown[0], groups);
+          writeErr(`sigmaskills error: unknown agent '${agentRoots.unknown[0]}'${near.length ? `. Did you mean: ${near.join(', ')}?` : ''}`);
+          return 1;
+        }
+        agentRoots.roots.forEach((root) => hostRoots.add(root));
+      }
+      hostRoots.delete('.agents/skills');
+
+      let cleanupTemp = () => {};
+      const onExit = () => { try { cleanupTemp(); } catch {} };
+      process.once('exit', onExit);
+      try {
+        const fetched = await fetchGitHubSkill(opts.skillUrls[0], {
+          env,
+          fetch: io.fetch,
+          onTempDir: (fn) => { cleanupTemp = fn; },
+        });
+        const { skill, packCatalog: tempPackCatalog, packTitles } = createGitHubUrlPack(fetched);
+
+        if (nonInteractive) {
+          const method = opts.method || 'link';
+          const fetcher = createSourceFetcher({ env });
+          const started = Date.now();
+          let run;
+          try {
+            run = runInstall({
+              catalog, skills: [skill], scope: scopeName, projectRoot: opts.projectRoot, homeDir,
+              customStateDir: opts.stateDir, packageRoot: rootDir, env, dryRun: opts.dryRun, force: opts.force,
+              roots: [...hostRoots], method: hostRoots.size > 0 ? method : undefined, fetcher,
+              version: catalog.manifest.version, packTitles,
+            });
+          } finally {
+            fetcher.close();
+          }
+          if (opts.json) {
+            writeOut(JSON.stringify({
+              schemaVersion: 1, scope: scopeName, dryRun: Boolean(opts.dryRun), dropped: [], entries: run.entries,
+              ...(fetched.fallbackNotice ? { warning: fetched.fallbackNotice } : {}),
+            }, null, 2));
+          } else {
+            if (fetched.fallbackNotice) writeErr(`sigmaskills warning: ${fetched.fallbackNotice}`);
+            writeOut(formatSummary({
+              styler: createStyler(io.stdout, env, { noColor: opts.noColor }), dryRun: opts.dryRun,
+              scope: scopeName, base: scopeName === 'global' ? homeDir : path.resolve(projectBase),
+              entries: run.entries, hostNames: describeRoots(groups),
+              roots: [{ root: '.agents/skills', method: 'copy' }, ...[...hostRoots].map((root) => ({ root, method: COPY_ONLY_ROOTS.has(root) ? 'copy' : method }))],
+              version: catalog.manifest.version, seconds: (Date.now() - started) / 1000,
+            }).join('\n'));
+          }
+          return run.entries.some((entry) => entry.status === 'failed') ? 1 : 0;
+        }
+
+        const interactiveIo = { stdin: io.stdin || process.stdin, stdout: io.stdout, stderr: io.stderr, env };
+        const rendererOptions = { noColor: opts.noColor, static: opts.static, narrow: opts.narrow, json: opts.json };
+        if (!opts.classic && wizardAvailable(interactiveIo, rendererOptions)) {
+          const code = await runWizard({
+            catalog, packCatalog: tempPackCatalog, packageRoot: rootDir, projectRoot: path.resolve(projectBase),
+            homeDir, customStateDir: opts.stateDir, initialScope: scopeName, initialMethod: opts.method || undefined,
+            initialNotice: fetched.fallbackNotice, force: opts.force, singleSkill: true,
+            io: interactiveIo, options: rendererOptions, version: catalog.manifest.version,
+          });
+          if (code !== null) return code;
+        }
+        if (fetched.fallbackNotice) writeErr(`sigmaskills warning: ${fetched.fallbackNotice}`);
+        return await runProjectInstaller({
+          catalog: { manifest: catalog.manifest, skills: [{ id: fetched.id, title: fetched.title, description: fetched.description, shortDescription: fetched.shortDescription }] },
+          externalSkills: new Map([[skill.id, skill]]), packTitles, initialSelected: [skill.id],
+          initialMethod: opts.method || undefined, force: opts.force, packageRoot: rootDir, projectRoot: projectBase,
+          homeDir, customStateDir: opts.stateDir, initialScope: scopeName, io: interactiveIo, options: rendererOptions,
+        });
+      } finally {
+        process.off('exit', onExit);
+        onExit();
+      }
+    }
+
+    const installing = opts.command === 'install' || opts.command === 'add'
+      || (!opts.command && (opts.skillIds.length > 0 || opts.presets.length > 0));
     let packCatalogCache;
     const getPacks = () => {
       packCatalogCache ??= loadPackCatalog({ catalog, packageRoot: rootDir, homeDir, env });
@@ -388,12 +499,6 @@ async function runCliCommand(args, io) {
       return 1;
     }
     const externalIdsOf = (ids) => ids.filter((id) => !catalog.skills.some((skill) => skill.id === id) && !(catalog.manifest.retired || []).includes(id));
-    const hostGroups = () => {
-      const registry = loadHostRegistry(rootDir);
-      return scopeName === 'global'
-        ? listGlobalDestinationGroups({ registry, homeDir, env })
-        : listProjectDestinationGroups({ registry, projectRoot: projectBase, env });
-    };
 
     if (opts.command === 'purge') {
       const env = io.env || process.env;
@@ -438,7 +543,9 @@ async function runCliCommand(args, io) {
     if (opts.command === 'update') {
       // --check is the dry run with a one-line answer per stale skill and exit code 1 when there is one (#273).
       const dryRun = opts.dryRun || Boolean(opts.check);
-      const externalIds = externalIdsOf(opts.skillIds);
+      const recorded = packStatus(stateParams());
+      const recordedPackIds = new Set(recorded.map((row) => row.id));
+      const externalIds = opts.skillIds.filter((id) => recordedPackIds.has(id) || externalIdsOf([id]).length > 0);
       const sigmaIds = opts.skillIds.filter((id) => !externalIds.includes(id));
       const onlyExternal = opts.skillIds.length > 0 && sigmaIds.length === 0;
       const result = onlyExternal ? null : executeUpdate({
@@ -455,17 +562,35 @@ async function runCliCommand(args, io) {
         malformedMarkers: opts.malformedMarkers || undefined,
         exportDir: opts.exportDir || undefined,
       });
-      const recorded = packStatus(stateParams());
       let packEntries = [];
       if (externalIds.length || (opts.skillIds.length === 0 && recorded.length > 0)) {
         const fetcher = latestFetcher || createSourceFetcher({ env });
+        const urlCleanups = [];
+        const urlSkills = new Map();
         try {
           const wanted = externalIds.length > 0 ? externalIds : recorded.map((row) => row.id);
-          await fetcher.warm(wanted.map((id) => getPacks().skills.get(id)?.source).filter(Boolean));
-          packEntries = updatePackSkills({
-            ...stateParams(), packCatalog: getPacks(), skillIds: externalIds, fetcher, dryRun: dryRun, force: opts.force, version: catalog.manifest.version,
-          }).results;
+          const recordedById = new Map(recorded.map((row) => [row.id, row]));
+          for (const id of wanted) {
+            const row = recordedById.get(id);
+            if (row?.pack !== 'github-url' || !row.sourceUrl) continue;
+            try {
+              const fetched = await fetchGitHubSkill(row.sourceUrl, { env, fetch: io.fetch, onTempDir: (fn) => urlCleanups.push(fn) });
+              if (fetched.id !== id) throw new Error(`upstream skill id changed from '${id}' to '${fetched.id}'; rerun with ${row.sourceUrl}`);
+              urlSkills.set(id, createGitHubUrlPack(fetched).skill);
+            } catch (err) {
+              packEntries.push({ id, pack: row.pack, status: 'failed', note: sanitizeTerminalText(err.message), destinations: [] });
+            }
+          }
+          const failedIds = new Set(packEntries.map((entry) => entry.id));
+          const remainingIds = wanted.filter((id) => !failedIds.has(id));
+          await fetcher.warm(remainingIds.map((id) => getPacks().skills.get(id)?.source).filter(Boolean));
+          if (remainingIds.length > 0) {
+            packEntries.push(...updatePackSkills({
+              ...stateParams(), packCatalog: getPacks(), urlSkills, skillIds: remainingIds, fetcher, dryRun, force: opts.force, version: catalog.manifest.version,
+            }).results);
+          }
         } finally {
+          for (const fn of urlCleanups) { try { fn(); } catch {} }
           fetcher.close();
         }
       }
@@ -475,23 +600,26 @@ async function runCliCommand(args, io) {
       }
       if (opts.check) {
         const stale = new Map();
+        const failed = [];
         for (const skill of result?.changed || []) stale.set(skill.id, { id: skill.id, pack: 'sigma', why: skill.comparison || 'changed' });
         for (const skill of result?.skills || []) {
           if (['upstream-only', 'concurrent'].includes(skill.changeKind) && !stale.has(skill.id)) stale.set(skill.id, { id: skill.id, pack: 'sigma', why: skill.changeKind });
         }
         for (const entry of packEntries) {
-          if (entry.status === 'updated') stale.set(entry.id, { id: entry.id, pack: entry.pack, why: 'new upstream content' });
+          if (entry.status === 'failed') failed.push({ id: entry.id, pack: entry.pack, why: entry.note || 'check failed' });
+          else if (entry.status === 'updated') stale.set(entry.id, { id: entry.id, pack: entry.pack, why: 'new upstream content' });
         }
         const outOfDate = [...stale.values()];
         if (opts.json) {
-          writeOut(JSON.stringify({ schemaVersion: 1, command: 'update', check: true, scope: scopeName, outOfDate }, null, 2));
-        } else if (outOfDate.length === 0) {
+          writeOut(JSON.stringify({ schemaVersion: 1, command: 'update', check: true, scope: scopeName, outOfDate, ...(failed.length ? { failed } : {}) }, null, 2));
+        } else if (outOfDate.length === 0 && failed.length === 0) {
           writeOut('Everything is up to date.');
         } else {
           for (const row of outOfDate) writeOut(`${row.id} (${row.pack}): out of date, ${row.why}`);
-          writeOut(`${outOfDate.length} out of date. Update with: sigmaskills update${opts.global ? ' --global' : ''}${opts.latest ? ' --latest' : ''} --yes`);
+          for (const row of failed) writeErr(`${row.id} (${row.pack}): check failed, ${row.why}`);
+          if (outOfDate.length > 0) writeOut(`${outOfDate.length} out of date. Update with: sigmaskills update${opts.global ? ' --global' : ''}${opts.latest ? ' --latest' : ''} --yes`);
         }
-        return outOfDate.length > 0 ? 1 : 0;
+        return outOfDate.length > 0 || failed.length > 0 ? 1 : 0;
       }
       if (opts.json) {
         const base = result ? JSON.parse(formatUpdateJson(result)) : {};
@@ -531,9 +659,11 @@ async function runCliCommand(args, io) {
       }
       // --non-core removes what CORE_PACKS does not name: pack skills, and the Sigma skills too once `sigma` leaves that line.
       const sigmaOut = Boolean(opts.nonCore) && !CORE_PACKS.includes('sigma');
+      const recordedPackRows = packStatus(stateParams());
+      const recordedPackIds = new Set(recordedPackRows.map((row) => row.id));
       const externalIds = opts.nonCore
-        ? packStatus(stateParams()).filter((row) => !CORE_PACKS.includes(row.pack)).map((row) => row.id)
-        : externalIdsOf(opts.skillIds);
+        ? recordedPackRows.filter((row) => !CORE_PACKS.includes(row.pack)).map((row) => row.id)
+        : opts.skillIds.filter((id) => recordedPackIds.has(id) || externalIdsOf([id]).length > 0);
       if (opts.nonCore && !sigmaOut && externalIds.length === 0 && !opts.json) writeOut('Nothing outside the core is installed.');
       const sigmaIds = opts.skillIds.filter((id) => !externalIds.includes(id));
       const runSigma = opts.all || sigmaOut || sigmaIds.length > 0;
@@ -912,7 +1042,7 @@ async function runCliCommand(args, io) {
     writeErr(`Run 'sigmaskills --help' for usage information.`);
     return 1;
   } catch (err) {
-    writeErr(`sigmaskills error: ${err.message}`);
+    writeErr(`sigmaskills error: ${sanitizeTerminalText(err.message)}`);
     if (err.updatedSkills) {
       writeErr(`Updated before the failure: ${err.updatedSkills.map((entry) => entry.id).join(', ')}`);
     }

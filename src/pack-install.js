@@ -5,8 +5,8 @@ import { COPY_ONLY_ROOTS } from './agents.js';
 import { createSkillLink, gitTracked, pathExists, removeManagedPath } from './links.js';
 import { UNIVERSAL_PROJECT_DESTINATION, resolveGlobalSkillPath, resolveSkillPath } from './destinations.js';
 import { findSkillDirs, hashDirectory } from './pack-source.js';
-import { assertSafeSkillId } from './paths.js';
-import { ensureStateDir, getGlobalStateDir, getProjectStateDir } from './state.js';
+import { assertSafeSkillId, targetsGlobalSkillsDir } from './paths.js';
+import { ensureStateDir, getGlobalStateDir, getProjectStateDir, loadGlobalState, loadProjectState } from './state.js';
 
 /**
  * Install, update, remove and report skills that come from packs (Matt Pocock, Three.js,
@@ -126,7 +126,7 @@ export function installPackSkills(params) {
         }
         const sourceDir = index.dirs.get(skill.id);
         if (!sourceDir) throw new Error(`not found in ${index.label}`);
-        applySkill({ ctx, state, skill, sourceDir, index, result, hostRoots, method, dryRun, force, version });
+        applySkill({ ctx, homeDir: params.homeDir, customStateDir: params.customStateDir, state, skill, sourceDir, index, result, hostRoots, method, dryRun, force, version });
       } catch (err) {
         result.status = 'failed';
         result.note = err.message;
@@ -139,7 +139,18 @@ export function installPackSkills(params) {
   }
 }
 
-function applySkill({ ctx, state, skill, sourceDir, index, result, hostRoots, method, dryRun, force, version }) {
+export function sameSourceIdentity(record, skill, label) {
+  if (!record) return true;
+  if (record.pack !== skill.pack) return false;
+  if (skill.pack === 'github-url') {
+    if (record.sourceUrl && skill.source?.sourceUrl && record.sourceUrl === skill.source.sourceUrl) return true;
+    const stripRef = (value) => String(value || '').replace(/@[^:]+/, '');
+    return stripRef(record.source) === stripRef(label);
+  }
+  return true;
+}
+
+function applySkill({ ctx, homeDir, customStateDir, state, skill, sourceDir, index, result, hostRoots, method, dryRun, force, version }) {
   const record = state.skills[skill.id];
   const canonical = ctx.resolve(UNIVERSAL_PROJECT_DESTINATION, skill.id);
   const newHash = hashDirectory(sourceDir);
@@ -148,8 +159,27 @@ function applySkill({ ctx, state, skill, sourceDir, index, result, hostRoots, me
   result.revision = index.revision;
   result.destinations.push({ root: UNIVERSAL_PROJECT_DESTINATION, relativeDestination: canonical.relativeDestination, destination: canonical.destination, method: 'copy' });
 
+  if (ctx.scope === 'project' && homeDir && targetsGlobalSkillsDir(ctx.base, homeDir)) {
+    throw new Error('refusing Project Installation in your home directory (it would write to global ~/.agents/skills)');
+  }
+  const bundled = ctx.scope === 'global'
+    ? loadGlobalState(ctx.base, customStateDir)
+    : loadProjectState(ctx.base, customStateDir);
+  if (bundled?.skills?.[skill.id]) {
+    result.status = 'failed';
+    result.note = `already installed as a bundled Sigma skill; run 'sigmaskills uninstall --skill ${skill.id}${ctx.scope === 'global' ? ' --global' : ''} --yes' first`;
+    return;
+  }
+  if ((present || record) && skill.source?.partial) {
+    result.status = 'failed';
+    result.note = 'GitHub API was rate-limited; refusing to replace an existing skill with a SKILL.md-only download (set GITHUB_TOKEN and retry)';
+    return;
+  }
+
+  const differentSource = Boolean(record && !sameSourceIdentity(record, skill, index.label));
   let kind;
-  if (!present) kind = 'installed';
+  if (differentSource) kind = 'conflict';
+  else if (!present) kind = 'installed';
   else if (record && record.hash === currentHash) kind = record.hash === newHash ? 'current' : 'updated';
   else if (record) kind = 'edited';
   else kind = currentHash === newHash ? 'adopt' : 'conflict';
@@ -158,7 +188,9 @@ function applySkill({ ctx, state, skill, sourceDir, index, result, hostRoots, me
     result.status = kind;
     result.note = kind === 'edited'
       ? 'local edits found; kept (use --force to replace after a backup)'
-      : 'a folder Sigma does not manage is in the way; kept (use --force to replace after a backup)';
+      : differentSource
+        ? `already installed from another source (${record.source || record.pack}); kept (use --force to replace after a backup)`
+        : 'a folder Sigma does not manage is in the way; kept (use --force to replace after a backup)';
     return;
   }
 
@@ -178,8 +210,15 @@ function applySkill({ ctx, state, skill, sourceDir, index, result, hostRoots, me
   const hostsOk = wantRoots.every((host) => hostInPlace(host.destination, canonical.destination, host.method));
   if (kind === 'current' && hostsOk && sameRoots(record, wantRoots)) {
     // The source can advance without changing this skill's bytes.
-    if (!dryRun && record.revision !== index.revision) {
-      Object.assign(record, { pack: skill.pack, source: index.label, revision: index.revision, installer: version });
+    if (!dryRun && (record.revision !== index.revision || (skill.source?.sourceUrl && record.sourceUrl !== skill.source.sourceUrl))) {
+      Object.assign(record, {
+        pack: skill.pack,
+        source: index.label,
+        revision: index.revision,
+        installer: version,
+        ...(skill.source?.sourceUrl ? { sourceUrl: skill.source.sourceUrl } : {}),
+      });
+      if (!skill.source?.partial) delete record.partial;
       savePackState(ctx, state);
     }
     result.status = 'current';
@@ -231,6 +270,8 @@ function applySkill({ ctx, state, skill, sourceDir, index, result, hostRoots, me
   state.skills[skill.id] = {
     pack: skill.pack,
     source: index.label,
+    ...(skill.source?.sourceUrl ? { sourceUrl: skill.source.sourceUrl } : {}),
+    ...(skill.source?.partial ? { partial: true } : {}),
     revision: index.revision,
     hash: newHash,
     method,
@@ -270,12 +311,17 @@ export function updatePackSkills(params) {
   const results = [];
   const groups = new Map();
   for (const id of ids) {
-    const skill = params.packCatalog.skills.get(id);
+    const record = state.skills[id];
+    const skill = params.urlSkills?.get(id) || params.packCatalog.skills.get(id);
     if (!skill || skill.kind !== 'external') {
-      results.push({ id, pack: state.skills[id].pack, status: 'retired', note: 'no longer in any pack; kept', destinations: [] });
+      if (record.pack === 'github-url') {
+        const rerun = record.sourceUrl ? `rerun with ${record.sourceUrl}` : 'rerun with its GitHub URL';
+        results.push({ id, pack: record.pack, status: 'failed', note: `installed from a GitHub URL; ${rerun}`, destinations: [] });
+        continue;
+      }
+      results.push({ id, pack: record.pack, status: 'retired', note: 'no longer in any pack; kept', destinations: [] });
       continue;
     }
-    const record = state.skills[id];
     const key = `${record.method}|${(record.roots || []).join(',')}`;
     if (!groups.has(key)) groups.set(key, { method: record.method, roots: record.roots || [], skills: [] });
     groups.get(key).skills.push(skill);
@@ -346,6 +392,7 @@ export function packStatus(params) {
       id,
       pack: record.pack,
       source: record.source,
+      sourceUrl: record.sourceUrl || '',
       revision: record.revision,
       method: record.method,
       roots: record.roots || [],

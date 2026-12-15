@@ -1,4 +1,35 @@
+import fs from 'node:fs';
 import path from 'node:path';
+
+/** Resolve symlinks on the deepest existing ancestor of `target`, re-attaching missing tail segments. */
+export function resolveExistingRealPath(target) {
+  let current = path.resolve(target);
+  const tail = [];
+  while (true) {
+    try {
+      const real = fs.realpathSync(current);
+      return tail.length ? path.join(real, ...tail.reverse()) : real;
+    } catch {
+      const parent = path.dirname(current);
+      if (parent === current) return path.resolve(target);
+      tail.push(path.basename(current));
+      current = parent;
+    }
+  }
+}
+
+export function samePath(left, right) {
+  const a = resolveExistingRealPath(left);
+  const b = resolveExistingRealPath(right);
+  return process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b;
+}
+
+/** Whether a Project Installation rooted at `projectRoot` would write into global `~/.agents/skills`. */
+export function targetsGlobalSkillsDir(projectRoot, homeDir) {
+  const globalSkills = resolveExistingRealPath(path.join(homeDir, '.agents', 'skills'));
+  const projectSkills = resolveExistingRealPath(path.join(projectRoot, '.agents', 'skills'));
+  return samePath(projectRoot, homeDir) || samePath(projectSkills, globalSkills) || isPathInside(globalSkills, projectSkills);
+}
 
 /**
  * Whether a path is the base folder or lives under it. Names that only start with two dots
