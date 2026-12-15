@@ -20,6 +20,7 @@ const USER_SRC_FILES = [
   'customization.js',
   'destination-items.js',
   'destinations.js',
+  'github-skill.js',
   'interactive.js',
   'key-input.js',
   'links.js',

@@ -313,7 +313,11 @@ export function createSourceFetcher({ env = process.env } = {}) {
     if (!dir || !fs.existsSync(dir)) {
       throw new Error(`source folder not found (${describeSource(source)}${source.env ? `; set ${source.env}` : ''})`);
     }
-    return { root: path.resolve(dir), revision: 'local', label: path.resolve(dir) };
+    return {
+      root: path.resolve(dir),
+      revision: source.revision || 'local',
+      label: source.label || path.resolve(dir),
+    };
   }
 
   return {

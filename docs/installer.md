@@ -95,7 +95,11 @@ npx @djordje-stojanovic/sigmaskills install sigmawrite --project . --destination
 npx @djordje-stojanovic/sigmaskills install sigmawrite --project . --destination .claude/skills --copy
 npx @djordje-stojanovic/sigmaskills install sigmawrite --global --dry-run
 npx @djordje-stojanovic/sigmaskills install sigmawrite --global --yes
+npx @djordje-stojanovic/sigmaskills https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md
+npx @djordje-stojanovic/sigmaskills https://github.com/cursor/plugins/tree/main/pstack/skills/reframe --yes --agent claude
 ```
+
+Passing a GitHub skill URL (`blob/.../SKILL.md`, `tree/<ref>/<dir>`, or `raw.githubusercontent.com/.../SKILL.md`) downloads that skill and its sibling files into a temp folder and opens the menu with only that skill pre-selected in Project scope (`s` or `--global --yes` switches to Global). Adding `--yes`, `--dry-run`, `--agent`, `--destination`, `--json`, or `install` skips the menu; `manifest.json` is never modified and the temp folder is removed on exit.
 
 What happens:
 

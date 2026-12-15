@@ -24,6 +24,7 @@ Every choice also has a flag, for scripts and CI:
 npx @djordje-stojanovic/sigmaskills install --global --yes              # the core: every Sigma skill, Matt Pocock, tstack
 npx @djordje-stojanovic/sigmaskills install --pack threejs --project .  # one pack into one repo
 npx @djordje-stojanovic/sigmaskills install sigmawrite --project .      # one skill
+npx @djordje-stojanovic/sigmaskills https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md  # one skill from GitHub (project scope by default)
 npx @djordje-stojanovic/sigmaskills@latest update --global --yes        # move to the newest release
 ```
 

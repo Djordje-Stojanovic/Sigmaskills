@@ -11,10 +11,15 @@ import {
   loadHostRegistry,
   resolveGlobalSkillPath,
   resolveHomeDir,
+  resolveSkillPath,
 } from './destinations.js';
+import { COPY_ONLY_ROOTS } from './agents.js';
+import { createSourceFetcher } from './pack-source.js';
+import { runInstall } from './install-run.js';
 import { destinationRowTitle, isSearchChar, pickerItems, selectableGroups, visibleDestinationItems } from './destination-items.js';
 import { recommendedLinkMethod } from './links.js';
-import { SIGMA_PALETTE, TerminalRenderer, isCiEnv, wrapWords } from './terminal.js';
+import { SIGMA_PALETTE, TerminalRenderer, isCiEnv, sanitizeTerminalText, wrapWords } from './terminal.js';
+import { targetsGlobalSkillsDir } from './paths.js';
 import { KeyInput } from './key-input.js';
 
 export { SIGMA_PALETTE, isCiEnv };
@@ -112,13 +117,14 @@ function menuLines(renderer, { heading, rows, cursor, details = [], footer, erro
 function pickerLines(renderer, catalog, selected, cursor, error, scope) {
   const focused = catalog.skills[cursor];
   // Wrap the short description onto at most two lines so narrow terminals show it whole.
-  const summary = wrapWords(focused?.shortDescription || focused?.description || '', Math.max(1, renderer.width - 1));
+  const focusedTitle = sanitizeTerminalText(focused?.title || '');
+  const summary = wrapWords(sanitizeTerminalText(focused?.shortDescription || focused?.description || ''), Math.max(1, renderer.width - 1));
   const scopeLabel = scope === 'global' ? 'Global Installation' : 'Project Installation (default)';
   return menuLines(renderer, {
     heading: `${scopeLabel} · Stage 1/4`,
-    rows: catalog.skills.map((skill, index) => `${index === cursor ? '>' : ' '} ${renderer.static ? (index + 1) + '. ' : ''}[${selected.has(skill.id) ? 'x' : ' '}] ${skill.title} (${skill.id})`),
+    rows: catalog.skills.map((skill, index) => `${index === cursor ? '>' : ' '} ${renderer.static ? (index + 1) + '. ' : ''}[${selected.has(skill.id) ? 'x' : ' '}] ${sanitizeTerminalText(skill.title)} (${skill.id})`),
     cursor,
-    details: [`Focused: ${focused?.title || ''}`, summary[0], ...(summary.length > 1 ? [summary.slice(1).join(' ')] : [])],
+    details: [`Focused: ${focusedTitle}`, summary[0], ...(summary.length > 1 ? [summary.slice(1).join(' ')] : [])],
     footer: renderer.static ? 'number toggle · a all · g global · enter next · esc cancel · ? help' : '↑↓ move · space toggle · a all · g global · enter next · esc cancel · ? help',
     error,
   });
@@ -152,8 +158,8 @@ function confirmGlobalWarning(renderer, input) {
   return confirmYesNo(renderer, input, () => globalWarningLines(renderer));
 }
 
-async function selectSkills(renderer, input, catalog, initialScope = 'project') {
-  const selected = new Set();
+async function selectSkills(renderer, input, catalog, initialScope = 'project', initialSelected = []) {
+  const selected = new Set(initialSelected);
   let cursor = 0;
   let error = '';
   let scope = initialScope === 'global' ? 'global' : 'project';
@@ -364,12 +370,12 @@ function methodPickerLines(renderer, cursor) {
     }
   });
   lines.push('');
-  lines.push(withHelp(renderer.static ? 'link/copy choose · enter link · esc cancel' : '↑/↓ move · enter continue · esc cancel'));
+  lines.push(withHelp(renderer.static ? `link/copy choose · enter ${cursor === 1 ? 'copy' : 'link'} · esc cancel` : '↑/↓ move · enter continue · esc cancel'));
   return lines;
 }
 
-async function selectMethod(renderer, input) {
-  let cursor = 0;
+async function selectMethod(renderer, input, initialMethod = 'link') {
+  let cursor = initialMethod === 'copy' ? 1 : 0;
   while (true) {
     const { help, key } = await readKeyedScreen(renderer, input, () => renderer.screen(methodPickerLines(renderer, cursor)));
     if (help) continue;
@@ -450,7 +456,7 @@ export async function runProjectInstaller(params) {
       }
     }
 
-    const selection = await selectSkills(renderer, input, catalog, params.initialScope === 'global' ? 'global' : 'project');
+    const selection = await selectSkills(renderer, input, catalog, params.initialScope === 'global' ? 'global' : 'project', params.initialSelected || []);
     if (selection.cancelled) {
       persistOutput(renderer, 'Installation cancelled. No files were written.');
       return selection.exitCode;
@@ -476,14 +482,70 @@ export async function runProjectInstaller(params) {
     }
 
     const hostSelected = destinations.selectedRoots.some((selectedRoot) => selectedRoot !== UNIVERSAL_PROJECT_DESTINATION);
-    let method = hostSelected ? 'link' : 'copy';
+    const preferredMethod = params.initialMethod === 'copy' ? 'copy' : 'link';
+    let method = hostSelected ? preferredMethod : 'copy';
     if (hostSelected) {
-      const methodChoice = await selectMethod(renderer, input);
+      const methodChoice = await selectMethod(renderer, input, preferredMethod);
       if (methodChoice.cancelled) {
         persistOutput(renderer, 'Installation cancelled. No files were written.');
         return methodChoice.exitCode;
       }
       method = methodChoice.method;
+    }
+
+    if (params.externalSkills?.size) {
+      if (scope === 'project' && targetsGlobalSkillsDir(projectRoot, homeDir)) {
+        throw new Error('refusing Project Installation in your home directory (it would write to global ~/.agents/skills); run inside a project folder, pass --project <dir>, or switch to Global Installation');
+      }
+      const externalChosen = selection.skillIds.map((id) => params.externalSkills.get(id)).filter(Boolean);
+      const selectedRoots = [...new Set([UNIVERSAL_PROJECT_DESTINATION, ...destinations.selectedRoots])];
+      const plans = externalChosen.map((skill) => ({
+        skill: skill.id,
+        title: skill.title || skill.id,
+        destinations: selectedRoots.map((selectedRoot) => {
+          const resolved = scope === 'global'
+            ? resolveGlobalSkillPath(homeDir, selectedRoot, skill.id)
+            : resolveSkillPath(projectRoot, selectedRoot, skill.id);
+          const group = destinationGroups.find((entry) => entry.relativeRoot === selectedRoot);
+          return {
+            destination: resolved.destination,
+            relativeDestination: resolved.relativeDestination,
+            method: selectedRoot === UNIVERSAL_PROJECT_DESTINATION || COPY_ONLY_ROOTS.has(selectedRoot) ? 'copy' : method,
+            hosts: group?.hosts || [],
+          };
+        }),
+      }));
+      const confirmation = await confirmPlans(renderer, input, plans, scope);
+      if (!confirmation.confirmed) {
+        persistOutput(renderer, 'Installation cancelled. No files were written.');
+        return confirmation.exitCode;
+      }
+      renderer.cleanup();
+      const fetcher = createSourceFetcher({ env });
+      let run;
+      try {
+        run = runInstall({
+          catalog, skills: externalChosen, scope, projectRoot, homeDir, customStateDir, packageRoot, env,
+          force: Boolean(params.force),
+          roots: selectedRoots.filter((selectedRoot) => selectedRoot !== UNIVERSAL_PROJECT_DESTINATION),
+          method, fetcher, version: catalog.manifest.version, packTitles: params.packTitles || new Map(),
+        });
+      } finally {
+        fetcher.close();
+      }
+      let installedCount = 0;
+      for (const entry of run.entries) {
+        if (['installed', 'updated', 'current'].includes(entry.status)) {
+          installedCount += 1;
+          for (const dest of entry.destinations || []) {
+            renderer.line(`Installed ${entry.id} (${entry.id}) to ${dest.destination}${dest.method ? ` [${dest.method}]` : ''}`);
+          }
+        } else {
+          renderer.line(`Skipped ${entry.id}: ${entry.note || entry.status}`);
+        }
+      }
+      renderer.line(`${scope === 'global' ? 'Global Installation' : 'Project Installation'} complete: ${installedCount} skill${installedCount === 1 ? '' : 's'} installed.`);
+      return run.entries.some((entry) => entry.status === 'failed') ? 1 : 0;
     }
 
     const classify = createProjectSkillClassifier({
