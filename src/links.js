@@ -54,7 +54,7 @@ export function removeManagedPath(destPath) {
     fs.unlinkSync(destPath);
     return;
   }
-  fs.rmSync(destPath, { recursive: true, force: true });
+  fs.rmSync(destPath, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 }
 
 /**

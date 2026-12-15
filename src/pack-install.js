@@ -60,6 +60,39 @@ function savePackState(ctx, state) {
   fs.renameSync(temp, ctx.statePath);
 }
 
+const RETRYABLE_FS_CODES = new Set(['EPERM', 'EBUSY', 'EACCES']);
+const RENAME_DELAYS_MS = [50, 100, 200, 400, 800];
+
+function syncSleep(ms) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+/**
+ * Move a directory into place, retrying Windows watcher locks and falling back to copy plus remove.
+ *
+ * @param {string} from
+ * @param {string} to
+ * @param {{ renameSync?: typeof fs.renameSync, sleep?: (ms: number) => void, delays?: number[] }} [options]
+ */
+export function moveDirectorySync(from, to, { renameSync = fs.renameSync, sleep = syncSleep, delays = RENAME_DELAYS_MS } = {}) {
+  for (let i = 0; ; i += 1) {
+    try {
+      renameSync(from, to);
+      return;
+    } catch (err) {
+      if (!RETRYABLE_FS_CODES.has(err.code)) throw err;
+      if (i >= delays.length) break;
+      sleep(delays[i]);
+    }
+  }
+  copySkill(from, to);
+  try {
+    removeManagedPath(from);
+  } catch {
+    // Best-effort cleanup of the staging dir once the copy is already in place.
+  }
+}
+
 function copySkill(from, to) {
   fs.cpSync(from, to, {
     recursive: true,
@@ -228,17 +261,42 @@ function applySkill({ ctx, homeDir, customStateDir, state, skill, sourceDir, ind
   if (dryRun) return;
 
   const staging = `${canonical.destination}.sigma-new-${process.pid}`;
+  const displaced = `${canonical.destination}.sigma-old-${process.pid}`;
   removeManagedPath(staging);
+  removeManagedPath(displaced);
   fs.mkdirSync(path.dirname(canonical.destination), { recursive: true });
+  let displacedUsed = false;
   try {
     copySkill(sourceDir, staging);
     if (present) {
       if (kind === 'edited' || kind === 'conflict') result.backup = backupAway(ctx, skill.id, canonical.destination);
-      else removeManagedPath(canonical.destination);
+      else {
+        moveDirectorySync(canonical.destination, displaced);
+        displacedUsed = true;
+      }
     }
-    fs.renameSync(staging, canonical.destination);
+    moveDirectorySync(staging, canonical.destination);
+    if (displacedUsed) {
+      try {
+        removeManagedPath(displaced);
+      } catch {
+        // Leave displaced cleanup failure non-fatal once the new skill is live.
+      }
+    }
   } catch (err) {
-    removeManagedPath(staging);
+    if (displacedUsed && pathExists(displaced)) {
+      try {
+        if (pathExists(canonical.destination)) removeManagedPath(canonical.destination);
+      } catch {}
+      if (!pathExists(canonical.destination)) {
+        try {
+          moveDirectorySync(displaced, canonical.destination);
+        } catch {}
+      }
+    }
+    try {
+      removeManagedPath(staging);
+    } catch {}
     throw err;
   }
 

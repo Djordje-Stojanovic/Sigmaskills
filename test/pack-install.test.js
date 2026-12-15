@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it as test } from 'node:test';
 import { runCli } from '../src/cli.js';
+import { moveDirectorySync } from '../src/pack-install.js';
 import {
   ACME_PACK, commitAll, commitFiles, createEmptyRemote, createMockIo, createRemote, createSandbox, writeSkills, writeUserConfig,
 } from './pack-fixtures.js';
@@ -234,6 +235,67 @@ test('pack install: a failing source marks its skills failed and exits 1', async
     assert.equal(code, 1);
     assert.match(out, /2 failed/);
     assert.match(out, /could not fetch acme\/missing/);
+  } finally {
+    box.cleanup();
+  }
+});
+
+test('moveDirectorySync: retries transient EPERM and succeeds without falling back to copy', () => {
+  const box = createSandbox();
+  try {
+    const from = path.join(box.project, 'staging');
+    const to = path.join(box.project, 'final');
+    fs.mkdirSync(from, { recursive: true });
+    fs.writeFileSync(path.join(from, 'SKILL.md'), '# Test\n');
+    let calls = 0;
+    const sleeps = [];
+    moveDirectorySync(from, to, {
+      sleep: (ms) => sleeps.push(ms),
+      delays: [5, 10, 20],
+      renameSync: (src, dst) => {
+        calls += 1;
+        if (calls < 3) {
+          const err = new Error('locked');
+          err.code = 'EPERM';
+          throw err;
+        }
+        fs.renameSync(src, dst);
+      },
+    });
+    assert.equal(calls, 3);
+    assert.deepEqual(sleeps, [5, 10]);
+    assert.ok(!fs.existsSync(from));
+    assert.equal(fs.readFileSync(path.join(to, 'SKILL.md'), 'utf8'), '# Test\n');
+  } finally {
+    box.cleanup();
+  }
+});
+
+test('moveDirectorySync: falls back to copy and remove when EPERM persists', () => {
+  const box = createSandbox();
+  try {
+    const from = path.join(box.project, 'staging');
+    const to = path.join(box.project, 'final');
+    fs.mkdirSync(path.join(from, 'references'), { recursive: true });
+    fs.writeFileSync(path.join(from, 'SKILL.md'), '# Test\n');
+    fs.writeFileSync(path.join(from, 'references', 'note.md'), 'hello\n');
+    let calls = 0;
+    const sleeps = [];
+    moveDirectorySync(from, to, {
+      sleep: (ms) => sleeps.push(ms),
+      delays: [1, 2],
+      renameSync: () => {
+        calls += 1;
+        const err = new Error('still locked');
+        err.code = 'EPERM';
+        throw err;
+      },
+    });
+    assert.equal(calls, 3);
+    assert.deepEqual(sleeps, [1, 2]);
+    assert.ok(!fs.existsSync(from));
+    assert.equal(fs.readFileSync(path.join(to, 'SKILL.md'), 'utf8'), '# Test\n');
+    assert.equal(fs.readFileSync(path.join(to, 'references', 'note.md'), 'utf8'), 'hello\n');
   } finally {
     box.cleanup();
   }
