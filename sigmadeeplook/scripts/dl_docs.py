@@ -400,25 +400,37 @@ def pdf_text(look, text_pages, pages):
 
 
 def ocr_pdf_pages(look, doc, pages):
+    use_ds = getattr(look.opts, "ocr_engine", "local") == "deepseek" and not look.no_tools
     tess = look.tool("tesseract")
-    if not tess or doc is None:
+    if (not use_ds and not tess) or doc is None:
         look.skip("OCR of scanned pages", "tesseract not found" if not look.no_tools else "disabled by --no-tools", "tesseract")
         return
-    out = []
+    out, engine, ds_err = [], "deepseek-ocr" if use_ds else "tesseract", None
     cap = 1 if look.quick else 20   # the quick tier reads the first scanned page
+    if use_ds:
+        import dl_ocr
     for n in pages[:cap]:
         png = render_one(look, doc, n - 1, f"_ocr{n}.png")
         if png:
-            r, txt, _ = look.run_text([tess, str(png), "stdout", "--psm", "3"])
-            if r is not None:
+            txt = None
+            if use_ds and not ds_err:
+                txt, err = dl_ocr.deepseek_ocr_file(png)
+                if err:
+                    ds_err = err
+                    look.fail("OCR of scanned pages", "deepseek-ocr", err)
+            if txt is None and tess:
+                engine = "tesseract"
+                r, raw_txt, _ = look.run_text([tess, str(png), "stdout", "--psm", "3"])
+                txt = raw_txt.strip() if r is not None else None
+            if txt:
                 out.append(f"<!-- page {n} (OCR) -->\n{txt.strip()}")
             png.unlink(missing_ok=True)
     if out:
-        look.write_text("ocr.md", "\n".join(out), f"OCR text of scanned pages {pages[:cap]} (tesseract)")
+        look.write_text("ocr.md", "\n".join(out), f"OCR text of scanned pages {pages[:cap]} ({engine})")
         if len(pages) > cap:
             look.flag("PARTIAL", "OCR", f"{cap} of {len(pages)} scanned pages read", "run --tier standard for more pages, or --page A-B")
         look.fact("ocr_text", "\n".join(out)[:1500])
-        look.step("OCR of scanned pages", "tesseract")
+        look.step("OCR of scanned pages", engine)
 
 
 def render_one(look, doc, idx, name, edge=None):

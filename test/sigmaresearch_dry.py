@@ -53,4 +53,63 @@ assert len(ff) == 1 and ff[0]["value"] == 2 and ff[0]["unit"] == "USD", ff
 assert "admin@example.com" in rd._sec_headers()["User-Agent"]
 os.environ["SEC_USER_AGENT"] = "Someone someone@example.org"
 assert rd._sec_headers()["User-Agent"] == "Someone someone@example.org"
+# ---------- DeepSeek Search & web_tools (offline mocked) ----------
+import json as _json
+import sr_core as _core  # noqa: E402
+
+ds_doc = {"results": [
+    {"title": "Post 1", "url": "https://x.com/example/status/123", "date": "2026-12-14T00:00:00Z", "snippet": "Hello world", "site_name": "x.com", "authority": 3, "rerank_score": 0.9},
+    {"title": "Web 1", "url": "https://example.org/docs", "date": "2026-12-15T00:00:00Z", "snippet": "Docs text", "site_name": "example.org"},
+    {"title": "Empty URL", "url": "", "snippet": "skip"},
+]}
+ds_items = rd.parse_deepseek_search(ds_doc, platform="x")
+assert len(ds_items) == 2 and ds_items[0]["kind"] == "post" and ds_items[1]["kind"] == "page", ds_items
+assert rd.parse_deepseek_search({}, platform="web") == []
+
+_orig_post = _core.post_json
+_orig_key = os.environ.pop("DEEPSEEK_API_KEY", None)
+try:
+    assert rd.read_x("some query")["route"] == "browser"
+    assert "DEEPSEEK_API_KEY" in rd.read_deepseek_search("q")["gaps"][0]
+    assert "DEEPSEEK_API_KEY" in rd.read_deepseek_web_tools("q")["gaps"][0]
+
+    seen_calls = []
+    def _fake_post(url, payload, headers=None, timeout=30):
+        seen_calls.append((url, payload, headers))
+        if "/v1/tools/search" in url:
+            return _core.Resp(200, _json.dumps(ds_doc), url)
+        return _core.Resp(200, _json.dumps({
+            "choices": [{"message": {"content": "Answer citing https://example.org/a and https://example.org/b."}}],
+            "usage": {"server_tool_use": {"tool_search": 2, "tool_fetch": 1}},
+        }), url)
+
+    _core.post_json = _fake_post
+    os.environ["DEEPSEEK_API_KEY"] = "ds-secret-test-value"
+
+    xr = rd.read_x("deepseek flash", limit=5)
+    assert xr["route"] == "deepseek-search" and len(xr["items"]) == 1 and xr["items"][0]["url"].startswith("https://x.com/"), xr
+    assert seen_calls[-1][1]["query"] == "site:x.com deepseek flash"
+
+    wt = rd.read_deepseek_web_tools("compare widgets")
+    assert wt["route"] == "deepseek-web-tools" and wt["items"][0]["kind"] == "synthesis", wt
+    assert wt["items"][0]["cited_urls"] == ["https://example.org/a", "https://example.org/b"], wt
+    assert seen_calls[-1][1]["thinking"] == {"type": "enabled"}
+    assert len(seen_calls[-1][1]["tools"]) == 2
+
+    wu = rd.read_deepseek_web_tools("https://example.org/pricing")
+    assert wu["items"][0]["kind"] == "page" and seen_calls[-1][1]["thinking"] == {"type": "disabled"}, wu
+    assert seen_calls[-1][1]["tools"] == [{"type": "deepseek_read_url"}]
+
+    def _fake_401(url, payload, headers=None, timeout=30):
+        return _core.Resp(401, url=url, note="unauthorized")
+    _core.post_json = _fake_401
+    er = rd.read_deepseek_search("secret check")
+    assert er["gaps"] and "ds-secret-test-value" not in _json.dumps(er), er
+finally:
+    _core.post_json = _orig_post
+    if _orig_key is None:
+        os.environ.pop("DEEPSEEK_API_KEY", None)
+    else:
+        os.environ["DEEPSEEK_API_KEY"] = _orig_key
+
 print("sigmaresearch dry: ok")

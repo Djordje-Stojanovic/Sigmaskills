@@ -169,6 +169,34 @@ def _once(url, headers, hops=0):
         return Resp(0, url=url, note=type(e).__name__)
 
 
+def post_json(url, payload, headers=None, timeout=30):
+    """POST JSON with per-host spacing and bounded 429 backoff. Never caches and never logs auth headers."""
+    body = json.dumps(payload).encode("utf-8")
+    req_headers = {"User-Agent": UA, "Accept-Encoding": "gzip", "Content-Type": "application/json", **(headers or {})}
+    resp = Resp(0, note="no response")
+    for attempt in range(MAX_TRIES):
+        _wait_turn(url)
+        try:
+            req = urllib.request.Request(url, data=body, headers=req_headers, method="POST")
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                raw = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    raw = gzip.decompress(raw)
+                reset, left = _rate(r.headers)
+                resp = Resp(r.status, raw.decode("utf-8", "replace"), url, reset=reset, remaining=left)
+        except urllib.error.HTTPError as e:
+            reset, left = _rate(e.headers)
+            note = e.headers.get("Retry-After", "") or ""
+            resp = Resp(e.code, url=url, note=note, reset=reset, remaining=left)
+        except Exception as e:
+            resp = Resp(0, url=url, note=type(e).__name__)
+        _respect_window(url, resp)
+        if resp.status != 429 or attempt == MAX_TRIES - 1:
+            break
+        sleep(_retry_wait(resp, attempt))
+    return resp
+
+
 def run_cmd(args, timeout=180):
     """Run a local CLI (yt-dlp, gh). Returns (returncode, stdout). Seam for tests."""
     try:

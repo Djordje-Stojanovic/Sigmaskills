@@ -606,6 +606,20 @@ def read_x(target, limit=10, depth=3, threads=0, from_json=None):
     if not from_json and X_STATUS.match(target.strip()):
         return read_x_status(target)
     if not from_json:
+        if os.environ.get("DEEPSEEK_API_KEY"):
+            q = target.strip()
+            if q and "site:" not in q.lower():
+                q = f"site:x.com {q}"
+            res = read_deepseek_search(q, limit=limit, platform="x")
+            x_hits = [it for it in res["items"] if re.search(r"https?://(?:www\.)?(?:x|twitter)\.com/", it["url"])]
+            if x_hits:
+                dropped = len(res["items"]) - len(x_hits)
+                if dropped:
+                    res["gaps"].append(f"filtered out {dropped} non-X result(s) from DeepSeek Search")
+                res["items"] = x_hits
+                res["dropped"] = dropped
+            res["gaps"].append("snippet search via DeepSeek; replies and full threads need the browser route in references/x.md")
+            return res
         return _result([], [X_GAP], "browser")
     if from_json == "-":
         raw = sys.stdin.read()
@@ -753,9 +767,109 @@ def read_sec(target, limit=10, depth=3, threads=0):
     return _result(parse_sec_search(r.json())[:limit], gaps, "full-text")
 
 
+# ============================ DeepSeek Search & Web Tools ============================
+
+DEEPSEEK_SEARCH_URL = "https://api.deepseek.com/v1/tools/search"
+DEEPSEEK_CHAT_URL = "https://api.deepseek.com/chat/completions"
+DEEPSEEK_MODEL = "deepseek-flash"
+_URL_RE = re.compile(r"https?://[^\s)\]>\"'`]+")
+
+
+def _deepseek_headers():
+    key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+    if not key:
+        return None
+    return {"Authorization": f"Bearer {key}"}
+
+
+def parse_deepseek_search(doc, platform="web"):
+    """POST /v1/tools/search JSON -> normalized items."""
+    out = []
+    for r in (doc.get("results") or []):
+        url = (r.get("url") or "").strip()
+        if not url:
+            continue
+        is_x = bool(re.search(r"https?://(?:www\.)?(?:x|twitter)\.com/", url))
+        kind = "post" if (is_x and "/status/" in url) else "page"
+        site = r.get("site_name") or urllib.parse.urlsplit(url).hostname or platform
+        text = r.get("snippet") or r.get("summary") or r.get("content") or ""
+        out.append(item(platform, url, r.get("title") or "", text, None, r.get("date") or "", "",
+                        site, kind, "snippet (DeepSeek Search)",
+                        authority=r.get("authority"), rerank_score=r.get("rerank_score")))
+    return out
+
+
+def read_deepseek_search(target, limit=10, depth=3, threads=0, platform="web"):
+    """Zero-login web or X search via DeepSeek POST /v1/tools/search (requires DEEPSEEK_API_KEY)."""
+    headers = _deepseek_headers()
+    if not headers:
+        return _result([], ["DEEPSEEK_API_KEY is not set; set it to use DeepSeek Search"], "deepseek-search")
+    q = (target or "").strip()
+    if not q:
+        return _result([], ["empty search query"], "deepseek-search")
+    count = min(max(int(limit or 10), 1), 20)
+    r = core.post_json(DEEPSEEK_SEARCH_URL, {"query": q, "count": count, "need_content": False}, headers, timeout=30)
+    if not r.ok:
+        return _result([], [_blocked("deepseek-search", r)], "deepseek-search")
+    try:
+        items = parse_deepseek_search(r.json(), platform=platform)[:count]
+    except ValueError:
+        return _result([], ["deepseek-search: invalid JSON response"], "deepseek-search")
+    return _result(items, [], "deepseek-search")
+
+
+def parse_deepseek_web_tools(doc, target, mode="search"):
+    """/chat/completions response using deepseek_web_search / deepseek_read_url -> normalized item."""
+    msg = ((doc.get("choices") or [{}])[0].get("message") or {})
+    content = (msg.get("content") or "").strip()
+    if not content:
+        return []
+    tool_use = (doc.get("usage") or {}).get("server_tool_use") or {}
+    cited = list(dict.fromkeys(u.rstrip(".,;:") for u in _URL_RE.findall(content)))[:12]
+    is_url = mode == "url"
+    url = target.strip() if is_url else (cited[0] if cited else DEEPSEEK_CHAT_URL)
+    title = f"Read URL: {target.strip()}" if is_url else f"DeepSeek web research: {target.strip()}"
+    scope = "URL read (deepseek_read_url)" if is_url else "deep search synthesis (deepseek_web_search + deepseek_read_url)"
+    return [item("web", url, title, content, None, "", "", "deepseek-web-tools",
+                 "page" if is_url else "synthesis", scope, tool_use=tool_use, cited_urls=cited)]
+
+
+def read_deepseek_web_tools(target, limit=10, depth=3, threads=0):
+    """Deep search or URL read via DeepSeek web_tools (requires DEEPSEEK_API_KEY; tool calls billed at token rate only)."""
+    headers = _deepseek_headers()
+    if not headers:
+        return _result([], ["DEEPSEEK_API_KEY is not set; set it to use DeepSeek web_tools"], "deepseek-web-tools")
+    t = (target or "").strip()
+    if not t:
+        return _result([], ["empty query or URL"], "deepseek-web-tools")
+    is_url = bool(re.match(r"^https?://\S+$", t))
+    mode = "url" if is_url else "search"
+    tools = [{"type": "deepseek_read_url"}] if is_url else [{"type": "deepseek_web_search"}, {"type": "deepseek_read_url"}]
+    prompt = (f"Read {t} and summarize the key facts, numbers, and dates concisely with exact quotes."
+              if is_url else f"Research and answer with exact cited source URLs: {t}")
+    body = {
+        "model": os.environ.get("DEEPSEEK_MODEL") or DEEPSEEK_MODEL,
+        "thinking": {"type": "disabled" if is_url else "enabled"},
+        "tools": tools,
+        "messages": [{"role": "user", "content": prompt}],
+        "max_tokens": 2000,
+    }
+    r = core.post_json(DEEPSEEK_CHAT_URL, body, headers, timeout=120)
+    if not r.ok:
+        return _result([], [_blocked("deepseek-web-tools", r)], "deepseek-web-tools")
+    try:
+        items = parse_deepseek_web_tools(r.json(), t, mode=mode)
+    except ValueError:
+        return _result([], ["deepseek-web-tools: invalid JSON response"], "deepseek-web-tools")
+    gaps = [] if items else ["deepseek-web-tools: empty answer"]
+    return _result(items, gaps, "deepseek-web-tools")
+
+
 READERS = {"reddit": read_reddit, "hn": read_hn, "github": read_github, "stackoverflow": read_stackoverflow,
-           "youtube": read_youtube, "x": read_x, "arxiv": read_arxiv, "sec": read_sec}
-ALIASES = {"so": "stackoverflow", "yt": "youtube", "hackernews": "hn", "twitter": "x", "gh": "github", "edgar": "sec"}
+           "youtube": read_youtube, "x": read_x, "arxiv": read_arxiv, "sec": read_sec,
+           "web": read_deepseek_search, "dsweb": read_deepseek_web_tools}
+ALIASES = {"so": "stackoverflow", "yt": "youtube", "hackernews": "hn", "twitter": "x", "gh": "github", "edgar": "sec",
+           "deepseek": "web", "deep": "dsweb", "deepsearch": "dsweb"}
 
 # One fixed query per platform for the self-test; pass = at least N items parsed.
 SELFTEST = {"reddit": ("r/programming python", 3), "hn": ("sqlite", 3), "github": ("yt-dlp/yt-dlp", 3),

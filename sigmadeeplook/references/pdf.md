@@ -14,7 +14,7 @@ A PDF is pages, not a text stream. A page can be born-digital (a text layer), a 
 1. Structure with pypdf or the stdlib scan: page count, encryption, risky keys (`JAVASCRIPT`, `OPEN-ACTION`, `LAUNCH`, `EMBEDDED-FILE`, `XFA`) as Flags, form field names (`fields.json`). Nothing is opened or run.
 2. Per-page text layer with PyMuPDF (`layer.json`): `born-digital` (100+ characters), `scanned` (under 20 characters and a picture), `sparse`, or `garbled-font`. Garbled means `(cid:`, `GLYPH<` or U+FFFD in the text.
 3. Text: `pdftotext` default mode (reading order, one `\f` per page), else PyMuPDF, else pypdf, else a stdlib stream scan. Written as `text.md` with `<!-- page N -->` markers.
-4. Scanned pages: tesseract on the rendered page, written to `ocr.md`. No tesseract: a Not-looked-at row.
+4. Scanned pages: tesseract on the rendered page by default, written to `ocr.md`. Opt-in remote OCR for complex tables or non-English diacritics: `--ocr-engine deepseek --allow-network` (uses `POST /v1/tools/ocr`, `$0.225/1,000` pages, requires `DEEPSEEK_API_KEY`; preserves HTML `<table>` markup). No tesseract: a Not-looked-at row.
 5. Pages rendered at most 2000 px (`pages/pNNN.png`) and a 3x3 sheet (`sheet-pages-N.jpg`) for layout at a glance.
 
 ## Failure modes

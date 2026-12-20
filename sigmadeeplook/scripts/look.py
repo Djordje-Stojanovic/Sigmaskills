@@ -137,6 +137,7 @@ def build_parser():
     ap.add_argument("--extract", action="store_true", help="archives and mail: write members and attachments (after the safety screen)")
     ap.add_argument("--recurse", type=int, default=0, metavar="N", help="look at the first N members or attachments too")
     ap.add_argument("--allow-network", action="store_true", help="allow URLs and model downloads (off by default)")
+    ap.add_argument("--ocr-engine", default="local", choices=("local", "deepseek"), help="OCR engine for scans/images: local (default, offline) or deepseek (opt-in, requires --allow-network and DEEPSEEK_API_KEY)")
     ap.add_argument("--fresh", action="store_true", help="ignore a stored look of the same file")
     ap.add_argument("--json", action="store_true", help="print look.json instead of LOOK.md")
     ap.add_argument("--no-direct", "--force", action="store_true", dest="no_direct", help="leave out the 'small text file, read it whole' note (every file gets a full look either way)")
@@ -215,6 +216,9 @@ def main(argv):
         return dl_view.gallery_main(argv[2:])
     o = build_parser().parse_args(argv[1:])
     o.at_raw, o.at = o.at, parse_time(o.at)
+    if o.ocr_engine == "deepseek" and not o.allow_network:
+        print("Refused: --ocr-engine deepseek uploads pages and needs --allow-network.", file=sys.stderr)
+        return 2
     if not o.allow_network:
         core.install_socket_guard()
     target = o.target

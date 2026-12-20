@@ -12,6 +12,7 @@ Walk this ladder for every URL you need to read in full. When a rung is blocked,
 | 6 | The host's own browser tool | its read-page or page-text call; it renders pages that plain requests cannot | the tool refuses the site: next rung |
 | 7 | The owner's browser session | whatever browser tool the host has, on his existing logins, read only, any site: X in Chrome (`x.md`); read the page's network calls for the JSON behind it | no browser tool or session gone: log the gap |
 | 8 | Video sites | subtitles, then audio and speech-to-text: [video sites](#video-sites) | the site refuses the audio: log the gap |
+| 9 | DeepSeek Search / `web_tools` (optional, needs `DEEPSEEK_API_KEY`) | `read.py web "<query>"` (`POST /v1/tools/search`, `$0.75/1k`) or `read.py dsweb "<query or URL>"` (`deepseek_web_search` + `deepseek_read_url`, tokens only) | key unset or HTTP error: log the gap |
 
 `UA` is an ordinary browser user agent, for example `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36`. It is plain request metadata, never a disguise. On Windows PowerShell call `curl.exe`, because `curl` is an alias.
 
