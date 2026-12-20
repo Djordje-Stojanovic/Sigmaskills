@@ -40,6 +40,14 @@ Ask whether the user has an X developer app (an API key and secret), or look for
 
 A post's kind is in `referenced_tweets` (`replied_to`, `quoted`, none for an original). A reply that does not start with `@` continues the author's own thread.
 
+## Optional zero-login search fallback: DeepSeek Search (`DEEPSEEK_API_KEY`)
+
+When `DEEPSEEK_API_KEY` is set, `python scripts/read.py x "<query>"` (without `--from-json`) automatically queries `POST https://api.deepseek.com/v1/tools/search` with `site:x.com <query>` (`$0.75 / 1,000` calls; text snippets only, no image URLs).
+
+- In practice this returns mostly direct `/status/` links without needing an X login.
+- Caveats: some titles come back in Chinese, freshness can lag, and replies/full threads still require route 3 (a signed-in browser) or route 1 on each `/status/` URL.
+- For deep multi-step web search or fast URL reads (token-billed only, tool calls free since Nov 2026), use `python scripts/read.py dsweb "<query or URL>"`.
+
 ## When a route closes
 
 - **A logged-out profile page** (`x.com/NAME`) renders no posts, also in a stealth browser: X hides timelines from visitors. Take route 4, or a signed-in browser.

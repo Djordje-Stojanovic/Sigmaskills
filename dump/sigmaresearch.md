@@ -21,7 +21,8 @@ It reads `reddit`, `hn`, `github`, `stackoverflow`, `youtube`, `x` (a post URL, 
 Places to try per platform (the notes hold the commands; say which route answered):
 
 - **Reddit:** [reddit.md](references/reddit.md). The `.json` of any old.reddit listing or thread, the Arctic Shift archive (full comment tree, often removed posts too), RSS, then a search engine with `site:reddit.com` or a Wayback copy; beyond the reader, a real browser, another address, more archives.
-- **X:** [x.md](references/x.md). A post URL reads without a login (FxTwitter, the embed JSON, vxTwitter, then oEmbed); search and replies through the owner's signed-in browser; a user's newest posts through the X API with the user's own key.
+- **X:** [x.md](references/x.md). A post URL reads without a login (FxTwitter, the embed JSON, vxTwitter, then oEmbed); search falls back to DeepSeek Search (`POST /v1/tools/search`) when `DEEPSEEK_API_KEY` is set; replies and full threads use a signed-in browser; a user's newest posts through the X API with the user's own key.
+- **Web (optional API):** `read.py web "<query>"` runs DeepSeek Search (`POST /v1/tools/search`, `$0.75/1,000` calls, text only — no image URLs); `read.py dsweb "<query or URL>"` runs DeepSeek `web_tools` (`deepseek_web_search` + `deepseek_read_url` — token-billed only, tool calls free since Nov 2026) when `DEEPSEEK_API_KEY` is set.
 - **GitHub, Hacker News, Stack Overflow, YouTube, arXiv, SEC EDGAR, Hugging Face:** [public-sources.md](references/public-sources.md). Their official APIs first (GitHub REST and code search, HN Algolia, the Stack Exchange API, EDGAR full-text search, the Hub API).
 - **Video** (YouTube, Bilibili, Rumble and others): the subtitles the site gives without a login, else download the audio and run a local speech-to-text: [access-ladder.md](references/access-ladder.md).
 - **Another language:** fetch the original page, translate inline, keep the original quote and URL. A local site often has the story first.
@@ -156,6 +157,14 @@ Ask whether the user has an X developer app (an API key and secret), or look for
 
 A post's kind is in `referenced_tweets` (`replied_to`, `quoted`, none for an original). A reply that does not start with `@` continues the author's own thread.
 
+## Optional zero-login search fallback: DeepSeek Search (`DEEPSEEK_API_KEY`)
+
+When `DEEPSEEK_API_KEY` is set, `python scripts/read.py x "<query>"` (without `--from-json`) automatically queries `POST https://api.deepseek.com/v1/tools/search` with `site:x.com <query>` (`$0.75 / 1,000` calls; text snippets only, no image URLs).
+
+- In practice this returns mostly direct `/status/` links without needing an X login.
+- Caveats: some titles come back in Chinese, freshness can lag, and replies/full threads still require route 3 (a signed-in browser) or route 1 on each `/status/` URL.
+- For deep multi-step web search or fast URL reads (token-billed only, tool calls free since Nov 2026), use `python scripts/read.py dsweb "<query or URL>"`.
+
 ## When a route closes
 
 - **A logged-out profile page** (`x.com/NAME`) renders no posts, also in a stealth browser: X hides timelines from visitors. Take route 4, or a signed-in browser.
@@ -224,6 +233,7 @@ Walk this ladder for every URL you need to read in full. When a rung is blocked,
 | 6 | The host's own browser tool | its read-page or page-text call; it renders pages that plain requests cannot | the tool refuses the site: next rung |
 | 7 | The owner's browser session | whatever browser tool the host has, on his existing logins, read only, any site: X in Chrome (`x.md`); read the page's network calls for the JSON behind it | no browser tool or session gone: log the gap |
 | 8 | Video sites | subtitles, then audio and speech-to-text: [video sites](#video-sites) | the site refuses the audio: log the gap |
+| 9 | DeepSeek Search / `web_tools` (optional, needs `DEEPSEEK_API_KEY`) | `read.py web "<query>"` (`POST /v1/tools/search`, `$0.75/1k`) or `read.py dsweb "<query or URL>"` (`deepseek_web_search` + `deepseek_read_url`, tokens only) | key unset or HTTP error: log the gap |
 
 `UA` is an ordinary browser user agent, for example `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36`. It is plain request metadata, never a disguise. On Windows PowerShell call `curl.exe`, because `curl` is an alias.
 

@@ -1332,6 +1332,18 @@ def ocr_image(look):
     view = look.out / "view.png"
     if not view.exists():
         return
+    if getattr(look.opts, "ocr_engine", "local") == "deepseek" and not look.no_tools:
+        import dl_ocr
+        ds_txt, err = dl_ocr.deepseek_ocr_file(view)
+        if ds_txt:
+            look.write_text("ocr.txt", ds_txt, "OCR text (deepseek-ocr), preserves HTML tables and diacritics")
+            look.fact("ocr_text", ds_txt[:4000])
+            look.fact("ocr_lines", len(ds_txt.splitlines()))
+            look.step("OCR", "deepseek-ocr")
+            look.line("Text in the picture (OCR, deepseek-ocr; confirm any quoted figure):\n" + ds_txt[:4000], 95, "ocr")
+            look.headline = f"Image with text: {len(ds_txt.splitlines())} OCR lines (deepseek-ocr)"
+            return
+        look.fail("OCR", "deepseek-ocr", err)
     lines = ocr_lines_rapid(look, view)
     engine = "rapidocr"
     if not lines:

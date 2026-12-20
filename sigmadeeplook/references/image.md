@@ -20,7 +20,7 @@ One pixel: the print says `Ask a pixel: --ask "pixel X,Y"` with the size. Ask `-
 3. `view.png`: the upright picture, long edge at most 2000 px. PNG for text, UI and charts (JPEG blurs small text).
 4. Tiles: a long edge over 2000 px gets a `DOWNSCALED` flag and full-resolution tiles of 1400 px with 10 percent overlap (`tiles/`, `tiles.json` with each tile's pixel box; at most 60). Read the tile whose box holds the thing you need.
 5. GIF and APNG: a frame sheet (`frames.jpg`) with the frame count. SVG: the source as text (`svg.txt`) plus a render when cairosvg exists.
-6. OCR: tesseract `--psm 3 tsv` (per-word confidence) or rapidocr. The OCR text is written next to the picture; give both to the model and ask it to flag disagreements.
+6. OCR: tesseract `--psm 3 tsv` (per-word confidence) or rapidocr by default. Opt-in remote OCR for tables or non-English diacritics: `--ocr-engine deepseek --allow-network` (`POST /v1/tools/ocr`, `$0.225/1,000` pages, requires `DEEPSEEK_API_KEY`). The OCR text is written next to the picture; give both to the model and ask it to flag disagreements.
 7. A header that claims a huge size (over twice Pillow's pixel limit) is flagged `DECOMPRESSION-BOMB?` and not decoded.
 
 ## Failure modes

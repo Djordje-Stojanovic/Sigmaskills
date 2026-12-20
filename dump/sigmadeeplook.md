@@ -280,7 +280,7 @@ One pixel: the print says `Ask a pixel: --ask "pixel X,Y"` with the size. Ask `-
 3. `view.png`: the upright picture, long edge at most 2000 px. PNG for text, UI and charts (JPEG blurs small text).
 4. Tiles: a long edge over 2000 px gets a `DOWNSCALED` flag and full-resolution tiles of 1400 px with 10 percent overlap (`tiles/`, `tiles.json` with each tile's pixel box; at most 60). Read the tile whose box holds the thing you need.
 5. GIF and APNG: a frame sheet (`frames.jpg`) with the frame count. SVG: the source as text (`svg.txt`) plus a render when cairosvg exists.
-6. OCR: tesseract `--psm 3 tsv` (per-word confidence) or rapidocr. The OCR text is written next to the picture; give both to the model and ask it to flag disagreements.
+6. OCR: tesseract `--psm 3 tsv` (per-word confidence) or rapidocr by default. Opt-in remote OCR for tables or non-English diacritics: `--ocr-engine deepseek --allow-network` (`POST /v1/tools/ocr`, `$0.225/1,000` pages, requires `DEEPSEEK_API_KEY`). The OCR text is written next to the picture; give both to the model and ask it to flag disagreements.
 7. A header that claims a huge size (over twice Pillow's pixel limit) is flagged `DECOMPRESSION-BOMB?` and not decoded.
 
 ## Failure modes
@@ -322,7 +322,7 @@ A PDF is pages, not a text stream. A page can be born-digital (a text layer), a 
 1. Structure with pypdf or the stdlib scan: page count, encryption, risky keys (`JAVASCRIPT`, `OPEN-ACTION`, `LAUNCH`, `EMBEDDED-FILE`, `XFA`) as Flags, form field names (`fields.json`). Nothing is opened or run.
 2. Per-page text layer with PyMuPDF (`layer.json`): `born-digital` (100+ characters), `scanned` (under 20 characters and a picture), `sparse`, or `garbled-font`. Garbled means `(cid:`, `GLYPH<` or U+FFFD in the text.
 3. Text: `pdftotext` default mode (reading order, one `\f` per page), else PyMuPDF, else pypdf, else a stdlib stream scan. Written as `text.md` with `<!-- page N -->` markers.
-4. Scanned pages: tesseract on the rendered page, written to `ocr.md`. No tesseract: a Not-looked-at row.
+4. Scanned pages: tesseract on the rendered page by default, written to `ocr.md`. Opt-in remote OCR for complex tables or non-English diacritics: `--ocr-engine deepseek --allow-network` (uses `POST /v1/tools/ocr`, `$0.225/1,000` pages, requires `DEEPSEEK_API_KEY`; preserves HTML `<table>` markup). No tesseract: a Not-looked-at row.
 5. Pages rendered at most 2000 px (`pages/pNNN.png`) and a 3x3 sheet (`sheet-pages-N.jpg`) for layout at a glance.
 
 ## Failure modes
@@ -372,7 +372,7 @@ Excel binary workbooks (`.xlsb`) are read from their records with the standard l
 4. pptx: per slide, text including text inside groups, tables, picture alt text, speaker notes, hidden slides (`HIDDEN-SLIDE`), charts count (`slides.md`). Hidden slides are exported to the render.
 5. Legacy `.doc` (Word 97-2003, Word 6 and 95): read from its own bytes with the standard library: header (version, language, flags), saved properties (title, author, dates, pages), every paragraph with its heading level from the style sheet, tables with rows and cells (every row up to 40 rows), the last paragraphs and the paragraphs at fixed positions (#1-5, 10, 20, 25, 30, 40, 50, 75, 100 ... and the middle). A damaged file is flagged `CORRUPT` and falls back to LibreOffice. Legacy `.xls` and `.ppt`: saved properties (application, revision, dates, slide and word counts) from the file's own bytes, then converted to OOXML by LibreOffice, then the steps above.
 6. Package facts for every docx, xlsx, pptx, odt, ods and odp: the hyperlinks of the body with their targets, the pictures and media inside the package with path and size (`Pictures/...`, `word/media/...`), footnote, endnote and comment counts. A word count (`--ask "how many times does the word 'X' appear"`, `"in how many paragraphs ..."`) runs over the whole extracted text, whole-word, case-sensitive when the quoted word has a capital; the step 1 or first `--more` print lists the ten most frequent capitalised words with counts, counted by the same whole-word, case-sensitive rule. A "paragraphs" question gives the whole-word figure and the figure for the letters inside longer words (`AB1234Capsules`) side by side.
-7. Render: `soffice.com` (Windows) or `soffice` with a throwaway profile, macro security at its highest level, to PDF, then the PDF pipeline for pages and a slide or page sheet.
+7. Render: `soffice.com` (Windows) or `soffice` with a throwaway profile, macro security at its highest level, to PDF, then the PDF pipeline for pages and a slide or page sheet (with optional `--ocr-engine deepseek --allow-network` for scanned/table-heavy DOCX or PPTX renders).
 
 ## Failure modes
 

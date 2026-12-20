@@ -1189,7 +1189,7 @@ def engine_key():
 
 
 def opts_key(o):
-    return "|".join(str(getattr(o, k, "")) for k in ("reader", "tier", "deep", "quick", "budget", "extract", "recurse", "no_tools", "allow_network", "no_direct", "query"))
+    return "|".join(str(getattr(o, k, "")) for k in ("reader", "tier", "deep", "quick", "budget", "extract", "recurse", "no_tools", "allow_network", "no_direct", "query", "ocr_engine"))
 
 
 def tga_plausible(h, size):
