@@ -1,0 +1,138 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SKILL_DIR = path.join(ROOT, 'sigmacreatetext');
+const REFS_DIR = path.join(SKILL_DIR, 'references');
+const SCRIPTS_DIR = path.join(SKILL_DIR, 'scripts');
+
+function findPython() {
+  for (const bin of process.platform === 'win32' ? ['python', 'py', 'python3'] : ['python3', 'python']) {
+    const res = spawnSync(bin, ['--version'], { encoding: 'utf8' });
+    if (res.status === 0) return bin;
+  }
+  return null;
+}
+
+test('sigmacreatetext: SKILL.md links all 16 sections + harnesses.md, each under 46,080 bytes, with zero private/vendor hardcoding', () => {
+  const skillMd = fs.readFileSync(path.join(SKILL_DIR, 'SKILL.md'), 'utf8');
+  const refs = fs.readdirSync(REFS_DIR).filter((f) => f.endsWith('.md')).sort();
+  assert.ok(refs.length >= 17, `expected 16 sections + harnesses.md, got ${refs.length}`);
+  assert.ok(refs.includes('harnesses.md'), 'missing synced references/harnesses.md');
+  assert.ok(refs.includes('16-forecasts-ebook-edition-and-late-rounds.md'), 'missing section 16');
+
+  for (const ref of refs) {
+    assert.ok(skillMd.includes(`references/${ref}`), `SKILL.md must link references/${ref}`);
+    const size = fs.statSync(path.join(REFS_DIR, ref)).size;
+    assert.ok(size < 46_080, `references/${ref} is ${size} bytes (must be < 46,080)`);
+  }
+
+  assert.ok(skillMd.includes('references/questioning.md'), 'SKILL.md should reference sigmawrite questioning.md');
+  assert.ok(skillMd.includes('references/amazon-memo.md'), 'SKILL.md should reference sigmawrite amazon-memo.md');
+
+  const allFiles = [
+    path.join(SKILL_DIR, 'SKILL.md'),
+    ...refs.map((f) => path.join(REFS_DIR, f)),
+    ...fs.readdirSync(SCRIPTS_DIR).map((f) => path.join(SCRIPTS_DIR, f)),
+  ];
+  const forbidden = /\bstorgeskill-textmaster\b|\bstorgestudio-book\b|\btextmaster_check\b|\btextmaster_round\b|\bTEXTMASTER_HARNESS\b|CLAUDE_SKILL_DIR|artifact-emulator|\bNEXT TOKEN\b/i;
+  for (const file of allFiles) {
+    const text = fs.readFileSync(file, 'utf8');
+    assert.doesNotMatch(text, forbidden, `${path.relative(ROOT, file)} contains legacy or vendor-hardcoded reference`);
+  }
+});
+
+test('sigmacreatetext: round runners cover all 8 first-class harnesses and auto-detect without hardcoding one vendor', () => {
+  const sh = fs.readFileSync(path.join(SCRIPTS_DIR, 'createtext_round.sh'), 'utf8');
+  const ps1 = fs.readFileSync(path.join(SCRIPTS_DIR, 'createtext_round.ps1'), 'utf8');
+  for (const [label, text] of [['createtext_round.sh', sh], ['createtext_round.ps1', ps1]]) {
+    assert.match(text, /CREATETEXT_HARNESS/, `${label}: missing CREATETEXT_HARNESS`);
+    assert.match(text, /Use sigmacreatetext, mode U/, `${label}: prompt must invoke sigmacreatetext`);
+    for (const cli of ['codex', 'claude', 'dsh', 'agy', 'opencode', 'grok', 'agent', 'pi', 'gemini']) {
+      assert.match(text, new RegExp(`\\b${cli}\\b`), `${label}: missing auto-detect/example for ${cli}`);
+    }
+  }
+});
+
+test('sigmacreatetext: Python scripts work end-to-end on a standalone test document outside the repo', (t) => {
+  const py = findPython();
+  if (!py) {
+    t.skip('Python not available');
+    return;
+  }
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sigmacreatetext-test-'));
+  try {
+    // 1. randomise.py deterministic roll
+    const rand = spawnSync(py, [path.join(SCRIPTS_DIR, 'randomise.py'), 'aqueducts', '42', 'one-pager'], { encoding: 'utf8' });
+    assert.equal(rand.status, 0, rand.stderr);
+    const rolled = JSON.parse(rand.stdout);
+    assert.equal(rolled.form, 'one-pager');
+    assert.equal(rolled.seed, 42);
+
+    // 2. forecast_spine.py produces month table and HTML dial band
+    const spine = spawnSync(
+      py,
+      [path.join(SCRIPTS_DIR, 'forecast_spine.py'), path.join(SCRIPTS_DIR, 'forecast_spine.example.json'), '--band', '2027-06'],
+      { encoding: 'utf8' },
+    );
+    assert.equal(spine.status, 0, spine.stderr);
+    assert.match(spine.stdout, /class="dials"/);
+    assert.match(spine.stdout, /June 2027/);
+
+    // 3. createtext_check.py --init + HTML check on a real standalone one-pager
+    const gatesPath = path.join(tmp, 'gates.json');
+    const init = spawnSync(
+      py,
+      [path.join(SCRIPTS_DIR, 'createtext_check.py'), '--init', gatesPath, '--form', 'one-pager', '--html'],
+      { encoding: 'utf8' },
+    );
+    assert.equal(init.status, 0, init.stderr);
+    assert.ok(fs.existsSync(gatesPath));
+    const gates = JSON.parse(fs.readFileSync(gatesPath, 'utf8'));
+    delete gates.pages_exact;
+    gates.words_target = 64;
+    fs.writeFileSync(gatesPath, JSON.stringify(gates, null, 2), 'utf8');
+
+    const htmlDoc = path.join(tmp, 'brief.html');
+    fs.writeFileSync(
+      htmlDoc,
+      `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Grid Storage Brief</title></head><body>
+<h1>Big grid packs now beat gas plants at dusk</h1>
+<p>Power crews built large pack banks in Texas last year. Those banks cut evening price spikes without new gas plants. Grid teams watched load curves stay flat through hot nights. The shift came much faster than most plans said.</p>
+<p>Each site pairs iron packs with plain switch gear. Crews charge at noon when sun power sells cheap, then send power back after dark.</p>
+<h2>Sources</h2>
+<p>Grid operator quarterly summary, 2026.</p>
+</body></html>`,
+      'utf8',
+    );
+    const reportPath = path.join(tmp, 'report.md');
+    const check = spawnSync(
+      py,
+      [path.join(SCRIPTS_DIR, 'createtext_check.py'), htmlDoc, '--config', gatesPath, '--report', reportPath],
+      { encoding: 'utf8' },
+    );
+    assert.equal(check.status, 0, `${check.stdout}\n${check.stderr}`);
+    assert.ok(fs.existsSync(reportPath));
+    assert.match(fs.readFileSync(reportPath, 'utf8'), /# sigmacreatetext check: brief\.html/);
+
+    // 4. facts_scan.py & measure_voice.py
+    const chDir = path.join(tmp, 'chapters');
+    fs.mkdirSync(chDir);
+    fs.writeFileSync(path.join(chDir, '01.md'), 'Capacity reached 45 GW across the region. Plants ran cleanly. Grids stayed steady.\n', 'utf8');
+    fs.writeFileSync(path.join(chDir, '02.md'), 'By winter, the same 45 GW figure anchored every plan.\n', 'utf8');
+    const scan = spawnSync(py, [path.join(SCRIPTS_DIR, 'facts_scan.py'), chDir], { encoding: 'utf8' });
+    assert.equal(scan.status, 0, scan.stderr);
+    assert.match(scan.stdout, /45GW: 2 mentions in 2 files/);
+
+    const voice = spawnSync(py, [path.join(SCRIPTS_DIR, 'measure_voice.py'), path.join(chDir, '01.md')], { encoding: 'utf8' });
+    assert.equal(voice.status, 0, voice.stderr);
+    assert.match(voice.stdout, /grade /);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

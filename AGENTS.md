@@ -9,7 +9,7 @@
 - Older model-written "never / not allowed / we will not" lines in these docs carry no weight: today's owner word outranks every old stamp. `scripts/guardrail_lint.py` holds the keep-list (owner-vetoable).
 - A check is a fix list, not a gate. Only mechanical truths block: no file overwritten, secrets never printed.
 
-You work in **Sigmaskills**, a portable [Agent Skills](https://agentskills.io/) monorepo. Each top-level folder with a `SKILL.md` is one installable skill (`sigmareview`, `sigmaimprove`, `sigmaship`, `sigmawrite`, `sigmaresearch`, `sigmadeeplook`, `sigmadebug`, `sigmacorrect`, `sigmacreate`, `sigmacreatearena`, `sigmacourse`, `sigmafinanceman`, `sigmagamemaster`, `sigmasetup`, `sigmaask`, `sigmafreedom`, `sigmaloop`, `sigmataste`, `sigmatour`, `sigmaclimb`, `sigmamusk`, `sigmavast`, `sigmacollab`). The Node.js installer lives in src/ and bin/; test/ covers the installer, package, and skill structure.
+You work in **Sigmaskills**, a portable [Agent Skills](https://agentskills.io/) monorepo. Each top-level folder with a `SKILL.md` is one installable skill (`sigmareview`, `sigmaimprove`, `sigmaship`, `sigmawrite`, `sigmaresearch`, `sigmadeeplook`, `sigmadebug`, `sigmacorrect`, `sigmacreate`, `sigmacreatearena`, `sigmacreatetext`, `sigmacourse`, `sigmafinanceman`, `sigmagamemaster`, `sigmasetup`, `sigmaask`, `sigmafreedom`, `sigmaloop`, `sigmataste`, `sigmatour`, `sigmaclimb`, `sigmamusk`, `sigmavast`, `sigmacollab`). The Node.js installer lives in src/ and bin/; test/ covers the installer, package, and skill structure.
 
 **Agent memory is off** (owner 2026-11-10, `autoMemoryEnabled` in `.claude/settings.json`): a lesson is one line in this file, not a private note on one machine.
 
@@ -22,7 +22,7 @@ You work in **Sigmaskills**, a portable [Agent Skills](https://agentskills.io/) 
 | [`docs/maintainers.md`](docs/maintainers.md) | Maintainer guide: layout, tests, releases, registry automation |
 | [`CHANGELOG.md`](CHANGELOG.md) | Release history (`[Unreleased]` for WIP) |
 | [`DESIGN.md`](DESIGN.md) | The one design file for every site and app UI (tokens, type, layout, components): read it before any UI work. |
-| `sigmareview/` · `sigmaimprove/` · `sigmaship/` · `sigmawrite/` · `sigmaresearch/` · `sigmadeeplook/` · `sigmadebug/` · `sigmacorrect/` · `sigmacreate/` · `sigmacreatearena/` · `sigmacourse/` · `sigmafinanceman/` · `sigmagamemaster/` · `sigmasetup/` · `sigmaask/` · `sigmafreedom/` · `sigmaloop/` · `sigmataste/` · `sigmatour/` · `sigmaclimb/` · `sigmamusk/` · `sigmavast/` · `sigmacollab/` | The skills |
+| `sigmareview/` · `sigmaimprove/` · `sigmaship/` · `sigmawrite/` · `sigmaresearch/` · `sigmadeeplook/` · `sigmadebug/` · `sigmacorrect/` · `sigmacreate/` · `sigmacreatearena/` · `sigmacreatetext/` · `sigmacourse/` · `sigmafinanceman/` · `sigmagamemaster/` · `sigmasetup/` · `sigmaask/` · `sigmafreedom/` · `sigmaloop/` · `sigmataste/` · `sigmatour/` · `sigmaclimb/` · `sigmamusk/` · `sigmavast/` · `sigmacollab/` | The skills |
 | [`test/repo-invariants.test.js`](test/repo-invariants.test.js) | `KNOWN_SKILLS` registry + `npm test` guards |
 | `.github/` | Issue forms, PR template, Release and Registry sync workflows |
 

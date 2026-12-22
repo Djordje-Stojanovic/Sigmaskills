@@ -1,0 +1,56 @@
+{
+ "_note": "Example only. Copy, then fill from the approved job. CIKs from sec.gov/cgi-bin/browse-edgar. A check with value null counts as missing.",
+ "entities": {
+  "Microsoft": 789019,
+  "Amazon": 1018724
+ },
+ "concepts": {
+  "capex": [
+   "PaymentsToAcquirePropertyPlantAndEquipment",
+   "PaymentsToAcquireProductiveAssets"
+  ],
+  "ocf": [
+   "NetCashProvidedByUsedInOperatingActivities"
+  ]
+ },
+ "taxonomy": "us-gaap",
+ "unit": "USD",
+ "scale": 1000000,
+ "unit_label": "USD m",
+ "forms": [
+  "10-Q",
+  "10-K"
+ ],
+ "retry_days": 7,
+ "tolerance": 0.5,
+ "span": {
+  "first": "2023-03-31",
+  "last": "2025-06-30"
+ },
+ "checks": [
+  {
+   "entity": "Microsoft",
+   "metric": "capex",
+   "period_end": "2025-06-30",
+   "value": null
+  },
+  {
+   "entity": "Microsoft",
+   "metric": "ocf",
+   "period_end": "2025-06-30",
+   "value": null
+  },
+  {
+   "entity": "Amazon",
+   "metric": "capex",
+   "period_end": "2025-06-30",
+   "value": null
+  },
+  {
+   "entity": "Amazon",
+   "metric": "ocf",
+   "period_end": "2025-06-30",
+   "value": null
+  }
+ ]
+}

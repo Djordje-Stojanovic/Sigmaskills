@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SOURCE = 'registry/harnesses.md';
-export const TARGETS = ['sigmaloop', 'sigmaship', 'sigmaclimb', 'sigmacourse', 'sigmareview', 'sigmadebug', 'sigmacreate'];
+export const TARGETS = ['sigmaloop', 'sigmaship', 'sigmaclimb', 'sigmacourse', 'sigmacreatetext', 'sigmareview', 'sigmadebug', 'sigmacreate'];
 export const copyPath = (skill) => `${skill}/references/harnesses.md`;
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
