@@ -72,25 +72,25 @@ After the reply: a blank takes the recommended answer, logged as a ruling. An ac
 
 Fill the template in [loop-file.md](references/loop-file.md) and run its wrong-result test on the Score; for M and L add [loop-crew.md](references/loop-crew.md). Save it where the user said (default `.scratch/loops/<yyyy-mm-dd>-<slug>.md`). Then run SigmaFreedom's lint on it when that skill is installed, `python <sigmafreedom folder>/scripts/guardrail_lint.py <loop file>`, and rewrite each line it flags; an owner's order keeps its `(owner, <date>)` mark, which the lint accepts.
 
-**Done when** the file opens with Goal, Score, Must not break and Cap, an S file is within its word limit, and you can say which Score line fails the laziest result.
+**Done when** the file opens with Goal, Score, Must not break and Cap, an S file is within its word limits, and you can say which Score line fails the laziest result.
 
 ## 4. Write the start prompt
 
-The harness is the one the user named; else the one you run in, told by your own tools (last column); else ask in the round.
+The harness is the one the user named; else the one you run in, told by your own tools (third column); else ask in the round.
 
-| Harness | Start line | Fresh session for the critic |
-|---|---|---|
-| Claude Code | `/goal …`; headless `claude -p "/goal …" --permission-mode auto < /dev/null` | `Agent` |
-| Codex | `/goal …` in the CLI or app (`codex exec` does not expand it) | `spawn_agent` |
-| DeepSeek Harness | `/goal …` in Web or Desktop; else plain: `dsh --profile headless "…" < /dev/null` | `subagent` |
-| Antigravity | `/goal …`; headless `agy -p "/goal …" < /dev/null` | `invoke_subagent`, `TypeName: "self"` |
-| Pi | plain: paste it, or `pi -p "…" < /dev/null` | `pi -p "…" < /dev/null` |
-| T3 Code | `/goal …` as first message of a Claude, Codex, Antigravity or OpenCode thread; other providers: the scheduler skeleton in hosts.md | `delegate_task` |
-| Cursor / Grok Build | `/goal …` in `grok` 2.0+; `agent` plain: `agent -p "…" --force --trust < /dev/null` | `Task`, or `general-purpose` in `grok` |
-| OpenCode 2 | `/goal …` in the TUI or Desktop (`opencode run` does not expand it) | `subagent` |
+| Harness | Start line | Fresh session for the critic | Stop |
+|---|---|---|---|
+| Claude Code | `/goal …`; headless `claude -p "/goal …" --permission-mode auto < /dev/null` | `Agent` | `/goal clear` (`Esc` ends only the turn) |
+| Codex | `/goal …` in the CLI or app (`codex exec` does not expand it) | `spawn_agent` | `/goal clear` |
+| DeepSeek Harness | `/goal …` in Web or Desktop; else plain: `dsh --profile headless "…" < /dev/null` | `subagent` | `/goal clear` |
+| Antigravity | `/goal …`; headless `agy -p "/goal …" < /dev/null` | `invoke_subagent`, `TypeName: "self"` | Stop, then tell it to drop the goal |
+| Pi | plain: paste it, or `pi -p "…" < /dev/null` | `pi -p "…" < /dev/null` | `Esc` |
+| T3 Code | `/goal …` as first message of a Claude, Codex, Antigravity or OpenCode thread; other providers: the scheduler skeleton in hosts.md | `delegate_task` | Stop, then the provider's own row; with the scheduler, `delete_scheduled_task` |
+| Cursor / Grok Build | `/goal …` in `grok` 2.0+; `agent` plain: `agent -p "…" --force --trust < /dev/null` | `Task`, or `general-purpose` in `grok` | `/goal pause` in `grok` |
+| OpenCode 2 | `/goal …` in the TUI or Desktop (`opencode run` does not expand it) | `subagent` | `/goal clear` |
 
 ```text
-/goal <The Goal in one sentence>, judged against <reference or target>: `<Done command>` prints <exact text>, or <stop time, zone | spend limit> is reached and the Finish report says what is unmet. Every turn: read the clock and <loop file path> first and follow that file; print the Done command's output last; no sleeping or polling. <M, L: refill a slot in the turn its job ends; keep the watchdog timer set.> Limits: <the 2-3 that must hold>.
+/goal <The Goal in one sentence>, judged against <reference or target>: `<Done command>` prints <exact text> for the build that ships, or <stop time, zone | spend limit> is reached and the Finish report says what is unmet. Every turn: read the clock and <loop file path> first and follow that file; print the Done command's output last; no sleeping or polling. <M, L: refill a slot in the turn its job ends; at the cap start nothing new and let running jobs finish.> <Watchdog on: keep its timer set.> Limits: <the 2-3 that must hold>.
 ```
 
 **Plain** means a harness with no `/goal`: replace `/goal` with `Work unattended and do not end your turn until this is true:`. Keep the prompt under about 1,000 characters (the hosts' hard cap is 4,000): it must make sense alone, since some hosts keep only this text. The rest belongs in the loop file.
@@ -103,7 +103,7 @@ Then stop: start no loop and schedule nothing.
 
 1. The loop file path.
 2. The prompt in one fenced `text` block, ready to paste.
-3. Notes (at most five lines): which Score line fails a lazy result, rulings, and the owner's steps before starting: set the permission mode (a goal does not widen it), keep the machine on, and how to stop the run (`/goal clear`, or in Antigravity Stop and tell it to drop the goal).
+3. Notes (at most five lines): which Score line fails a lazy result, rulings, and the owner's steps before starting: set the permission mode (a goal does not widen it), keep the machine on, and how to stop the run (its Stop cell; a headless run: end that process).
 
 ## Personal instructions
 

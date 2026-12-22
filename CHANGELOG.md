@@ -34,10 +34,11 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ### Changed
 
-- **`sigmaloop` writes the goal and the score, and leaves the steps to the agent (#494).** A loop file opens with Goal, Score, Must not break and Cap. Each word that judges ("great", "realistic") gets a test a stranger can check: a number, a command, a blind naming test, a side-by-side with a named reference, or a fresh reader. Work that is seen or heard gets one round with a fresh critic, capped. A one-agent file holds at most 400 words besides the goal, the score, the owner's words and the work list; the crew rules moved to `references/loop-crew.md`, read only for M and L.
+- **`sigmaloop` writes the goal and the score, and leaves the steps to the agent (#494).** A loop file opens with Goal, Score, Must not break and Cap. Each word that judges ("great", "realistic") gets a test a stranger can check: a number, a command, a blind naming test, a side-by-side with a named reference, or a fresh reader. Work that is seen or heard gets one round with a fresh critic, capped. Each recorded result names its build, and an edit cancels every result it could change. Without the owner's words and the work list, a one-agent file holds at most 600 words, 400 of them outside the goal and the score; the crew rules moved to `references/loop-crew.md`, read only for M and L.
 - `sigmaloop` tests less while it works: only what changed, then the full gate once at the end. The done command prints recorded results, so a `/goal` that prints it every turn no longer re-runs the gate.
-- `sigmaloop` asks for the goal and the score first, in 8 questions instead of 9, and may ask one short second question when the goal still cannot be checked. `SKILL.md` has one start line per harness, so a one-agent loop no longer opens `hosts.md` or `harnesses.md`.
-- `scripts/check-loop-file.js` checks a one-agent loop file: the four opening parts, the word limit, the testing line.
+- `sigmaloop` asks for the goal and the score first, in 8 questions instead of 9, and may ask one short second question when the goal still cannot be checked. `SKILL.md` has one start line per harness, and says how to stop it there, so a one-agent loop no longer opens `hosts.md` or `harnesses.md`.
+- `sigmaloop` crews keep the owner's landing choice: where he merges himself, the PRs stay open and ready.
+- `scripts/check-loop-file.js` checks a one-agent loop file: the four opening parts, a score with a done command, both word limits, no crew rules, and a testing rule that runs only what changed, the full gate at the end and only failed parts again.
 
 ## [0.36.0] — 2026-12-14
 

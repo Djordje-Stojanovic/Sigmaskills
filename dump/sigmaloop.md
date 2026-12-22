@@ -73,25 +73,25 @@ After the reply: a blank takes the recommended answer, logged as a ruling. An ac
 
 Fill the template in [loop-file.md](references/loop-file.md) and run its wrong-result test on the Score; for M and L add [loop-crew.md](references/loop-crew.md). Save it where the user said (default `.scratch/loops/<yyyy-mm-dd>-<slug>.md`). Then run SigmaFreedom's lint on it when that skill is installed, `python <sigmafreedom folder>/scripts/guardrail_lint.py <loop file>`, and rewrite each line it flags; an owner's order keeps its `(owner, <date>)` mark, which the lint accepts.
 
-**Done when** the file opens with Goal, Score, Must not break and Cap, an S file is within its word limit, and you can say which Score line fails the laziest result.
+**Done when** the file opens with Goal, Score, Must not break and Cap, an S file is within its word limits, and you can say which Score line fails the laziest result.
 
 ## 4. Write the start prompt
 
-The harness is the one the user named; else the one you run in, told by your own tools (last column); else ask in the round.
+The harness is the one the user named; else the one you run in, told by your own tools (third column); else ask in the round.
 
-| Harness | Start line | Fresh session for the critic |
-|---|---|---|
-| Claude Code | `/goal …`; headless `claude -p "/goal …" --permission-mode auto < /dev/null` | `Agent` |
-| Codex | `/goal …` in the CLI or app (`codex exec` does not expand it) | `spawn_agent` |
-| DeepSeek Harness | `/goal …` in Web or Desktop; else plain: `dsh --profile headless "…" < /dev/null` | `subagent` |
-| Antigravity | `/goal …`; headless `agy -p "/goal …" < /dev/null` | `invoke_subagent`, `TypeName: "self"` |
-| Pi | plain: paste it, or `pi -p "…" < /dev/null` | `pi -p "…" < /dev/null` |
-| T3 Code | `/goal …` as first message of a Claude, Codex, Antigravity or OpenCode thread; other providers: the scheduler skeleton in hosts.md | `delegate_task` |
-| Cursor / Grok Build | `/goal …` in `grok` 2.0+; `agent` plain: `agent -p "…" --force --trust < /dev/null` | `Task`, or `general-purpose` in `grok` |
-| OpenCode 2 | `/goal …` in the TUI or Desktop (`opencode run` does not expand it) | `subagent` |
+| Harness | Start line | Fresh session for the critic | Stop |
+|---|---|---|---|
+| Claude Code | `/goal …`; headless `claude -p "/goal …" --permission-mode auto < /dev/null` | `Agent` | `/goal clear` (`Esc` ends only the turn) |
+| Codex | `/goal …` in the CLI or app (`codex exec` does not expand it) | `spawn_agent` | `/goal clear` |
+| DeepSeek Harness | `/goal …` in Web or Desktop; else plain: `dsh --profile headless "…" < /dev/null` | `subagent` | `/goal clear` |
+| Antigravity | `/goal …`; headless `agy -p "/goal …" < /dev/null` | `invoke_subagent`, `TypeName: "self"` | Stop, then tell it to drop the goal |
+| Pi | plain: paste it, or `pi -p "…" < /dev/null` | `pi -p "…" < /dev/null` | `Esc` |
+| T3 Code | `/goal …` as first message of a Claude, Codex, Antigravity or OpenCode thread; other providers: the scheduler skeleton in hosts.md | `delegate_task` | Stop, then the provider's own row; with the scheduler, `delete_scheduled_task` |
+| Cursor / Grok Build | `/goal …` in `grok` 2.0+; `agent` plain: `agent -p "…" --force --trust < /dev/null` | `Task`, or `general-purpose` in `grok` | `/goal pause` in `grok` |
+| OpenCode 2 | `/goal …` in the TUI or Desktop (`opencode run` does not expand it) | `subagent` | `/goal clear` |
 
 ```text
-/goal <The Goal in one sentence>, judged against <reference or target>: `<Done command>` prints <exact text>, or <stop time, zone | spend limit> is reached and the Finish report says what is unmet. Every turn: read the clock and <loop file path> first and follow that file; print the Done command's output last; no sleeping or polling. <M, L: refill a slot in the turn its job ends; keep the watchdog timer set.> Limits: <the 2-3 that must hold>.
+/goal <The Goal in one sentence>, judged against <reference or target>: `<Done command>` prints <exact text> for the build that ships, or <stop time, zone | spend limit> is reached and the Finish report says what is unmet. Every turn: read the clock and <loop file path> first and follow that file; print the Done command's output last; no sleeping or polling. <M, L: refill a slot in the turn its job ends; at the cap start nothing new and let running jobs finish.> <Watchdog on: keep its timer set.> Limits: <the 2-3 that must hold>.
 ```
 
 **Plain** means a harness with no `/goal`: replace `/goal` with `Work unattended and do not end your turn until this is true:`. Keep the prompt under about 1,000 characters (the hosts' hard cap is 4,000): it must make sense alone, since some hosts keep only this text. The rest belongs in the loop file.
@@ -104,7 +104,7 @@ Then stop: start no loop and schedule nothing.
 
 1. The loop file path.
 2. The prompt in one fenced `text` block, ready to paste.
-3. Notes (at most five lines): which Score line fails a lazy result, rulings, and the owner's steps before starting: set the permission mode (a goal does not widen it), keep the machine on, and how to stop the run (`/goal clear`, or in Antigravity Stop and tell it to drop the goal).
+3. Notes (at most five lines): which Score line fails a lazy result, rulings, and the owner's steps before starting: set the permission mode (a goal does not widen it), keep the machine on, and how to stop the run (its Stop cell; a headless run: end that process).
 
 ---
 
@@ -283,7 +283,7 @@ Write it for an agent that has never seen this conversation. Point to artifacts 
 
 One Markdown file the loop agent re-reads at the start of every turn. Edits apply on the next turn.
 
-Replace each `<...>`; a `<a | b>` is a choice: keep one side. Keep the meaning of every fixed line, delete a line that does not apply, and add no rule of your own: what `AGENTS.md` holds stays there. An S file is this template alone. Goal and Score get the words they need, about 150; all the rest but Owner's words and Priority stays within 400.
+Replace each `<...>`; a `<a | b>` is a choice: keep one side. Keep the meaning of every fixed line, delete a line that does not apply, and add no rule of your own: what `AGENTS.md` holds stays there. An S file is this template alone. Not counting Owner's words and Priority, it has at most 600 words, and at most 400 without Goal and Score.
 
 ## Template
 
@@ -297,7 +297,7 @@ Replace each `<...>`; a `<a | b>` is a choice: keep one side. Keep the meaning o
 - <Number: `<command>` prints <metric>; today <n>, target <n>.>
 - <Command: `<command>` prints <exact text>.>
 - <Look: a critic sets <the real output, each view named> beside <reference path or URL>. Blind, it must name <what>. Then yes or no: <3-5 questions a wrong result fails>, and always: does everything belong?>
-Done: `<cheap command that prints the recorded results>` prints <exact text>.
+Done: `<cheap command that prints each recorded result with its build, then the current build>` prints <exact text>.
 
 ## Must not break
 - <What works today and stays: `<check>`.>
@@ -310,7 +310,8 @@ Stop line: <date, time, zone>. Spend: <none | limit, `<meter command>`>. Critic 
 ## How to work
 - The method is yours, within <`ENGINEERING.md`, `DESIGN.md`>.
 - **Testing:** check only what you changed (`<command>`); run the full gate (`<command>`) once, at Finish; after a red, re-run only what failed.
-- <**Critic round:** before Finish, one fresh session that built nothing (<how on this host; another maker's model if available>) names what the output shows, then gets the reference and the questions. It writes its answers, `VERDICT: PASS` or `FAIL` and the commit to <path>. Fix the worst first; its recheck is final.>
+- **Proof:** each recorded result names its build (<commit | file hash>). An edit cancels every result it could change; redo only those. No critic round left for a cancelled verdict: that line is unmet.
+- <**Critic round:** before Finish, one fresh session that built nothing (<how on this host; another maker's model if available>) names what the output shows, then gets the reference and the questions. It writes its answers, `VERDICT: PASS` or `FAIL` and the build to <path>. Fix the worst first; its one recheck, at Finish, is final.>
 - Another agent's objection is a claim to check, not a stop.
 - Allowed: <pre-authorised actions>. Log your calls: `Ruling: <what> - <why> - <cost if wrong>`. Ask <on <board URL> | in the chat>, your pick first, only what cannot be undone or only he can do; keep working.
 - After <3> failed tries, note why and move on. Stop only processes this run started.
@@ -328,14 +329,14 @@ Re-read this file and <state path>. Copy a new owner message verbatim to <words 
 <One branch, one PR; squash merge | stop at a ready PR.> Never skip hooks. Commits end with <trailer>. Update <docs, changelog, tracker>.
 
 ## Finish
-Get the final verdict, run the full gate, print Done, land what passed. Leave no process, worktree or rented machine. Report the score; what is unmet, weak or unchecked, and why; owner steps, each tried once.
+Run the full gate and fix what fails. If an edit cancelled the verdict, get the recheck on that build. Print Done, land what passed. Leave no process, worktree or rented machine. Report the score; what is unmet, weak or unchecked, and why; owner steps, each tried once.
 ```
 
 ## Rules for the file
 
 - **The wrong-result test.** Would the last bad result, or the laziest one, pass every Score line? Then add the number or the question that fails it. Closed tickets, green tests and the builder's own look are never the score.
 - **Look** is for work that is seen or heard, and for work no number or command can judge. Each question names one visible thing: "Is the view ahead clear of posts?", not "Is it realistic?". Name every view, so nobody picks the flattering ones. No reference yet: finding the real thing, with its source, is the first item of Priority. Work that has none says "reference: none" and is judged by the questions alone. Where no second session can start, or the owner forbids one, he is the critic and the score reads "not judged" until he looks.
-- **Done** prints what was recorded: the gate's last line, the verdict file, the number. It runs every turn, so it never runs the gate. It shows those records, not a summary the builder wrote, and each says PASS or FAIL.
+- **Done** prints what was recorded: the gate's last line, the verdict file, the number. It runs every turn, so it never runs the gate. It shows those records, not a summary the builder wrote; each says PASS or FAIL and names its build. A result from an older build counts only when nothing it depends on changed since.
 - Goal and Priority name results. A step belongs in the file only when the owner ordered it or a past run failed without it.
 - Every number comes from an answer or the repo; a `<30>` style default is a recommendation.
 
@@ -345,18 +346,19 @@ Get the final verdict, run the full gate, print Done, land what passed. Leave no
 
 # Crew sections (shapes M and L)
 
-Fill the template in loop-file.md first, then put these sections after its How to work. Where they differ from it, they win. The whole file stays under about 1,300 words.
+Fill the template in loop-file.md first, then put these sections after its How to work. Where they differ from it, they win, except on Allowed and Landing: those hold the owner's answers. The whole file stays under about 1,300 words.
 
 ```markdown
 ## Crew
 Slots: <N> workers, each on <its own git worktree | its own rented machine (sigmacollab)>, capped by CPU and by independent tracks; slots behind one checkout, build lock or machine count as one. Models: <one or two ids with effort>; a job that fails twice moves to the stronger one.
 1. **Tracks, not tickets.** The open items are packed into <N> tracks, one per slot: a spec path and a done line. Tracks share no files, and at most one waits on another. A track with no spec gets one first (`to-spec`, or by hand).
 2. **Before the first worker.** The orchestrator puts shared fixtures (test data, assets, tools) where all workers read them, and proves each gate on the base branch: one that never passes is fixed or cut. A start message is the spec path, the Score lines the track moves, the done line and one rule: end your turn only after every build or check you started has exited.
-3. **Any slot, any job.** In the turn a job ends, its slot takes what unblocks the most: a build, a review, a fix, a gate shard. Once its work is fetched and nothing waits on it, it is stopped and its rented machine deleted.
-4. **Warm sessions.** Fixes reach a track's own session as a message (hosts.md names the tool). Only a review starts fresh.
-5. **Orchestrator.** <M: plans, starts and steers workers, and merges each passed track into the feature branch. | L: writes specs, starts, steers and stops workers, answers them and keeps the run's files. Workers do every build, review, commit, merge and deploy, so its turns stay short.> It alone runs Each turn and writes the state file.
-6. **Review.** The builder re-reads its own diff. Then one fresh reviewer (<another slot | a model of another provider>) runs the change and ends with MERGE or findings; its diff leaves out the paths the repo names as the owner's content. The builder fixes P0-P2, drops style nits, and answers a wrong finding with the command that shows it. <1> round, then the track merges.
+3. **Any slot, any job.** In the turn a job ends, its slot takes what unblocks the most: a build, a review, a fix, a gate shard. Keep a worker until its part is landed and checked in the integrated build; then stop it and delete its rented machine.
+4. **Warm sessions.** Fixes reach a track's own session as a message (hosts.md names the tool); a finding on the integrated build goes to the worker who made that part. Only a review starts fresh.
+5. **Orchestrator.** <M: plans, starts and steers workers, and merges each passed track into the feature branch. | L: writes specs, starts, steers and stops workers, answers them and keeps the run's files. Workers do every build, review and commit, and each merge and deploy that is allowed, so its turns stay short.> It alone runs Each turn and writes the state file.
+6. **Review.** The builder re-reads its own diff. Then one fresh reviewer (<another slot | a model of another provider>) runs the change and ends with MERGE or findings; its diff leaves out the paths the repo names as the owner's content. The builder fixes P0-P2, drops style nits, and answers a wrong finding with the command that shows it. <1> round, then the track lands (Crew landing).
 7. **Integrated build.** A cheap smoke on real inputs runs after each merge (a runtime error, a missing asset, a fallback taken). Once it passes, one fresh reviewer, and the critic for seen or heard work, takes this build, not a track on stand-in data. Slow gates run only on a build that passed the smoke, once, at Finish, split across the free slots.
+8. **At the cap** start no new job. Running jobs finish and write their state; then Finish.
 When accepted output falls while drafts pile up, stop drafting and land.
 
 Crew files <3 or more workers; else delete>, in this file's folder:
@@ -371,13 +373,13 @@ Watchdog: <off | <15> minutes | none: this host has no timer>. On: one timer (ho
 - **Machines:** at most <N> heavy processes at once; one server and one browser per worker, closed when its check ends. A command on another machine names exact folders and carries a time limit that fits the work. Restart a machine only in the window the answers name: it ends every background job.
 
 ## Crew landing
-- <One feature branch and one PR: each track branches from it and merges into it; the PR merges after the full gate | a PR per track, each with `Closes #N`; the base branch is then the integrated build>.
-- One branch: each track is a sub-issue of the spec issue (`gh issue create --parent <spec>`, gh 2.94 or later). Its builder closes it once its branch is merged, so a waiting track does not start early. Ticking boxes in one shared issue text loses ticks: GitHub keeps the last save.
+- <One feature branch and one PR: each track branches from it and merges into it | a PR per track, each with `Closes #N`>. After the full gate the PR merges only if Landing says so; else it stays open, ready. The integrated build is <the feature branch | the base branch, or a test branch that joins the open PRs>.
+- One branch: each track is a sub-issue of the spec issue (`gh issue create --parent <spec>`, gh 2.94 or later). Its builder closes it (or, with no leave to close, comments there) once its branch is merged, so a waiting track does not start early. Ticking boxes in one shared issue text loses ticks: GitHub keeps the last save.
 - A track built on a rented machine comes back as a git bundle (sigmacollab). Remove a finished track's worktree.
 - One shared checkout (only when asked): commit by path, `git add <paths>` then `git commit -m <msg> -- <paths>`; `git add -A`, `commit -a`, `stash`, `reset`, `checkout <file>` and `clean` take another worker's open work.
 - State file: at most <300> lines. Live State on top, overwritten: active jobs (machine, process id, worktree), blockers, owner steps, the resume command. Then one line per accepted commit and gate result.
 - Spend with no meter (a rented machine) gets a ledger line before the spend.
-- Finish also proves: no open PR of this run, one worktree, sigmacollab's teardown proof, no timer left.
+- Finish also proves: no open PR of this run but the ready ones Landing leaves to the owner, one worktree, sigmacollab's teardown proof, no timer left.
 ```
 
 ---
