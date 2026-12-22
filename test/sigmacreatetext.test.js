@@ -40,7 +40,7 @@ test('sigmacreatetext: SKILL.md links all 16 sections + harnesses.md, each under
     ...refs.map((f) => path.join(REFS_DIR, f)),
     ...fs.readdirSync(SCRIPTS_DIR).map((f) => path.join(SCRIPTS_DIR, f)),
   ];
-  const forbidden = /\bstorgeskill-textmaster\b|\bstorgestudio-book\b|\btextmaster_check\b|\btextmaster_round\b|\bTEXTMASTER_HARNESS\b|CLAUDE_SKILL_DIR|artifact-emulator|\bNEXT TOKEN\b/i;
+  const forbidden = /\bstorge\w*-|\btextmaster\b|\btextmaster_|CLAUDE_SKILL_DIR|artifact-emulator|\bNEXT TOKEN\b/i;
   for (const file of allFiles) {
     const text = fs.readFileSync(file, 'utf8');
     assert.doesNotMatch(text, forbidden, `${path.relative(ROOT, file)} contains legacy or vendor-hardcoded reference`);
@@ -136,3 +136,33 @@ test('sigmacreatetext: Python scripts work end-to-end on a standalone test docum
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('sigmacreatetext: probe only marker names and request plain T3 replies', () => {
+  const probe = fs.readFileSync(path.join(REFS_DIR, '01-environment-and-mode.md'), 'utf8');
+  assert.match(probe, /Get-ChildItem env: -Name/);
+  assert.match(probe, /CODEX_\.\*.*T3_\.\*/);
+  const adapters = fs.readFileSync(path.join(REFS_DIR, '12-loops-and-harness-adapters.md'), 'utf8');
+  assert.ok(adapters.includes('`t3 thread send <id> - --wait`'));
+});
+
+for (const [shell, flags, ext] of [['bash', [], 'sh'], ['powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File'], 'ps1']]) {
+  test(`sigmacreatetext: ${shell} passes quoted arguments and reads only the round status`, (t) => {
+    const py = findPython();
+    if (!py || spawnSync(shell, ['-c', 'exit 0']).status !== 0) return t.skip('runner unavailable');
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'round test '));
+    t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+    fs.writeFileSync(path.join(tmp, 'fake cli.py'), [
+      'import sys, os',
+      'assert sys.argv[1:] == ["thread $id"]',
+      'assert sys.stdin.read().startswith("Use sigmacreatetext")',
+      'print(os.environ["REPLY"])',
+    ].join('\n'));
+    for (const [REPLY, code] of [['{"status":"BLOCKED","previous":{"status":"OK"}}', 3], ['{bad "status":"OK"}', 1], ['ROUND r4 OK', 0]]) {
+      const result = spawnSync(shell, [...flags, path.join(SCRIPTS_DIR, 'createtext_round.' + ext), tmp], {
+        encoding: 'utf8', timeout: 30000,
+        env: { ...process.env, CREATETEXT_HARNESS: py + ' "fake cli.py" "thread $id"', CREATETEXT_PROMPT_VIA: 'stdin', id: 'expanded', REPLY },
+      });
+      assert.equal(result.status, code, REPLY + result.stdout + result.stderr);
+    }
+  });
+}

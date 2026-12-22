@@ -99,7 +99,14 @@ try {
     $last = $last.Trim().TrimStart([char]0xFEFF)
     $status = ''
     if ($last -match '^ROUND \S+ (OK|PARKED|NEEDS OWNER \d+ open|BLOCKED)$') { $status = ($Matches[1] -split ' ')[0] }
-    elseif ($last -match '^\{.*"status"\s*:\s*"(OK|PARKED|NEEDS_OWNER|BLOCKED)".*\}$') { $status = ($Matches[1] -split '_')[0] }
+    elseif ($last.StartsWith('{')) {
+        try {
+            $value = ($last | ConvertFrom-Json -ErrorAction Stop).status
+            if ($value -is [string] -and $value -cmatch '^(OK|PARKED|NEEDS_OWNER|BLOCKED)$') {
+                $status = ($value -split '_')[0]
+            }
+        } catch { $status = '' }
+    }
 
     $waitRc = $env:CREATETEXT_WAIT_RC
     if ($timedOut) { $result = "FAILED timeout after $Hours h"; $code = 1 }

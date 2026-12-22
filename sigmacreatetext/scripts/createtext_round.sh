@@ -3,7 +3,7 @@
 # or a systemd timer. Windows twin: createtext_round.ps1. Needs bash and timeout (macOS: brew coreutils, gtimeout).
 #
 # Settings (environment):
-#   CREATETEXT_HARNESS    harness command, shell-quoted (quote an argument that holds spaces).
+#   CREATETEXT_HARNESS    harness command, shell-quoted literals (Python 3 shlex) (quote an argument that holds spaces).
 #                         When unset, auto-detects the first available CLI on PATH:
 #                         codex, claude, dsh, agy, opencode, grok, agent, pi, gemini.
 #   CREATETEXT_PROMPT_VIA arg (default: prompt is the last argument) | stdin (prompt on stdin, e.g. T3).
@@ -49,8 +49,15 @@ run="$(date +%Y%m%d_%H%M%S)_$$"
 out="log/round_$run.out"; err="log/round_$run.err"
 P="Use sigmacreatetext, mode U, run id $run. Read LOOP.md, BRIEF.md and SOURCES.md. If LOOP.md shows an unfinished Step from an earlier run id, finish that round first and reuse any version, log entry or commit it already made. Run exactly one round. Never ask: write [OPEN] in LOOP.md and take the starred default. Write Lock: $run $(date -u +%Y-%m-%dT%H:%M:%SZ) in LOOP.md while you work and Lock: free at the end. Update LOOP.md and version the output. Commit by path only if LOOP.md authorizes commits. Last line exactly one of: ROUND r<n> OK | ROUND r<n> PARKED | ROUND r<n> NEEDS OWNER <k> open | ROUND r<n> BLOCKED."
 
+py=python3; command -v python3 >/dev/null 2>&1 || py=python
 if [ -n "${CREATETEXT_HARNESS:-}" ]; then
-  eval "h=($CREATETEXT_HARNESS)" || { echo "FAILED: CREATETEXT_HARNESS does not parse"; exit 1; }
+  h=()
+  while IFS= read -r -d '' arg; do h+=("$arg"); done < <(
+    "$py" -I -c 'import os, shlex, sys
+for arg in shlex.split(os.environ["CREATETEXT_HARNESS"]):
+    sys.stdout.buffer.write(os.fsencode(arg) + bytes(1))'
+  )
+  (( ${#h[@]} )) || { echo "FAILED: CREATETEXT_HARNESS does not parse"; exit 1; }
 elif command -v codex >/dev/null 2>&1; then
   h=(codex exec --skip-git-repo-check --sandbox workspace-write)
 elif command -v claude >/dev/null 2>&1; then
@@ -86,15 +93,21 @@ fi
 #           CREATETEXT_HARNESS='grok -p --always-approve'   (or 'agent -p --force --trust')
 #           CREATETEXT_HARNESS='pi -p'
 #           CREATETEXT_HARNESS='gemini --approval-mode yolo -p'   (rc 53 = turn limit: halve the round)
-#           CREATETEXT_HARNESS='t3 thread send "$THREAD" - --wait' CREATETEXT_PROMPT_VIA=stdin CREATETEXT_WAIT_RC=2
+#           CREATETEXT_HARNESS="t3 thread send $THREAD - --wait" CREATETEXT_PROMPT_VIA=stdin CREATETEXT_WAIT_RC=2
 
 last=$(grep -v '^[[:space:]]*$' "$out" 2>/dev/null | tail -n 1 | tr -d '\r')
 last=${last#"${last%%[![:space:]]*}"}; last=${last%"${last##*[![:space:]]}"}
 status=""
 if [[ $last =~ ^ROUND\ ([^[:space:]]+)\ (OK|PARKED|NEEDS\ OWNER\ [0-9]+\ open|BLOCKED)$ ]]; then
   status=${BASH_REMATCH[2]%% *}
-elif [[ $last =~ ^\{.*\"status\"[[:space:]]*:[[:space:]]*\"(OK|PARKED|NEEDS_OWNER|BLOCKED)\".*\}$ ]]; then
-  status=${BASH_REMATCH[1]%%_*}
+elif [[ $last == "{"* ]]; then
+  status=$(printf '%s' "$last" | "$py" -I -c 'import json, sys
+try:
+    value = json.load(sys.stdin).get("status")
+    if value in ("OK", "PARKED", "NEEDS_OWNER", "BLOCKED"):
+        print(value.split("_")[0])
+except ValueError:
+    pass')
 fi
 if [ "$rc" -eq 124 ]; then
   result="FAILED timeout after ${hours}h"; code=1
