@@ -32,6 +32,8 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.37.0] — 2026-12-22
+
 ### Added
 
 - **`sigmadeeplook`: DeepSeek Files API default for long documents.** Adds `sigmadeeplook/scripts/dl_files.py` and CLI flags `--doc-engine auto|deepseek-files|local`, `--rich-layout`, `--keep-file`, `--file-id`, and `--file-ttl`. With `--allow-network` and `DEEPSEEK_API_KEY`, `--ask` on long documents (>= 20 pages or >= 500 KB: PDF, DOC, DOCX, PPT, PPTX, XLSX, XLS, EPUB, MOBI) defaults to uploading via `POST /files` (`purpose` before `file`, `text_recognition` / `rich_layout_recognition` / `user_data`, 1-hour default TTL), answering with `deepseek-flash`, and auto-deleting single-shot uploads via `DELETE /files/{id}` unless `--keep-file` caches the `file_id` for multi-question reuse. Falls back cleanly to local tools offline, without a key, or on API error.
@@ -1201,7 +1203,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.36.0...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.37.0...HEAD
+[0.37.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.36.0...v0.37.0
 [0.36.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.35.2...v0.36.0
 [0.35.2]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.35.1...v0.35.2
 [0.35.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.35.0...v0.35.1
