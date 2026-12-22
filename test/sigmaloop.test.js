@@ -10,7 +10,7 @@ const read = (file) => fs.readFileSync(path.join(ROOT, 'sigmaloop', file), 'utf8
 const template = read('references/loop-file.md').match(/^## Template\n[\s\S]*?^```markdown\n([\s\S]*?)^```/m)?.[1] ?? '';
 
 test('the one-agent template opens with the goal and score, says how much to test, and leaves room to fill', () => {
-  assert.deepEqual(loopFileProblems(template, { maxWords: 420 }), []);
+  assert.deepEqual(loopFileProblems(template, { maxWords: 400 }), []);
 });
 
 test('a loop file that opens with process, runs long or carries crew rules is reported', () => {

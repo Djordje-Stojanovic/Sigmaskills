@@ -64,9 +64,9 @@ One numbered message framed BLUF + SCQA, and 1-3-1 where a question has 3 distin
 5. **Shape and order.** S, M or L, and the ranked list (id, line, size; the first 10 and a count). `Recommended:` S for fewer than about 5 independent items or a host that cannot start agents, M for a spec that splits by files, L when builds are too heavy for the user's machine; value first, blocked items last. `Alternative:` the next shape down; smallest unblocker first.
 6. **Testing.** `Recommended:` only the changed units while working, the full gate once at the end. `Alternative:` the repo's own gate per item.
 7. **Crew** (M and L only). Models (one or two ids from the user, the repo's model page or the host's live list), where workers run, how many, the 15-minute watchdog. `Recommended:` one strong, fast model for every slot, slots capped by CPU cores and independent tracks, rented runs through `sigmacollab` (`sigmacollab/references/cards.md` picks the card), watchdog on for L where the host has a timer. `Alternative:` a second provider's model for reviews; fewer slots.
-8. **Allowed without asking.** Commit, push, PR, merge, deploy, delete merged branches and worktrees, close tickets. `Recommended:` all except deploy (deploy only when the repo names a deploy step). `Alternative:` stop at ready PRs.
+8. **Allowed without asking.** Commit, push, PR, merge, deploy, delete merged branches and worktrees, close tickets. `Recommended:` all the repo's own rules allow; deploy only when it names a deploy step. `Alternative:` stop at ready PRs.
 
-After the reply: a blank takes the recommended answer, logged as a ruling. An action the user did not allow is written as "ask". A reply that contradicts the repo wins; log the conflict as a ruling.
+After the reply: a blank takes the recommended answer, logged as a ruling. An action the user did not allow is written as "ask". A reply that contradicts the repo wins, a default never does; log the conflict as a ruling.
 
 ## 3. Write the loop file
 
