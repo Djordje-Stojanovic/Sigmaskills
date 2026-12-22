@@ -17,6 +17,7 @@
 # Exit: 0 OK, PARKED or skipped · 1 failed · 3 needs the owner. One line per run goes to log/rounds.tsv.
 set -uo pipefail
 dir=${1:?usage: createtext_round.sh <project dir>}
+scripts=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd) || exit 1
 cd "$dir" || exit 1
 mkdir -p log
 hours=${CREATETEXT_HOURS:-4}
@@ -101,13 +102,7 @@ status=""
 if [[ $last =~ ^ROUND\ ([^[:space:]]+)\ (OK|PARKED|NEEDS\ OWNER\ [0-9]+\ open|BLOCKED)$ ]]; then
   status=${BASH_REMATCH[2]%% *}
 elif [[ $last == "{"* ]]; then
-  status=$(printf '%s' "$last" | "$py" -I -c 'import json, sys
-try:
-    value = json.load(sys.stdin).get("status")
-    if value in ("OK", "PARKED", "NEEDS_OWNER", "BLOCKED"):
-        print(value.split("_")[0])
-except ValueError:
-    pass')
+  status=$(printf '%s' "$last" | "$py" -I -S "$scripts/createtext_check.py" --round-status)
 fi
 if [ "$rc" -eq 124 ]; then
   result="FAILED timeout after ${hours}h"; code=1

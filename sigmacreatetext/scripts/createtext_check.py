@@ -24,6 +24,31 @@ a FAIL is a lead, a person rules."""
 import argparse, collections, colorsys, csv, datetime, html, json, pathlib, random, re, statistics, sys, zipfile
 from html.parser import HTMLParser
 
+
+def round_status(line):
+    """Both runners require a single, unambiguous top-level JSON status."""
+    def reject_constant(value):
+        raise ValueError(value)
+
+    def unique_keys(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError("duplicate key")
+        return obj
+
+    try:
+        result = json.loads(line, object_pairs_hook=unique_keys, parse_constant=reject_constant)
+    except (ValueError, RecursionError):
+        return ""
+    status = result.get("status") if isinstance(result, dict) else None
+    return status.split("_")[0] if status in ("OK", "PARKED", "NEEDS_OWNER", "BLOCKED") else ""
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["--round-status"]:
+    sys.stdout.write(round_status(sys.stdin.buffer.read()))
+    sys.exit(0)
+
+
 try:
     import pymupdf
 except ImportError:  # older installs

@@ -98,14 +98,13 @@ try {
     if ($null -eq $last) { $last = '' }
     $last = $last.Trim().TrimStart([char]0xFEFF)
     $status = ''
-    if ($last -match '^ROUND \S+ (OK|PARKED|NEEDS OWNER \d+ open|BLOCKED)$') { $status = ($Matches[1] -split ' ')[0] }
+    if ($last -cmatch '^ROUND \S+ (OK|PARKED|NEEDS OWNER \d+ open|BLOCKED)$') { $status = ($Matches[1] -split ' ')[0] }
     elseif ($last.StartsWith('{')) {
-        try {
-            $value = ($last | ConvertFrom-Json -ErrorAction Stop).status
-            if ($value -is [string] -and $value -cmatch '^(OK|PARKED|NEEDS_OWNER|BLOCKED)$') {
-                $status = ($value -split '_')[0]
-            }
-        } catch { $status = '' }
+        $python = Get-Command python, py, python3 -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($python) {
+            $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+            $status = $last | & $python.Source -I -S "$PSScriptRoot/createtext_check.py" --round-status
+        }
     }
 
     $waitRc = $env:CREATETEXT_WAIT_RC

@@ -103,4 +103,3 @@ At the start of a turn, read this contract and the saved project state; after co
 
 <sigmaskills-custom>
 </sigmaskills-custom>
-

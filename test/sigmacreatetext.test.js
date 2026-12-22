@@ -139,13 +139,15 @@ test('sigmacreatetext: Python scripts work end-to-end on a standalone test docum
 
 test('sigmacreatetext: probe only marker names and request plain T3 replies', () => {
   const probe = fs.readFileSync(path.join(REFS_DIR, '01-environment-and-mode.md'), 'utf8');
+  assert.doesNotMatch(probe, /\u00e2\u20ac/);
   assert.match(probe, /Get-ChildItem env: -Name/);
   assert.match(probe, /CODEX_\.\*.*T3_\.\*/);
   const adapters = fs.readFileSync(path.join(REFS_DIR, '12-loops-and-harness-adapters.md'), 'utf8');
   assert.ok(adapters.includes('`t3 thread send <id> - --wait`'));
 });
 
-for (const [shell, flags, ext] of [['bash', [], 'sh'], ['powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File'], 'ps1']]) {
+const psFlags = ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File'];
+for (const [shell, flags, ext] of [['bash', [], 'sh'], ['powershell', psFlags, 'ps1'], ['pwsh', psFlags, 'ps1']]) {
   test(`sigmacreatetext: ${shell} passes quoted arguments and reads only the round status`, (t) => {
     const py = findPython();
     if (!py || spawnSync(shell, ['-c', 'exit 0']).status !== 0) return t.skip('runner unavailable');
@@ -157,7 +159,11 @@ for (const [shell, flags, ext] of [['bash', [], 'sh'], ['powershell', ['-NoProfi
       'assert sys.stdin.read().startswith("Use sigmacreatetext")',
       'print(os.environ["REPLY"])',
     ].join('\n'));
-    for (const [REPLY, code] of [['{"status":"BLOCKED","previous":{"status":"OK"}}', 3], ['{bad "status":"OK"}', 1], ['ROUND r4 OK', 0]]) {
+    for (const [REPLY, code] of [
+      ['{"status":"BLOCKED","previous":{"status":"OK"}}', 3], ['{bad "status":"OK"}', 1], ['{"status":"OK",}', 1],
+      ['{"status":"BLOCKED","status":"OK"}', 1], ['{"status":"OK","other":NaN}', 1],
+      ['{"status":"OK"}', 0], ['ROUND r4 OK', 0],
+    ]) {
       const result = spawnSync(shell, [...flags, path.join(SCRIPTS_DIR, 'createtext_round.' + ext), tmp], {
         encoding: 'utf8', timeout: 30000,
         env: { ...process.env, CREATETEXT_HARNESS: py + ' "fake cli.py" "thread $id"', CREATETEXT_PROMPT_VIA: 'stdin', id: 'expanded', REPLY },
