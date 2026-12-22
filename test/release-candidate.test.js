@@ -186,7 +186,8 @@ test('packed Release candidate covers lifecycle, platforms, terminals, schemas, 
     assert.equal(packedPkg.version, packedManifest.version);
     assert.ok(preview.version === packedPkg.version || Boolean(preview.bump));
 
-    const noFetch = /fetch\(|https?:\/\/|undici|\bdns\b/;
+    // These files make no network call. A URL in the help text is fine; a network client is not.
+    const noFetch = /fetch\(|['"](?:node:)?(?:https?|http2|net|tls)['"]|undici|\bdns\b/;
     for (const rel of ['src/cli.js', 'src/transaction.js', 'src/adoption.js', 'src/status.js', 'src/uninstall.js', 'src/restore.js']) {
       assert.doesNotMatch(fs.readFileSync(path.join(packedRoot, rel), 'utf8'), noFetch);
     }

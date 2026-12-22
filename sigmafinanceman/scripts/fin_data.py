@@ -256,6 +256,7 @@ def _read_bounded(resp, host, url, timeout, max_bytes):
 
 def _fetch_once(req, host, url, timeout, eff_timeout, budget_capped, max_bytes):
     """Execute one HTTP exchange in a daemon worker bounded by an absolute wall-clock deadline."""
+    started = time.monotonic()
     done = threading.Event()
     state_lock = threading.Lock()
     state = {"body": None, "err": None, "resp": None, "socks": [], "aborted": False}
@@ -293,8 +294,10 @@ def _fetch_once(req, host, url, timeout, eff_timeout, budget_capped, max_bytes):
                 state["resp"] = None
             done.set()
 
+    # Building the opener loads the CA certificates: that time comes off the wait, not on top of the deadline.
+    wait_s = max(0.0, eff_timeout - (time.monotonic() - started))
     threading.Thread(target=_worker, daemon=True).start()
-    finished = done.wait(timeout=eff_timeout)
+    finished = done.wait(timeout=wait_s)
     if not finished:
         with state_lock:
             if not done.is_set():
