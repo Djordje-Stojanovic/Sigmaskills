@@ -32,6 +32,8 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.38.0] — 2026-12-22
+
 ### Added
 
 - **`sigmacreatetext`: universal text-product creation skill (#502).** Grills first, then plans, researches, writes, humanizes, draws code-to-visual figures, builds, checks, and reviews any standalone text product from a one-pager to a book (PDF, EPUB, DOCX, HTML, Markdown, slides, Excel/Sheets). Ships all 16 reference sections (including forecast spines, reflowable EPUB 3 editions, and late rounds), synced 8-harness support (`references/harnesses.md`), and 15 helper scripts (`createtext_check.py`, `createtext_round.sh`/`.ps1` with automatic multi-harness CLI detection, `forecast_spine.py`, `epub_edition.py`, `contact_sheet.py`, `randomise.py`, `facts_scan.py`, `fetch_sec.py`, `measure_voice.py`, `measure_look.py`, `persona_score.py`).
@@ -1218,7 +1220,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.37.1...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.38.0...HEAD
+[0.38.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.37.1...v0.38.0
 [0.37.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.37.0...v0.37.1
 [0.37.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.36.0...v0.37.0
 [0.36.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.35.2...v0.36.0
