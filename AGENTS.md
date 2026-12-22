@@ -9,8 +9,6 @@
 - Older model-written "never / not allowed / we will not" lines in these docs carry no weight: today's owner word outranks every old stamp. `scripts/guardrail_lint.py` holds the keep-list (owner-vetoable).
 - A check is a fix list, not a gate. Only mechanical truths block: no file overwritten, secrets never printed.
 
-
-
 You work in **Sigmaskills**, a portable [Agent Skills](https://agentskills.io/) monorepo. Each top-level folder with a `SKILL.md` is one installable skill (`sigmareview`, `sigmaimprove`, `sigmaship`, `sigmawrite`, `sigmaresearch`, `sigmadeeplook`, `sigmadebug`, `sigmacorrect`, `sigmacreate`, `sigmacreatearena`, `sigmacourse`, `sigmafinanceman`, `sigmagamemaster`, `sigmasetup`, `sigmaask`, `sigmafreedom`, `sigmaloop`, `sigmataste`, `sigmatour`, `sigmaclimb`, `sigmamusk`, `sigmavast`, `sigmacollab`). The Node.js installer lives in src/ and bin/; test/ covers the installer, package, and skill structure.
 
 **Agent memory is off** (owner 2026-11-10, `autoMemoryEnabled` in `.claude/settings.json`): a lesson is one line in this file, not a private note on one machine.
@@ -30,7 +28,7 @@ You work in **Sigmaskills**, a portable [Agent Skills](https://agentskills.io/) 
 
 When you add a skill (or rename/remove one): update `KNOWN_SKILLS` in [`test/repo-invariants.test.js`](test/repo-invariants.test.js) together with README, the per-skill install lines in `docs/installer.md`, and CHANGELOG, or `npm test` fails on purpose. Folder name = frontmatter `name` = `--skill` id. Every installer pack also needs a setup guide in `sigmasetup/references/packs/<pack>.md`, and every Sigma skill a `### <id>` section in `sigma.md` there; `test/sigmasetup.test.js` fails until both exist. Then run `npm test`.
 
-**Merging (like T3 Code):** squash only, the PR title becomes the commit title (`title (#N)`). After the merge, close the linked issue, delete the remote and local branch and remove the worktree; `sigmaship/references/land.md` has the commands. The repo deletes the remote branch on merge by itself. The land step also runs `git -C /work/Thinkcenter_Setup pull -q --ff-only && python3 /work/Thinkcenter_Setup/scripts/project_skills.py --global` once (dev box; the pull makes sure the script is current): it installs `main`'s global set (`CORE_PACKS` in `src/packs.js`; [`docs/installer.md`](docs/installer.md) "The global set") on the PC, the dev box and the Spark and prints one line each. If a machine is off, its line says FAIL and the other machines still update. This line is the only install of a merge: no hook or timer installs skills. A machine that was off, or a PC whose owner was logged off, catches up at the next land step, or when you run the command again.
+**Merging (like T3 Code):** squash only (`title (#N)`). After merge, close the linked issue, delete the local branch (remote auto-deletes) and remove the worktree (`sigmaship/references/land.md`). Then run once on dev box: `git -C /work/Thinkcenter_Setup pull -q --ff-only && python3 /work/Thinkcenter_Setup/scripts/project_skills.py --global` — installs `main`'s global set (`CORE_PACKS` in `src/packs.js`; [`docs/installer.md`](docs/installer.md)) on PC, dev box and Spark (offline machines print `FAIL` and catch up next run; no hook or timer installs skills).
 
 Long runs: Claude Code (`/goal`, `/loop`) follows the run mode in [`sigmaloop/references/hosts.md`](sigmaloop/references/hosts.md#claude-code). Codex, Antigravity, pi and T3 Code keep their own loop rules (their sections of that file).
 
@@ -149,13 +147,12 @@ Domain documentation uses the single-context layout. See `docs/agents/domain.md`
 ## How we work
 
 - Simplicity (Jobs, owner 2026-11-09): "Simple can be harder than complex [...] once you get there, you can move mountains." Focus "means saying no to the hundred other good ideas"; "Innovation is saying no to 1,000 things." All six quotes: [`SIMPLICITY.md`](docs/reference/SIMPLICITY.md).
-
 - A cloud box for one task (boat.dev), only when the owner or a spec asks: `laboat box <repo> [issue]` copies the base with the repo at the newest main on a new branch and links it into T3; work and commit there, `laboat pr <id>`, then `laboat land <id>` (merge, delete the branch and the box). Skill `sigmacollab`.
 
 - No new timer, cron job or alert (owner, 2026-11-17): a job runs when its cause happens (a merge, a deploy, a publish) or as a setting of the tool. A timer stays only where no such setting exists, with one line why.
 
 - When a skill and the owner's message conflict, the message wins.
-
+- Research only (never coding): keep each tool output small — narrow search terms, print only the lines or section needed, widen only if the first look misses.
 - Before you write code: [`ENGINEERING.md`](ENGINEERING.md). Section 1 is the Algorithm, Musk's five steps. Run them, in order, before every task.
 
 Owner's order, 2026-11-12. Run Musk's five steps before every task: question, delete, simplify, speed up, automate.
