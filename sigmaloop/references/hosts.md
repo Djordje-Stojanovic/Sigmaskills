@@ -1,4 +1,6 @@
-# Host facts and prompt skeletons
+# Host facts
+
+Read the section of your own harness, found by its heading, and skip the rest. The start prompt is in SKILL.md.
 
 Checked 2026-12-14 across all 8 first-class harnesses (plus legacy Gemini CLI). Hosts change fast: run `npm run harnesses:check` in Sigmaskills or check the linked source when a fact matters. Each fact is marked **ran** (run live on a real machine), **doc** (official host documentation or changelog), or **source** (host source code); a step not run live says "live run pending".
 
@@ -19,19 +21,6 @@ Pick the row for the host and for how the run starts (a live session, or headles
 | Gemini CLI (legacy) | None: plain instruction, `AfterAgent` hook | None | `gemini -p "…" < /dev/null` | `.agents/skills`, `~/.agents/skills`, `~/.gemini/skills` |
 
 Invoke SigmaLoop the host's way (`/sigmaloop` in Claude Code, DeepSeek Harness, Antigravity and Cursor / Grok Build; `$sigmaloop` in Codex; `/skill:sigmaloop` in Pi; `@sigmaloop` in native OpenCode 2; `$sigmaloop` or `/sigmaloop` in T3 Code). On Windows, Git Bash rewrites a leading `/word` argument to a path (ran): use PowerShell or `MSYS_NO_PATHCONV=1` (ran).
-
-## The `/goal` prompt
-
-One skeleton for every host with a native `/goal` (Claude Code, Codex, DeepSeek Harness Web/Desktop, Antigravity, unified `grok` v2.0+, OpenCode 2.2.1+, and supported T3 Code threads). The loop file holds the rest: order, crew, failure and speed rules, landing.
-
-```text
-/goal <Title> is done: `<one command>` prints <exact text>. Every turn: read <loop file path> first and follow it exactly; refill a slot in the same turn its job ends; never sleep or poll; print the command's output at the end of each turn. Limits: <the 2-3 rules that must hold>.
-```
-
-- Keep it under 4,000 characters (the hard cap in Claude Code, Codex and OpenCode).
-- A clock stop line: add `Read the clock each turn; at <time, zone> do Finish in the loop file.` No `/goal` reads the clock by itself.
-- Watchdog on: add `Keep the loop file's watchdog timer set.`
-- A goal changes how the agent stops, not what it may do. Tell the user to set the permission mode first, or the run stalls on a prompt.
 
 ## Workers and watchdog
 
@@ -189,19 +178,9 @@ Checked 2026-12-14 against OpenCode `v2.5.1` (`anomalyco/opencode` source at `v2
 
 Tell the user: verify OpenCode 2 (`@opencode/cli` 2.2.1+, 2.5.1 current), set permissions (`--auto`, `opencode.jsonc`, or **Full access** in T3 Code) before `/goal`; `Esc` or Stop pauses it (`/goal resume` resets the 50-round budget, `/goal clear` removes it).
 
-## Other hosts: plain instruction
+## Other hosts
 
-For a harness whose docs show no loop command, one long instruction. The agent is the loop; "wake" means the start of each item.
-
-```text
-Work unattended until <time, zone>. You are the orchestrator. Rules and order live in <loop file path>: read it now and re-read it at the start of every item; edits apply on the next re-read.
-ORDER: <loop file> "Priority", top down. First: <items 1-3>.
-LANDING: <one line>.
-AUTHORISED: <list>. Do not stop to ask; when no rule decides, take the option that keeps work moving and can be undone; log it.
-Never end your turn while an item is workable and the clock is before the stop line. At <time, zone> do the Finish block in the loop file and send the final report as your last message.
-```
-
-Tell the user the limits: nothing restarts the agent if it ends its turn early. If the host has a way to send "continue" on a timer, or a `Stop` hook, use that as the wake.
+A harness with no loop command gets the plain start line of SKILL.md. Tell the user the limits: nothing restarts the agent if it ends its turn early. If the host has a way to send "continue" on a timer, or a `Stop` hook, use that as the wake.
 
 ## Refreshing harness facts
 
