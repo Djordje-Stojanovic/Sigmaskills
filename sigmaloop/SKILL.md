@@ -93,7 +93,7 @@ The harness is the one the user named; else the one you run in, told by your own
 /goal <The Goal in one sentence>, judged against <reference or target>: `<Done command>` prints <exact text> for the build that ships, or <stop time, zone | spend limit> is reached and the Finish report says what is unmet. Every turn: read the clock and <loop file path> first and follow that file; print the Done command's output last; no sleeping or polling. <M, L: refill a slot in the turn its job ends; at the cap start nothing new and let running jobs finish.> <Watchdog on: keep its timer set.> Limits: <the 2-3 that must hold>.
 ```
 
-**Plain** means a harness with no `/goal`: replace `/goal` with `Work unattended and do not end your turn until this is true:`. Keep the prompt under about 1,000 characters (the hosts' hard cap is 4,000): it must make sense alone, since some hosts keep only this text. The rest belongs in the loop file.
+**Plain** means a harness with no `/goal`: replace `/goal` with `Work unattended and do not end your turn until this is true:`. Keep the prompt under about 1,000 characters (the lowest host cap is 4,000): it must make sense alone, since some hosts keep only this text. The rest belongs in the loop file.
 
 An S loop needs no more than this. Read on only for M or L, a clock wake (`/loop`, a schedule) or a harness missing above: your harness's own section of [hosts.md](references/hosts.md), found by its heading, and for a crew its row in [harnesses.md](references/harnesses.md). A harness neither covers: read its docs (the context7 MCP or a web search).
 
