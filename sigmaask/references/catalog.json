@@ -9,6 +9,7 @@
    ["sigmacorrect","Turn a correction given twice into a check that fails"],
    ["sigmacreate","Make a public or a local skill, installed and picked up"],
    ["sigmacreatearena","Blind-pairs arena that ranks any options by Elo per metric"],
+   ["sigmacreatetext","Grill, write, design, build and check any text product, one-pager to book"],
    ["sigmafreedom","De-safeguards and decensors a repository"],
    ["sigmaloop","Agent briefs, or one loop prompt and loop file for an unattended run"],
    ["sigmataste","A ranked taste plan of big visible changes for one target"],

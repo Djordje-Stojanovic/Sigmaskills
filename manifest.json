@@ -50,6 +50,11 @@
       "needsReferences": true
     },
     {
+      "id": "sigmacreatetext",
+      "title": "SigmaCreateText",
+      "needsReferences": true
+    },
+    {
       "id": "sigmafreedom",
       "title": "SigmaFreedom",
       "needsReferences": true

@@ -486,6 +486,7 @@ npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmawrite -g
 npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmadebug -g
 npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmacorrect -g
 npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmacreate -g
+npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmacreatetext -g
 npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmacourse -g
 npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmafinanceman -g
 npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmagamemaster -g
@@ -523,6 +524,7 @@ $skill-installer install sigmawrite from https://github.com/Djordje-Stojanovic/S
 $skill-installer install sigmadebug from https://github.com/Djordje-Stojanovic/Sigmaskills
 $skill-installer install sigmacorrect from https://github.com/Djordje-Stojanovic/Sigmaskills
 $skill-installer install sigmacreate from https://github.com/Djordje-Stojanovic/Sigmaskills
+$skill-installer install sigmacreatetext from https://github.com/Djordje-Stojanovic/Sigmaskills
 $skill-installer install sigmacourse from https://github.com/Djordje-Stojanovic/Sigmaskills
 $skill-installer install sigmafinanceman from https://github.com/Djordje-Stojanovic/Sigmaskills
 $skill-installer install sigmagamemaster from https://github.com/Djordje-Stojanovic/Sigmaskills
@@ -557,6 +559,7 @@ cp -R Sigmaskills/sigmawrite ~/.agents/skills/sigmawrite
 cp -R Sigmaskills/sigmadebug ~/.agents/skills/sigmadebug
 cp -R Sigmaskills/sigmacorrect ~/.agents/skills/sigmacorrect
 cp -R Sigmaskills/sigmacreate ~/.agents/skills/sigmacreate
+cp -R Sigmaskills/sigmacreatetext ~/.agents/skills/sigmacreatetext
 cp -R Sigmaskills/sigmacourse ~/.agents/skills/sigmacourse
 cp -R Sigmaskills/sigmafinanceman ~/.agents/skills/sigmafinanceman
 cp -R Sigmaskills/sigmagamemaster ~/.agents/skills/sigmagamemaster
@@ -587,6 +590,7 @@ Copy-Item -Recurse Sigmaskills\sigmawrite    "$HOME\.agents\skills\sigmawrite"
 Copy-Item -Recurse Sigmaskills\sigmadebug      "$HOME\.agents\skills\sigmadebug"
 Copy-Item -Recurse Sigmaskills\sigmacorrect "$HOME\.agents\skills\sigmacorrect"
 Copy-Item -Recurse Sigmaskills\sigmacreate "$HOME\.agents\skills\sigmacreate"
+Copy-Item -Recurse Sigmaskills\sigmacreatetext "$HOME\.agents\skills\sigmacreatetext"
 Copy-Item -Recurse Sigmaskills\sigmacourse "$HOME\.agents\skills\sigmacourse"
 Copy-Item -Recurse Sigmaskills\sigmafinanceman "$HOME\.agents\skills\sigmafinanceman"
 Copy-Item -Recurse Sigmaskills\sigmagamemaster "$HOME\.agents\skills\sigmagamemaster"

@@ -579,6 +579,10 @@ Needs: the repo's test or check command. Setup: none.
 
 Needs: git; `gh` for a public skill shipped by PR. Setup: none; it installs the skill it makes.
 
+### sigmacreatetext
+
+Needs: nothing beyond the agent host for chat or Markdown drafts. Optional, for the scripts in `scripts/`: Python 3.9+ (`randomise.py`, `facts_scan.py`, `measure_voice.py`, `persona_score.py`, `fetch_sec.py`, `forecast_spine.py` use the standard library only); `pip install pymupdf` for `createtext_check.py` (PDF gates) and `contact_sheet.py`; `pillow` for `measure_look.py`; `beautifulsoup4`, `lxml`, `playwright` and Chrome for `epub_edition.py` and HTML-to-PDF rendering. Works across all 8 first-class harnesses; `createtext_round.sh`/`.ps1` auto-detect the installed CLI or take `CREATETEXT_HARNESS`. Setup: none; each text project lives in its own folder with `BRIEF.md` and `LOOP.md`.
+
 ### sigmaclimb
 
 Needs: Python 3 and a target a script can measure or the owner can judge in blind pairs. Uses `/grilling` when installed; rents compute through `sigmacollab` when the local machine cannot hold the target. Setup: none; it writes its own project folder.

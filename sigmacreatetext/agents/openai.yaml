@@ -1,0 +1,11 @@
+interface:
+  display_name: SigmaCreateText
+  short_description: Grill, write, design, build and check any text product, one-pager to book
+  default_prompt: Use $sigmacreatetext to plan, write, design, build and check my text
+    product from scratch or existing notes. Grill me first, then run in rounds until done.
+policy:
+  products:
+  - chatgpt
+  - codex
+  - atlas
+  allow_implicit_invocation: true

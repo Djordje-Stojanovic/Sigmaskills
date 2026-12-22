@@ -67,6 +67,7 @@ Each skill has one job. Say its name to start it.
 | `sigmafinanceman` | Judges any money decision (stocks, 100-stock screens, PE/VC, homes, salaries, taxes, cars, budgets) from a lean core that loads one topic file at a time (~107k tokens in all). Runs Gear 1 (fast/phone) or Gear 2 (deep institutional funnels & 100-page PDFs), verdict first, with or without tools. | None. Optional: Python 3.10+ with `openpyxl` and `python-pptx` for `scripts/finman.py` |
 | `sigmagamemaster` | Designs, balances and diagnoses a game: units and factions, cost curves, counters, economy, randomness, difficulty. A small map loads only the knowledge files a task needs; the balance file is distilled from *Game Balance* (Schreiber and Romero). | |
 | `sigmawrite` | Plain technical English for every reply, until you turn it off. "amazon memo" writes a 1–4 page self-contained visual HTML decision memo (Bezos + Musk + Jensen, 4 ranked solutions + custom input); "humanize" rewrites a draft to read like a person wrote it, every fact kept ([blader/humanizer](https://github.com/blader/humanizer)); "easy talk" adds an interactive status board. | Python 3 for the optional fact check |
+| `sigmacreatetext` | Grills first, then plans, researches, writes, humanizes, draws code-to-visual figures, builds, checks and reviews any standalone text product from a one-pager to a book (PDF, EPUB, DOCX, HTML, Markdown, slides, Excel/Sheets) across all 8 harnesses. | Python 3.9+; optional `pymupdf`, `pillow`, Playwright for PDF/EPUB checks |
 | `sigmacourse` | Plans and builds a tutorial, guide or course of any size. It starts from what the learner can do at the end and derives the parts and the process from that. | |
 | `sigmacreate` | Makes a new skill, public (proven free of personal data) or local to one repo or machine, and ends with it installed and picked up. | |
 | `sigmacreatearena` | Ranks many options by your taste: blind pairs, Elo per metric. | Python 3, a browser |
@@ -99,6 +100,7 @@ $sigmaclimb Make my model serve faster on this GPU without losing quality
 $sigmaclimb Keep improving my 2-minute stock pitch until I say stop
 $sigmawrite Humanize this announcement so it sounds like me
 $sigmawrite amazon memo Should we migrate our sync backend to local SQLite?
+$sigmacreatetext Write and design a 12-page illustrated industry report on grid-scale batteries as PDF and HTML
 $sigmaloop Write an overnight loop prompt for Claude Code until 07:00
 $sigmaloop M Finish the open spec; done when the test suite is green
 ```
@@ -111,7 +113,7 @@ A pack is a group of skills from one or more sources, downloaded at its pinned v
 
 | Pack | Id | Category | Skills | What it is | Source @ pin |
 |------|----|----------|-------:|------------|--------------|
-| Sigma | `sigma` | Engineering | 22 | The skills above | this package |
+| Sigma | `sigma` | Engineering | 24 | The skills above | this package |
 | Matt Pocock | `mattpocock` | Engineering | 40 | Grill, spec, TDD, triage, deep modules | [mattpocock/skills](https://github.com/mattpocock/skills) @ `dc4eb4d` |
 | Three.js | `threejs` | Media | 13 | Geometry, materials, lighting, shaders, R3F | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) @ `0e18186` |
 | HyperFrames | `hyperframes` | Media | 20 | HTML to video, plus the student kit | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) @ `881a2e5`, [nateherkai/hyperframes-student-kit](https://github.com/nateherkai/hyperframes-student-kit) @ `10511e5` |

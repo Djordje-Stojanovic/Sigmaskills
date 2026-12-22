@@ -32,6 +32,10 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Added
+
+- **`sigmacreatetext`: universal text-product creation skill (#502).** Grills first, then plans, researches, writes, humanizes, draws code-to-visual figures, builds, checks, and reviews any standalone text product from a one-pager to a book (PDF, EPUB, DOCX, HTML, Markdown, slides, Excel/Sheets). Ships all 16 reference sections (including forecast spines, reflowable EPUB 3 editions, and late rounds), synced 8-harness support (`references/harnesses.md`), and 15 helper scripts (`createtext_check.py`, `createtext_round.sh`/`.ps1` with automatic multi-harness CLI detection, `forecast_spine.py`, `epub_edition.py`, `contact_sheet.py`, `randomise.py`, `facts_scan.py`, `fetch_sec.py`, `measure_voice.py`, `measure_look.py`, `persona_score.py`).
+
 ### Fixed
 
 - **`sigmafinanceman`: a fetch stops at its deadline.** The time spent on setting up a connection (about 20 ms, up to 64 ms on a busy PC) came on top of the time limit; it now counts toward it.

@@ -21,6 +21,7 @@ const KNOWN_SKILLS = [
   { id: 'sigmacorrect', title: 'SigmaCorrect', needsReferences: false },
   { id: 'sigmacreate', title: 'SigmaCreate', needsReferences: false },
   { id: 'sigmacreatearena', title: 'SigmaCreateArena', needsReferences: true },
+  { id: 'sigmacreatetext', title: 'SigmaCreateText', needsReferences: true },
   { id: 'sigmacourse', title: 'SigmaCourse', needsReferences: true },
   { id: 'sigmafinanceman', title: 'SigmaFinanceMan', needsReferences: true },
   { id: 'sigmagamemaster', title: 'SigmaGameMaster', needsReferences: true },

@@ -1,0 +1,10 @@
+{
+  "dials": [
+    {"key": "power", "label": "Power used", "scale": "geometric", "format": "{:.0f} GW", "anchors": {"2026-12": 45, "2027-12": 80, "2028-12": 140}},
+    {"key": "revenue", "label": "Revenue a year", "scale": "geometric", "format": "${:.0f}B", "divide": 1000000000, "anchors": {"2026-12": 170000000000, "2027-12": 650000000000, "2028-12": 1500000000000}},
+    {"key": "jobless", "label": "Jobless rate", "scale": "linear", "format": "{:.1f}%", "anchors": {"2026-12": 4.0, "2027-12": 4.9, "2028-12": 6.6}}
+  ],
+  "dates": [
+    {"month": "2028-06", "call": "Machines do most of the research that builds the next machine"}
+  ]
+}

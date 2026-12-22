@@ -1,0 +1,90 @@
+/* Starting stylesheet for the reflowable edition (section 16.3). The reader picks font and size; this sets rhythm,
+   hierarchy and one accent (#c2410c / #e4572e): change both to the book's own. */
+html, body { margin: 0; padding: 0; }
+body { line-height: 1.45; widows: 2; orphans: 2; }
+p { margin: 0 0 0.6em 0; text-indent: 0; }
+a { color: #c2410c; text-decoration: none; }
+b, strong { font-weight: bold; }
+
+/* headings */
+h1, h2, h3, h4 { font-family: sans-serif; line-height: 1.2; page-break-after: avoid; break-after: avoid; color: #16161a; }
+h1 { font-size: 1.7em; margin: 1.2em 0 0.5em 0; page-break-before: always; break-before: page; }
+h2 { font-size: 1.35em; margin: 1.4em 0 0.4em 0; }
+h2.chap { page-break-before: always; break-before: page; margin-top: 0.4em; }
+h3 { font-size: 1.1em; margin: 1.3em 0 0.3em 0; }
+h4 { font-size: 1em; margin: 1em 0 0.3em 0; }
+h3 .when, .when { display: block; font-size: 0.72em; letter-spacing: 0.06em; text-transform: uppercase; color: #c2410c; font-weight: normal; margin-bottom: 0.15em; }
+.chap-kicker, .chap-dek, .kicker, .k { font-family: sans-serif; font-size: 0.8em; color: #5f5c57; margin: 0 0 0.6em 0; }
+.chap-kicker { text-transform: uppercase; letter-spacing: 0.06em; }
+.chap-dek { font-style: italic; font-size: 0.95em; }
+p.dropcap:first-letter { font-size: 2.4em; float: left; line-height: 0.9; margin: 0.05em 0.08em 0 0; color: #c2410c; font-family: sans-serif; font-weight: bold; }
+section.chapter, section.front, section { display: block; }
+.hd { margin-top: 0.9em; }
+
+/* full-bleed pages: one picture per screen */
+div.bleed { page-break-before: always; break-before: page; page-break-after: always; break-after: page; text-align: center; margin: 0; padding: 0; }
+div.bleed img { max-width: 100%; max-height: 100vh; height: auto; }
+div.cover img { width: 100%; }
+
+/* figures */
+figure { margin: 1em 0; padding: 0; page-break-inside: avoid; break-inside: avoid; }
+figure img { display: block; width: 100%; max-width: 100%; height: auto; margin: 0.3em auto; }
+figure.half img, figure.rail img { width: 70%; }
+.figtitle { font-family: sans-serif; font-weight: bold; font-size: 0.92em; margin: 0 0 0.15em 0; }
+.figdek { font-family: sans-serif; font-size: 0.8em; color: #3d3d44; margin: 0 0 0.2em 0; }
+figcaption { font-family: sans-serif; font-size: 0.78em; line-height: 1.35; color: #3d3d44; margin-top: 0.25em; }
+.src, .credit { color: #5f5c57; font-size: 0.95em; }
+figcaption .src:before { content: " "; }
+
+/* rails and call-outs become boxes */
+aside, .rail, .box, .callout, .note, .pull { display: block; float: none; width: auto; margin: 0.9em 0; padding: 0.55em 0.8em;
+  border-left: 3px solid #cfc9bd; background: #f1ece2; font-size: 0.86em; line-height: 1.4; page-break-inside: avoid; }
+aside p:last-child, .rail p:last-child { margin-bottom: 0; }
+
+/* tables */
+table { border-collapse: collapse; width: 100%; margin: 0.8em 0; font-family: sans-serif; font-size: 0.74em; line-height: 1.3; }
+caption { caption-side: top; text-align: left; font-weight: bold; padding-bottom: 0.3em; }
+th { text-align: left; font-weight: bold; border-bottom: 1px solid #16161a; padding: 0.25em 0.4em 0.25em 0; vertical-align: bottom; }
+td { border-bottom: 1px solid #d9d3c7; padding: 0.25em 0.4em 0.25em 0; vertical-align: top; }
+
+/* forecast dial bands and dated calls */
+table.dials { font-size: 0.78em; border-top: 2px solid #e4572e; margin: 0.3em 0 0.9em 0; }
+table.dials caption { color: #c2410c; font-weight: normal; letter-spacing: 0.05em; text-transform: uppercase; font-size: 0.9em; }
+table.dials th { font-weight: normal; color: #5f5c57; border-bottom: 1px solid #d9d3c7; width: 55%; vertical-align: top; }
+table.dials td { font-weight: bold; }
+p.calls { border-left: 3px solid #e4572e; padding: 0.2em 0 0.2em 0.7em; font-size: 0.88em; margin: 0.8em 0; }
+p.calls b:first-child { color: #c2410c; }
+
+/* front matter */
+.titlepage { text-align: left; margin-top: 2em; }
+.tp-kick { font-family: sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8em; color: #5f5c57; }
+.tp-title { font-family: sans-serif; font-weight: bold; font-size: 3em; line-height: 0.95; margin: 0.2em 0; }
+.tp-sub { font-style: italic; font-size: 1.1em; }
+.tp-by { font-family: sans-serif; margin-top: 1em; }
+.colophon { font-size: 0.85em; margin-top: 2em; border-top: 1px solid #d9d3c7; padding-top: 1em; }
+
+/* guide pages */
+.module, section.guide { border-top: 2px solid #16161a; padding-top: 0.4em; }
+code { font-family: monospace; font-size: 0.92em; }
+sup, sub { font-size: 0.7em; line-height: 0; }
+small { font-size: 0.85em; }
+nav#toc ol { list-style-type: none; padding-left: 1em; }
+nav#toc > ol { padding-left: 0; }
+nav#toc li { margin: 0.25em 0; }
+
+/* print layout classes, re-set for a reflowing page */
+.lab { display: block; font-family: sans-serif; font-size: 0.72em; letter-spacing: 0.06em; text-transform: uppercase; color: #c2410c; margin: 0 0 0.2em 0; font-weight: bold; }
+.big { display: block; font-family: sans-serif; font-weight: bold; font-size: 2em; line-height: 1.05; color: #16161a; }
+.side, .wrong, .numbers, .work { display: block; margin: 1em 0; padding: 0.6em 0.8em; background: #f1ece2; border-left: 3px solid #cfc9bd; font-size: 0.88em; line-height: 1.4; page-break-inside: avoid; }
+.side.unlock { border-left-color: #e4572e; }
+.wrong { border-left-color: #16161a; }
+.story { font-family: sans-serif; font-size: 0.8em; color: #5f5c57; }
+.cliff { margin-top: 1em; padding-top: 0.5em; border-top: 1px solid #d9d3c7; font-style: italic; }
+.q, .pull { font-size: 1.2em; font-style: italic; line-height: 1.3; margin: 0.3em 0; }
+.who, .d { display: block; font-family: sans-serif; font-size: 0.78em; color: #5f5c57; margin-top: 0.3em; }
+.eq, .prompt { display: block; font-family: monospace; font-size: 0.82em; background: #f1ece2; padding: 0.6em 0.7em; margin: 0.8em 0; line-height: 1.5; }
+.op { color: #c2410c; } .c { color: #5f5c57; } .m, .u { color: #3d3d44; font-weight: bold; }
+.gloss { display: block; font-size: 0.8em; color: #3d3d44; margin-top: 0.4em; }
+section.guide { margin-top: 1.5em; border-top: 3px solid #16161a; padding-top: 0.5em; }
+figure.rail img, figure.photo.rail img { width: 55%; }
+.side figure img, aside figure img { width: 80%; }
