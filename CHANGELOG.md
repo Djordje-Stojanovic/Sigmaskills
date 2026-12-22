@@ -32,6 +32,11 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Changed
+
+- **`sigmaloop` host facts checked again on 2026-12-22 (#498).** Three facts in `references/hosts.md` were out of date or wrong: Claude Code's `/goal` takes 8,000 characters since 2.1.354, OpenCode 2 subagents nest two levels by default since 2.6.0, and `grok -p` streams with `--output-format streaming-json`. All 8 harness versions in `registry/harnesses.json` and `harnesses.md` moved to the ones checked that day.
+- `sigmaloop/references/hosts.md` lost its opening "Pick the mechanism" table: each harness's own section and `SKILL.md` already hold those facts.
+
 ## [0.37.0] — 2026-12-22
 
 ### Added
