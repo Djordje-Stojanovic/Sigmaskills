@@ -73,7 +73,7 @@ After the reply: a blank takes the recommended answer, logged as a ruling. An ac
 
 Fill the template in [loop-file.md](references/loop-file.md) and run its wrong-result test on the Score; for M and L add [loop-crew.md](references/loop-crew.md). Save it where the user said (default `.scratch/loops/<yyyy-mm-dd>-<slug>.md`). Then run SigmaFreedom's lint on it when that skill is installed, `python <sigmafreedom folder>/scripts/guardrail_lint.py <loop file>`, and rewrite each line it flags; an owner's order keeps its `(owner, <date>)` mark, which the lint accepts.
 
-**Done when** the file opens with Goal, Score, Must not break and Cap, an S file is within 500 words, and you can say which Score line fails the laziest result.
+**Done when** the file opens with Goal, Score, Must not break and Cap, an S file is within its word limit, and you can say which Score line fails the laziest result.
 
 ## 4. Write the start prompt
 
@@ -91,7 +91,7 @@ The harness is the one the user named; else the one you run in, told by your own
 | OpenCode 2 | `/goal …` in the TUI or Desktop (`opencode run` does not expand it) | `subagent` |
 
 ```text
-/goal <The Goal in one sentence>, judged against <reference or target>: `<Done command>` prints <exact text>, or <stop time, zone | spend limit> is reached and the Finish report says what is unmet. Every turn: read the clock and <loop file path> first and follow that file; print the Done command's output last; no sleeping or polling. <M, L: refill a slot in the turn its job ends.> Limits: <the 2-3 that must hold>.
+/goal <The Goal in one sentence>, judged against <reference or target>: `<Done command>` prints <exact text>, or <stop time, zone | spend limit> is reached and the Finish report says what is unmet. Every turn: read the clock and <loop file path> first and follow that file; print the Done command's output last; no sleeping or polling. <M, L: refill a slot in the turn its job ends; keep the watchdog timer set.> Limits: <the 2-3 that must hold>.
 ```
 
 **Plain** means a harness with no `/goal`: replace `/goal` with `Work unattended and do not end your turn until this is true:`. Keep the prompt under about 1,000 characters (the hosts' hard cap is 4,000): it must make sense alone, since some hosts keep only this text. The rest belongs in the loop file.
@@ -283,7 +283,7 @@ Write it for an agent that has never seen this conversation. Point to artifacts 
 
 One Markdown file the loop agent re-reads at the start of every turn. Edits apply on the next turn.
 
-Replace each `<...>`; a `<a | b>` is a choice: keep one side. Keep the text outside the brackets word for word, delete a line that does not apply, and add no rule of your own: what `AGENTS.md` holds stays there. An S file is this template alone, at most 500 words outside Owner's words and Priority: Goal and Score get about 150 of them.
+Replace each `<...>`; a `<a | b>` is a choice: keep one side. Keep the meaning of every fixed line, delete a line that does not apply, and add no rule of your own: what `AGENTS.md` holds stays there. An S file is this template alone. Goal and Score get the words they need, about 150; all the rest but Owner's words and Priority stays within 400.
 
 ## Template
 
@@ -310,10 +310,10 @@ Stop line: <date, time, zone>. Spend: <none | limit, `<meter command>`>. Critic 
 ## How to work
 - The method is yours, within <`ENGINEERING.md`, `DESIGN.md`>.
 - **Testing:** check only what you changed (`<command>`); run the full gate (`<command>`) once, at Finish; after a red, re-run only what failed.
-- <**Critic round:** before Finish, one fresh session that built nothing (<how on this host>) names what the output shows, then gets the reference and the questions. It writes its answers, `VERDICT: PASS` or `FAIL` and the commit to <path>. Fix the worst first; its recheck is final.>
+- <**Critic round:** before Finish, one fresh session that built nothing (<how on this host; another maker's model if available>) names what the output shows, then gets the reference and the questions. It writes its answers, `VERDICT: PASS` or `FAIL` and the commit to <path>. Fix the worst first; its recheck is final.>
 - Another agent's objection is a claim to check, not a stop.
 - Allowed: <pre-authorised actions>. Log your calls: `Ruling: <what> - <why> - <cost if wrong>`. Ask <on <board URL> | in the chat>, your pick first, only what cannot be undone or only he can do; keep working.
-- After <3> failed tries, note why and take the next item. Stop only processes this run started.
+- After <3> failed tries, note why and move on. Stop only processes this run started.
 
 ## Each turn
 Re-read this file and <state path>. Copy a new owner message verbatim to <words path> and update this file: it wins. Only he changes Goal or Score. Do what moves the score most. Overwrite <state path> (<= <30> lines): score, commits, process ids, next command.

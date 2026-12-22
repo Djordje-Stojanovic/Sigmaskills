@@ -2,7 +2,7 @@
 
 One Markdown file the loop agent re-reads at the start of every turn. Edits apply on the next turn.
 
-Replace each `<...>`; a `<a | b>` is a choice: keep one side. Keep the text outside the brackets word for word, delete a line that does not apply, and add no rule of your own: what `AGENTS.md` holds stays there. An S file is this template alone, at most 500 words outside Owner's words and Priority: Goal and Score get about 150 of them.
+Replace each `<...>`; a `<a | b>` is a choice: keep one side. Keep the meaning of every fixed line, delete a line that does not apply, and add no rule of your own: what `AGENTS.md` holds stays there. An S file is this template alone. Goal and Score get the words they need, about 150; all the rest but Owner's words and Priority stays within 400.
 
 ## Template
 
@@ -29,10 +29,10 @@ Stop line: <date, time, zone>. Spend: <none | limit, `<meter command>`>. Critic 
 ## How to work
 - The method is yours, within <`ENGINEERING.md`, `DESIGN.md`>.
 - **Testing:** check only what you changed (`<command>`); run the full gate (`<command>`) once, at Finish; after a red, re-run only what failed.
-- <**Critic round:** before Finish, one fresh session that built nothing (<how on this host>) names what the output shows, then gets the reference and the questions. It writes its answers, `VERDICT: PASS` or `FAIL` and the commit to <path>. Fix the worst first; its recheck is final.>
+- <**Critic round:** before Finish, one fresh session that built nothing (<how on this host; another maker's model if available>) names what the output shows, then gets the reference and the questions. It writes its answers, `VERDICT: PASS` or `FAIL` and the commit to <path>. Fix the worst first; its recheck is final.>
 - Another agent's objection is a claim to check, not a stop.
 - Allowed: <pre-authorised actions>. Log your calls: `Ruling: <what> - <why> - <cost if wrong>`. Ask <on <board URL> | in the chat>, your pick first, only what cannot be undone or only he can do; keep working.
-- After <3> failed tries, note why and take the next item. Stop only processes this run started.
+- After <3> failed tries, note why and move on. Stop only processes this run started.
 
 ## Each turn
 Re-read this file and <state path>. Copy a new owner message verbatim to <words path> and update this file: it wins. Only he changes Goal or Score. Do what moves the score most. Overwrite <state path> (<= <30> lines): score, commits, process ids, next command.

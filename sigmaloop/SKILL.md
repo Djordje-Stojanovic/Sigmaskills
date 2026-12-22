@@ -72,7 +72,7 @@ After the reply: a blank takes the recommended answer, logged as a ruling. An ac
 
 Fill the template in [loop-file.md](references/loop-file.md) and run its wrong-result test on the Score; for M and L add [loop-crew.md](references/loop-crew.md). Save it where the user said (default `.scratch/loops/<yyyy-mm-dd>-<slug>.md`). Then run SigmaFreedom's lint on it when that skill is installed, `python <sigmafreedom folder>/scripts/guardrail_lint.py <loop file>`, and rewrite each line it flags; an owner's order keeps its `(owner, <date>)` mark, which the lint accepts.
 
-**Done when** the file opens with Goal, Score, Must not break and Cap, an S file is within 500 words, and you can say which Score line fails the laziest result.
+**Done when** the file opens with Goal, Score, Must not break and Cap, an S file is within its word limit, and you can say which Score line fails the laziest result.
 
 ## 4. Write the start prompt
 
@@ -90,7 +90,7 @@ The harness is the one the user named; else the one you run in, told by your own
 | OpenCode 2 | `/goal …` in the TUI or Desktop (`opencode run` does not expand it) | `subagent` |
 
 ```text
-/goal <The Goal in one sentence>, judged against <reference or target>: `<Done command>` prints <exact text>, or <stop time, zone | spend limit> is reached and the Finish report says what is unmet. Every turn: read the clock and <loop file path> first and follow that file; print the Done command's output last; no sleeping or polling. <M, L: refill a slot in the turn its job ends.> Limits: <the 2-3 that must hold>.
+/goal <The Goal in one sentence>, judged against <reference or target>: `<Done command>` prints <exact text>, or <stop time, zone | spend limit> is reached and the Finish report says what is unmet. Every turn: read the clock and <loop file path> first and follow that file; print the Done command's output last; no sleeping or polling. <M, L: refill a slot in the turn its job ends; keep the watchdog timer set.> Limits: <the 2-3 that must hold>.
 ```
 
 **Plain** means a harness with no `/goal`: replace `/goal` with `Work unattended and do not end your turn until this is true:`. Keep the prompt under about 1,000 characters (the hosts' hard cap is 4,000): it must make sense alone, since some hosts keep only this text. The rest belongs in the loop file.
