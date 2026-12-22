@@ -32,6 +32,8 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.37.1] — 2026-12-22
+
 ### Changed
 
 - **`sigmaloop` host facts checked again on 2026-12-22 (#498).** Three facts in `references/hosts.md` were out of date or wrong: Claude Code's `/goal` takes 8,000 characters since 2.1.354, OpenCode 2 subagents nest two levels by default since 2.6.0, and `grok -p` streams with `--output-format streaming-json`. All 8 harness versions in `registry/harnesses.json` and `harnesses.md` moved to the ones checked that day.
@@ -1208,7 +1210,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.37.0...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.37.1...HEAD
+[0.37.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.37.0...v0.37.1
 [0.37.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.36.0...v0.37.0
 [0.36.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.35.2...v0.36.0
 [0.35.2]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.35.1...v0.35.2
