@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const file = path.join(path.dirname(fileURLToPath(import.meta.url)), 'sigmadeeplook_dry.py');
 const python = ['python3', 'python'].find((cmd) => spawnSync(cmd, ['--version']).status === 0);
 
-test('sigmadeeplook: opt-in DeepSeek OCR helpers and offline guard work offline', { skip: !python && 'python not found' }, () => {
+test('sigmadeeplook: DeepSeek OCR, Files API default for long docs, and offline guards work offline', { skip: !python && 'python not found' }, () => {
   const r = spawnSync(python, [file], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
 });

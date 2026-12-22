@@ -32,6 +32,10 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Added
+
+- **`sigmadeeplook`: DeepSeek Files API default for long documents.** Adds `sigmadeeplook/scripts/dl_files.py` and CLI flags `--doc-engine auto|deepseek-files|local`, `--rich-layout`, `--keep-file`, `--file-id`, and `--file-ttl`. With `--allow-network` and `DEEPSEEK_API_KEY`, `--ask` on long documents (>= 20 pages or >= 500 KB: PDF, DOC, DOCX, PPT, PPTX, XLSX, XLS, EPUB, MOBI) defaults to uploading via `POST /files` (`purpose` before `file`, `text_recognition` / `rich_layout_recognition` / `user_data`, 1-hour default TTL), answering with `deepseek-flash`, and auto-deleting single-shot uploads via `DELETE /files/{id}` unless `--keep-file` caches the `file_id` for multi-question reuse. Falls back cleanly to local tools offline, without a key, or on API error.
+
 ### Changed
 
 - **`sigmaloop` writes the goal and the score, and leaves the steps to the agent (#494).** A loop file opens with Goal, Score, Must not break and Cap. Each word that judges ("great", "realistic") gets a test a stranger can check: a number, a command, a blind naming test, a side-by-side with a named reference, or a fresh reader. Work that is seen or heard gets one round with a fresh critic, capped. Each recorded result names its build, and an edit cancels every result it could change. Without the owner's words and the work list, a one-agent file holds at most 600 words, 400 of them outside the goal and the score; the crew rules moved to `references/loop-crew.md`, read only for M and L.

@@ -136,8 +136,13 @@ def build_parser():
     ap.add_argument("--remaining", action="store_true", help="say how many tokens and what kind of content are left")
     ap.add_argument("--extract", action="store_true", help="archives and mail: write members and attachments (after the safety screen)")
     ap.add_argument("--recurse", type=int, default=0, metavar="N", help="look at the first N members or attachments too")
-    ap.add_argument("--allow-network", action="store_true", help="allow URLs and model downloads (off by default)")
+    ap.add_argument("--allow-network", action="store_true", help="allow URLs, model downloads, and DeepSeek document/OCR APIs (off by default)")
     ap.add_argument("--ocr-engine", default="local", choices=("local", "deepseek"), help="OCR engine for scans/images: local (default, offline) or deepseek (opt-in, requires --allow-network and DEEPSEEK_API_KEY)")
+    ap.add_argument("--doc-engine", default="auto", choices=("auto", "deepseek-files", "local"), help="document Q&A engine for --ask: auto (default: DeepSeek Files API for long docs >=20 pages or >=500 KB when --allow-network and DEEPSEEK_API_KEY are set, else local), deepseek-files, or local")
+    ap.add_argument("--rich-layout", action="store_true", help="DeepSeek Files API: parse figures/charts/diagrams (rich_layout_recognition) instead of text_recognition")
+    ap.add_argument("--keep-file", action="store_true", help="DeepSeek Files API: keep the uploaded file_id (1h default TTL) cached in the look folder for follow-up --ask calls instead of deleting it after one answer")
+    ap.add_argument("--file-id", metavar="ID", help="DeepSeek Files API: reuse an existing uploaded file_id for --ask without re-uploading")
+    ap.add_argument("--file-ttl", type=int, default=3600, metavar="SEC", help="DeepSeek Files API: uploaded file expiration in seconds (3600-2592000, default 3600)")
     ap.add_argument("--fresh", action="store_true", help="ignore a stored look of the same file")
     ap.add_argument("--json", action="store_true", help="print look.json instead of LOOK.md")
     ap.add_argument("--no-direct", "--force", action="store_true", dest="no_direct", help="leave out the 'small text file, read it whole' note (every file gets a full look either way)")
@@ -219,6 +224,15 @@ def main(argv):
     if o.ocr_engine == "deepseek" and not o.allow_network:
         print("Refused: --ocr-engine deepseek uploads pages and needs --allow-network.", file=sys.stderr)
         return 2
+    if o.doc_engine == "deepseek-files" and not o.allow_network:
+        print("Refused: --doc-engine deepseek-files uploads documents and needs --allow-network.", file=sys.stderr)
+        return 2
+    if o.file_id and not o.allow_network:
+        print("Refused: --file-id calls the DeepSeek API and needs --allow-network.", file=sys.stderr)
+        return 2
+    if o.keep_file and not o.allow_network:
+        print("Refused: --keep-file uploads documents and needs --allow-network.", file=sys.stderr)
+        return 2
     if not o.allow_network:
         core.install_socket_guard()
     target = o.target
@@ -257,6 +271,17 @@ def main(argv):
         import dl_more
         return say(*dl_more.run(out, sha, None if o.more in (None, -1) else o.more, o.from_k, o.remaining, o.detail))
     if drill:
+        if o.ask and o.allow_network and not o.no_tools:
+            import dl_files
+            use_ds, _why = dl_files.should_use_deepseek_files(p, o)
+            if use_ds:
+                text, err = dl_files.run_ask(o, p, out, sha)
+                if err is None:
+                    return say(text, 0)
+                if o.doc_engine == "deepseek-files" or o.file_id:
+                    print(f"DeepSeek Files API error: {err}", file=sys.stderr)
+                    return 1
+                print(f"deepseek-files unavailable ({err}); falling back to local engine.", file=sys.stderr)
         if old is None:
             core.clean_own_dir(out)
             analyse(p, out, argparse.Namespace(**{**vars(o), "at": None}), sha)

@@ -7,7 +7,7 @@ A PDF is pages, not a text stream. A page can be born-digital (a text layer), a 
 - Tables: the text dump loses cell borders and totals. Render the page (`pages/pNNN.png`) and read the table from the picture; re-add the totals yourself. pdfplumber or Camelot give ruled tables if installed.
 - Handwriting, stains, cursive, rotated scans: OCR returns noise, and a document model writes "confident, wrong text". Say so under Limits; a human checks the source page.
 - Charts and figures: read the rendered page, not the text.
-- A very long PDF: read the heading outline and the page verdicts, then pull page ranges. Never paste all pages.
+- A very long PDF: read the heading outline and the page verdicts, then pull page ranges. Never paste all pages. When `--allow-network` and `DEEPSEEK_API_KEY` are set, `--ask "QUESTION"` on long PDFs (>= 20 pages or >= 500 KB) defaults to the DeepSeek Files API (`--doc-engine auto`, `text_recognition` or `--rich-layout` for charts/figures, 1h TTL, auto-deleted after one answer unless `--keep-file` is set, and falls back to local tools offline or without a key).
 
 ## Pipeline
 
