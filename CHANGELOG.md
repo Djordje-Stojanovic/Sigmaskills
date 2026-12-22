@@ -32,6 +32,10 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Fixed
+
+- **`sigmafinanceman`: a fetch stops at its deadline.** The time spent on setting up a connection (about 20 ms, up to 64 ms on a busy PC) came on top of the time limit; it now counts toward it.
+
 ## [0.37.1] — 2026-12-22
 
 ### Changed
