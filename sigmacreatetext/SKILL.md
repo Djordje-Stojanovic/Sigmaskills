@@ -44,7 +44,7 @@ At the start of a turn, read this contract and the saved project state; after co
 | P5 | Plan: spine, page map, budgets, visual plan, optional teaching layer | 6 | PAGEMAP.md, `visuals:`, TOOLS.md, the build command |
 | P6 | Write, then humanize every text, facts kept | 7 | units in `chapters/` (or the form's files) |
 | P7 | Visuals, code to visual only | 8 | `figures/<id>.svg|png` + `<id>.json` |
-| P8 | Build per output format; store books through the repo's book engine where one exists (9.3) | 9 | `out/<Slug>_v<size>_r<n>.<ext>` |
+| P8 | Build per output format; for a store, the print cover and the store checks (9.3) | 9 | `out/<Slug>_v<size>_r<n>.<ext>` |
 | P9 | Enabled gates and reviewers | 10 | `report.md`, `drafts/review_r<n>_<persona>.md` |
 | P10 | Round: rule, route, fix, version, log, next | 11–12 | LOOP.md entry; a commit where git and G40 allow |
 
@@ -61,7 +61,7 @@ At the start of a turn, read this contract and the saved project state; after co
 8. Plain English & BLUF decisions: main point first, short sentences, one idea each; frame owner decision questions with BLUF + Minto SCQA + 1-3-1 (`sigmawrite` `references/questioning.md`, `"you"` = owner / `"I"` = agent, zero swapped pronouns or unexplained jargon) and offer `/sigmawrite amazon memo` (`references/amazon-memo.md`) when a tough multi-option choice needs a 1–4 page visual HTML memo.
 9. Scope: text products in the formats above, with visuals made by code as stills or HTML animation. Video files and image or video models sit outside it (8.1).
 
-**Helper scripts** sit in `scripts/` in this skill's own folder, not the project's. Resolve that folder once from where this `SKILL.md` loaded (check the host's skill-dir variable when set, else the active project or global skill root listed in [references/harnesses.md](references/harnesses.md)), store it as `Skill:` in LOOP.md, and call each script by its full path; `<skill>` below means that folder. With a shell, run them with Python 3.9+; the PDF ones need `pip install pymupdf`, and `measure_look.py` also needs Pillow. Without a shell, do the step by hand as each section says.
+**Helper scripts** sit in `scripts/` in this skill's own folder, not the project's. Resolve that folder once from where this `SKILL.md` loaded (check the host's skill-dir variable when set, else the active project or global skill root listed in [references/harnesses.md](references/harnesses.md)), store it as `Skill:` in LOOP.md, and call each script by its full path; `<skill>` below means that folder. With a shell, run them with Python 3.9+; the PDF ones need `pip install pymupdf`, `measure_look.py` also needs Pillow, and the cover and EPUB scripts also need Pillow, Playwright and Chrome. Without a shell, do the step by hand as each section says.
 
 | Script | Does |
 |---|---|
@@ -74,6 +74,7 @@ At the start of a turn, read this contract and the saved project state; after co
 | `fetch_sec.py` + `fetch_sec.example.json` | SEC XBRL → cache → tidy CSV with sources, from a project config (5.3) |
 | `forecast_spine.py` + `forecast_spine.example.json` | One file of forecast numbers → any month, its dial band as HTML, the dated calls (16.1) |
 | `epub_edition.py`, `epub_edition.css` | A designed print book → reflowable EPUB 3 (16.3) |
+| `store_book.py` + `store_book.json`, `store_book.example.json` | Amazon KDP: page size and margins to design to, the print cover with spine, the ebook cover, and PASS or FAIL on the finished PDF (9.3) |
 | `createtext_round.sh`, `createtext_round.ps1` | One unattended round per call across any headless harness, for cron, a timer or Task Scheduler (12.3) |
 
 **Contents.** Sections 1–16 and the canonical harness reference live in `references/`. "Section 2" or "2.5" anywhere in this skill means the file of that number. Open only the file the next action needs. Every file is under 46,080 bytes, so any host with a per-read cap reads each in one call.

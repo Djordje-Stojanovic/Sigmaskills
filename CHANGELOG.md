@@ -32,6 +32,10 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Added
+
+- **`sigmacreatetext`: a printed book for Amazon KDP, without another tool (#505).** `scripts/store_book.py` prints the page size, margins and spine to design to (`spec`), makes the print cover with back, spine and front, a proof picture and the ebook cover (`cover`), and checks a finished PDF against the store's rules (`check`): page size, bleed, page count, margins, fonts, type size, picture resolution. The numbers sit in `store_book.json`, each with its KDP help page, read on 2026-12-23. Section 9.3 now covers the whole route; a local book engine is an option, no longer a need.
+
 ## [0.38.0] — 2026-12-22
 
 ### Added

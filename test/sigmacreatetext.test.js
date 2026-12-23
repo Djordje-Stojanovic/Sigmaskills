@@ -137,6 +137,25 @@ test('sigmacreatetext: Python scripts work end-to-end on a standalone test docum
   }
 });
 
+test('sigmacreatetext: store_book.py sizes a print book from the store data, and its self-test passes', (t) => {
+  const py = findPython();
+  if (!py) {
+    t.skip('Python not available');
+    return;
+  }
+  const script = path.join(SCRIPTS_DIR, 'store_book.py');
+  const spec = spawnSync(py, [script, 'spec', '100', '--trim', '6x9', '--paper', 'white'], { encoding: 'utf8' });
+  assert.equal(spec.status, 0, spec.stderr);
+  assert.match(spec.stdout, /cover +12\.4752 x 9\.2500 in, spine 0\.2252 in/);
+  const over = spawnSync(py, [script, 'spec', '600', '--trim', '8.5x11', '--paper', 'white'], { encoding: 'utf8' });
+  assert.equal(over.status, 1, 'the store prints 8.5x11 up to 590 pages');
+  const store = JSON.parse(fs.readFileSync(path.join(SCRIPTS_DIR, 'store_book.json'), 'utf8')).kdp;
+  for (const url of Object.values(store.sources)) assert.match(url, /^https:\/\/kdp\.amazon\.com\//);
+  if (spawnSync(py, ['-c', 'import pymupdf']).status !== 0) return;
+  const self = spawnSync(py, [script, '--selftest'], { encoding: 'utf8' });
+  assert.equal(self.status, 0, `${self.stdout}\n${self.stderr}`);
+});
+
 test('sigmacreatetext: probe only marker names and request plain T3 replies', () => {
   const probe = fs.readFileSync(path.join(REFS_DIR, '01-environment-and-mode.md'), 'utf8');
   assert.doesNotMatch(probe, /\u00e2\u20ac/);

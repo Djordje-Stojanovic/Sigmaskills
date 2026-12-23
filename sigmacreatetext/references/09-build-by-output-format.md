@@ -27,14 +27,22 @@
 - **Output names:** `out/<Slug>_v<size>_r<n>.<ext>`, where size is pages, or `w<words>` for reflowable output (`out/Post_vw2400_r3.html`). Never overwrite a numbered copy; only `out/<Slug>.<ext>` changes.
 - **Without a shell** (chat): deliver the source (Markdown, HTML, chart code) and the exact build commands for the user to run; say once that nothing was rendered or checked.
 
-### 9.3 Hand-off to a local store-book engine
+### 9.3 A book for a store (Amazon KDP)
 
-Where the workspace has a local book-packaging skill or engine (for example, a repo's own `tools/book.py` with store specifications for KDP, IngramSpark, or similar storefronts) and the work is a book for a store, the two split the job:
-- **This skill owns the words and craft:** grill, STYLE.md, research, chapters, humanize, figures from code, and review rounds. Chapters land where the local book engine reads them (e.g. `manuscript/`, one chapter per file), inside the folder its scaffold made (reuse it; never scaffold twice). Map STYLE.md and the page map to the paths the engine expects (such as `manuscript/style.md` and `manuscript/outline.md`); BRIEF, AGENTS, LOOP and SOURCES sit in the folder root. The grill skips what the repo's orchestrator already recorded, and this skill's review rounds serve as the blind read.
-- **The local book engine owns the store files:** EPUB, print PDF, trim, bleed, spine, cover at store size, and store-spec numbers from its own data file. An audiobook hand-off uses the repo's audio pipeline if one exists.
-- **Look:** the work's DESIGN.md sits in its folder. Where the local engine takes its look from a brand or channel DESIGN.md instead, G19 asks which one wins. Cover art follows section 8.1 (typography or a figure from code); another cover route is the owner's ruling in the grill.
-- **Titles are the owner's:** use the owner's title; if there is none, ask. Offer title ideas only when asked.
-- **Done:** this skill's enabled gates pass, and the local book engine's store validator passes when the owner chose a store target (say so when G06 offers it).
-Without a local book engine, 9.1 (and 16.3 for a designed reflowable EPUB) builds the book.
+For a printed book, settle trim, paper and bleed in the grill (G06), before any page is designed: they set the page size and the margins. `<skill>/scripts/store_book.py` holds the store's rules; its numbers sit in `store_book.json`, each with its help page and the date it was read. Read those pages again before an upload.
+
+1. **Before the design:** `store_book.py spec <pages> --trim 7x10 --paper premium_color --bleed` prints the page size, the smallest margins, the page CSS, the spine and the allowed page counts. Any colour or picture that reaches the paper edge, a tinted page included, needs `--bleed`, and then every page has it. The inside margin grows at 151, 301, 501 and 701 pages: design for the final count.
+2. **After the last build:** `store_book.py check <Book>.pdf --trim ... --paper ...`. Fix each FAIL in the source and build again. A WARN is the owner's call, but the store may still refuse it.
+3. **The cover, last:** copy `store_book.example.json` to `book.json`, fill it in, then `store_book.py cover book.json --interior <Book>.pdf --out out/`. It writes the print cover (back, spine and front as one page), a proof picture with guide lines, and the ebook cover JPG. `front` takes the book's own cover, for example `Book.pdf#1`; empty, it is set in type from the title. `css` brings the book's fonts. A new page count means a new cover.
+4. **Look at the proof picture.** The script measures sizes and live text; it cannot see text inside a picture or judge taste. Nothing that matters crosses the blue lines, and the yellow barcode box stays empty.
+
+**The ebook** is a separate upload: the EPUB (Pandoc, or 16.3 for a designed book) with its cover inside, and the ebook cover JPG beside it.
+
+**The owner's steps:** the store account, the title form, every upload and the publish click. Give the trim, paper and bleed to pick there: they must match the files. Ask the owner to read the store's own previewer to the end and to order a proof copy.
+
+- **Titles are the owner's:** use the owner's title; if there is none, ask. Offer title ideas only when asked. The cover must carry the title and author exactly as the store form does.
+- **A local book engine** (a repo's own packaging tool with its own store data) may do steps 1 to 3 instead when the owner prefers it. Then the chapters land where that engine reads them, inside the folder its scaffold made, and this skill keeps the words, the figures and the review rounds.
+
+**Done when:** `check <Book>.pdf --cover <Book>-cover.pdf` ends with 0 FAIL · EPUBCheck shows 0 errors · the proof picture and the ebook cover were looked at.
 
 ---
