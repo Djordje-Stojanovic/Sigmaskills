@@ -45,7 +45,7 @@ At the start of a turn, read this contract and the saved project state; after co
 | P5 | Plan: spine, page map, budgets, visual plan, optional teaching layer | 6 | PAGEMAP.md, `visuals:`, TOOLS.md, the build command |
 | P6 | Write, then humanize every text, facts kept | 7 | units in `chapters/` (or the form's files) |
 | P7 | Visuals, code to visual only | 8 | `figures/<id>.svg|png` + `<id>.json` |
-| P8 | Build per output format; store books through the repo's book engine where one exists (9.3) | 9 | `out/<Slug>_v<size>_r<n>.<ext>` |
+| P8 | Build per output format; for a store, the print cover and the store checks (9.3) | 9 | `out/<Slug>_v<size>_r<n>.<ext>` |
 | P9 | Enabled gates and reviewers | 10 | `report.md`, `drafts/review_r<n>_<persona>.md` |
 | P10 | Round: rule, route, fix, version, log, next | 11–12 | LOOP.md entry; a commit where git and G40 allow |
 
@@ -62,7 +62,7 @@ At the start of a turn, read this contract and the saved project state; after co
 8. Plain English & BLUF decisions: main point first, short sentences, one idea each; frame owner decision questions with BLUF + Minto SCQA + 1-3-1 (`sigmawrite` `references/questioning.md`, `"you"` = owner / `"I"` = agent, zero swapped pronouns or unexplained jargon) and offer `/sigmawrite amazon memo` (`references/amazon-memo.md`) when a tough multi-option choice needs a 1–4 page visual HTML memo.
 9. Scope: text products in the formats above, with visuals made by code as stills or HTML animation. Video files and image or video models sit outside it (8.1).
 
-**Helper scripts** sit in `scripts/` in this skill's own folder, not the project's. Resolve that folder once from where this `SKILL.md` loaded (check the host's skill-dir variable when set, else the active project or global skill root listed in [references/harnesses.md](references/harnesses.md)), store it as `Skill:` in LOOP.md, and call each script by its full path; `<skill>` below means that folder. With a shell, run them with Python 3.9+; the PDF ones need `pip install pymupdf`, and `measure_look.py` also needs Pillow. Without a shell, do the step by hand as each section says.
+**Helper scripts** sit in `scripts/` in this skill's own folder, not the project's. Resolve that folder once from where this `SKILL.md` loaded (check the host's skill-dir variable when set, else the active project or global skill root listed in [references/harnesses.md](references/harnesses.md)), store it as `Skill:` in LOOP.md, and call each script by its full path; `<skill>` below means that folder. With a shell, run them with Python 3.9+; the PDF ones need `pip install pymupdf`, `measure_look.py` also needs Pillow, and the cover and EPUB scripts also need Pillow, Playwright and Chrome. Without a shell, do the step by hand as each section says.
 
 | Script | Does |
 |---|---|
@@ -75,6 +75,7 @@ At the start of a turn, read this contract and the saved project state; after co
 | `fetch_sec.py` + `fetch_sec.example.json` | SEC XBRL → cache → tidy CSV with sources, from a project config (5.3) |
 | `forecast_spine.py` + `forecast_spine.example.json` | One file of forecast numbers → any month, its dial band as HTML, the dated calls (16.1) |
 | `epub_edition.py`, `epub_edition.css` | A designed print book → reflowable EPUB 3 (16.3) |
+| `store_book.py` + `store_book.json`, `store_book.example.json` | Amazon KDP: page size and margins to design to, the print cover with spine, the ebook cover, and PASS or FAIL on the finished PDF (9.3) |
 | `createtext_round.sh`, `createtext_round.ps1` | One unattended round per call across any headless harness, for cron, a timer or Task Scheduler (12.3) |
 
 **Contents.** Sections 1–16 and the canonical harness reference live in `references/`. "Section 2" or "2.5" anywhere in this skill means the file of that number. Open only the file the next action needs. Every file is under 46,080 bytes, so any host with a per-read cap reads each in one call.
@@ -367,7 +368,7 @@ S5 is asked when the host can delegate and the work has 3+ independent units; ot
 - **G03 Reader** · always · all · BRIEF `reader:` — "Who will read it, and what do they know?" / "Target reader and prior knowledge?" — A★ fitted (most non-fiction: a smart generalist, optional depth for experts) · B newcomer · C practitioner · D one named person (your boss, your daughter, an investment committee). Never copy the user's level into this.
 - **G04 Job** · unless obvious · all · BRIEF `job:` — "When they finish, what should they do, feel or know?" / "Outcome: decision, skill, belief, or pleasure?" — A★ fitted · B a decision with a verdict · C a skill with exercises · D enjoy it enough to tell a friend. A vague answer gets one "Why does that matter?" next batch.
 - **G05 Size** · unless named · all · BRIEF `size:`, `budget:` — "How long?" / "Budget and tolerance?" — A★ a fitted number held exactly by the build, page map before drafting · B half, denser · C 1.5–2×, roomier · D a random roll. Screen: 1 page = 400 words unless set here (checker `screen_page_words`); short forms hold words ±5% (`words_target`).
-- **G06 Outputs** · unless named · all · BRIEF `outputs:`, `canvas:` — "Printed, phone, screen, or a meeting?" / "Formats and canvas?" — A★ fitted, from one source (book: print PDF + EPUB; deck: Google Slides + PDF; model: Excel + Google Sheets) · B PDF only · C editable: DOCX or Google Docs, Sheets, Slides · D everything from one source: PDF, EPUB, HTML, DOCX, Markdown.
+- **G06 Outputs** · unless named · all · BRIEF `outputs:`, `canvas:` — "Printed, phone, screen, or a meeting?" / "Formats and canvas?" — A★ fitted, from one source (book: print PDF + EPUB; deck: Google Slides + PDF; model: Excel + Google Sheets) · B PDF only · C editable: DOCX or Google Docs, Sheets, Slides · D everything from one source: PDF, EPUB, HTML, DOCX, Markdown. For a book to sell in print, also ask the store, trim, paper and bleed (9.3).
 - **G07 Kind** · unless obvious · all · STYLE Register — "Funny, serious, or in between?" / "Register: comic, essay, professional, technical, fiction?" — A★ fitted from the message · B–D the three nearest. It picks a row of 4.2, which pre-fills G33–G37 (then often stated, not asked).
 - **G08 Bar** · when the user has taste to show · L2–4 · BRIEF `bar:` — "Name something you love that this should feel like." / "Which works must it beat, and on what?" — A★ two fitted references, one quality each ("Chip War's pace, an activist deck's finding titles") · B one magazine's look and voice · C the genre classic · D "surprise me", shown in the first sample.
 - **G09 Material** · if the tier did not settle it · all · BRIEF `material:` — "Anything I should use: notes, data, photos, a draft?" / "Inputs: corpus, data, drafts, brand files?" — A★ what I found (named; if nothing, D) · B nothing; research from scratch · C only your material · D yours first, research fills gaps.
@@ -976,15 +977,23 @@ The best ~80: tool (licence; W/L/A = Windows x64 / Linux x64 / Linux ARM64 where
 - **Output names:** `out/<Slug>_v<size>_r<n>.<ext>`, where size is pages, or `w<words>` for reflowable output (`out/Post_vw2400_r3.html`). Never overwrite a numbered copy; only `out/<Slug>.<ext>` changes.
 - **Without a shell** (chat): deliver the source (Markdown, HTML, chart code) and the exact build commands for the user to run; say once that nothing was rendered or checked.
 
-### 9.3 Hand-off to a local store-book engine
+### 9.3 A book for a store (Amazon KDP)
 
-Where the workspace has a local book-packaging skill or engine (for example, a repo's own `tools/book.py` with store specifications for KDP, IngramSpark, or similar storefronts) and the work is a book for a store, the two split the job:
-- **This skill owns the words and craft:** grill, STYLE.md, research, chapters, humanize, figures from code, and review rounds. Chapters land where the local book engine reads them (e.g. `manuscript/`, one chapter per file), inside the folder its scaffold made (reuse it; never scaffold twice). Map STYLE.md and the page map to the paths the engine expects (such as `manuscript/style.md` and `manuscript/outline.md`); BRIEF, AGENTS, LOOP and SOURCES sit in the folder root. The grill skips what the repo's orchestrator already recorded, and this skill's review rounds serve as the blind read.
-- **The local book engine owns the store files:** EPUB, print PDF, trim, bleed, spine, cover at store size, and store-spec numbers from its own data file. An audiobook hand-off uses the repo's audio pipeline if one exists.
-- **Look:** the work's DESIGN.md sits in its folder. Where the local engine takes its look from a brand or channel DESIGN.md instead, G19 asks which one wins. Cover art follows section 8.1 (typography or a figure from code); another cover route is the owner's ruling in the grill.
-- **Titles are the owner's:** use the owner's title; if there is none, ask. Offer title ideas only when asked.
-- **Done:** this skill's enabled gates pass, and the local book engine's store validator passes when the owner chose a store target (say so when G06 offers it).
-Without a local book engine, 9.1 (and 16.3 for a designed reflowable EPUB) builds the book.
+For a printed book, settle trim, paper and bleed in the grill (G06), before any page is designed: they set the page size and the margins. `<skill>/scripts/store_book.py` holds the store's rules; its numbers sit in `store_book.json`, each with its help page and the date it was read. Read those pages again before an upload.
+
+1. **Before the design:** `store_book.py spec <pages> --trim 7x10 --paper premium_color --bleed` prints the page size, the smallest margins, the page CSS, the spine and the allowed page counts. Any colour or picture that reaches the paper edge, a tinted page included, needs `--bleed`, and then every page has it. The inside margin grows at 151, 301, 501 and 701 pages: design for the final count.
+2. **After the last build:** `store_book.py check <Book>.pdf --trim ... --paper ...`. Fix each FAIL in the source and build again. A WARN is the owner's call, but the store may still refuse it.
+3. **The cover, last:** copy `store_book.example.json` to `book.json`, fill it in, then `store_book.py cover book.json --interior <Book>.pdf --out out/`. It writes the print cover (back, spine and front as one page), a proof picture with guide lines, and the ebook cover JPG. `front` takes the book's own cover, for example `Book.pdf#1`; empty, it is set in type from the title. `css` brings the book's fonts. A new page count means a new cover.
+4. **Look at the proof picture.** The script measures sizes and live text; it cannot see text inside a picture or judge taste. Nothing that matters crosses the blue lines, and the yellow barcode box stays empty.
+
+**The ebook** is a separate upload: the EPUB (Pandoc, or 16.3 for a designed book) with its cover inside, and the ebook cover JPG beside it.
+
+**The owner's steps:** the store account, the title form, every upload and the publish click. Give the trim, paper and bleed to pick there: they must match the files. Ask the owner to read the store's own previewer to the end and to order a proof copy.
+
+- **Titles are the owner's:** use the owner's title; if there is none, ask. Offer title ideas only when asked. The cover must carry the title and author exactly as the store form does.
+- **A local book engine** (a repo's own packaging tool with its own store data) may do steps 1 to 3 instead when the owner prefers it. Then the chapters land where that engine reads them, inside the folder its scaffold made, and this skill keeps the words, the figures and the review rounds.
+
+**Done when:** `check <Book>.pdf --cover <Book>-cover.pdf` ends with 0 FAIL · EPUBCheck shows 0 errors · the proof picture and the ebook cover were looked at.
 
 ---
 
@@ -1321,7 +1330,7 @@ For every entry: check it is installed (skill list or skill folders), read its S
 **Document formats.** pdf → PyMuPDF + qpdf · docx → Pandoc or python-docx · pptx → python-pptx · xlsx → XlsxWriter · docs (a shared doc people comment on) → docx · google-workspace (Docs, Sheets, Slides) → google-api-python-client.
 **Review.** council — several model views on a contested call; → two blind reviewers · sigmacreatearena — best of many (covers, titles, layouts) by blind pairs; → a ranked vote by the critic · sigmacorrect — the same correction twice becomes a check; → a rule in AGENTS.md · sigmamusk — a bloated work or build: measure, then delete · code-review / sigmareview — review the build scripts · verification-before-completion — before calling a round done; → the acceptance list (11.3).
 **Loops and shipping.** sigmaloop — briefs, handoffs, paste-ready unattended prompts per harness; → the briefs in 11.2 · sigmaclimb — hill-climb anything scorable, one kept-or-reverted change at a time; → manual A/B · sigmafreedom — clear model-written caution from a repo when the owner asks (4.7); → rewrite those rules by hand · loop / schedule (host) — recurring rounds; → cron or Task Scheduler (12.3) · sigmacollab — rented compute for heavy renders, with teardown; → render overnight locally · sigmaship / file-pr — work tracked in issues and PRs; → plain commits · write-a-skill / skill-creator — freeze a project's rules into a local skill; → a section in AGENTS.md.
-**Repo neighbours** (where installed). A repo's local store-book skill: a store book is written here and packaged for storefronts there (9.3). A repo's arena skill replaces sigmacreatearena; a repo's course shipper owns courses that ship; a channel post goes to the repo's orchestrator and its publisher after the owner's yes.
+**Repo neighbours** (where installed). A repo's local store-book skill can replace `store_book.py` when the owner prefers it (9.3). A repo's arena skill replaces sigmacreatearena; a repo's course shipper owns courses that ship; a channel post goes to the repo's orchestrator and its publisher after the owner's yes.
 **Outside the scope** (they call image or video models): baoyu-image-gen, baoyu-cover-image, threejs-image-generator, HyperFrames, MiniMax video packs, make-a-video, slack-gif-creator. baoyu-comic, baoyu-diagram and baoyu-infographic fit only after a check that they call no image model.
 
 ---

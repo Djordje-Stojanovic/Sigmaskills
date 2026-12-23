@@ -1,0 +1,44 @@
+{
+  "_doc": "Print and ebook rules per book store, read by store_book.py. Every number comes from the store's own help pages on the date in read. Read them again before an upload; add a store as one more entry with the same keys.",
+  "kdp": {
+    "name": "Amazon KDP paperback and Kindle ebook",
+    "read": "2026-12-23",
+    "sources": {
+      "trim, bleed, margins, page counts": "https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6",
+      "custom trim, paper": "https://kdp.amazon.com/en_US/help/topic/G201834180",
+      "cover and spine": "https://kdp.amazon.com/en_US/help/topic/G201953020",
+      "files, fonts, pictures": "https://kdp.amazon.com/en_US/help/topic/G201857950",
+      "barcode": "https://kdp.amazon.com/en_US/help/topic/G5HDYGP4BXLX4RUW",
+      "ebook cover": "https://kdp.amazon.com/en_US/help/topic/G6GTK3T3NUHKLEFX"
+    },
+    "trim_in": {"w": [4.0, 8.5], "h": [6.0, 11.69]},
+    "large_trim_over_in": [6.12, 9.0],
+    "bleed_in": 0.125,
+    "paper": {
+      "white": {"spine_in_per_page": 0.002252, "pages": [24, 828], "ink": "black"},
+      "cream": {"spine_in_per_page": 0.0025, "pages": [24, 776], "ink": "black"},
+      "groundwood": {"spine_in_per_page": 0.00235, "pages": [24, 812], "ink": "black"},
+      "standard_color": {"spine_in_per_page": 0.002252, "pages": [72, 600], "ink": "color"},
+      "premium_color": {"spine_in_per_page": 0.002347, "pages": [24, 828], "ink": "color"}
+    },
+    "pages_by_trim": {
+      "8.25x6": {"white": [24, 800], "cream": [24, 750], "groundwood": [24, 784], "premium_color": [24, 800]},
+      "8.25x8.25": {"white": [24, 800], "cream": [24, 750], "groundwood": [24, 784], "premium_color": [24, 800]},
+      "8.5x8.5": {"white": [24, 590], "cream": [24, 550], "groundwood": [24, 578], "premium_color": [24, 590]},
+      "8.5x11": {"white": [24, 590], "cream": [24, 550], "groundwood": [24, 578], "premium_color": [24, 590]},
+      "8.27x11.69": {"white": [24, 780], "cream": [24, 730], "groundwood": [24, 764], "standard_color": null, "premium_color": [24, 590]}
+    },
+    "listed_trims": ["5x8", "5.06x7.81", "5.25x8", "5.5x8.5", "6x9", "6.14x9.21", "6.69x9.61", "7x10", "7.44x9.69", "7.5x9.25", "8x10", "8.25x6", "8.25x8.25", "8.5x8.5", "8.5x11", "8.27x11.69"],
+    "inside_margin_in": [[150, 0.375], [300, 0.5], [500, 0.625], [700, 0.75], [828, 0.875]],
+    "outside_margin_in": {"no_bleed": 0.25, "bleed": 0.375},
+    "font_min_pt": 7,
+    "picture_min_dpi": 300,
+    "file_max_mb": 650,
+    "cover_text_inset_in": 0.25,
+    "spine_text_min_pages": 80,
+    "spine_text_note": "The help pages say both 'at least 79' and 'more than 79'; 80 satisfies both.",
+    "spine_text_edge_in": 0.0625,
+    "barcode_in": {"w": 2.0, "h": 1.2, "from_edges": 0.25},
+    "ebook_cover_px": {"h": 2560, "w": 1600, "min_long_side": 500, "max_side": 10000}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "title": "The Quiet Harbour",
+  "subtitle": "Notes from a working port",
+  "author": "A. Writer",
+  "blurb": "One year on the docks, told month by month.\n\nWho loads the ships, who waits for them, and what the tide leaves behind.",
+  "store": "kdp",
+  "trim": "6x9",
+  "paper": "white",
+  "bg": "#1b2a41",
+  "fg": "#f5f1e8",
+  "accent": "#d9a441",
+  "font": "Georgia, serif",
+  "front": "",
+  "css": ""
+}
