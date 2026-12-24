@@ -32,6 +32,8 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.39.0] — 2026-12-24
+
 ### Added
 
 - **`sigmacreatetext`: a printed book for Amazon KDP, without another tool (#505).** `scripts/store_book.py` prints the page size, margins and spine to design to (`spec`), makes the print cover with back, spine and front, a proof picture and the ebook cover (`cover`), and checks a finished PDF against the store's rules (`check`): page size, bleed, page count, margins, fonts, type size, picture resolution. The numbers sit in `store_book.json`, each with its KDP help page, read on 2026-12-23. Section 9.3 now covers the whole route; a local book engine is an option, no longer a need.
@@ -1229,7 +1231,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.38.0...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.0...HEAD
+[0.39.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.38.0...v0.39.0
 [0.38.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.37.1...v0.38.0
 [0.37.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.37.0...v0.37.1
 [0.37.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.36.0...v0.37.0
