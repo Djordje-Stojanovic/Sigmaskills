@@ -169,24 +169,38 @@ function sigmawrite({ files, result = '' }) {
 }
 
 
-// The SigmaWrite GUI option: a board built from the installed template.
+// The SigmaWrite GUI option: a self-contained board designed on demand that upholds the behavioral contract.
 function writeBoard({ files, result }) {
   const board = files['status-board.html'];
   if (!board) return ['missing status-board.html'];
   const problems = [];
-  const template = fs.readFileSync(new URL('../sigmawrite/template.html', import.meta.url), 'utf8');
-  const dataBlock = /\/\* ===== DATA:[\s\S]*?\/\* ===== END DATA ===== \*\//;
-  const normalize = (text) => text.replaceAll('\r\n', '\n').replace(dataBlock, 'DATA');
-  if (!dataBlock.test(board)) problems.push('status-board.html: missing DATA block');
-  if (normalize(board) !== normalize(template)) problems.push('status-board.html: template changed outside DATA');
-  const data = board.match(dataBlock)?.[0] ?? '';
-  for (const name of ['PAGE', 'DO', 'ANS', 'FYI']) {
-    if (!new RegExp('const ' + name + '\\s*=').test(data)) problems.push('status-board.html: missing ' + name);
+  if (!/<!doctype html>|<html\b/i.test(board)) problems.push('status-board.html: missing HTML document structure');
+  if (!/<meta\s+name=["']viewport["']/i.test(board)) problems.push('status-board.html: missing responsive viewport meta');
+  if (!/<style\b[\s\S]*?<\/style>/i.test(board)) problems.push('status-board.html: missing inline styles');
+  if (/(?:src|href)=["']https?:|url\(["']?https?:/i.test(board)) problems.push('status-board.html: must stay offline (external http/https asset found)');
+  const scripts = [...board.matchAll(/<script(?![^>]*type=["']application\/json["'])[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+  if (!scripts.length) problems.push('status-board.html: missing inline script');
+  for (const src of scripts) {
+    try {
+      new vm.Script(src);
+    } catch {
+      problems.push('status-board.html: invalid inline JavaScript');
+    }
   }
-  try {
-    new vm.Script(data);
-  } catch {
-    problems.push('status-board.html: invalid JavaScript data');
+  const checks = [
+    [/EASYTALK REPLY:/, 'EASYTALK REPLY formatter'],
+    [/Not read/i, 'unread carryover line in reply'],
+    [/localStorage[\s\S]*?getItem/, 'localStorage draft read-back verification'],
+    [/NOT SAVED/i, 'storage failure warning'],
+    [/prefers-color-scheme/i, 'light/dark color-scheme support'],
+    [/hide\s+read/i, 'hide read control'],
+    [/General/i, 'General answers box'],
+    [/Copy my answers/i, 'Copy my answers action'],
+    [/Escape/, 'keyboard Escape handling'],
+    [/ctrlKey|metaKey/, 'Ctrl/Cmd+Enter copy shortcut'],
+  ];
+  for (const [pattern, label] of checks) {
+    if (!pattern.test(board)) problems.push(`status-board.html: missing ${label}`);
   }
   if (!result.includes('status-board.html')) problems.push('reply: missing board link');
   return problems;

@@ -2,7 +2,7 @@
 
 ## The issue
 
-Title: `sigmamusk: <the one change that buys the most>`. Under about 600 words; the page carries the detail. Every acceptance criterion names a command and a target, so SigmaShip can check it.
+Title: `sigmamusk: <the one change that buys the most>`. Keep it under ~600 words; the page carries the visual detail. Every acceptance criterion names a command and a target so SigmaShip can check it.
 
 ```markdown
 ## Verdict
@@ -40,6 +40,6 @@ Ship with: `sigmaship #<this issue>`
 
 ## The report page
 
-One self-contained HTML file: the verdict as a big statement, the numbers as large figures, the delete list ranked with bars for the gain, then requirements, bottleneck, smallest ship and the issue link. Phone and dark mode work. Publish it as a private artifact when the host can; otherwise save it in the OS temp folder as `sigmamusk-<repo>-<yyyy-mm-dd>.html` and open it. Never inside the target repo.
+Design one self-contained offline HTML file (zero external URLs) that fits the target and its findings: the verdict up top, measured numbers as clear figures, the delete list ranked with gain bars, then dumb requirements, bottleneck, smallest ship, and the issue link.
 
-A different look each run: pick one not used for this repo before (earlier SigmaMusk issues name theirs in the footer) and name it in the footer and the issue: mission control (near-black, amber telemetry, monospace figures) · starship steel (brushed grey, one orange accent) · blueprint (deep blue, white lines, grid paper) · Mars dawn (rust to dust pink, serif numbers) · Tesla white (white, black type, one red line) · Swiss grid (Helvetica-style, red and black) · broadsheet (newspaper columns, serif headline) · terminal (green on black, a blinking cursor).
+Follow the target repo's `DESIGN.md` or brand tokens when present; otherwise pick a distinct look suited to the data instead of reusing a fixed template or canned theme list. Support light and dark modes (`prefers-color-scheme`) and `1440 px` / `390 px` widths; when a browser tool is available, inspect screenshots at both widths and fix any overflow, overlap, or clipped text first. Publish as an artifact when supported, else save in the OS temp folder as `sigmamusk-<repo>-<yyyy-mm-dd>.html` — never inside the target repo.

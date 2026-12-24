@@ -1,77 +1,16 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { parseSkillFrontmatter } from '../src/catalog.js';
+import { checkContract } from '../scripts/eval-contracts.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.join(ROOT, 'sigmawrite');
 const read = (rel) => fs.readFileSync(path.join(DIR, rel), 'utf8').replace(/\r\n/g, '\n');
 
-function loadMemoHarness() {
-  const html = read('memo-template.html');
-  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-  assert.equal(scripts.length, 2);
-  for (const src of scripts) new vm.Script(src);
-
-  const elements = new Map();
-  const makeEl = () => ({
-    textContent: '',
-    innerHTML: '',
-    value: '',
-    className: '',
-    checked: false,
-    style: {},
-    focused: false,
-    selected: false,
-    addEventListener() {},
-    focus() { this.focused = true; },
-    select() { this.selected = true; },
-    setAttribute() {},
-    removeAttribute() {},
-    getAttribute() { return null; },
-    querySelector() { return null; },
-  });
-  const el = (sel) => {
-    if (!elements.has(sel)) elements.set(sel, makeEl());
-    return elements.get(sel);
-  };
-  let checkedRadio = { value: '1' };
-  const ctx = {
-    window: { print() {}, matchMedia: () => ({ matches: false }) },
-    navigator: {},
-    CSS: { escape: (s) => s },
-    localStorage: {
-      _m: new Map(),
-      getItem(k) { return this._m.has(k) ? this._m.get(k) : null; },
-      setItem(k, v) { this._m.set(k, String(v)); },
-    },
-    setTimeout,
-    document: {
-      title: '',
-      documentElement: makeEl(),
-      querySelector(sel) {
-        if (sel === 'input[name="memo-choice"]:checked') return checkedRadio;
-        return el(sel);
-      },
-      querySelectorAll() { return []; },
-      addEventListener() {},
-    },
-  };
-  vm.runInNewContext(
-    `${scripts[0]}\n${scripts[1]}\nthis.__exports = { MEMO, formatDecision, renderTradeoffSvg, reversibilityTone, truncateLabel };`,
-    ctx,
-  );
-  return {
-    ...ctx.__exports,
-    el,
-    setChoice(v) { checkedRadio = { value: String(v) }; },
-  };
-}
-
-test('sigmawrite SKILL.md routes Amazon Memo, questioning, and all existing modes', () => {
+test('sigmawrite SKILL.md routes Amazon Memo, questioning, and all existing modes without fixed HTML templates', () => {
   const md = read('SKILL.md');
   const { name, description, body } = parseSkillFrontmatter(md);
   assert.equal(name, 'sigmawrite');
@@ -82,9 +21,33 @@ test('sigmawrite SKILL.md routes Amazon Memo, questioning, and all existing mode
     assert.ok(body.includes(ref), `SKILL.md body missing link to ${ref}`);
     assert.ok(fs.existsSync(path.join(DIR, ref)), `missing file ${ref}`);
   }
+  assert.equal(fs.existsSync(path.join(DIR, 'template.html')), false, 'sigmawrite/template.html should be removed (design on demand)');
+  assert.equal(fs.existsSync(path.join(DIR, 'memo-template.html')), false, 'sigmawrite/memo-template.html should be removed (design on demand)');
 });
 
-test('sigmawrite references/amazon-memo.md and questioning.md carry required frameworks and ephemeral paths', () => {
+test('sigmawrite references/gui.md defines on-demand design, full board contract, and real-browser verification', () => {
+  const gui = read('references/gui.md');
+  for (const pattern of [
+    /DESIGN\.md/,
+    /prefers-color-scheme/,
+    /1440 px/,
+    /390 px/,
+    /focus-within/,
+    /localStorage/,
+    /NOT SAVED on this page/,
+    /EASYTALK REPLY:/,
+    /Not read \(bring back next board\):/,
+    /Copy my answers/,
+    /General answers/,
+    /hide read/i,
+    /Ctrl\+Enter/,
+  ]) {
+    assert.match(gui, pattern);
+  }
+  assert.doesNotMatch(gui, /template\.html/);
+});
+
+test('sigmawrite references/amazon-memo.md and questioning.md carry required frameworks, on-demand design, and ephemeral paths', () => {
   const memo = read('references/amazon-memo.md');
   for (const pattern of [
     /Bezos/i,
@@ -94,68 +57,54 @@ test('sigmawrite references/amazon-memo.md and questioning.md carry required fra
     /\$TMPDIR\/sigma-memos\//,
     /%TEMP%\\sigma-memos\\/,
     /\.scratch\/memos\//,
-    /\.\.\/memo-template\.html/,
+    /DESIGN\.md/,
+    /MEMO DECISION:/,
+    /#5 — Custom Decision/,
+    /prefers-color-scheme/,
   ]) {
     assert.match(memo, pattern);
   }
+  assert.doesNotMatch(memo, /memo-template\.html/);
+
   const q = read('references/questioning.md');
   for (const pattern of [/BLUF/i, /Minto SCQA/i, /1-3-1/, /\bGROW\b/, /\bTED\b/, /Mom Test/i]) {
     assert.match(q, pattern);
   }
 });
 
-test('sigmawrite memo-template.html stays offline, responsive, print-safe, and formats decisions cleanly', () => {
-  const html = read('memo-template.html');
-  assert.doesNotMatch(html, /(?:src|href)=["']https?:|url\(["']?https?:/i, 'must have zero external asset URLs');
-  assert.match(html, /min-width:\s*620px/);
-  assert.match(html, /:root,\s*:root:not\(\[data-theme="light"\]\),\s*:root\[data-theme="dark"\]/);
-  assert.match(html, /@media \(max-width: 640px\), \(pointer: coarse\)/);
+test('eval-contracts writeBoard validates custom on-demand boards by behavioral contract', () => {
+  const goodBoard = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custom Board</title>
+<style>@media (prefers-color-scheme:dark){:root{color-scheme:dark}}</style></head>
+<body>
+<label><input type="checkbox" id="hide"> hide read</label>
+<textarea id="any" aria-label="General answers"></textarea>
+<button id="copy">Copy my answers</button>
+<script>
+const KEY = "sigmawritegui:Custom";
+function save(){ try{ localStorage.setItem(KEY,"1"); return localStorage.getItem(KEY)==="1"; }catch(e){ return false; } }
+const warn = "NOT SAVED on this page";
+document.addEventListener("keydown", e => { if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){} if(e.key==="Escape"){} });
+const reply = "EASYTALK REPLY: Custom\\nNot read (bring back next board): none";
+</script></body></html>`;
 
-  const h = loadMemoHarness();
-  assert.equal(h.MEMO.options.length, 4);
-  assert.equal(h.MEMO.options[0].recommended, true);
-  assert.ok(h.MEMO.options.every((o) => o.pros.length >= 1 && o.cons.length >= 1 && o.effort && o.cost && o.reversibility));
+  assert.deepEqual(checkContract('sigmawrite', {
+    files: { 'status-board.html': goodBoard },
+    result: 'Opened status-board.html with 3 items.',
+  }), []);
 
-  // #1 Recommended without notes
-  h.setChoice('1');
-  h.el('#custom-notes').value = '';
-  assert.equal(
-    h.formatDecision(),
-    `MEMO DECISION: ${h.MEMO.title}\nChoice: #1 — ${h.MEMO.options[0].title} (Recommended)`,
-  );
-
-  // #2 with tweaks appended
-  h.setChoice('2');
-  h.el('#custom-notes').value = '  Cap monthly vendor spend at $500.  ';
-  assert.equal(
-    h.formatDecision(),
-    `MEMO DECISION: ${h.MEMO.title}\nChoice: #2 — ${h.MEMO.options[1].title}\nNotes / Tweaks: Cap monthly vendor spend at $500.`,
-  );
-
-  // #5 Custom blocks empty copy, succeeds when filled
-  h.setChoice('5');
-  h.el('#custom-notes').value = '   ';
-  assert.equal(h.formatDecision(), null);
-  h.el('#custom-notes').value = 'Ship #3 this week, then #1 next month.';
-  assert.equal(
-    h.formatDecision(),
-    `MEMO DECISION: ${h.MEMO.title}\nChoice: #5 — Custom Decision\nNotes / Tweaks: Ship #3 this week, then #1 next month.`,
-  );
-
-  // SVG chart edge cases: long label truncation + tooltip, NaN -> 0, zero score draws no bar stub, >6 metrics stay positive
-  const svg = h.renderTradeoffSvg({
-    metrics: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8'],
-    bars: [{ rank: 1, name: '#1 Very long option name exceeding twenty-four characters', scores: [0, 'bad', 120, 50, 10, 20, 30, 40] }],
+  const badProblems = checkContract('sigmawrite', {
+    files: { 'status-board.html': '<!doctype html><link href="https://cdn.example/a.css"><script>const x = ;</script>' },
+    result: 'done',
   });
-  assert.ok(svg.includes('<title>#1 Very long option name exceeding twenty-four characters</title>'));
-  assert.ok(svg.includes('…<title>'));
-  assert.doesNotMatch(svg, /NaN|width="-/);
-  assert.equal(h.reversibilityTone('One-way door'), 'risk');
-  assert.equal(h.reversibilityTone('Partial'), 'warn');
-  assert.equal(h.reversibilityTone('Two-way door'), 'ok');
+  assert.ok(badProblems.some((p) => p.includes('offline')));
+  assert.ok(badProblems.some((p) => p.includes('invalid inline JavaScript')));
+  assert.ok(badProblems.some((p) => p.includes('EASYTALK REPLY')));
+  assert.ok(badProblems.some((p) => p.includes('missing board link')));
 });
 
-test('sigmawrite has zero personal user paths and dump/ embeds both new references', () => {
+test('sigmawrite has zero personal user paths and dump/ embeds both references', () => {
   const userPath = /[A-Z]:\\Downloads|\\Users\\|\/Users\//i;
   const walk = (rel) => fs.readdirSync(path.join(DIR, rel), { withFileTypes: true }).flatMap((e) => {
     const child = rel ? `${rel}/${e.name}` : e.name;
@@ -168,6 +117,7 @@ test('sigmawrite has zero personal user paths and dump/ embeds both new referenc
   const dump = fs.readFileSync(path.join(ROOT, 'dump', 'sigmawrite.md'), 'utf8').replace(/\r\n/g, '\n');
   assert.ok(dump.includes('# File: references/amazon-memo.md\n'));
   assert.ok(dump.includes('# File: references/questioning.md\n'));
+  assert.ok(dump.includes('# File: references/gui.md\n'));
 });
 
 test('questioning.md defines Decision Card shape and writing/decision skills wire into sigmawrite references', () => {

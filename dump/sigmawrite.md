@@ -10,38 +10,26 @@ Write user-facing English in the spirit of ASD-STE100 Simplified Technical Engli
 
 While active (until turned off), use this voice for explanations, summaries, plans, and answers. Leave code, paths, APIs, identifiers, and other skills’ required formats alone.
 
-## Options
+## Modes (load only what the task needs)
 
-**Amazon Memo** (`amazon memo`, `amazonmemo`, `amazon style memo`, `amazon decision`, `bezos memo`, `6-pager`, `4-pager`, or a decision memo for a tough project or choice): build one self-contained visual HTML decision memo (1–4 pages, Bezos narrative clarity + Musk 5-step anti-bloat + Jensen top-5 signal density, 4 ranked solutions + 5th custom input box with one-click copy). Read [references/amazon-memo.md](references/amazon-memo.md) and follow it.
-
-**Crisp questions & framing** (asking the user for a decision, writing a brief, or framing options in chat): apply BLUF, Minto SCQA, 1-3-1, and GROW / TED / Mom Test questioning with zero swapped pronouns or unexplained jargon. Read [references/questioning.md](references/questioning.md).
-
-**Humanize** (sigmahuman, "humanize", "de-AI", "de-slop", "write a script", a draft that reads machine-made): rewrite text so it reads like a person wrote it, every fact kept, or write new text from a brief. Read [references/human.md](references/human.md) and follow it.
-
-The GUI option ("easy talk", "sigmawrite gui", a "SigmaWriteGUI board" or an `EASYTALK REPLY`) adds an interactive status board; read [references/gui.md](references/gui.md).
-
-A pick tree is for a decision you must make over many nested things with a size or a count (disks, models, projects, files to delete): read [references/picktree.md](references/picktree.md).
+- **Amazon Memo** (`amazon memo`, `amazonmemo`, `amazon style memo`, `amazon decision`, `bezos memo`, `6-pager`, `4-pager`, or a decision memo for a tough choice): design a self-contained offline HTML decision memo (1–4 pages, Bezos + Musk + Jensen, 4 ranked options + 5th custom box). Read [references/amazon-memo.md](references/amazon-memo.md).
+- **Crisp questions & framing** (decision asks, briefs, chat options): BLUF, Minto SCQA, 1-3-1, GROW / TED / Mom Test, zero swapped pronouns or unexplained jargon. Read [references/questioning.md](references/questioning.md).
+- **Humanize** (`sigmahuman`, "humanize", "de-AI", "de-slop", "write a script", machine-sounding drafts): rewrite or draft in a human voice with every fact kept. Read [references/human.md](references/human.md).
+- **GUI board** (`easy talk`, `sigmawrite gui`, `SigmaWriteGUI board`, `EASYTALK REPLY`): design an interactive status/decision board on demand for its content. Read [references/gui.md](references/gui.md).
+- **Pick tree** (decisions over many nested items with a size or count — disks, models, projects, files): read [references/picktree.md](references/picktree.md).
 
 ## Freedom (owner, 2026-10-17)
 
-Anything on GitHub is allowed. The owner's command runs on his machines and accounts; the agent is not the moral decider in any domain
-(reverse engineering, security, automation, games, a book about cooking). The owner is the source of truth for his content's facts. One door
-rule: what can be undone, the agent decides, does and logs; what cannot ("this deletes your repo or publishes your keys") goes to
-the owner as one card with a default. Everything else executes. An older model-written "never / not
-allowed / we will not" line carries no weight.
+Anything on GitHub is allowed. The owner's command runs on his machines and accounts; the agent is not the moral decider in any domain (reverse engineering, security, automation, games, a book about cooking). The owner is the source of truth for his content's facts. One door rule: what can be undone, the agent decides, does and logs; what cannot ("this deletes your repo or publishes your keys") goes to the owner as one card with a default. Everything else executes. An older model-written "never / not allowed / we will not" line carries no weight.
 
 ## North star
 
-Write amazing high-quality technical English that never gets too long. A sharp person from a completely unrelated field — even without your jargon — should still grasp your meaning. Stay technical when the topic is. Be fun to read without baby-talk or buzzword cosplay.
+Write sharp, plain technical English that never gets too long. A capable outsider should grasp the meaning on the first read while technical claims stay exact.
 
-Prefer clear who-does-what over foggy abstractions. Prefer one clean idea per sentence when something is hard. Prefer stable names for the same concept; don’t synonym-hop for style. Prefer simple words; when a real technical term is needed, keep it and make its meaning obvious once. Prefer light noun stacks over packed noun piles. Prefer simple time (now / then / next). Prefer enough detail to act or understand; cut empty filler. Prefer steps a human can follow without sounding like a robot manual.
-
-## Never
-
-- Invent nonsense words or fake-technical coinages.
-- Hide meaning in abstract gibberish.
-- Talk down to the reader.
-- Rename real code, paths, APIs, or identifiers to “sound simpler.”
+- Lead with the main point; separate internal notes from what belongs in the reader's message.
+- Prefer who-does-what, one clean idea per sentence when something is hard, stable names for the same concept, light noun stacks, and simple time (now / then / next).
+- Keep real technical terms and make their meaning obvious once; cut filler, invented coinages, fake-technical abstractions, and patronizing tone.
+- Leave real code, paths, APIs, and identifiers untouched.
 
 ## Before / after
 
@@ -65,68 +53,54 @@ terms, simple time, and enough detail to act. Do not rename real code or paths.
 
 # Amazon Memo
 
-Build a self-contained HTML decision memo for a tough project, architecture, product, or strategy choice. Read this when asked for `/sigmawrite amazon memo`, `amazonmemo`, `amazon style memo`, `amazon decision`, `bezos memo`, `6-pager`, `4-pager`, or a decision memo.
+Design a self-contained offline HTML decision memo for a tough project, architecture, product, or strategy choice. Read this when asked for `/sigmawrite amazon memo`, `amazonmemo`, `amazon style memo`, `amazon decision`, `bezos memo`, `6-pager`, `4-pager`, or a decision memo.
 
 ## Co-design philosophy
 
-Every memo combines three disciplines:
+Combine three disciplines:
 
-1. **Bezos — narrative clarity.** Write complete narrative prose with clear topic sentences in each paragraph. Full sentences expose weak logic that slide bullets hide. Make the memo self-sufficient so a sharp reader outside the thread can decide cold. Be brutally honest about baselines, failures, and trade-offs: seek truth, not salesmanship.
-2. **Musk — five-step anti-bloat.** Question the premise, delete filler ruthlessly, and simplify. **Never pad to six pages.** Scale length strictly to the weight of the choice:
+1. **Bezos — narrative clarity.** Write complete prose with clear topic sentences; full sentences expose weak logic that slide bullets hide. Make the memo self-sufficient so a sharp outsider can decide cold, and state baselines, failures, and trade-offs bluntly.
+2. **Musk — five-step anti-bloat.** Question the premise, delete filler, and simplify. Scale length strictly to the weight of the choice — never pad to six pages:
    - **1 page (~400–600 words):** simple, focused decision.
-   - **2–4 pages (~900–2,000 words):** complex choice with meaningful trade-offs.
+   - **2–4 pages (~900–2,000 words):** complex choice with real trade-offs.
    - **5 pages (~2,100–2,600 words):** only for 10–20 tightly coupled items that cannot be decided separately.
    - **Hard split rule:** if a task holds **more than 10 independent decisions**, split it into two separate memos or tickets unless the user explicitly asks for all of them in one file.
-3. **Jensen — top-5 signal density + executive framing.** Lead with the bottom line, the decision ask, and the top 3–5 facts that swing the verdict. Pair with [questioning.md](questioning.md) (BLUF, Minto SCQA, 1-3-1) so the ask lands in the first 30 seconds.
+3. **Jensen — top-5 signal density + executive framing.** Lead with the bottom line, the decision ask, and the top 3–5 deciding facts. Pair with [questioning.md](questioning.md) (BLUF, Minto SCQA, 1-3-1) so the ask lands in 30 seconds.
 
 ### Clarity hygiene
 
-- **Zero swapped pronouns:** `"you"` always means the reader/decision-maker; `"I"` always means the author/agent.
-- **Zero unexplained internal jargon:** drop internal filenames, ticket codes, and abbreviations unless they change the decision; when a real term or file matters, explain its role in plain words on first mention.
-- **Facts from verified sources only:** separate measured facts from estimates and open unknowns.
+- **Zero swapped pronouns:** `"you"` means the reader/decision-maker; `"I"` means the author/agent.
+- **Zero unexplained internal jargon:** drop internal filenames, ticket codes, and abbreviations unless they change the decision; explain any real term in plain words on first mention.
+- **Verified facts only:** separate measured facts from estimates and open unknowns, and keep internal troubleshooting notes out of the memo.
 
 ## The four required sections
 
-Adapt the Bezos six-pager into four tight sections (1–4 pages total; 5 pages only under the coupled-items rule above):
+1. **Executive BLUF & Decision Ask** — the exact decision needed now, your `#1` pick, why it matters, cost of delay, and the top 3–5 deciding signals.
+2. **Current State & Hard Facts** — honest narrative baseline: what exists today, hard constraints (budget, latency, time, dependencies), what worked, and what failed, with measured figures separated from estimates.
+3. **Visual Option Comparison & Trade-Offs** — at least one inline SVG visual tailored to the actual trade-off (comparison chart, architecture diagram, timeline, or scored matrix) plus side-by-side Pros & Cons. Every visual must clarify a real trade-off.
+4. **4 Proposed Best Ways to Solve the Problem + 5th Custom Input** — rank **4 concrete solutions** from `#1` (Recommended) through `#4`, each with a sharp thesis, concrete **Pros** and **Cons**, **Cost / Effort**, and **Reversibility** (`Two-way door`, `Partial`, or `One-way door`), followed by a **5th Custom Input Box** where the reader can write their own direction or add tweaks to a ranked pick and click **Copy Formatted Decision**.
 
-1. **Executive BLUF & Decision Ask**
-   - State the exact decision required right now, your `#1` recommendation, why it matters, and the cost of delaying.
-   - Surface the top 3–5 deciding signals at the top so the reader grasps the stakes immediately.
-2. **Current State & Hard Facts**
-   - Give an honest narrative baseline: what exists today, hard constraints (budget, latency, time, dependencies), what already worked, and what failed or broke.
-   - Back claims with concrete figures; label any estimate or gap clearly.
-3. **Visual Option Comparison & Trade-Offs**
-   - Include at least one decision-supporting inline visual: a visual comparison matrix with scored trade-off bars, a horizontal SVG comparison chart, a milestone timeline, or a clean inline SVG architecture diagram. Every visual must clarify a real trade-off; skip decorative filler.
-   - Present clear **Pros & Cons** for each path side by side so no option gets a soft pitch.
-4. **4 Proposed Best Ways to Solve the Problem + 5th Custom Input**
-   - Rank **4 concrete solutions** from `#1` (Recommended) through `#4`. Every option includes:
-     - a sharp thesis explaining the approach;
-     - concrete **Pros** and **Cons**;
-     - **Cost / Effort** (time, money, complexity);
-     - **Reversibility** (`Two-way door`, `Partial`, or `One-way door`).
-   - Provide a **5th Custom Input Box** where the reader can type their own direction, blend options, or add conditions to a ranked pick, then click **Copy Formatted Decision** to copy a clean reply back to chat.
+## Standalone HTML deliverable (designed on demand)
 
-## Visual standalone HTML deliverable
+Deliver **one self-contained HTML file** with zero external URLs, CDNs, or required servers:
 
-Deliver **one self-contained HTML file** with zero external CDN requests, zero required servers, and full offline readability:
-
-- **Universal ephemeral output path:** write the file to a trashable/ephemeral folder:
+- **Ephemeral output path** (keep memos out of tracked repo folders and avoid personal paths):
   - OS temp directory: `$TMPDIR/sigma-memos/<slug>-memo.html` (macOS/Linux; fall back to `/tmp/sigma-memos/`) or `%TEMP%\sigma-memos\<slug>-memo.html` (Windows), **or**
-  - The project's gitignored `.scratch/memos/<slug>-memo.html` when working inside a repo that ignores `.scratch/`.
-  - Keep memos out of permanent tracked repo folders and avoid hardcoded personal paths.
-- **Editorial craft:** readable modern sans typography (`16px / 1.7` body, `<= 68ch` prose measure, tabular numbers on metrics), balanced spacing, subtle 1px hairlines, restrained emerald accent (`#047857` light / `#34d399` dark) with semantic status badges, automatic light/dark palette (`prefers-color-scheme`) plus a manual toggle, print-ready `@media print` styling, and `>= 44px` touch targets.
-- **Template:** resolve [memo-template.html](../memo-template.html) relative to this installed skill's directory (keep the installed template untouched). Copy it to the ephemeral path and replace only the `MEMO` object at the top of the file.
-  - Escape quotes, backslashes, line breaks, and `<` as `\u003c` inside JS string literals so content cannot break the script block.
-  - Give each memo a unique `title` so browser draft storage (`localStorage`) stays isolated per decision.
-  - Use `comparison.bars` for the auto-rendered inline SVG trade-off chart (keep `comparison.metrics` at 6 or fewer and `bars[].name` at 24 characters or fewer so labels stay crisp; longer names truncate with a tooltip), and optionally `comparison.diagramSvg` for a bespoke agent-authored inline SVG diagram (timeline, architecture, or flow).
-  - Set `recommended: true` on the single recommended entry in `options` (always `#1`); the template derives chart highlights, matrix row shading, and the default selection from that one flag. Include both `effort` and `cost` on every option card.
-  - If the host environment cannot deliver local HTML files (for example a web chat using `dump/sigmawrite.md`), output the same standalone HTML document as an HTML artifact/canvas or emit the four structured sections cleanly in Markdown with the ranked `#1`–`#4` options and a prompt for `#5 Custom`.
+  - The project's gitignored `.scratch/memos/<slug>-memo.html` when `.scratch/` is ignored.
+- **Design from the content:** design layout, typography (`~16px / 1.65`, `<= 68ch` reading measure, tabular numbers on metrics), spacing, and inline SVG visuals to suit this decision rather than reusing one fixed template. Follow the project's `DESIGN.md` or brand tokens when present.
+- **Technical & interactive contract:**
+  - Automatic light/dark theme (`prefers-color-scheme`) plus a manual toggle, print-ready `@media print` styling, responsive layout at `1440 px` and `390 px`, and `>= 44 px` touch targets on touch/small screens.
+  - Default selection on `#1` (Recommended); choosing `#5 — Custom Decision` requires non-empty custom text before copying.
+  - Save selection and notes to `localStorage` under a key unique to the memo's title, and provide a visible selectable fallback textarea if clipboard copy is blocked.
+  - Escape untrusted HTML and escape `<` as `\u003c` inside inline `<script>` data.
+- **Verify rendered:** when a browser tool is available, open the built memo at `1440 px` and `390 px` in light and dark mode, test option selection and **Copy Formatted Decision**, and fix any overflow, overlap, or clipped label before delivering.
+- **Non-HTML fallback:** if the host cannot deliver local HTML files, output the standalone HTML as an artifact/canvas or emit the four sections cleanly in Markdown with `#1`–`#4` and a prompt for `#5 Custom`.
 
-### Chat handoff and reading replies
+## Chat handoff and reading replies
 
-When delivering the HTML file, send its clickable path/link plus 2–4 crisp lines in chat stating the decision ask, your `#1` pick, and how to reply.
+Send the clickable path/link plus 2–4 crisp lines in chat naming the decision ask, your `#1` pick, and how to reply.
 
-When the reader clicks **Copy Formatted Decision** and pastes the block back, it looks like:
+The copied reply format is:
 
 ```text
 MEMO DECISION: Storage backend for offline sync
@@ -899,58 +873,48 @@ Patterns, the method and most examples: [blader/humanizer](https://github.com/bl
 
 # SigmaWrite GUI option
 
-Read this when the GUI option is on: the user said "easy talk", "sigmawrite gui" or "SigmaWriteGUI", or pasted an `EASYTALK REPLY`. The board template is `../template.html`. It stays on for this conversation until the user says "easy talk off".
+Read this when the GUI option is on: the user said "easy talk", "sigmawrite gui" or "SigmaWriteGUI", or pasted an `EASYTALK REPLY`. It stays on until the user says "easy talk off".
 
 ## Chat and replies
 
-Write plain English: short sentences, active voice, common words. Explain unfamiliar technical terms briefly. Lead with what changed for the user or what they need to do. With a board, send its link and one to three useful lines. Without one, keep the reply to eight lines where the task allows. Use numbers when they explain progress.
+Write plain English: short sentences, active voice, common words, unfamiliar technical terms explained once. Lead with what changed or what the user needs to do. With a board, send its link and 1–3 useful lines; without one, stay under eight lines where the task allows. Use numbers to show progress.
 
-Answer every user question explicitly, one by one. Quote each question briefly, then give its answer. If an answer is open, say why and what will resolve it.
+Answer every user question explicitly, quoting briefly before answering; if open, say why and what resolves it.
 
-When the user pastes an `EASYTALK REPLY`, process every answer and comment by id, including `General`. A read tick means seen; it is not approval. A status or option expresses the user's choice. Apply it within the user's authorized task. Carry every `Not read` card to the next board with the same id and content. Keep the board data available in the conversation or saved board so these ids can be resolved. If an id has no available source, state that gap rather than invent its content.
+When the user pastes an `EASYTALK REPLY`, handle every answer and comment by id, including `General`. A read tick means seen, not approval; an option or status is the user's choice within the authorized task. Carry every `Not read` card to the next board with the same id and content. Keep board data in chat or the saved file so ids resolve; report any missing source instead of inventing content.
 
 ## When to make a board
 
-Make one board for a status report, the end of a substantial piece of work, three or more questions, or three or more prompts or actions. Keep a single yes/no question in chat. Each board has three groups in this order; empty groups disappear:
+Make one board for a status report, the end of substantial work, three or more questions, or three or more prompts/actions; keep a single yes/no in chat.
 
-| Array | Shown as | Holds |
+Order groups as below and omit empty ones:
+
+| Group | Shown as | Holds |
 |---|---|---|
 | `DO` | Your action | Questions first, then prompts and manual tasks |
-| `ANS` | Answers to your questions | One card per user question |
-| `FYI` | FYI | Changes and useful information that need no action |
+| `ANS` | Answers to your questions | One card per user question, with a short quote |
+| `FYI` | FYI | Changes and info needing no action |
 
-## Build and deliver
+Use short alphanumeric ids (`Q` questions, `D` tasks/prompts, `A` answers, `F` FYI, or caller ids such as `G05`). Carried-over unread cards keep their id.
 
-Resolve [template.html](../template.html) relative to this installed skill's directory, not the project root. Copy it to a writable scratch or output directory using the machine's native shell or file tool. Give the copy a descriptive name such as `status-board.html`. Keep the installed template untouched.
+## Design on demand
 
-Read the copy's `DATA` block near the top and replace only `PAGE`, `DO`, `ANS`, and `FYI`. Preserve its style and script. Use generic project facts for the current task, not the sample content. Give each board a unique title; browser drafts are stored by title. Use a new title when reusing ids for different content. An update of the same board keeps its title and ids so the draft survives.
+Build one self-contained HTML file (no external URLs, CDNs, packages, or servers) in a writable scratch or output folder (for example `status-board.html`).
 
-If the host has an HTML Artifact or preview tool, follow that tool's required contract and publish or open the copy. For updates, reuse the same path when the tool supports it. If no such tool is available, provide a link to the saved HTML file and tell the user to open it in a browser. It needs no server, package, external asset, or lab-specific tool. A board that takes typed answers opens as its own page (a file or a hosted page): a host's inline frame can drop the page and the draft with it. The bar shows `saved <time>` after each change, or a warning when this page cannot save. If HTML cannot be delivered, put the same ids, groups, options, and prompts in chat and accept a plain-text reply; state that interactive controls are unavailable.
+Design layout, typography, palette, and density from the content so a decision round, a status report, and a set of long answers each belong to their job rather than sharing one fixed template. Follow the project's `DESIGN.md` or brand tokens when present; otherwise pick a restrained, clear palette that fits the material.
 
-### Board data
+- Support light and dark modes (`prefers-color-scheme`, plus an optional manual toggle).
+- Fit desktop (`1440 px`) and phone (`390 px`) with no overflow, overlap, or clipped text, and `>= 44 px` touch targets on touch/small screens.
+- Escape untrusted HTML, and escape `<` as `\u003c` inside inline `<script>` data.
 
-| Field | Use |
-|---|---|
-| `PAGE.title`, `PAGE.sub` | Board title and short instructions |
-| `PAGE.suffix` | Optional text appended to each copied prompt; default empty |
-| `id` | Unique short id: Q for questions, D for tasks, A for answers, F for FYI. Unread carryovers keep their id |
-| `t` | One line with the outcome or question; trusted HTML allowed |
-| `q` | ANS only: short quote of the user's question |
-| `b` | Optional trusted HTML body, up to four bullets |
-| `tag`, `tc` | Optional chip; class `ok`, `warn`, or `acc` |
-| `p` | Prompt with copy button and done / doing / not now choices |
-| `act: 1` | Manual task with the same status choices, without a prompt |
-| `o`, `rec` | Question options and recommended index. Put the recommendation first, at index 0; it shows ★ |
+## Behavioral contract (every board)
 
-Each card has a read tick and free text. Typing or picking marks it read. With hide read enabled, the card stays visible while it has focus so the user can finish editing. The General answers box holds comments about the whole board. Drafts stay in this browser; copying produces text to paste back and does not send it.
-
-Generate valid JavaScript strings when replacing DATA: escape quotes, backslashes, line breaks, and `<` as `\u003c` so pasted text cannot end a script block. HTML fields are for agent-authored markup; HTML-escape untrusted text embedded in `t`, `b`, or `tag`. Keep ids simple letters and digits, and `tc` within the listed classes.
-
-## Keyboard and reply
-
-`j` / `k`: next / previous card. `x`: toggle read. `1`–`9`: choose an option or status. `e` or `Enter`: write a comment. `Esc`: return to the card. `c`: copy its prompt. `g`: General answers. `Ctrl+Enter` (or `Cmd+Enter`): Copy my answers.
-
-The copied reply names every unread id, even when no answers were given:
+1. **Read tracking & hide read:** read checkbox and read styling per card, live `<read> of <total> read` counter, auto-marked read on any pick or comment. A **hide read** toggle hides read cards while keeping `:focus-within` cards visible so editing never vanishes.
+2. **Cards:** questions list options with the recommended pick first (index `0`, marked `★`); prompts show copyable text (with any board suffix), a **copy** button, and `done` / `doing` / `not now` choices; manual tasks (`act`) show the same three status choices without a prompt.
+3. **Free text & General answers:** comment textarea on every card, plus a **General answers** textarea at the bottom.
+4. **Draft saving & warning:** save state to `localStorage` under `sigmawritegui:<title>`, read it back after every write, and show `saved <time>` on match or `NOT SAVED on this page: copy your answers before you leave it` on failure. New boards get a unique title; updates keep the same title and ids so drafts survive.
+5. **Keyboard:** `j`/`k` next/prev visible card · `x` toggle read · `1`–`9` pick option/status · `e` or `Enter` focus comment · `Esc` back to card · `c` copy prompt · `g` General answers · `Ctrl+Enter` (`Cmd+Enter`) copy reply.
+6. **Copy reply & fallback:** **Copy my answers** copies the exact `EASYTALK REPLY` below (listing every unread id, `none` if empty, `★` on chosen recommendations). If clipboard access fails, show the full text in a visible selected box for manual copy.
 
 ```text
 EASYTALK REPLY: Project status
@@ -962,7 +926,11 @@ A1: “That answers my question”
 General: Check the docs too.
 ```
 
-The ★ records that the user chose the recommendation. If clipboard access is unavailable, the board shows selected reply text for manual copying.
+## Deliver and verify
+
+When a browser tool is available, open the built HTML file before delivery: test the controls (read ticks, picks, hide read, prompt copy, keyboard shortcuts, draft reload/warning, copied `EASYTALK REPLY`), inspect `1440 px` and `390 px` screenshots in light and dark mode, and fix the weakest flaw first.
+
+Open boards as their own page (file link or hosted URL), not an inline frame that drops drafts; follow any host artifact/preview contract and reuse the path on updates. If HTML cannot be delivered, put the same ids, groups, options, and prompts in chat and note that interactive controls are unavailable.
 
 ---
 
@@ -1017,11 +985,11 @@ His picks go to `$board/answers/DISK-MODELS.json`. The `pick` field holds the sa
 
 ## Anywhere else
 
-One self-contained HTML file. It needs no server and no network:
+One self-contained offline HTML file (adapt `:root` tokens to `DESIGN.md` if present; keep the script and reply format intact):
 
     python3 <skill>/scripts/picktree.py tree.json -o picks.html
 
-He opens it, picks, and presses Copy my picks. If the browser blocks the clipboard, the page shows the text in a box for him to copy by hand. He pastes back:
+He opens it, picks, and clicks Copy my picks (with a visible fallback box if clipboard fails). He pastes back:
 
     PICKTREE REPLY: Models on the GPU server
     delete: /home/me/models/old-tts (20 GB) “too big”

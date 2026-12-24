@@ -1,57 +1,47 @@
 # SigmaWrite GUI option
 
-Read this when the GUI option is on: the user said "easy talk", "sigmawrite gui" or "SigmaWriteGUI", or pasted an `EASYTALK REPLY`. The board template is `../template.html`. It stays on for this conversation until the user says "easy talk off".
+Read this when the GUI option is on: the user said "easy talk", "sigmawrite gui" or "SigmaWriteGUI", or pasted an `EASYTALK REPLY`. It stays on until the user says "easy talk off".
 
 ## Chat and replies
 
-Write plain English: short sentences, active voice, common words. Explain unfamiliar technical terms briefly. Lead with what changed for the user or what they need to do. With a board, send its link and one to three useful lines. Without one, keep the reply to eight lines where the task allows. Use numbers when they explain progress.
+Write plain English: short sentences, active voice, common words, unfamiliar technical terms explained once. Lead with what changed or what the user needs to do. With a board, send its link and 1–3 useful lines; without one, stay under eight lines where the task allows. Use numbers to show progress.
 
-Answer every user question explicitly, one by one. Quote each question briefly, then give its answer. If an answer is open, say why and what will resolve it.
+Answer every user question explicitly, quoting briefly before answering; if open, say why and what resolves it.
 
-When the user pastes an `EASYTALK REPLY`, process every answer and comment by id, including `General`. A read tick means seen; it is not approval. A status or option expresses the user's choice. Apply it within the user's authorized task. Carry every `Not read` card to the next board with the same id and content. Keep the board data available in the conversation or saved board so these ids can be resolved. If an id has no available source, state that gap rather than invent its content.
+When the user pastes an `EASYTALK REPLY`, handle every answer and comment by id, including `General`. A read tick means seen, not approval; an option or status is the user's choice within the authorized task. Carry every `Not read` card to the next board with the same id and content. Keep board data in chat or the saved file so ids resolve; report any missing source instead of inventing content.
 
 ## When to make a board
 
-Make one board for a status report, the end of a substantial piece of work, three or more questions, or three or more prompts or actions. Keep a single yes/no question in chat. Each board has three groups in this order; empty groups disappear:
+Make one board for a status report, the end of substantial work, three or more questions, or three or more prompts/actions; keep a single yes/no in chat.
 
-| Array | Shown as | Holds |
+Order groups as below and omit empty ones:
+
+| Group | Shown as | Holds |
 |---|---|---|
 | `DO` | Your action | Questions first, then prompts and manual tasks |
-| `ANS` | Answers to your questions | One card per user question |
-| `FYI` | FYI | Changes and useful information that need no action |
+| `ANS` | Answers to your questions | One card per user question, with a short quote |
+| `FYI` | FYI | Changes and info needing no action |
 
-## Build and deliver
+Use short alphanumeric ids (`Q` questions, `D` tasks/prompts, `A` answers, `F` FYI, or caller ids such as `G05`). Carried-over unread cards keep their id.
 
-Resolve [template.html](../template.html) relative to this installed skill's directory, not the project root. Copy it to a writable scratch or output directory using the machine's native shell or file tool. Give the copy a descriptive name such as `status-board.html`. Keep the installed template untouched.
+## Design on demand
 
-Read the copy's `DATA` block near the top and replace only `PAGE`, `DO`, `ANS`, and `FYI`. Preserve its style and script. Use generic project facts for the current task, not the sample content. Give each board a unique title; browser drafts are stored by title. Use a new title when reusing ids for different content. An update of the same board keeps its title and ids so the draft survives.
+Build one self-contained HTML file (no external URLs, CDNs, packages, or servers) in a writable scratch or output folder (for example `status-board.html`).
 
-If the host has an HTML Artifact or preview tool, follow that tool's required contract and publish or open the copy. For updates, reuse the same path when the tool supports it. If no such tool is available, provide a link to the saved HTML file and tell the user to open it in a browser. It needs no server, package, external asset, or lab-specific tool. A board that takes typed answers opens as its own page (a file or a hosted page): a host's inline frame can drop the page and the draft with it. The bar shows `saved <time>` after each change, or a warning when this page cannot save. If HTML cannot be delivered, put the same ids, groups, options, and prompts in chat and accept a plain-text reply; state that interactive controls are unavailable.
+Design layout, typography, palette, and density from the content so a decision round, a status report, and a set of long answers each belong to their job rather than sharing one fixed template. Follow the project's `DESIGN.md` or brand tokens when present; otherwise pick a restrained, clear palette that fits the material.
 
-### Board data
+- Support light and dark modes (`prefers-color-scheme`, plus an optional manual toggle).
+- Fit desktop (`1440 px`) and phone (`390 px`) with no overflow, overlap, or clipped text, and `>= 44 px` touch targets on touch/small screens.
+- Escape untrusted HTML, and escape `<` as `\u003c` inside inline `<script>` data.
 
-| Field | Use |
-|---|---|
-| `PAGE.title`, `PAGE.sub` | Board title and short instructions |
-| `PAGE.suffix` | Optional text appended to each copied prompt; default empty |
-| `id` | Unique short id: Q for questions, D for tasks, A for answers, F for FYI. Unread carryovers keep their id |
-| `t` | One line with the outcome or question; trusted HTML allowed |
-| `q` | ANS only: short quote of the user's question |
-| `b` | Optional trusted HTML body, up to four bullets |
-| `tag`, `tc` | Optional chip; class `ok`, `warn`, or `acc` |
-| `p` | Prompt with copy button and done / doing / not now choices |
-| `act: 1` | Manual task with the same status choices, without a prompt |
-| `o`, `rec` | Question options and recommended index. Put the recommendation first, at index 0; it shows ★ |
+## Behavioral contract (every board)
 
-Each card has a read tick and free text. Typing or picking marks it read. With hide read enabled, the card stays visible while it has focus so the user can finish editing. The General answers box holds comments about the whole board. Drafts stay in this browser; copying produces text to paste back and does not send it.
-
-Generate valid JavaScript strings when replacing DATA: escape quotes, backslashes, line breaks, and `<` as `\u003c` so pasted text cannot end a script block. HTML fields are for agent-authored markup; HTML-escape untrusted text embedded in `t`, `b`, or `tag`. Keep ids simple letters and digits, and `tc` within the listed classes.
-
-## Keyboard and reply
-
-`j` / `k`: next / previous card. `x`: toggle read. `1`–`9`: choose an option or status. `e` or `Enter`: write a comment. `Esc`: return to the card. `c`: copy its prompt. `g`: General answers. `Ctrl+Enter` (or `Cmd+Enter`): Copy my answers.
-
-The copied reply names every unread id, even when no answers were given:
+1. **Read tracking & hide read:** read checkbox and read styling per card, live `<read> of <total> read` counter, auto-marked read on any pick or comment. A **hide read** toggle hides read cards while keeping `:focus-within` cards visible so editing never vanishes.
+2. **Cards:** questions list options with the recommended pick first (index `0`, marked `★`); prompts show copyable text (with any board suffix), a **copy** button, and `done` / `doing` / `not now` choices; manual tasks (`act`) show the same three status choices without a prompt.
+3. **Free text & General answers:** comment textarea on every card, plus a **General answers** textarea at the bottom.
+4. **Draft saving & warning:** save state to `localStorage` under `sigmawritegui:<title>`, read it back after every write, and show `saved <time>` on match or `NOT SAVED on this page: copy your answers before you leave it` on failure. New boards get a unique title; updates keep the same title and ids so drafts survive.
+5. **Keyboard:** `j`/`k` next/prev visible card · `x` toggle read · `1`–`9` pick option/status · `e` or `Enter` focus comment · `Esc` back to card · `c` copy prompt · `g` General answers · `Ctrl+Enter` (`Cmd+Enter`) copy reply.
+6. **Copy reply & fallback:** **Copy my answers** copies the exact `EASYTALK REPLY` below (listing every unread id, `none` if empty, `★` on chosen recommendations). If clipboard access fails, show the full text in a visible selected box for manual copy.
 
 ```text
 EASYTALK REPLY: Project status
@@ -63,4 +53,8 @@ A1: “That answers my question”
 General: Check the docs too.
 ```
 
-The ★ records that the user chose the recommendation. If clipboard access is unavailable, the board shows selected reply text for manual copying.
+## Deliver and verify
+
+When a browser tool is available, open the built HTML file before delivery: test the controls (read ticks, picks, hide read, prompt copy, keyboard shortcuts, draft reload/warning, copied `EASYTALK REPLY`), inspect `1440 px` and `390 px` screenshots in light and dark mode, and fix the weakest flaw first.
+
+Open boards as their own page (file link or hosted URL), not an inline frame that drops drafts; follow any host artifact/preview contract and reuse the path on updates. If HTML cannot be delivered, put the same ids, groups, options, and prompts in chat and note that interactive controls are unavailable.
