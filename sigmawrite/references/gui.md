@@ -12,9 +12,7 @@ When the user pastes an `EASYTALK REPLY`, handle every answer and comment by id,
 
 ## When to make a board
 
-Make one board for a status report, the end of substantial work, three or more questions, or three or more prompts/actions; keep a single yes/no in chat.
-
-Order groups as below and omit empty ones:
+Make one board for a status report, the end of substantial work, three or more questions, or three or more prompts/actions; keep a single yes/no in chat. Order groups as below and omit empty ones:
 
 | Group | Shown as | Holds |
 |---|---|---|
@@ -26,22 +24,24 @@ Use short alphanumeric ids (`Q` questions, `D` tasks/prompts, `A` answers, `F` F
 
 ## Design on demand
 
-Build one self-contained HTML file (no external URLs, CDNs, packages, or servers) in a writable scratch or output folder (for example `status-board.html`).
+Build one self-contained HTML file (no external stylesheets, scripts, fonts, or images; normal links are fine) in a writable scratch or output folder (for example `status-board.html`).
 
-Design layout, typography, palette, and density from the content so a decision round, a status report, and a set of long answers each belong to their job rather than sharing one fixed template. Follow the project's `DESIGN.md` or brand tokens when present; otherwise pick a restrained, clear palette that fits the material.
+Design layout, typography, palette, and density from the content so a decision round, a status report, and a set of long answers each belong to their job rather than sharing one template. Follow the project's `DESIGN.md` or brand tokens when present; otherwise choose a clear palette that fits the material.
 
-- Support light and dark modes (`prefers-color-scheme`, plus an optional manual toggle).
-- Fit desktop (`1440 px`) and phone (`390 px`) with no overflow, overlap, or clipped text, and `>= 44 px` touch targets on touch/small screens.
+- Support light and dark modes (`prefers-color-scheme`, plus optional `[data-sw-theme]` button).
+- Fit `1440 px` and `390 px` with no overflow, overlap, or clipped text, and `>= 44 px` touch targets on every mobile button, nav link, checkbox, and option.
 - Escape untrusted HTML, and escape `<` as `\u003c` inside inline `<script>` data.
 
-## Behavioral contract (every board)
+## Behavior runtime (keeps drafts and keys reliable)
 
-1. **Read tracking & hide read:** read checkbox and read styling per card, live `<read> of <total> read` counter, auto-marked read on any pick or comment. A **hide read** toggle hides read cards while keeping `:focus-within` cards visible so editing never vanishes.
-2. **Cards:** questions list options with the recommended pick first (index `0`, marked `★`); prompts show copyable text (with any board suffix), a **copy** button, and `done` / `doing` / `not now` choices; manual tasks (`act`) show the same three status choices without a prompt.
-3. **Free text & General answers:** comment textarea on every card, plus a **General answers** textarea at the bottom.
-4. **Draft saving & warning:** save state to `localStorage` under `sigmawritegui:<title>`, read it back after every write, and show `saved <time>` on match or `NOT SAVED on this page: copy your answers before you leave it` on failure. New boards get a unique title; updates keep the same title and ids so drafts survive.
-5. **Keyboard:** `j`/`k` next/prev visible card · `x` toggle read · `1`–`9` pick option/status · `e` or `Enter` focus comment · `Esc` back to card · `c` copy prompt · `g` General answers · `Ctrl+Enter` (`Cmd+Enter`) copy reply.
-6. **Copy reply & fallback:** **Copy my answers** copies the exact `EASYTALK REPLY` below (listing every unread id, `none` if empty, `★` on chosen recommendations). If clipboard access fails, show the full text in a visible selected box for manual copy.
+Inline [scripts/page-runtime.js](../scripts/page-runtime.js) (zero CSS, zero layout) in a `<script>` tag and call `SigmaPage.board({ title, suffix })`. Wire your custom markup with these attributes:
+
+- **Per card:** `data-sw-card="<id>"`, read checkbox `data-sw-read`, comment box `data-sw-note`, optional prompt container `data-sw-prompt` + button `data-sw-copy-prompt`. Question radios use `name="<id>:a"` (put the recommendation first at index `0` with `data-sw-rec` or `" ★"` in `value`); prompt and manual-task (`act`) status radios use `name="<id>:s"` with values `done`, `doing`, `not now`.
+- **Page controls:** `data-sw-general` (General answers textarea), `data-sw-hide` (hide-read checkbox), `data-sw-count` (`N of M read`), optional `data-sw-progress` (bar fill), `data-sw-status` (save state / warning), `data-sw-copy` (`Copy my answers`), `data-sw-fallback` (readonly fallback textarea), optional `data-sw-theme` (light/dark toggle).
+
+The runtime handles read ticks, auto-read on pick/type, hide-read keeping `:focus-within` visible, keyboard (`j`/`k` move, `x` read, `1`–`9` pick, `e`/`Enter` comment, `Esc` card, `c` copy prompt, `g` general, `Ctrl/Cmd+Enter` copy — all with `preventDefault()`), clipboard fallback, and verified `localStorage` drafts under `sigmawritegui:<title>` (`{any, c: {[id]: {r, t, v}}}` — updates keeping title and ids preserve drafts; new boards use a unique title; storage failure shows `NOT SAVED on this page: copy your answers before you leave it`). Without the script (for example a pasted chat dump), implement the same contract and storage schema.
+
+Copied reply format (every unread id listed, `none` when empty, `★` on chosen recommendations):
 
 ```text
 EASYTALK REPLY: Project status
@@ -55,6 +55,6 @@ General: Check the docs too.
 
 ## Deliver and verify
 
-When a browser tool is available, open the built HTML file before delivery: test the controls (read ticks, picks, hide read, prompt copy, keyboard shortcuts, draft reload/warning, copied `EASYTALK REPLY`), inspect `1440 px` and `390 px` screenshots in light and dark mode, and fix the weakest flaw first.
+When a browser tool is available, open the built HTML file before delivery: exercise the controls, inspect `1440 px` and `390 px` screenshots in light and dark mode, and fix the weakest visual or layout flaw first.
 
-Open boards as their own page (file link or hosted URL), not an inline frame that drops drafts; follow any host artifact/preview contract and reuse the path on updates. If HTML cannot be delivered, put the same ids, groups, options, and prompts in chat and note that interactive controls are unavailable.
+Open boards as their own page (file link or hosted URL), not an inline frame that drops drafts; follow any host artifact/preview contract and reuse the path on updates. If HTML cannot be delivered, send the same ids, groups, options, and prompts in chat and note that interactive controls are unavailable.

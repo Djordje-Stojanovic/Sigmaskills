@@ -75,8 +75,8 @@ Run the repo's own private-name test too, if it has one; replace any hit with a 
 
 ## 5. Install and prove it
 
-- **Public:** register the skill everywhere the repo's `AGENTS.md` requires (manifest, tests, docs, changelog), run the test suite once, ship through the repo's flow, and install with its installer.
-- **Local:** install the folder into the active hosts' skill roots from [harnesses.md](references/harnesses.md) and `registry/agent-hosts.json` (project skills live in the repo; machine skills stay local).
+- **Public:** register the skill everywhere the repo's `AGENTS.md` requires (manifest, tests, docs, changelog), run the test suite once, ship through the repo's flow, and install with its installer — or, if the repo has no installer, copy the folder to `~/.agents/skills/<name>/`, `~/.claude/skills/<name>/`, and `~/.gemini/config/skills/<name>/`.
+- **Local:** install the folder where that place's active hosts load skills: `.claude/skills/<name>/` and `~/.claude/skills/<name>/` for Claude Code; `.agents/skills/<name>/` and `~/.agents/skills/<name>/` for Codex, Pi, Cursor/Grok, DeepSeek Harness, and OpenCode; `.agents/skills/<name>/` and `~/.gemini/config/skills/<name>/` for Antigravity (see [harnesses.md](references/harnesses.md) for host-specific folders, Windows junction rules, and other hosts). Project skills live in the repo; machine skills stay local.
 
 Prove a fresh agent discovers it via the harness's headless command in [harnesses.md](references/harnesses.md): `<headless command> "List the names of the skills you can use, one per line." < /dev/null | grep '<name>'`.
 

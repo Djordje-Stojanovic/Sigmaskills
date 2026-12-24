@@ -57,50 +57,39 @@ Design a self-contained offline HTML decision memo for a tough project, architec
 
 ## Co-design philosophy
 
-Combine three disciplines:
-
-1. **Bezos — narrative clarity.** Write complete prose with clear topic sentences; full sentences expose weak logic that slide bullets hide. Make the memo self-sufficient so a sharp outsider can decide cold, and state baselines, failures, and trade-offs bluntly.
-2. **Musk — five-step anti-bloat.** Question the premise, delete filler, and simplify. Scale length strictly to the weight of the choice — never pad to six pages:
+1. **Bezos — narrative clarity.** Write complete prose with clear topic sentences so a sharp outsider can decide cold; state baselines, failures, and trade-offs bluntly.
+2. **Musk — five-step anti-bloat.** Question the premise, delete filler, and scale length strictly to the choice — never pad to six pages:
    - **1 page (~400–600 words):** simple, focused decision.
    - **2–4 pages (~900–2,000 words):** complex choice with real trade-offs.
    - **5 pages (~2,100–2,600 words):** only for 10–20 tightly coupled items that cannot be decided separately.
    - **Hard split rule:** if a task holds **more than 10 independent decisions**, split it into two separate memos or tickets unless the user explicitly asks for all of them in one file.
-3. **Jensen — top-5 signal density + executive framing.** Lead with the bottom line, the decision ask, and the top 3–5 deciding facts. Pair with [questioning.md](questioning.md) (BLUF, Minto SCQA, 1-3-1) so the ask lands in 30 seconds.
+3. **Jensen — top-5 signal density + executive framing.** Lead with the bottom line, decision ask, and top 3–5 deciding facts. Pair with [questioning.md](questioning.md) (BLUF, Minto SCQA, 1-3-1).
 
-### Clarity hygiene
-
-- **Zero swapped pronouns:** `"you"` means the reader/decision-maker; `"I"` means the author/agent.
-- **Zero unexplained internal jargon:** drop internal filenames, ticket codes, and abbreviations unless they change the decision; explain any real term in plain words on first mention.
-- **Verified facts only:** separate measured facts from estimates and open unknowns, and keep internal troubleshooting notes out of the memo.
+Clarity hygiene: `"you"` = reader, `"I"` = author (zero swapped pronouns); drop unexplained internal filenames or jargon; separate verified facts from estimates and omit internal troubleshooting notes.
 
 ## The four required sections
 
-1. **Executive BLUF & Decision Ask** — the exact decision needed now, your `#1` pick, why it matters, cost of delay, and the top 3–5 deciding signals.
-2. **Current State & Hard Facts** — honest narrative baseline: what exists today, hard constraints (budget, latency, time, dependencies), what worked, and what failed, with measured figures separated from estimates.
-3. **Visual Option Comparison & Trade-Offs** — at least one inline SVG visual tailored to the actual trade-off (comparison chart, architecture diagram, timeline, or scored matrix) plus side-by-side Pros & Cons. Every visual must clarify a real trade-off.
-4. **4 Proposed Best Ways to Solve the Problem + 5th Custom Input** — rank **4 concrete solutions** from `#1` (Recommended) through `#4`, each with a sharp thesis, concrete **Pros** and **Cons**, **Cost / Effort**, and **Reversibility** (`Two-way door`, `Partial`, or `One-way door`), followed by a **5th Custom Input Box** where the reader can write their own direction or add tweaks to a ranked pick and click **Copy Formatted Decision**.
+1. **Executive BLUF & Decision Ask** — exact decision needed now, `#1` pick, why it matters, cost of delay, and top 3–5 deciding signals.
+2. **Current State & Hard Facts** — honest narrative baseline, hard constraints (budget, latency, time, dependencies), what worked, and what failed.
+3. **Visual Option Comparison & Trade-Offs** — at least one inline SVG visual tailored to the actual trade-off (comparison chart, architecture diagram, timeline, or matrix) plus side-by-side Pros & Cons.
+4. **4 Proposed Best Ways + 5th Custom Input** — rank **4 concrete solutions** (`#1` Recommended through `#4`), each stating a sharp thesis, concrete **Pros** and **Cons**, **Effort**, **Cost** (state both), and **Reversibility** (`Two-way door`, `Partial`, or `One-way door`), followed by a **5th Custom Input Box** with **Copy Formatted Decision**.
 
 ## Standalone HTML deliverable (designed on demand)
 
-Deliver **one self-contained HTML file** with zero external URLs, CDNs, or required servers:
+Deliver one self-contained HTML file with zero external assets (stylesheets, scripts, fonts, images; normal links are fine):
 
-- **Ephemeral output path** (keep memos out of tracked repo folders and avoid personal paths):
-  - OS temp directory: `$TMPDIR/sigma-memos/<slug>-memo.html` (macOS/Linux; fall back to `/tmp/sigma-memos/`) or `%TEMP%\sigma-memos\<slug>-memo.html` (Windows), **or**
+- **Ephemeral output path** (keep out of tracked repo folders; no personal paths):
+  - `$TMPDIR/sigma-memos/<slug>-memo.html` (macOS/Linux; fall back to `/tmp/sigma-memos/`) or `%TEMP%\sigma-memos\<slug>-memo.html` (Windows), **or**
   - The project's gitignored `.scratch/memos/<slug>-memo.html` when `.scratch/` is ignored.
-- **Design from the content:** design layout, typography (`~16px / 1.65`, `<= 68ch` reading measure, tabular numbers on metrics), spacing, and inline SVG visuals to suit this decision rather than reusing one fixed template. Follow the project's `DESIGN.md` or brand tokens when present.
-- **Technical & interactive contract:**
-  - Automatic light/dark theme (`prefers-color-scheme`) plus a manual toggle, print-ready `@media print` styling, responsive layout at `1440 px` and `390 px`, and `>= 44 px` touch targets on touch/small screens.
-  - Default selection on `#1` (Recommended); choosing `#5 — Custom Decision` requires non-empty custom text before copying.
-  - Save selection and notes to `localStorage` under a key unique to the memo's title, and provide a visible selectable fallback textarea if clipboard copy is blocked.
-  - Escape untrusted HTML and escape `<` as `\u003c` inside inline `<script>` data.
-- **Verify rendered:** when a browser tool is available, open the built memo at `1440 px` and `390 px` in light and dark mode, test option selection and **Copy Formatted Decision**, and fix any overflow, overlap, or clipped label before delivering.
-- **Non-HTML fallback:** if the host cannot deliver local HTML files, output the standalone HTML as an artifact/canvas or emit the four sections cleanly in Markdown with `#1`–`#4` and a prompt for `#5 Custom`.
+- **Design from the content:** design layout, typography (`~16px / 1.65`, `<= 68ch` prose measure, tabular numbers), palette, and inline SVG visuals to fit the decision and the project's `DESIGN.md` when present — never reuse one fixed template. Support automatic light/dark (`prefers-color-scheme`), `@media print`, `1440 px` and `390 px` layouts, and `>= 44 px` touch targets on mobile.
+- **Behavior runtime:** inline [scripts/page-runtime.js](../scripts/page-runtime.js) (zero CSS, zero layout) and call `SigmaPage.memo({ title })`. Wire your markup with `data-sw-option="<1..5>"`, `data-sw-title="<label>"`, `data-sw-rec` (on `#1`), radio `name="memo-choice"` `value="1".."5"`, `data-sw-notes` (custom/tweaks textarea), `data-sw-readout` (live selection readout), `data-sw-status` (save state / warning), `data-sw-copy` (`Copy Formatted Decision`), `data-sw-fallback` (manual-copy textarea), `data-sw-print` (Print / PDF button), and `data-sw-theme` + `data-sw-theme-label` (remembered light/dark toggle).
+- The runtime handles card-click selection, live readout, keys `1`–`5` (`5` focuses notes) and `Ctrl/Cmd+Enter`, Print/PDF, remembered theme (`sigmamemo:theme`), verified drafts under `sigmamemo:<title>` (`{choice, notes}`, warning `"Draft not saved in this frame — copy before closing"` if storage fails), `#5` empty-note guard, and clipboard fallback. Without the script (for example a pasted chat dump), implement the same contract and storage keys. Escape untrusted HTML and `<` as `\u003c` in inline `<script>`.
+- **Verify rendered:** when a browser tool is available, open the built memo at `1440 px` and `390 px` in light and dark mode, test selection, draft reload, and **Copy Formatted Decision**, and fix any overflow, overlap, or clipped label before delivering.
+- **Non-HTML fallback:** if local HTML cannot be delivered, output the standalone HTML as an artifact/canvas or emit the four sections in Markdown with `#1`–`#4` and `#5 Custom`.
 
 ## Chat handoff and reading replies
 
-Send the clickable path/link plus 2–4 crisp lines in chat naming the decision ask, your `#1` pick, and how to reply.
-
-The copied reply format is:
+Send the clickable path/link plus 2–4 crisp lines naming the decision ask, your `#1` pick, and how to reply.
 
 ```text
 MEMO DECISION: Storage backend for offline sync
@@ -108,7 +97,7 @@ Choice: #1 — Local SQLite with batched upload (Recommended)
 Notes / Tweaks: Cap batch size at 5 MB and add a manual retry button.
 ```
 
-Or for a custom direction:
+Custom direction:
 
 ```text
 MEMO DECISION: Storage backend for offline sync
@@ -116,7 +105,7 @@ Choice: #5 — Custom Decision
 Notes / Tweaks: Keep IndexedDB for v1, revisit SQLite only if sync errors exceed 1%.
 ```
 
-Act on the chosen option and every note/tweak verbatim. If a note leaves an open detail that changes implementation, ask one tight follow-up using [questioning.md](questioning.md).
+Act on the chosen option and every note/tweak verbatim; if an open detail blocks implementation, ask one tight follow-up using [questioning.md](questioning.md).
 
 ---
 
@@ -885,9 +874,7 @@ When the user pastes an `EASYTALK REPLY`, handle every answer and comment by id,
 
 ## When to make a board
 
-Make one board for a status report, the end of substantial work, three or more questions, or three or more prompts/actions; keep a single yes/no in chat.
-
-Order groups as below and omit empty ones:
+Make one board for a status report, the end of substantial work, three or more questions, or three or more prompts/actions; keep a single yes/no in chat. Order groups as below and omit empty ones:
 
 | Group | Shown as | Holds |
 |---|---|---|
@@ -899,22 +886,24 @@ Use short alphanumeric ids (`Q` questions, `D` tasks/prompts, `A` answers, `F` F
 
 ## Design on demand
 
-Build one self-contained HTML file (no external URLs, CDNs, packages, or servers) in a writable scratch or output folder (for example `status-board.html`).
+Build one self-contained HTML file (no external stylesheets, scripts, fonts, or images; normal links are fine) in a writable scratch or output folder (for example `status-board.html`).
 
-Design layout, typography, palette, and density from the content so a decision round, a status report, and a set of long answers each belong to their job rather than sharing one fixed template. Follow the project's `DESIGN.md` or brand tokens when present; otherwise pick a restrained, clear palette that fits the material.
+Design layout, typography, palette, and density from the content so a decision round, a status report, and a set of long answers each belong to their job rather than sharing one template. Follow the project's `DESIGN.md` or brand tokens when present; otherwise choose a clear palette that fits the material.
 
-- Support light and dark modes (`prefers-color-scheme`, plus an optional manual toggle).
-- Fit desktop (`1440 px`) and phone (`390 px`) with no overflow, overlap, or clipped text, and `>= 44 px` touch targets on touch/small screens.
+- Support light and dark modes (`prefers-color-scheme`, plus optional `[data-sw-theme]` button).
+- Fit `1440 px` and `390 px` with no overflow, overlap, or clipped text, and `>= 44 px` touch targets on every mobile button, nav link, checkbox, and option.
 - Escape untrusted HTML, and escape `<` as `\u003c` inside inline `<script>` data.
 
-## Behavioral contract (every board)
+## Behavior runtime (keeps drafts and keys reliable)
 
-1. **Read tracking & hide read:** read checkbox and read styling per card, live `<read> of <total> read` counter, auto-marked read on any pick or comment. A **hide read** toggle hides read cards while keeping `:focus-within` cards visible so editing never vanishes.
-2. **Cards:** questions list options with the recommended pick first (index `0`, marked `★`); prompts show copyable text (with any board suffix), a **copy** button, and `done` / `doing` / `not now` choices; manual tasks (`act`) show the same three status choices without a prompt.
-3. **Free text & General answers:** comment textarea on every card, plus a **General answers** textarea at the bottom.
-4. **Draft saving & warning:** save state to `localStorage` under `sigmawritegui:<title>`, read it back after every write, and show `saved <time>` on match or `NOT SAVED on this page: copy your answers before you leave it` on failure. New boards get a unique title; updates keep the same title and ids so drafts survive.
-5. **Keyboard:** `j`/`k` next/prev visible card · `x` toggle read · `1`–`9` pick option/status · `e` or `Enter` focus comment · `Esc` back to card · `c` copy prompt · `g` General answers · `Ctrl+Enter` (`Cmd+Enter`) copy reply.
-6. **Copy reply & fallback:** **Copy my answers** copies the exact `EASYTALK REPLY` below (listing every unread id, `none` if empty, `★` on chosen recommendations). If clipboard access fails, show the full text in a visible selected box for manual copy.
+Inline [scripts/page-runtime.js](../scripts/page-runtime.js) (zero CSS, zero layout) in a `<script>` tag and call `SigmaPage.board({ title, suffix })`. Wire your custom markup with these attributes:
+
+- **Per card:** `data-sw-card="<id>"`, read checkbox `data-sw-read`, comment box `data-sw-note`, optional prompt container `data-sw-prompt` + button `data-sw-copy-prompt`. Question radios use `name="<id>:a"` (put the recommendation first at index `0` with `data-sw-rec` or `" ★"` in `value`); prompt and manual-task (`act`) status radios use `name="<id>:s"` with values `done`, `doing`, `not now`.
+- **Page controls:** `data-sw-general` (General answers textarea), `data-sw-hide` (hide-read checkbox), `data-sw-count` (`N of M read`), optional `data-sw-progress` (bar fill), `data-sw-status` (save state / warning), `data-sw-copy` (`Copy my answers`), `data-sw-fallback` (readonly fallback textarea), optional `data-sw-theme` (light/dark toggle).
+
+The runtime handles read ticks, auto-read on pick/type, hide-read keeping `:focus-within` visible, keyboard (`j`/`k` move, `x` read, `1`–`9` pick, `e`/`Enter` comment, `Esc` card, `c` copy prompt, `g` general, `Ctrl/Cmd+Enter` copy — all with `preventDefault()`), clipboard fallback, and verified `localStorage` drafts under `sigmawritegui:<title>` (`{any, c: {[id]: {r, t, v}}}` — updates keeping title and ids preserve drafts; new boards use a unique title; storage failure shows `NOT SAVED on this page: copy your answers before you leave it`). Without the script (for example a pasted chat dump), implement the same contract and storage schema.
+
+Copied reply format (every unread id listed, `none` when empty, `★` on chosen recommendations):
 
 ```text
 EASYTALK REPLY: Project status
@@ -928,9 +917,9 @@ General: Check the docs too.
 
 ## Deliver and verify
 
-When a browser tool is available, open the built HTML file before delivery: test the controls (read ticks, picks, hide read, prompt copy, keyboard shortcuts, draft reload/warning, copied `EASYTALK REPLY`), inspect `1440 px` and `390 px` screenshots in light and dark mode, and fix the weakest flaw first.
+When a browser tool is available, open the built HTML file before delivery: exercise the controls, inspect `1440 px` and `390 px` screenshots in light and dark mode, and fix the weakest visual or layout flaw first.
 
-Open boards as their own page (file link or hosted URL), not an inline frame that drops drafts; follow any host artifact/preview contract and reuse the path on updates. If HTML cannot be delivered, put the same ids, groups, options, and prompts in chat and note that interactive controls are unavailable.
+Open boards as their own page (file link or hosted URL), not an inline frame that drops drafts; follow any host artifact/preview contract and reuse the path on updates. If HTML cannot be delivered, send the same ids, groups, options, and prompts in chat and note that interactive controls are unavailable.
 
 ---
 

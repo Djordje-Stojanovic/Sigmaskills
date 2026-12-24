@@ -103,9 +103,9 @@ Ship with: `sigmaship #<this issue>`
 
 ## The report page
 
-Design one self-contained offline HTML file (zero external URLs) that fits the target and its findings: the verdict up top, measured numbers as clear figures, the delete list ranked with gain bars, then dumb requirements, bottleneck, smallest ship, and the issue link.
+Design one self-contained offline HTML file (zero external assets such as CDNs, fonts, or remote scripts; normal links like the issue URL are fine) that fits the target and its findings: the verdict up top, measured numbers as clear figures, the delete list ranked with gain bars, then dumb requirements, bottleneck, smallest ship, and the issue link.
 
-Follow the target repo's `DESIGN.md` or brand tokens when present; otherwise pick a distinct look suited to the data instead of reusing a fixed template or canned theme list. Support light and dark modes (`prefers-color-scheme`) and `1440 px` / `390 px` widths; when a browser tool is available, inspect screenshots at both widths and fix any overflow, overlap, or clipped text first. Publish as an artifact when supported, else save in the OS temp folder as `sigmamusk-<repo>-<yyyy-mm-dd>.html` — never inside the target repo.
+Follow the target repo's `DESIGN.md` or brand tokens when present; otherwise pick a distinct look suited to the data instead of reusing a fixed template or canned theme list. Support light and dark modes (`prefers-color-scheme`) and `1440 px` / `390 px` widths; when a browser tool is available, inspect screenshots at both widths and fix any overflow, overlap, or clipped text first. Publish it as a private artifact when the host supports it, else save in the OS temp folder as `sigmamusk-<repo>-<yyyy-mm-dd>.html` and open it — never inside the target repo.
 
 ---
 
