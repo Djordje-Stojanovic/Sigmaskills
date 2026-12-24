@@ -169,24 +169,349 @@ function sigmawrite({ files, result = '' }) {
 }
 
 
-// The SigmaWrite GUI option: a board built from the installed template.
+// Minimal DOM + HTML fragment parser for running self-contained SigmaWrite pages in node:vm (zero dependencies).
+const VOID_TAGS = new Set(['AREA', 'BASE', 'BR', 'COL', 'EMBED', 'HR', 'IMG', 'INPUT', 'LINK', 'META', 'PARAM', 'SOURCE', 'TRACK', 'WBR']);
+
+function parseAttrs(raw) {
+  const attrs = new Map();
+  for (const m of raw.matchAll(/([A-Za-z_:][\w:.-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g)) {
+    attrs.set(m[1].toLowerCase(), m[2] ?? m[3] ?? m[4] ?? '');
+  }
+  return attrs;
+}
+
+function makeElement(tag, attrs = new Map(), doc = null) {
+  const el = {
+    tagName: tag.toUpperCase(),
+    _attrs: attrs,
+    _listeners: new Map(),
+    _text: '',
+    children: [],
+    parentNode: null,
+    style: {},
+    offsetParent: {},
+    _checked: attrs.has('checked'),
+    get checked() { return this._checked; },
+    set checked(v) {
+      const on = !!v;
+      if (on && this.tagName === 'INPUT' && this.type === 'radio' && this.name && doc) {
+        for (const r of queryAll(doc.documentElement, 'input[type="radio"]')) {
+          if (r !== this && r.name === this.name) r._checked = false;
+        }
+      }
+      this._checked = on;
+    },
+    value: attrs.get('value') ?? '',
+    get id() { return this._attrs.get('id') ?? ''; },
+    set id(v) { this._attrs.set('id', String(v)); },
+    get name() { return this._attrs.get('name') ?? ''; },
+    set name(v) { this._attrs.set('name', String(v)); },
+    get type() { return (this._attrs.get('type') ?? '').toLowerCase(); },
+    set type(v) { this._attrs.set('type', String(v)); },
+    get tabIndex() { return Number(this._attrs.get('tabindex') ?? -1); },
+    set tabIndex(v) { this._attrs.set('tabindex', String(v)); },
+    get className() { return this._attrs.get('class') ?? ''; },
+    set className(v) { this._attrs.set('class', String(v)); },
+    classList: {
+      toggle(c, force) {
+        const set = new Set((el.className || '').split(/\s+/).filter(Boolean));
+        const on = force !== undefined ? !!force : !set.has(c);
+        if (on) set.add(c); else set.delete(c);
+        el.className = [...set].join(' ');
+        return on;
+      },
+      contains(c) { return (el.className || '').split(/\s+/).includes(c); },
+      add(c) { this.toggle(c, true); },
+      remove(c) { this.toggle(c, false); },
+    },
+    getAttribute(k) { const key = k.toLowerCase(); return this._attrs.has(key) ? this._attrs.get(key) : null; },
+    setAttribute(k, v) { this._attrs.set(k.toLowerCase(), String(v)); },
+    removeAttribute(k) { this._attrs.delete(k.toLowerCase()); },
+    hasAttribute(k) { return this._attrs.has(k.toLowerCase()); },
+    get dataset() {
+      const out = {};
+      for (const [k, v] of this._attrs) if (k.startsWith('data-')) out[k.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = v;
+      return out;
+    },
+    get textContent() {
+      if (!this.children.length) return this._text;
+      return this._text + this.children.map((c) => c.textContent).join('');
+    },
+    set textContent(v) { this.children = []; this._text = String(v ?? ''); },
+    set innerHTML(html) { this.children = []; this._text = ''; parseHtmlInto(String(html ?? ''), this, doc); },
+    appendChild(child) { child.parentNode = this; this.children.push(child); return child; },
+    append(...nodes) { for (const n of nodes) if (typeof n === 'object' && n) this.appendChild(n); },
+    insertAdjacentHTML(_pos, html) { parseHtmlInto(String(html ?? ''), this, doc); },
+    addEventListener(type, fn) { if (!this._listeners.has(type)) this._listeners.set(type, []); this._listeners.get(type).push(fn); },
+    dispatchEvent(ev) {
+      ev.target = ev.target || this;
+      let cur = this;
+      while (cur) {
+        for (const fn of cur._listeners.get(ev.type) || []) fn.call(cur, ev);
+        const prop = cur['on' + ev.type];
+        if (typeof prop === 'function') prop.call(cur, ev);
+        cur = ev.bubbles ? cur.parentNode : null;
+      }
+      if (ev.bubbles && doc) {
+        for (const fn of doc._listeners.get(ev.type) || []) fn.call(doc, ev);
+      }
+    },
+    click() {
+      if (this.tagName === 'INPUT' && this.type === 'checkbox') this.checked = !this.checked;
+      this.dispatchEvent({ type: 'click', bubbles: true, target: this, preventDefault() {} });
+    },
+    focus() { if (doc) doc.activeElement = this; },
+    select() { this._selected = true; },
+    scrollIntoView() {},
+    closest(sel) { let c = this; while (c) { if (matchesSimple(c, sel)) return c; c = c.parentNode; } return null; },
+    querySelector(sel) { return queryAll(this, sel)[0] ?? null; },
+    querySelectorAll(sel) { return queryAll(this, sel); },
+  };
+  return el;
+}
+
+function matchesPart(el, part) {
+  if (!el || !el.tagName) return false;
+  let rest = part.trim();
+  const tagM = rest.match(/^([a-zA-Z0-9-]+)/);
+  if (tagM) {
+    if (el.tagName !== tagM[1].toUpperCase()) return false;
+    rest = rest.slice(tagM[0].length);
+  }
+  while (rest) {
+    const idM = rest.match(/^#([\w-]+)/);
+    if (idM) { if (el.id !== idM[1]) return false; rest = rest.slice(idM[0].length); continue; }
+    const clsM = rest.match(/^\.([\w-]+)/);
+    if (clsM) { if (!el.classList.contains(clsM[1])) return false; rest = rest.slice(clsM[0].length); continue; }
+    const attrM = rest.match(/^\[([A-Za-z0-9_:-]+)(?:=["']?([^"'\]]*)["']?)?\]/);
+    if (attrM) {
+      const actual = el.getAttribute(attrM[1]);
+      if (actual === null) return false;
+      if (attrM[2] !== undefined && actual !== attrM[2]) return false;
+      rest = rest.slice(attrM[0].length); continue;
+    }
+    const pseudoM = rest.match(/^:(checked|focus-within)/);
+    if (pseudoM) {
+      if (pseudoM[1] === 'checked' && !el.checked) return false;
+      rest = rest.slice(pseudoM[0].length); continue;
+    }
+    return false;
+  }
+  return true;
+}
+
+function matchesSimple(el, selector) {
+  return selector.split(',').some((group) => {
+    const tokens = group.trim().split(/\s+/);
+    if (!matchesPart(el, tokens[tokens.length - 1])) return false;
+    let cur = el.parentNode;
+    for (let i = tokens.length - 2; i >= 0; i--) {
+      while (cur && !matchesPart(cur, tokens[i])) cur = cur.parentNode;
+      if (!cur) return false;
+      cur = cur.parentNode;
+    }
+    return true;
+  });
+}
+
+function queryAll(rootEl, selector) {
+  const out = [];
+  const walk = (node) => {
+    for (const c of node.children) {
+      if (matchesSimple(c, selector)) out.push(c);
+      walk(c);
+    }
+  };
+  walk(rootEl);
+  return out;
+}
+
+function parseHtmlInto(html, parent, doc) {
+  const cleaned = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+  const stack = [parent];
+  const tokenRe = /<\/([a-zA-Z0-9-]+)\s*>|<([a-zA-Z0-9-]+)([^>]*?)(\/?)\s*>|([^<]+)/g;
+  let m;
+  while ((m = tokenRe.exec(cleaned))) {
+    if (m[1]) {
+      const closing = m[1].toUpperCase();
+      for (let i = stack.length - 1; i > 0; i--) {
+        if (stack[i].tagName === closing) { stack.length = i; break; }
+      }
+    } else if (m[2]) {
+      const tag = m[2].toUpperCase();
+      if (tag === 'DOCTYPE') continue;
+      const el = makeElement(tag, parseAttrs(m[3] || ''), doc);
+      stack[stack.length - 1].appendChild(el);
+      if (!m[4] && !VOID_TAGS.has(tag)) stack.push(el);
+    } else if (m[5]) {
+      const txt = m[5].replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
+      if (txt.trim()) stack[stack.length - 1]._text += txt;
+    }
+  }
+}
+
+export function runHtmlPage(html, { storageInit = {}, blockClipboard = false, failStorage = false } = {}) {
+  const clean = html.replace(/<!--[\s\S]*?-->/g, '');
+  const store = new Map(Object.entries(storageInit));
+  const doc = {
+    title: (clean.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '').trim(),
+    activeElement: null,
+    _listeners: new Map(),
+    documentElement: null,
+    head: null,
+    body: null,
+    createElement(tag) { return makeElement(tag, new Map(), doc); },
+    addEventListener(type, fn) { if (!this._listeners.has(type)) this._listeners.set(type, []); this._listeners.get(type).push(fn); },
+    dispatchEvent(ev) {
+      for (const fn of this._listeners.get(ev.type) || []) fn.call(this, ev);
+    },
+    querySelector(sel) { return queryAll(this.documentElement, sel)[0] ?? null; },
+    querySelectorAll(sel) { return queryAll(this.documentElement, sel); },
+  };
+  doc.documentElement = makeElement('html', new Map(), doc);
+  doc.head = makeElement('head', new Map(), doc);
+  doc.body = makeElement('body', new Map(), doc);
+  doc.documentElement.appendChild(doc.head);
+  doc.documentElement.appendChild(doc.body);
+  parseHtmlInto(clean, doc.body, doc);
+
+  let printed = false;
+  let lastCopied = null;
+  let storageBroken = failStorage;
+  const localStorage = {
+    getItem(k) { return store.has(String(k)) ? store.get(String(k)) : null; },
+    setItem(k, v) { if (storageBroken) throw new Error('QuotaExceeded'); store.set(String(k), String(v)); },
+    removeItem(k) { store.delete(String(k)); },
+  };
+  const ctx = {
+    document: doc,
+    localStorage,
+    navigator: {
+      clipboard: {
+        writeText(t) {
+          if (blockClipboard) return Promise.reject(new Error('denied'));
+          lastCopied = t;
+          return Promise.resolve();
+        },
+      },
+    },
+    CSS: { escape: (s) => s },
+    matchMedia: () => ({ matches: false }),
+    setTimeout,
+    clearTimeout,
+    console,
+  };
+  ctx.window = { ...ctx, print() { printed = true; } };
+  ctx.globalThis = ctx;
+
+  const scripts = [...clean.matchAll(/<script(?![^>]*type\s*=\s*["']application\/json["'])[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+  for (const src of scripts) vm.runInNewContext(src, ctx);
+  return {
+    doc,
+    ctx,
+    store,
+    get printed() { return printed; },
+    get lastCopied() { return lastCopied; },
+    setStorageBroken(v) { storageBroken = !!v; },
+  };
+}
+
+// The SigmaWrite GUI option: a self-contained board designed on demand whose real behavior passes in a DOM harness.
 function writeBoard({ files, result }) {
   const board = files['status-board.html'];
   if (!board) return ['missing status-board.html'];
   const problems = [];
-  const template = fs.readFileSync(new URL('../sigmawrite/template.html', import.meta.url), 'utf8');
-  const dataBlock = /\/\* ===== DATA:[\s\S]*?\/\* ===== END DATA ===== \*\//;
-  const normalize = (text) => text.replaceAll('\r\n', '\n').replace(dataBlock, 'DATA');
-  if (!dataBlock.test(board)) problems.push('status-board.html: missing DATA block');
-  if (normalize(board) !== normalize(template)) problems.push('status-board.html: template changed outside DATA');
-  const data = board.match(dataBlock)?.[0] ?? '';
-  for (const name of ['PAGE', 'DO', 'ANS', 'FYI']) {
-    if (!new RegExp('const ' + name + '\\s*=').test(data)) problems.push('status-board.html: missing ' + name);
+  const clean = board.replace(/<!--[\s\S]*?-->/g, '');
+  if (!/<!doctype\s+html>|<html\b/i.test(clean)) problems.push('status-board.html: missing HTML document structure');
+  if (!/<meta\b[^>]*name\s*=\s*["']?viewport["']?/i.test(clean)) problems.push('status-board.html: missing responsive viewport meta');
+  const styles = [...clean.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n');
+  if (!styles.trim()) problems.push('status-board.html: missing inline styles');
+  if (!/prefers-color-scheme/i.test(styles)) problems.push('status-board.html: missing light/dark prefers-color-scheme CSS');
+  if (/<(?:script|img|video|audio|source|iframe)\b[^>]*\bsrc\s*=\s*["']?\s*https?:/i.test(clean)
+    || /<link\b[^>]*\bhref\s*=\s*["']?\s*https?:/i.test(clean)
+    || /url\(\s*["']?\s*https?:/i.test(styles)) {
+    problems.push('status-board.html: must stay offline (external asset URL found)');
   }
-  try {
-    new vm.Script(data);
-  } catch {
-    problems.push('status-board.html: invalid JavaScript data');
+  const scripts = [...clean.matchAll(/<script(?![^>]*type\s*=\s*["']application\/json["'])[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+  if (!scripts.length) {
+    problems.push('status-board.html: missing inline script');
+  } else {
+    let run;
+    try {
+      run = runHtmlPage(board, { blockClipboard: true });
+    } catch (err) {
+      problems.push(`status-board.html: runtime script error: ${err.message}`);
+    }
+    if (run) {
+      const { doc } = run;
+      const cards = doc.querySelectorAll('[data-sw-card]');
+      const activeCards = cards.length ? cards : doc.querySelectorAll('.card');
+      const general = doc.querySelector('[data-sw-general]') || doc.querySelector('#any');
+      const hide = doc.querySelector('[data-sw-hide]') || doc.querySelector('#hide');
+      const copyBtn = doc.querySelector('[data-sw-copy]') || doc.querySelector('#copy');
+      const status = doc.querySelector('[data-sw-status]') || doc.querySelector('#sv');
+      const fallback = doc.querySelector('[data-sw-fallback]') || doc.querySelector('#out');
+
+      if (!activeCards.length) problems.push('status-board.html: rendered zero cards');
+      if (!general) problems.push('status-board.html: missing General answers textarea');
+      if (!hide) problems.push('status-board.html: missing hide read checkbox');
+      if (!copyBtn) problems.push('status-board.html: missing Copy my answers button');
+      if (!status) problems.push('status-board.html: missing draft save status element');
+      if (!fallback) problems.push('status-board.html: missing manual copy fallback textarea');
+
+      if (activeCards.length && general && copyBtn && status && fallback) {
+        // Test keyboard shortcuts 'e' and 'g' call preventDefault() so characters never leak into textareas
+        const firstCard = activeCards[0];
+        let ePrevented = false;
+        firstCard.focus();
+        firstCard.dispatchEvent({ type: 'keydown', key: 'e', bubbles: true, target: firstCard, preventDefault() { ePrevented = true; } });
+        if (!ePrevented) problems.push('status-board.html: shortcut "e" did not preventDefault()');
+        let gPrevented = false;
+        doc.dispatchEvent({ type: 'keydown', key: 'g', bubbles: true, target: doc.body, preventDefault() { gPrevented = true; } });
+        if (!gPrevented) problems.push('status-board.html: shortcut "g" did not preventDefault()');
+
+        // Test storage failure warning
+        run.setStorageBroken(true);
+        general.value = 'Check docs too';
+        general.dispatchEvent({ type: 'input', bubbles: true, target: general });
+        if (!/NOT SAVED/i.test(status.textContent)) problems.push('status-board.html: missing NOT SAVED warning when localStorage throws');
+
+        // Test Copy my answers fallback output (EASYTALK REPLY)
+        run.setStorageBroken(false);
+        copyBtn.click();
+        // Flush rejected clipboard promise microtasks synchronously isn't needed if fallback ran, but check via tick?
+        // Wait: writeBoard is synchronous, so test without clipboard object (same code path) if promise is pending.
+        if (!fallback.value) {
+          run.ctx.navigator.clipboard = undefined;
+          copyBtn.click();
+        }
+        if (!/^EASYTALK REPLY:/m.test(fallback.value) || !/^Not read/m.test(fallback.value)) {
+          problems.push('status-board.html: Copy my answers did not produce EASYTALK REPLY with Not read line');
+        }
+        if (!fallback.value.includes('General: Check docs too')) {
+          problems.push('status-board.html: EASYTALK REPLY dropped General comment');
+        }
+
+        // Test v0.38.0 draft restore across rebuilds
+        const savedKey = [...run.store.keys()].find((k) => k.startsWith('sigmawritegui:'));
+        if (!savedKey) {
+          problems.push('status-board.html: did not save draft under sigmawritegui:<title>');
+        } else {
+          const cardId = firstCard.getAttribute('data-sw-card') || firstCard.dataset.id;
+          const legacyDraft = JSON.stringify({
+            any: 'Restored general note',
+            c: { [cardId]: { r: true, t: 'Restored card note', v: [] } },
+          });
+          const run2 = runHtmlPage(board, { storageInit: { [savedKey]: legacyDraft } });
+          const restoredGeneral = (run2.doc.querySelector('[data-sw-general]') || run2.doc.querySelector('#any'))?.value;
+          const restoredCard = (run2.doc.querySelector(`[data-sw-card="${cardId}"]`) || run2.doc.querySelector('.card'));
+          const restoredNote = restoredCard?.querySelector('textarea')?.value;
+          if (restoredGeneral !== 'Restored general note' || restoredNote !== 'Restored card note') {
+            problems.push('status-board.html: failed to restore v0.38.0 draft on reload');
+          }
+        }
+      }
+    }
   }
   if (!result.includes('status-board.html')) problems.push('reply: missing board link');
   return problems;

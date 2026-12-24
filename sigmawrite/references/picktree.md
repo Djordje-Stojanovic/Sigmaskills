@@ -47,11 +47,11 @@ His picks go to `$board/answers/DISK-MODELS.json`. The `pick` field holds the sa
 
 ## Anywhere else
 
-One self-contained HTML file. It needs no server and no network:
+One self-contained offline HTML file (adapt `:root` tokens to `DESIGN.md` if present; keep the script and reply format intact):
 
     python3 <skill>/scripts/picktree.py tree.json -o picks.html
 
-He opens it, picks, and presses Copy my picks. If the browser blocks the clipboard, the page shows the text in a box for him to copy by hand. He pastes back:
+He opens it, picks, and clicks Copy my picks (with a visible fallback box if clipboard fails). He pastes back:
 
     PICKTREE REPLY: Models on the GPU server
     delete: /home/me/models/old-tts (20 GB) “too big”

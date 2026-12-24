@@ -1,67 +1,42 @@
 # Amazon Memo
 
-Build a self-contained HTML decision memo for a tough project, architecture, product, or strategy choice. Read this when asked for `/sigmawrite amazon memo`, `amazonmemo`, `amazon style memo`, `amazon decision`, `bezos memo`, `6-pager`, `4-pager`, or a decision memo.
+Design a self-contained offline HTML decision memo for a tough project, architecture, product, or strategy choice. Read this when asked for `/sigmawrite amazon memo`, `amazonmemo`, `amazon style memo`, `amazon decision`, `bezos memo`, `6-pager`, `4-pager`, or a decision memo.
 
 ## Co-design philosophy
 
-Every memo combines three disciplines:
-
-1. **Bezos — narrative clarity.** Write complete narrative prose with clear topic sentences in each paragraph. Full sentences expose weak logic that slide bullets hide. Make the memo self-sufficient so a sharp reader outside the thread can decide cold. Be brutally honest about baselines, failures, and trade-offs: seek truth, not salesmanship.
-2. **Musk — five-step anti-bloat.** Question the premise, delete filler ruthlessly, and simplify. **Never pad to six pages.** Scale length strictly to the weight of the choice:
+1. **Bezos — narrative clarity.** Write complete prose with clear topic sentences so a sharp outsider can decide cold; state baselines, failures, and trade-offs bluntly.
+2. **Musk — five-step anti-bloat.** Question the premise, delete filler, and scale length strictly to the choice — never pad to six pages:
    - **1 page (~400–600 words):** simple, focused decision.
-   - **2–4 pages (~900–2,000 words):** complex choice with meaningful trade-offs.
+   - **2–4 pages (~900–2,000 words):** complex choice with real trade-offs.
    - **5 pages (~2,100–2,600 words):** only for 10–20 tightly coupled items that cannot be decided separately.
    - **Hard split rule:** if a task holds **more than 10 independent decisions**, split it into two separate memos or tickets unless the user explicitly asks for all of them in one file.
-3. **Jensen — top-5 signal density + executive framing.** Lead with the bottom line, the decision ask, and the top 3–5 facts that swing the verdict. Pair with [questioning.md](questioning.md) (BLUF, Minto SCQA, 1-3-1) so the ask lands in the first 30 seconds.
+3. **Jensen — top-5 signal density + executive framing.** Lead with the bottom line, decision ask, and top 3–5 deciding facts. Pair with [questioning.md](questioning.md) (BLUF, Minto SCQA, 1-3-1).
 
-### Clarity hygiene
-
-- **Zero swapped pronouns:** `"you"` always means the reader/decision-maker; `"I"` always means the author/agent.
-- **Zero unexplained internal jargon:** drop internal filenames, ticket codes, and abbreviations unless they change the decision; when a real term or file matters, explain its role in plain words on first mention.
-- **Facts from verified sources only:** separate measured facts from estimates and open unknowns.
+Clarity hygiene: `"you"` = reader, `"I"` = author (zero swapped pronouns); drop unexplained internal filenames or jargon; separate verified facts from estimates and omit internal troubleshooting notes.
 
 ## The four required sections
 
-Adapt the Bezos six-pager into four tight sections (1–4 pages total; 5 pages only under the coupled-items rule above):
+1. **Executive BLUF & Decision Ask** — exact decision needed now, `#1` pick, why it matters, cost of delay, and top 3–5 deciding signals.
+2. **Current State & Hard Facts** — honest narrative baseline, hard constraints (budget, latency, time, dependencies), what worked, and what failed.
+3. **Visual Option Comparison & Trade-Offs** — at least one inline SVG visual tailored to the actual trade-off (comparison chart, architecture diagram, timeline, or matrix) plus side-by-side Pros & Cons.
+4. **4 Proposed Best Ways + 5th Custom Input** — rank **4 concrete solutions** (`#1` Recommended through `#4`), each stating a sharp thesis, concrete **Pros** and **Cons**, **Effort**, **Cost** (state both), and **Reversibility** (`Two-way door`, `Partial`, or `One-way door`), followed by a **5th Custom Input Box** with **Copy Formatted Decision**.
 
-1. **Executive BLUF & Decision Ask**
-   - State the exact decision required right now, your `#1` recommendation, why it matters, and the cost of delaying.
-   - Surface the top 3–5 deciding signals at the top so the reader grasps the stakes immediately.
-2. **Current State & Hard Facts**
-   - Give an honest narrative baseline: what exists today, hard constraints (budget, latency, time, dependencies), what already worked, and what failed or broke.
-   - Back claims with concrete figures; label any estimate or gap clearly.
-3. **Visual Option Comparison & Trade-Offs**
-   - Include at least one decision-supporting inline visual: a visual comparison matrix with scored trade-off bars, a horizontal SVG comparison chart, a milestone timeline, or a clean inline SVG architecture diagram. Every visual must clarify a real trade-off; skip decorative filler.
-   - Present clear **Pros & Cons** for each path side by side so no option gets a soft pitch.
-4. **4 Proposed Best Ways to Solve the Problem + 5th Custom Input**
-   - Rank **4 concrete solutions** from `#1` (Recommended) through `#4`. Every option includes:
-     - a sharp thesis explaining the approach;
-     - concrete **Pros** and **Cons**;
-     - **Cost / Effort** (time, money, complexity);
-     - **Reversibility** (`Two-way door`, `Partial`, or `One-way door`).
-   - Provide a **5th Custom Input Box** where the reader can type their own direction, blend options, or add conditions to a ranked pick, then click **Copy Formatted Decision** to copy a clean reply back to chat.
+## Standalone HTML deliverable (designed on demand)
 
-## Visual standalone HTML deliverable
+Deliver one self-contained HTML file with zero external assets (stylesheets, scripts, fonts, images; normal links are fine):
 
-Deliver **one self-contained HTML file** with zero external CDN requests, zero required servers, and full offline readability:
+- **Ephemeral output path** (keep out of tracked repo folders; no personal paths):
+  - `$TMPDIR/sigma-memos/<slug>-memo.html` (macOS/Linux; fall back to `/tmp/sigma-memos/`) or `%TEMP%\sigma-memos\<slug>-memo.html` (Windows), **or**
+  - The project's gitignored `.scratch/memos/<slug>-memo.html` when `.scratch/` is ignored.
+- **Design from the content:** design layout, typography (`~16px / 1.65`, `<= 68ch` prose measure, tabular numbers), palette, and inline SVG visuals to fit the decision and the project's `DESIGN.md` when present — never reuse one fixed template. Support automatic light/dark (`prefers-color-scheme`), `@media print`, `1440 px` and `390 px` layouts, and `>= 44 px` touch targets on mobile.
+- **Behavior runtime:** inline [scripts/page-runtime.js](../scripts/page-runtime.js) (zero CSS, zero layout) and call `SigmaPage.memo({ title })`. Wire your markup with `data-sw-option="<1..5>"`, `data-sw-title="<label>"`, `data-sw-rec` (on `#1`), radio `name="memo-choice"` `value="1".."5"`, `data-sw-notes` (custom/tweaks textarea), `data-sw-readout` (live selection readout), `data-sw-status` (save state / warning), `data-sw-copy` (`Copy Formatted Decision`), `data-sw-fallback` (manual-copy textarea), `data-sw-print` (Print / PDF button), and `data-sw-theme` + `data-sw-theme-label` (remembered light/dark toggle).
+- The runtime handles card-click selection, live readout, keys `1`–`5` (`5` focuses notes) and `Ctrl/Cmd+Enter`, Print/PDF, remembered theme (`sigmamemo:theme`), verified drafts under `sigmamemo:<title>` (`{choice, notes}`, warning `"Draft not saved in this frame — copy before closing"` if storage fails), `#5` empty-note guard, and clipboard fallback. Without the script (for example a pasted chat dump), implement the same contract and storage keys. Escape untrusted HTML and `<` as `\u003c` in inline `<script>`.
+- **Verify rendered:** when a browser tool is available, open the built memo at `1440 px` and `390 px` in light and dark mode, test selection, draft reload, and **Copy Formatted Decision**, and run `SigmaPage.check()` at both widths until it returns `[]` (it names clipped and overlapping chart labels).
+- **Non-HTML fallback:** if local HTML cannot be delivered, output the standalone HTML as an artifact/canvas or emit the four sections in Markdown with `#1`–`#4` and `#5 Custom`.
 
-- **Universal ephemeral output path:** write the file to a trashable/ephemeral folder:
-  - OS temp directory: `$TMPDIR/sigma-memos/<slug>-memo.html` (macOS/Linux; fall back to `/tmp/sigma-memos/`) or `%TEMP%\sigma-memos\<slug>-memo.html` (Windows), **or**
-  - The project's gitignored `.scratch/memos/<slug>-memo.html` when working inside a repo that ignores `.scratch/`.
-  - Keep memos out of permanent tracked repo folders and avoid hardcoded personal paths.
-- **Editorial craft:** readable modern sans typography (`16px / 1.7` body, `<= 68ch` prose measure, tabular numbers on metrics), balanced spacing, subtle 1px hairlines, restrained emerald accent (`#047857` light / `#34d399` dark) with semantic status badges, automatic light/dark palette (`prefers-color-scheme`) plus a manual toggle, print-ready `@media print` styling, and `>= 44px` touch targets.
-- **Template:** resolve [memo-template.html](../memo-template.html) relative to this installed skill's directory (keep the installed template untouched). Copy it to the ephemeral path and replace only the `MEMO` object at the top of the file.
-  - Escape quotes, backslashes, line breaks, and `<` as `\u003c` inside JS string literals so content cannot break the script block.
-  - Give each memo a unique `title` so browser draft storage (`localStorage`) stays isolated per decision.
-  - Use `comparison.bars` for the auto-rendered inline SVG trade-off chart (keep `comparison.metrics` at 6 or fewer and `bars[].name` at 24 characters or fewer so labels stay crisp; longer names truncate with a tooltip), and optionally `comparison.diagramSvg` for a bespoke agent-authored inline SVG diagram (timeline, architecture, or flow).
-  - Set `recommended: true` on the single recommended entry in `options` (always `#1`); the template derives chart highlights, matrix row shading, and the default selection from that one flag. Include both `effort` and `cost` on every option card.
-  - If the host environment cannot deliver local HTML files (for example a web chat using `dump/sigmawrite.md`), output the same standalone HTML document as an HTML artifact/canvas or emit the four structured sections cleanly in Markdown with the ranked `#1`–`#4` options and a prompt for `#5 Custom`.
+## Chat handoff and reading replies
 
-### Chat handoff and reading replies
-
-When delivering the HTML file, send its clickable path/link plus 2–4 crisp lines in chat stating the decision ask, your `#1` pick, and how to reply.
-
-When the reader clicks **Copy Formatted Decision** and pastes the block back, it looks like:
+Send the clickable path/link plus 2–4 crisp lines naming the decision ask, your `#1` pick, and how to reply.
 
 ```text
 MEMO DECISION: Storage backend for offline sync
@@ -69,7 +44,7 @@ Choice: #1 — Local SQLite with batched upload (Recommended)
 Notes / Tweaks: Cap batch size at 5 MB and add a manual retry button.
 ```
 
-Or for a custom direction:
+Custom direction:
 
 ```text
 MEMO DECISION: Storage backend for offline sync
@@ -77,4 +52,4 @@ Choice: #5 — Custom Decision
 Notes / Tweaks: Keep IndexedDB for v1, revisit SQLite only if sync errors exceed 1%.
 ```
 
-Act on the chosen option and every note/tweak verbatim. If a note leaves an open detail that changes implementation, ask one tight follow-up using [questioning.md](questioning.md).
+Act on the chosen option and every note/tweak verbatim; if an open detail blocks implementation, ask one tight follow-up using [questioning.md](questioning.md).

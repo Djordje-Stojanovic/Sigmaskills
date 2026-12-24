@@ -36,6 +36,11 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 - **`sigmacreatetext`: a printed book for Amazon KDP, without another tool (#505).** `scripts/store_book.py` prints the page size, margins and spine to design to (`spec`), makes the print cover with back, spine and front, a proof picture and the ebook cover (`cover`), and checks a finished PDF against the store's rules (`check`): page size, bleed, page count, margins, fonts, type size, picture resolution. The numbers sit in `store_book.json`, each with its KDP help page, read on 2026-12-23. Section 9.3 now covers the whole route; a local book engine is an option, no longer a need.
 
+### Changed
+
+- **`sigmawrite`: design GUI boards and Amazon memos on demand instead of filling fixed templates (#507).** Deleted `sigmawrite/template.html` and `sigmawrite/memo-template.html`, and added a zero-CSS behavior runtime (`sigmawrite/scripts/page-runtime.js`) that preserves v0.38.0 `localStorage` draft and theme compatibility (`sigmawritegui:<title>`, `sigmamemo:<title>`, `sigmamemo:theme`), keyboard shortcuts without key leaks, storage-failure warnings, Print/PDF, and `EASYTALK REPLY` / `MEMO DECISION` copy fallbacks across any custom page look. `references/gui.md` and `references/amazon-memo.md` specify outcome, content- and `DESIGN.md`-driven design, and real-browser verification at `1440 px` and `390 px` in light and dark modes. `scripts/eval-contracts.js` (`writeBoard`) executes board behavior in a DOM harness instead of checking template equality; `docs/evals.md` and `sigmacreatetext` are updated to match.
+- **`sigmacreate` and `sigmamusk`: less hardcoding and shared top-model principles (#507).** `sigmacreate/SKILL.md` encodes outcome-and-contract-first skill design, pruning broad style rules, on-demand rendered verification, scoped checks, and self-contained local/fallback install roots (with Codex skill folders added to `registry/harnesses.md` and synced). `sigmamusk/references/report.md` replaces the hardcoded 8-theme list with content- and `DESIGN.md`-driven HTML reports (private artifact or OS temp fallback, zero external assets) verified in a browser, and `sigmamusk/SKILL.md` trims repeated prose.
+
 ## [0.38.0] — 2026-12-22
 
 ### Added

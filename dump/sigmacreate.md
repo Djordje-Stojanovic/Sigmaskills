@@ -6,91 +6,90 @@ The files this skill would load on demand follow the main text, each under a "Fi
 
 # SigmaCreate
 
-Make one skill and leave it working: written, installed, and picked up by a fresh agent. A skill is the instructions an agent loads when its description matches the request. The description is read on every turn; the body only when the skill runs. So the description decides when the skill fires, and every line of the body has to change what the agent does.
+Make one skill and leave it working: written, installed, and picked up by a fresh agent. A skill's description loads on every turn; its body loads only when the skill fires. Keep the core short and static-first, pull detail on demand, and keep only lines that change what the agent does.
 
-There are two routes:
+Two routes:
 
-- **Public.** A skill strangers install, like the Sigma skills. It names no person, machine, account, host or key. It ends in the skill repo it is published from.
-- **Local.** A skill for one project, one repo or one machine. It may name that place's own paths, commands and words. It ends where that place's agent loads skills.
+- **Public:** a skill strangers install, like the Sigma skills. No personal names, hosts, paths, accounts, or keys; lands in the skill repo it publishes from.
+- **Local:** a skill for one project, repo, or machine; may name local paths, commands, and terms; lands where that place's agents load skills.
 
 ## 1. Pick the route and find out
 
-Take the route from the request: publishing, "for everyone" or a skill repo as the target mean public; this repo, this machine, or a path or command of this place mean local. Ask only when nothing says which.
+Take the route from the request (publishing / "for everyone" / a skill repo → public; this repo / machine / local path → local); ask only if neither is clear.
 
-Then find out before you ask: the chat first (a workflow already done here is the best draft, with every correction the person made), then the target repo's `AGENTS.md` or `CLAUDE.md` and two of its skills (house style, and the lists a new skill must join), then the skills already installed (when one already does the job, improve it instead). Ask one message at most (BLUF + SCQA + 1-3-1 from SigmaWrite's `references/questioning.md`), holding only what none of these showed: usually the words people will type to start it, and what done looks like.
+Inspect before asking: the current chat (a completed workflow with user corrections is the best draft), the target repo's `AGENTS.md` / `CLAUDE.md` and two existing skills (house conventions and registries), and installed skills (improve an existing one instead of duplicating it). Ask at most one message (BLUF + SCQA + 1-3-1 from SigmaWrite's `references/questioning.md`) for what none of those answered — usually trigger words and what done looks like.
 
-**Done when** you can write the route, the name, three prompts that must start the skill, and one near prompt that must start a different one.
+**Done when** you have the route, name, three prompts that must trigger the skill, and one near prompt that must not.
 
 ## 2. Write it
 
-One folder, named like the skill: lowercase, hyphens, at most 64 characters. Inside, one `SKILL.md`:
+One folder named after the skill (lowercase, hyphens, `<= 64` chars) holding `SKILL.md`:
 
 ```markdown
 ---
 name: <folder name>
-description: 'Use when <the words people say>. <What it does, in a few words>. Do not use for <the nearest neighbour> (<its name>).'
+description: 'Use when <words people say>. <What it does, briefly>. Do not use for <nearest neighbour> (<its name>).'
 ---
 
 # <Title>
 
-<One paragraph: what it makes, and when it is done.>
+<One paragraph: the outcome and how to verify it.>
 
 ## 1. <First step>
-<What to do.> **Done when** <a check anyone can see>.
+<What to achieve.> **Done when** <an observable check>.
 ```
 
-- **The description** is at most 1024 characters, quoted, and best under 300. Every installed skill's description loads on every turn, and hosts shorten or drop descriptions when the list outgrows their budget. Put the trigger words first, one per distinct case: two words for the same case cost load and add nothing. It says when to use the skill, never the steps: an agent that reads a summary follows the summary.
-- **Each step** ends on a done check you can observe: a file exists, a command prints a line, a count is zero. "Understood" is not a check.
-- **Say the target.** "Write one-line comments" works; "do not write long comments" puts long comments in the agent's mind.
-- **Cut every sentence the agent would obey anyway.** It is capable; write what it cannot guess: the house rule, the reason behind a choice, the trap no config shows.
-- **Split only where it earns it.** A part only some runs need goes to `references/<part>.md`, with a line in `SKILL.md` saying when to read it. A step that must give the same result every time becomes a script. Everything else stays in the one file, under 500 lines.
-- **A field of knowledge is a map plus files.** When the skill carries what books, standards or a large API say, `SKILL.md` is a short table of areas (about 100 lines) that tells the agent to read only the one to three area files a task needs. Each area is one `references/<area>.md` of at most 10,000 tokens, written in your own words with the sources credited. An area with no source read yet is one table row marked open, never an empty file.
+Design principles:
 
-When the target repo has its own shape (an `agents/openai.yaml`, a personal block, a description pattern), follow it: the house rule wins.
+- **Description:** quoted, `<= 1024` chars (best under 300). Front-load one trigger per distinct branch; say *when* to use the skill, never a step summary.
+- **Outcome and contract over fixed recipes:** state the user outcome, the exact contracts callers rely on (data shapes, reply formats, invariants), and how to verify done — leave implementation open so capable models find the best path instead of filling boilerplate.
+- **Prune broad style rules and templates:** delete generic formatting, coding-style, or layout prescriptions one at a time until removing a line changes results. For pages or visuals people see, design on demand from the content and any project `DESIGN.md`, and require opening the rendered result (desktop + mobile, light + dark) to fix the weakest part rather than shipping one fixed template or canned theme menu.
+- **Positive targets and independent judgment:** name what to do ("write one-line comments") rather than banning the alternative; state that the agent should weigh challenges on evidence, keep internal notes out of user-facing messages, and on a partial blocker finish the unblocked work and report what is open.
+- **Scoped checks:** run targeted checks for what changed while iterating, and the full suite once at the end.
+- **Progressive disclosure:** keep the static core short (`< 500` lines). Move branch-only detail into `references/<part>.md` with a clear trigger line in `SKILL.md`; turn deterministic mechanical work into a script. For a large knowledge area, make `SKILL.md` a ~100-line map pointing to focused `references/<area>.md` files (`<= 10,000` tokens each, sources credited).
+
+Match the target repo's house shape (`agents/openai.yaml`, personal block, registries) when present.
 
 **Done when** the folder holds `SKILL.md` plus only the files a step points to.
 
-## 3. Test it on a fresh agent
+## 3. Test on a fresh agent
 
-Give a fresh agent, with no memory of this chat, one of the three prompts and the skill. Then give the same prompt to an agent without it. Keep a line only if the two answers differ because of it. When both agents do the same, the line was a no-op: delete it. When the agent with the skill goes wrong, fix the line it misread and run the prompt again.
+Run one trigger prompt on a fresh agent with the skill and without it. Keep a line only if it changes the result; delete no-op lines and fix any line misread. Also run the near prompt to confirm it does not trigger.
 
-**Done when** one prompt run with the skill does the job, and the near prompt does not start it.
+**Done when** a trigger prompt succeeds because of the skill and the near prompt stays off it.
 
-## 4. Public route: the clean check
+## 4. Public route: clean check
 
-A public skill holds no personal data. Collect what would identify this person and machine, including every host in `~/.ssh/config`, then search the skill folder for it and for the usual shapes:
+Collect identifiers for this person and machine (including `~/.ssh/config` hosts) and scan the skill folder for leaks, private paths, emails, private IPs, and tokens:
 
 ```bash
 skill=<skill folder>; me=$(mktemp)
 { git config user.name; git config user.email; gh api user -q .login; hostname; whoami
   awk '/^Host /{for(i=2;i<=NF;i++)print $i}' ~/.ssh/config; } 2>/dev/null | grep -vE '^$|[*?]' | sort -u > "$me"
-grep -rniwE "$(paste -sd'|' "$me")" "$skill"   # one pattern: Git Bash grep aborts on -i with -f
+grep -rniwE "$(paste -sd'|' "$me")" "$skill"
 grep -rniE '\b[A-Za-z]:[/\][[:alnum:]]|/home/[a-z]|/Users/[a-z]|[[:alnum:]._%+-]+@[[:alnum:].-]+\.[a-z]{2,}|\b(10(\.[0-9]{1,3}){3}|192\.168(\.[0-9]{1,3}){2}|172\.(1[6-9]|2[0-9]|3[01])(\.[0-9]{1,3}){2})\b|ghp_|github_pat_|sk-[A-Za-z0-9]|AKIA|BEGIN [A-Z ]*PRIVATE KEY' "$skill"
 ```
 
-The drive pattern flags every Windows path (`C:\Users\`, `C:/Users/`, `D:\work\`), not only home folders.
+Run the repo's own private-name test too, if it has one; replace any hit with a neutral placeholder.
 
-Run the target repo's own private-name check too, if it has one. Replace each hit with a placeholder (`<project>`, `~/repos/<name>`, `you@example.com`) or a word that fits anyone.
-
-**Done when** both searches print nothing, or each line left is a placeholder you can name.
+**Done when** both searches are empty (or every match is an intentional placeholder).
 
 ## 5. Install and prove it
 
-**Public:** list the skill everywhere the repo's `AGENTS.md` says a new skill goes (manifest, tests, README, install docs, changelog), run the repo's test command, and ship it through the repo's own flow. Then install it with the repo's installer, or copy the folder to `~/.agents/skills/<name>/`, `~/.claude/skills/<name>/` and `~/.gemini/config/skills/<name>/` (Antigravity).
+- **Public:** register the skill everywhere the repo's `AGENTS.md` requires (manifest, tests, docs, changelog), run the test suite once, ship through the repo's flow, and install with its installer — or, if the repo has no installer, copy the folder to `~/.agents/skills/<name>/`, `~/.claude/skills/<name>/`, and `~/.gemini/config/skills/<name>/`.
+- **Local:** install the folder where that place's active hosts load skills: `.claude/skills/<name>/` and `~/.claude/skills/<name>/` for Claude Code; `.agents/skills/<name>/` and `~/.agents/skills/<name>/` for Codex, Pi, Cursor/Grok, DeepSeek Harness, and OpenCode; `.agents/skills/<name>/` and `~/.gemini/config/skills/<name>/` for Antigravity (see [harnesses.md](references/harnesses.md) for host-specific folders, Windows junction rules, and other hosts). Project skills live in the repo; machine skills stay local.
 
-**Local:** copy the folder where the agents of that place load skills. Find which agents run there (their config folders, the user's words). Claude Code reads `.claude/skills/<name>/` (project) and `~/.claude/skills/<name>/` (machine); Codex, pi and most others read `.agents/skills/` and `~/.agents/skills/`. Antigravity (app, `agy`, T3 Code's Antigravity) reads `.agents/skills/` and `~/.gemini/config/skills/<name>/`; which versions also read `~/.agents/skills/`, and why that copy must be a real folder on Windows: [harnesses.md](references/harnesses.md#antigravity-and-gemini-the-1x4x-quota-rule). To load a whole shared folder instead of copies, list it once in `~/.gemini/config/skills.json`: `{"entries": [{"path": "<absolute folder>"}]}`. For any other agent, the Sigma installer's host list (`registry/agent-hosts.json` in the Sigmaskills repo) or the agent's own docs name the folder. A project skill goes into that repo's git with the change it belongs to; a machine skill stays on the machine.
+Prove a fresh agent discovers it via the harness's headless command in [harnesses.md](references/harnesses.md): `<headless command> "List the names of the skills you can use, one per line." < /dev/null | grep '<name>'`.
 
-Prove that a fresh agent sees it: start it headless in the target folder with closed input and ask for its skills: `<headless command> "List the names of the skills you can use, one per line." < /dev/null | grep '<name>'`. The headless command of each harness is in [harnesses.md](references/harnesses.md).
-
-**Done when** the name comes back from a fresh agent on every machine the skill is meant for.
+**Done when** the skill name prints from a fresh agent on every target machine.
 
 ## Report
 
-The name to type, the route, where it landed, the three prompts and the near one, the clean check output (public), and the proof line per machine.
+Name to invoke, route, destination, the three trigger prompts and near prompt, clean-check result (public), and discovery proof per machine.
 
 ## Sources
 
-Built from five skill-creator skills, rewritten, no text copied: Matt Pocock's [writing-for-agents](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md) and [write-a-skill](https://github.com/mattpocock/skills/blob/ab7196a1584ac60688aeb63cf0b56a5114c4a6f3/skills/productivity/write-a-skill/SKILL.md), Anthropic's [skill-creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md), obra's [writing-skills](https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md) and OpenAI's [skill-creator](https://github.com/openai/skills/blob/main/skills/.system/skill-creator/SKILL.md).
+Distilled from Matt Pocock's [writing-for-agents](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md) and [write-a-skill](https://github.com/mattpocock/skills/blob/ab7196a1584ac60688aeb63cf0b56a5114c4a6f3/skills/productivity/write-a-skill/SKILL.md), Anthropic's [skill-creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md), obra's [writing-skills](https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md), and OpenAI's [skill-creator](https://github.com/openai/skills/blob/main/skills/.system/skill-creator/SKILL.md).
 
 ---
 
@@ -162,7 +161,7 @@ T3 Code drives other harnesses (Claude Code, Codex, Grok Build [formerly Cursor 
 ## Harness quick notes
 
 - **Claude Code (`2.1.354`):** Native project `AGENTS.md` loads on v2.1.277+ (v2.1.281+ everywhere; `/cd` & subfolder hook fixes in 2.1.346) whenever no `CLAUDE.md`/`.claude/CLAUDE.md`/`CLAUDE.local.md` sits in cwd or above (user `~/.claude/CLAUDE.md` still loads alongside it). Skills load only from `.claude/skills` and `~/.claude/skills` (not `.agents/skills`). Interactive sessions start in `auto` mode; `claude -p` starts in Manual mode (v2.1.302+), so pass `--permission-mode auto` or `--allowedTools`. In `acceptEdits`, `mv` prompts since v2.1.340.
-- **Codex (`0.179.0`):** Multi-agent is on by default via `agents.enabled` (`features.multi_agent` deprecated). `spawn_agent` has no per-subagent `worktree` option (use session-level `codex --worktree` or `codex exec --worktree`). `--full-auto` and `approval_policy = "untrusted"` are removed (use `--sandbox workspace-write` or `--approve-for-me`); `-c`/`--config` is deprecated for non-legacy keys (use `config.toml`); `codex exec` skips project `.codex/` config/hooks/MCP until `--trust` is passed.
+- **Codex (`0.179.0`):** Multi-agent is on by default via `agents.enabled` (`features.multi_agent` deprecated). `spawn_agent` has no per-subagent `worktree` option (use session-level `codex --worktree` or `codex exec --worktree`). Reads `.agents/skills` and `~/.agents/skills`. `--full-auto` and `approval_policy = "untrusted"` are removed (use `--sandbox workspace-write` or `--approve-for-me`); `-c`/`--config` is deprecated for non-legacy keys (use `config.toml`); `codex exec` skips project `.codex/` config/hooks/MCP until `--trust` is passed.
 - **DeepSeek Harness (`dsh` `0.3.0-rc.4`):** Native multi-level named subagent tree (`subagent`, `subagent_fork`, `list_agents`, `send_message`, `interrupt_agent`, `wait_agent`) works in `web`, `desktop`, `acp` and `headless` profiles. Reads `.dsh/skills`, `.agents/skills`, `~/.dsh/skills` (`$DSH_HOME/skills`) and `~/.agents/skills` (`$DSH_AGENTS_HOME/skills`). On T3 Code, runs via local ACP (`driverKind: "acpRegistry"`, `dsh --profile acp`); on Windows, T3 launches ACP without a shell so point at the Node/Electron executable and CLI script rather than `dsh.cmd`.
 - **Cursor / Grok Build (`agent` `2026.12.14`, `grok` `2.0.13`, `@cursor/sdk` `1.6.1`):** Two CLIs exist (`agent`/`cursor-agent` and unified `grok` v2.0+ via `cursor-agent update --channel grok`). `~/.agents/skills` is the one global skill folder both read (plus `.agents/skills`, `.cursor/skills`, `.grok/skills`). In T3 Code (`providerInstanceId: "cursor"`, display name **Grok Build**), native `Task` subagents are read-only; on Windows the SDK has no filesystem sandbox (use **Full access** for unattended runs).
 - **OpenCode (`2.6.6`):** V2 (`@opencode/cli`) is a separate package from legacy V1 (`opencode-ai` 1.19.x; never run both side by side against one DB). `subagent` always runs in the background (v2.3.0+) with no per-call `worktree` option (use `opencode run -w`, `worktree_create` + `opencode.session.move`, or T3 `delegate_task`). Reads `.opencode/skills`, `.agents/skills`, `.claude/skills`, `~/.config/opencode/skills`, `~/.agents/skills`, `~/.claude/skills`.
