@@ -32,6 +32,12 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.39.1] — 2026-12-24
+
+### Changed
+
+- `sigmamusk` has no modes, sizes or flags to type any more (`cut`, `reset`, `--fast`, `--demon`). Say what is on your mind: it works out whether something is stuck, planned, badly designed or bloated, says the real problem back, and asks only what would change the plan. The Algorithm's full reasoning is back, and `voice.md` has general Musk lines by situation, each with its source. (#510)
+
 ## [0.39.0] — 2026-12-24
 
 ### Added
@@ -1231,7 +1237,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.0...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.1...HEAD
+[0.39.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.0...v0.39.1
 [0.39.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.38.0...v0.39.0
 [0.38.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.37.1...v0.38.0
 [0.37.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.37.0...v0.37.1
