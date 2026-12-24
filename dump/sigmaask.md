@@ -64,7 +64,7 @@ Each example shows the reasoning, so read for the method more than the answer.
 - **A plan with open questions.** If many topics are open, SigmaDebug settles them one at a time. If the plan is clear but large, `to-tickets` and then SigmaShip per ticket, or SigmaLoop to run it overnight.
 - **A build that half works.** Check whether one thing is broken or many. One bug: `diagnosing-bugs` first. A flaky test is that same loop, because it needs a command that fails on demand. Then SigmaShip with the regression test. Many unknowns: SigmaReview on the repo.
 - **Before a release.** SigmaReview proves what would hurt users. SigmaTaste plans the visible polish.
-- **A mess** (a repo, a disk or a skill folder that has grown). `/sigmamusk cut` or `/sigmamusk reset`. The scan's duplicate and retired lines are already part of the evidence.
+- **A mess** (a repo, a disk or a skill folder that has grown). `/sigmamusk` and say what has grown. The scan's duplicate and retired lines are already part of the evidence.
 - **Not code** (slides, a video, a stock, a course). Search the registry with the user's words and file types. Recommend the installed skill that fits, or the best one with its install line.
 
 ## The two loops
@@ -88,14 +88,14 @@ Each example shows the reasoning, so read for the method more than the answer.
 
 | Situation | Path | Note |
 |---|---|---|
-| A vague idea, a plan or a feature | `/sigmamusk <target>` → one issue → SigmaShip | `/sigmamusk` alone grills first (3-5 questions). It questions and deletes before it builds. |
+| A vague idea, a plan or a feature | `/sigmamusk` and the idea in your own words → one issue → SigmaShip | It works out the case itself and asks what would change the plan. It questions and deletes before it builds. |
 | A big build, many sessions | `grill-with-docs` → `to-spec` → `to-tickets` → SigmaShip (or `implement`) per ticket | Matt Pocock pack. A foggy greenfield effort: `wayfinder` first. |
 | One bug | `diagnosing-bugs` → regression test → SigmaShip | SigmaDebug says "not for one bug". |
 | Many open topics or doubts | SigmaDebug | Settles one topic at a time. Each fix ships in a background agent through SigmaShip. |
 | The same correction a second time | SigmaCorrect → SigmaShip | It turns the correction into a check or a test. A one-time bug is not a repeat. |
 | Work to run unattended | SigmaLoop → paste the prompt into the host | SigmaLoop writes the prompt and a run file. It never starts the run. |
 | Cloud machines for that work | SigmaCollab | Colab first (CPU, GPU, TPU); boat.dev for what Colab cannot hold; Vast for a GPU Colab refuses. |
-| A bloated repo, machine or setup | `/sigmamusk cut <repo>` or `/sigmamusk reset` | It measures the waste first. The owner decides what stays. |
+| A bloated repo, machine or setup | `/sigmamusk` and what is bloated | It measures the waste first. The owner decides what stays. |
 
 ## What comes after each skill
 
