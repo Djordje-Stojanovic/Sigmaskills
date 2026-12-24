@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import vm from 'node:vm';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
@@ -265,4 +266,16 @@ test('questioning.md defines Decision Card shape and writing/decision skills wir
     const body = fs.readFileSync(path.join(ROOT, skill, 'SKILL.md'), 'utf8');
     assert.ok(body.includes('references/questioning.md'), `${skill}/SKILL.md should cross-reference references/questioning.md`);
   }
+});
+
+test('page-runtime.js check names cut-off and overlapping chart labels', () => {
+  const label = (textContent, left, right) => ({ textContent, getBoundingClientRect: () => ({ left, right, top: 0, bottom: 10, width: right - left }) });
+  const run = (...labels) => {
+    const svg = { getBoundingClientRect: () => ({ left: 0, right: 100, top: 0, bottom: 50 }), querySelectorAll: () => labels };
+    const context = { window: { innerWidth: 100 }, document: { documentElement: { scrollWidth: 100 }, querySelectorAll: () => [svg] } };
+    vm.runInNewContext(RUNTIME, context);
+    return [...context.SigmaPage.check()];
+  };
+  assert.deepEqual(run(label('a', 0, 40), label('b', 50, 90)), []);
+  assert.deepEqual(run(label('a', 0, 60), label('b', 50, 120)), ['overlap: a / b', 'cut off: b']);
 });

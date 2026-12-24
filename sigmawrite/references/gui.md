@@ -55,6 +55,6 @@ General: Check the docs too.
 
 ## Deliver and verify
 
-When a browser tool is available, open the built HTML file before delivery: exercise the controls, inspect `1440 px` and `390 px` screenshots in light and dark mode, and fix the weakest visual or layout flaw first.
+When a browser tool is available, open the built HTML file before delivery: exercise the controls, run `SigmaPage.check()` until it returns `[]` at `1440 px` and `390 px`, inspect the screenshots in light and dark mode, and fix the weakest visual or layout flaw first.
 
 Open boards as their own page (file link or hosted URL), not an inline frame that drops drafts; follow any host artifact/preview contract and reuse the path on updates. If HTML cannot be delivered, send the same ids, groups, options, and prompts in chat and note that interactive controls are unavailable.

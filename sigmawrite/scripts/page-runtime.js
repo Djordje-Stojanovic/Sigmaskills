@@ -353,5 +353,22 @@
     return { formatDecision, update };
   }
 
-  root.SigmaPage = { board, memo, esc };
+  // Author's check, run in a browser before delivery: SVG labels cut off or on top of each other, and sideways scroll.
+  function check() {
+    const problems = [];
+    if (document.documentElement.scrollWidth > window.innerWidth) problems.push("page scrolls sideways");
+    all(document, "svg").forEach((svg) => {
+      const box = svg.getBoundingClientRect();
+      const labels = all(svg, "text").map((t) => ({ s: t.textContent.trim(), b: t.getBoundingClientRect() })).filter((l) => l.b.width);
+      labels.forEach(({ s, b }, i) => {
+        if (b.left < box.left - 1 || b.right > box.right + 1 || b.top < box.top - 1 || b.bottom > box.bottom + 1) problems.push("cut off: " + s);
+        labels.slice(i + 1).forEach((o) => {
+          if (Math.min(b.right, o.b.right) - Math.max(b.left, o.b.left) > 1 && Math.min(b.bottom, o.b.bottom) - Math.max(b.top, o.b.top) > 1) problems.push("overlap: " + s + " / " + o.s);
+        });
+      });
+    });
+    return problems;
+  }
+
+  root.SigmaPage = { board, memo, check, esc };
 })(typeof globalThis !== "undefined" ? globalThis : window);

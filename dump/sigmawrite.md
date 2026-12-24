@@ -84,7 +84,7 @@ Deliver one self-contained HTML file with zero external assets (stylesheets, scr
 - **Design from the content:** design layout, typography (`~16px / 1.65`, `<= 68ch` prose measure, tabular numbers), palette, and inline SVG visuals to fit the decision and the project's `DESIGN.md` when present — never reuse one fixed template. Support automatic light/dark (`prefers-color-scheme`), `@media print`, `1440 px` and `390 px` layouts, and `>= 44 px` touch targets on mobile.
 - **Behavior runtime:** inline [scripts/page-runtime.js](../scripts/page-runtime.js) (zero CSS, zero layout) and call `SigmaPage.memo({ title })`. Wire your markup with `data-sw-option="<1..5>"`, `data-sw-title="<label>"`, `data-sw-rec` (on `#1`), radio `name="memo-choice"` `value="1".."5"`, `data-sw-notes` (custom/tweaks textarea), `data-sw-readout` (live selection readout), `data-sw-status` (save state / warning), `data-sw-copy` (`Copy Formatted Decision`), `data-sw-fallback` (manual-copy textarea), `data-sw-print` (Print / PDF button), and `data-sw-theme` + `data-sw-theme-label` (remembered light/dark toggle).
 - The runtime handles card-click selection, live readout, keys `1`–`5` (`5` focuses notes) and `Ctrl/Cmd+Enter`, Print/PDF, remembered theme (`sigmamemo:theme`), verified drafts under `sigmamemo:<title>` (`{choice, notes}`, warning `"Draft not saved in this frame — copy before closing"` if storage fails), `#5` empty-note guard, and clipboard fallback. Without the script (for example a pasted chat dump), implement the same contract and storage keys. Escape untrusted HTML and `<` as `\u003c` in inline `<script>`.
-- **Verify rendered:** when a browser tool is available, open the built memo at `1440 px` and `390 px` in light and dark mode, test selection, draft reload, and **Copy Formatted Decision**, and fix any overflow, overlap, or clipped label before delivering.
+- **Verify rendered:** when a browser tool is available, open the built memo at `1440 px` and `390 px` in light and dark mode, test selection, draft reload, and **Copy Formatted Decision**, and run `SigmaPage.check()` at both widths until it returns `[]` (it names clipped and overlapping chart labels).
 - **Non-HTML fallback:** if local HTML cannot be delivered, output the standalone HTML as an artifact/canvas or emit the four sections in Markdown with `#1`–`#4` and `#5 Custom`.
 
 ## Chat handoff and reading replies
@@ -917,7 +917,7 @@ General: Check the docs too.
 
 ## Deliver and verify
 
-When a browser tool is available, open the built HTML file before delivery: exercise the controls, inspect `1440 px` and `390 px` screenshots in light and dark mode, and fix the weakest visual or layout flaw first.
+When a browser tool is available, open the built HTML file before delivery: exercise the controls, run `SigmaPage.check()` until it returns `[]` at `1440 px` and `390 px`, inspect the screenshots in light and dark mode, and fix the weakest visual or layout flaw first.
 
 Open boards as their own page (file link or hosted URL), not an inline frame that drops drafts; follow any host artifact/preview contract and reuse the path on updates. If HTML cannot be delivered, send the same ids, groups, options, and prompts in chat and note that interactive controls are unavailable.
 
