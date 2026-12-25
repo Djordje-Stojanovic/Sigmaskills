@@ -32,6 +32,8 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.39.3] — 2026-12-25
+
 ### Fixed
 
 - `sigmasetup/scripts/house.mjs` now respects `<!-- sigmasetup: local -->` on `copy` house files so a repo-owned `DESIGN.md` exits `0` on `check` and is never overwritten by `apply`; `sigmasetup` deduplicates `DESIGN.md` in step 3, documents `.agents/skills/design-<brand>/DESIGN.md`, uninstalls temporary brand skills after copying/blending, and includes the uninstall command in Undo. (#515)
@@ -1251,7 +1253,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.2...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.3...HEAD
+[0.39.3]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.2...v0.39.3
 [0.39.2]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.1...v0.39.2
 [0.39.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.0...v0.39.1
 [0.39.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.38.0...v0.39.0
