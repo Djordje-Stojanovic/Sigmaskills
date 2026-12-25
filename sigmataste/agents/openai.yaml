@@ -1,8 +1,8 @@
 interface:
   display_name: SigmaTaste
-  short_description: A ranked taste plan of big visible changes for one target
-  default_prompt: Use $sigmataste to look at this target through the taste lenses,
-    ask one round of questions, and write the taste plan. Do not build the changes.
+  short_description: Taste pass (14 lenses) and agnostic DESIGN.md / design-system setup
+  default_prompt: Use $sigmataste to either run a taste pass (14 lenses, one round of
+    questions, ranked plan) or set up this repo's DESIGN.md and visual check workflow.
 policy:
   products:
   - chatgpt

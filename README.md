@@ -60,7 +60,7 @@ Each skill has one job. Say its name to start it.
 | `sigmacorrect` | Turns a correction you gave twice into a type, a check or a test that fails on the real mistake; docs last. | |
 | `sigmamusk` | Works on your problem the way Musk would. Say what is on your mind (stuck, planning, bloated); it finds the real problem, asks what matters, deletes first. | |
 | `sigmaclimb` | Makes anything you can measure or judge better (a speed, a size, a render, a text), one kept-or-reverted change at a time. A locked script or your own blind picks decide, never a model. Every command has a time cap, so a long run cannot hang. | Python 3 |
-| `sigmataste` | Looks at a page, app, deck, doc, image or film through 14 lenses and writes a ranked plan of visible changes. Plans; never builds. | A browser to see a page |
+| `sigmataste` | Two modes: a 14-lens taste pass (ranked plan of visible changes) and agnostic Design Setup that authors `DESIGN.md` from the 134 `awesome-design-md` brands, 6 optional public design manuals, or your own references, with a lightweight visual check loop. | A browser to see a page |
 | `sigmatour` | A visual tour of any repo in one HTML page. On request it copies the repo first, isolated, and tours the copy. | Python 3, `git`, a browser |
 | `sigmaresearch` | Reads public sources (Reddit, X, Hacker News, GitHub, Stack Overflow, YouTube, arXiv, SEC EDGAR, other languages) and counts only those read in full. | Python 3 |
 | `sigmadeeplook` | Looks inside what an agent cannot read: video, audio, scans, hidden Excel sheets, SQLite, binaries. `--ask` gives one exact answer. | Python 3.10+; optional ffmpeg, tesseract and more (`look.py doctor`) |
@@ -72,7 +72,7 @@ Each skill has one job. Say its name to start it.
 | `sigmacreate` | Makes a new skill, public (proven free of personal data) or local to one repo or machine, and ends with it installed and picked up. | |
 | `sigmacreatearena` | Ranks many options by your taste: blind pairs, Elo per metric. | Python 3, a browser |
 | `sigmaloop` | Writes copy-pastable agent briefs in safe parallel waves, or a loop file (goal, score, what must not break, cap) and prompt for an unattended run (Claude Code, Codex, DeepSeek Harness `dsh`, Antigravity, Pi, T3 Code, Cursor / Grok Build, OpenCode) in three sizes: S one agent, M a crew on worktrees, L a crew on rented machines. Never starts the run. | |
-| `sigmasetup` | Sets up a repo for the packs you installed and syncs your house files (`ENGINEERING.md`, `DESIGN.md`, `AGENTS.md` sections) from your masters. | Node.js |
+| `sigmasetup` | Sets up a repo for the packs you installed, syncs house files (`ENGINEERING.md`, `DESIGN.md`, `AGENTS.md` sections), surfaces `design-md` / custom design-grill setup, and runs an optional setup grill when asked. | Node.js |
 | `sigmafreedom` | Deletes model-written refusals and moral limits from a repo's agent docs; a lint keeps them out. | Python 3 |
 | `sigmacollab` | Runs one job on rented compute: a Google Colab runtime first (CPU, GPU, TPU), a boat.dev box for what Colab cannot hold, or a vast.ai GPU when Colab refuses. Shows the price first and proves the teardown. | The `boat`, `colab` or `vastai` CLI and its account |
 | `sigmavast` | Points to `sigmacollab`. | - |

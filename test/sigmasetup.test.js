@@ -123,6 +123,42 @@ test('sigmasetup asks where the review board is and stores it in docs/agents/iss
   assert.deepEqual(section.match(/https?:\/\/[^\s`]+/g), ['https://review.example.com/<repo>']);
 });
 
+test('sigmasetup surfaces DESIGN.md options (house, design-md pack, custom grill, hybrid) and optional setup grill', () => {
+  const skill = fs.readFileSync(join(root, 'sigmasetup', 'SKILL.md'), 'utf8');
+  assert.match(skill, /## Design setup \(`DESIGN\.md`\)/);
+  assert.match(skill, /awesome-design-md/);
+  assert.match(skill, /sigmataste/);
+  assert.match(skill, /grill/i);
+  const designPack = fs.readFileSync(join(guide, 'design-md.md'), 'utf8');
+  assert.match(designPack, /install design-<brand>/);
+});
+
+test('sigmataste exposes Design setup mode with agnostic public design manuals and awesome-design-md', () => {
+  const skill = fs.readFileSync(join(root, 'sigmataste', 'SKILL.md'), 'utf8');
+  assert.match(skill, /references\/design-systems\.md/);
+  const ref = fs.readFileSync(join(root, 'sigmataste', 'references', 'design-systems.md'), 'utf8');
+  for (const needle of [
+    'Apple HIG',
+    'Google Material Design 3',
+    'Microsoft Fluent 2',
+    'IBM Carbon',
+    'Atlassian Design',
+    'Ant Design',
+    'VoltAgent/awesome-design-md',
+    'sigmadeeplook',
+    'sigmaresearch',
+  ]) {
+    assert.ok(ref.includes(needle), `sigmataste/references/design-systems.md missing "${needle}"`);
+  }
+});
+
+test('sigmaship states full end-to-end autonomy and stale worktree cleanup as default', () => {
+  const skill = fs.readFileSync(join(root, 'sigmaship', 'SKILL.md'), 'utf8');
+  const land = fs.readFileSync(join(root, 'sigmaship', 'references', 'land.md'), 'utf8');
+  assert.match(skill, /Default is everything/);
+  assert.match(land, /stale completed worktrees/i);
+});
+
 test('house files: check finds drift, apply syncs copies and sections in one go, undo puts everything back', async () => {
   const { personalLines, readConfig, plan, apply, undo } = await import('../sigmasetup/scripts/house.mjs');
   const tmp = fs.mkdtempSync(join(os.tmpdir(), 'sigmasetup-house-'));

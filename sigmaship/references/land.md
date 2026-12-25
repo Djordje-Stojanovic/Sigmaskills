@@ -36,7 +36,7 @@ For tickets that must land together, add one `Closes #<n>` line each. Otherwise 
 Check in order; fix any failure and check again:
 
 1. The last review round is clean, and the ledger shows it.
-2. The branch is current with the base: `git fetch origin && git merge-base --is-ancestor origin/<base> HEAD`. If behind, merge the base in (never rebase a pushed branch), run the full checks, and push.
+2. The branch is current with the base: `git fetch origin && git merge-base --is-ancestor origin/<base> HEAD`. If behind, merge `origin/<base>` in (resolve any conflicts cleanly, never rebase a pushed branch), fix any newly failing tests, run the full checks, and push.
 3. CI is green on the head commit, and no review thread is open.
 
 Merge with the repository's convention: squash when it has none (one short-lived branch, one logical change). Use the host's merge so branch protection applies: `gh pr merge <n> --squash --match-head-commit <sha>` (the flag refuses the merge if someone pushed after your check; add `--auto` while required checks still run). The squash subject is the PR title with `(#<n>)`. Never force-push, merge red, or use `--admin` to skip a rule. Never delete a branch you did not create.
@@ -45,7 +45,7 @@ Skip `--delete-branch` while the worktree holds the branch: the local delete fai
 
 Then:
 
-1. Confirm the issue is closed. If `Closes` did not close it, close it with a comment that links the PR.
+1. Confirm every linked issue is closed. If `Closes` did not close one, close it with a comment that links the PR. Check for any unclosed sibling tickets whose acceptance criteria this PR already completed, and close them with the PR link too.
 2. Tick the ticket on the parent map, or comment there with the PR link.
 3. Tick it in your tracker (a file, a board): date, PR number, one line of evidence. An item leaves the open list only when the PR is merged and its branch and worktree are gone.
 4. File each *Follow-up* as a new issue when the user wants them tracked, and link it from the PR.
@@ -62,6 +62,8 @@ git push origin --delete <branch> 2>/dev/null || true   # already gone if the ho
 git fetch --prune origin
 git merge --ff-only origin/<base>     # no checkout, no pull
 ```
+
+Also sweep **stale completed worktrees and local run trash**: list `git worktree list`, check any extra worktree whose branch has a merged PR (and zero uncommitted edits from another active agent), remove it and its merged local branch, and delete temporary scratch/build artifacts left by this run. Never remove a worktree with live uncommitted work from another agent; name it in the report instead.
 
 `--ff-only` refuses safely when another agent's uncommitted files would be overwritten. Report the refusal and leave those files alone. If the host made the worktree with a native tool, remove it with that tool.
 

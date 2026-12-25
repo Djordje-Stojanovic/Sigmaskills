@@ -54,7 +54,7 @@ Needs: any of the 8 first-class harnesses (Claude Code, Codex, DeepSeek Harness 
 
 ### sigmataste
 
-Needs: a browser or renderer for screenshots. Reads `DESIGN.md` when present. Setup: none.
+Needs: a browser or renderer for screenshots. Two modes: 14-lens Taste Pass (reads `DESIGN.md` when present) and agnostic Design Setup (authors `DESIGN.md` from `awesome-design-md`, 6 optional public engineering manuals, or owner references via `sigmadeeplook`/`sigmaresearch`). Setup: none.
 
 ### sigmatour
 

@@ -1,9 +1,9 @@
 interface:
   display_name: SigmaSetup
-  short_description: Set up a repo for the installed packs and sync your house rule files
-  default_prompt: Use $sigmasetup to compare this repo's house files with my masters, find what the
-    installed packs need here, ask one round of questions, and set up what I say yes to, with an undo
-    for every change.
+  short_description: Set up a repo for installed packs, house files, and DESIGN.md choices
+  default_prompt: Use $sigmasetup to check house files, installed packs, and repo DESIGN.md
+    options (house copy, awesome-design-md brand, custom grill, or hybrid), ask one round of
+    questions (or grill when asked), and set up what I approve with an undo for every change.
 policy:
   products:
   - chatgpt

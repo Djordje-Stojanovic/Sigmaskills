@@ -1,20 +1,23 @@
 ---
 name: sigmataste
-description: Use when asked for sigmataste or a taste pass on a page, app, deck, doc, image or film. Asks one round, then writes a ranked plan of visible changes (14 lenses). Do not use to build them or hunt bugs.
+description: 'Use when asked for sigmataste, a taste pass on a page, app, deck, doc, image or film, or to set up or upgrade a repo''s DESIGN.md, design system, tokens and visual check workflow. Asks one round, then either writes a ranked taste plan (14 lenses) or authors DESIGN.md from public design manuals, awesome-design-md brands or your own references. Do not use to ship feature tickets (SigmaShip) or hunt bugs (SigmaReview).'
 ---
 
 # SigmaTaste
 
-Look at one target through taste lenses, ask the owner one round of questions, then write `sigmataste-plan-DD-MM-YYYY.md`: the few changes that make a big visible difference, ranked, each with how to verify it. Then stop. SigmaTaste plans; it does not build. Invoked together with a skill that builds (SigmaShip), it brings its lenses into that run instead: no plan file, no stop.
+One Sigma design skill with two modes. Load only the branch the task needs:
+
+- **Taste pass** (default when reviewing or polishing an existing page, app, deck, doc, image or film): look through 14 lenses, ask one round, write `sigmataste-plan-DD-MM-YYYY.md` with ranked visible changes and how to verify each, then stop. Plans; never builds. Invoked together with a skill that builds (SigmaShip), it brings its lenses into that run instead: no plan file, no stop.
+- **Design setup** (when creating or upgrading `DESIGN.md`, choosing a design system or brand look, unifying design tokens, or setting up a repo's UI workflow — directly or from `sigmasetup`): read [references/design-systems.md](references/design-systems.md) and skip steps 1–5 below. Agnostic to framework, style, model and harness: combines the 134 `awesome-design-md` brand styles, 6 optional public engineering manuals (Apple HIG, Material 3, Fluent 2, IBM Carbon, Atlassian, Ant Design), or your own screenshots, videos (`sigmadeeplook`) and research (`sigmaresearch`), fits consistency to the project, writes `DESIGN.md` + minimal repo pointers, and sets up a lightweight visual screenshot check.
+
+## Taste pass — Operating contract
 
 The bar: a stranger sees the difference before and after. A plan full of small fixes nobody would notice has failed, even when every fix is right.
-
-## Operating contract
 
 - **One file out.** Write only the plan, at the repo root or the path the user names. Change nothing else in the target: no code, no assets, no commit. Close any server you start.
 - **One round.** Ask once (step 2). If the user already answered, or says "use the recommended answers", write without asking; log each answer you took on their behalf as `Ruling:` in the plan.
 - **Lenses are ways of seeing, not scores.** No points, pass marks or fixed counts of findings. A lens that finds nothing big says so in one line.
-- **The target's own brand wins.** Read its style sources first: design tokens, a `DESIGN.md` or brand guide, theme files, the channel or company look. A look the brand chose is identity, never a defect; leaving the brand is a finding.
+- **The target's own brand wins.** Read its style sources first: design tokens, a `DESIGN.md` or brand guide, theme files, the channel or company look. A look the brand chose is identity, never a defect; leaving the brand is a finding. When a target has no `DESIGN.md` and needs one first, offer the Design setup mode.
 - **Evidence from looking.** Base findings on what you saw rendered: a screenshot, the page, a contact sheet of a video, the deck in a browser, the doc as a reader gets it. Anchor each finding (file and line, selector, slide, timestamp, screenshot name). Use whatever render or screenshot tool this host has; when one fails, try another way to see it (a headless browser, an export to image, frames pulled with a video tool). What you still cannot render goes under "Not judged".
 - **Words go to the writing skill.** The prose lens finds what reads as default writing; for the rewrite voice point to `/sigmawrite` (or the installed equivalent) instead of copying its rules.
 
