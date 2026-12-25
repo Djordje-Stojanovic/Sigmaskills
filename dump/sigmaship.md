@@ -6,9 +6,9 @@ The files this skill would load on demand follow the main text, each under a "Fi
 
 # SigmaShip
 
-Take one measurable ticket and ship it: built, reviewed, merged, deployed, and cleaned up. The ticket is the contract. Every step ends on a check you can observe.
+Take one measurable ticket and ship it **fully end to end without intervention**: built, conflicts resolved, failing or slow tests fixed, self-reviewed, merged, docs updated, deployed, and cleaned up (including stale completed worktrees and local run trash). The ticket is the contract. Every step ends on a check you can observe.
 
-**Two endings.** By default SigmaShip merges (step 6). When the user says `sigmaship stop`, `no merge` or `stop before merge`, run steps 1 to 5 the same way, then stop at a green, self-reviewed PR marked ready: skip step 6, keep the branch and the worktree, and report what the owner should check before merging.
+**Default is everything.** Full autonomous ship-to-land (steps 1 to 6) always runs unless the user explicitly asks to stop early (`sigmaship stop`, `no merge`, `stop before merge` — which runs steps 1 to 5 and stops at a green ready PR). Never ask whether to stop at a ready PR when the user simply invoked `sigmaship`.
 
 Read [review-round.md](references/review-round.md) at step 5, and [land.md](references/land.md) at step 6. Use the shell native to the machine that runs you.
 
@@ -55,9 +55,9 @@ Keep the change inside the ticket. Put anything else you notice under *Follow-up
 
 **Blast radius, before you mark it ready.** Tests cover the diff; the break hides outside it. A cut of mentor sources once broke 298 quotes on course pages, and every page still loaded. List what the change removes, renames or reshapes (a file, field, key, id, format, default). Find every reader of each outside the diff: other files, data, generated pages, configs, scripts, other repos on this machine; grep for the name and for the same value spelled as data. Write the one fact the change is safe because of ("no page reads `sources.mentor` any more"), and prove it with code that counts readers or broken items before and after: zero broken is the proof, "it still loads" is not. Put the fact and the command with its output in the ledger under *Blast radius*; a fact you could not prove says `unproven` and stays a review finding.
 
-Decide ambiguities yourself and record each as `Ruling: <decision> — <reason> — <cost if wrong>`. Stop and ask only for irreversible or destructive actions, security-sensitive choices, side effects outside this branch, or a spec that contradicts itself.
+Decide ambiguities yourself and record each as `Ruling: <decision> — <reason> — <cost if wrong>`. Solve merge conflicts, stale branches, failing tests, and sluggish test bottlenecks yourself instead of pausing. Stop and ask only for genuinely destructive actions outside the ticket (deleting repos, leaking secrets) or a spec that contradicts itself.
 
-**Done when:** every criterion is ticked with evidence, the full suite and the type check pass locally, run once now (no red except the named known reds). Update docs or changelog if the repository expects it. Then mark the PR ready.
+**Done when:** every criterion is ticked with evidence, the full suite and the type check pass locally, run once now (no red except the named known reds). Update project docs or changelog whenever behavior changed. Then mark the PR ready.
 
 ## 5. Self-review
 
@@ -79,7 +79,7 @@ Otherwise you have the owner's standing permission to merge once the land checks
 
 After the merge, finish the repository's own follow-through with proof: its deploy step (`<deploy command>`) and one live result, the tracker tick (date, PR number, evidence), and the docs sync when guides changed.
 
-**Done when:** the PR is merged, the issue is closed, the map and tracker are updated, the remote and local branches and the worktree are gone, local `<base>` equals `origin/<base>`, and the deploy proof is shown. Prove each point with the commands in [land.md](references/land.md#verify).
+**Done when:** the PR is merged, every linked issue is closed, the map, docs and tracker are updated, the remote and local branches, the feature worktree, any stale already-merged worktrees, and local run trash are gone, local `<base>` equals `origin/<base>`, and the deploy proof is shown. Prove each point with the commands in [land.md](references/land.md#verify).
 
 Under a run-to-done loop (a `/goal`), the goal line names the printed proof: the verify commands of [land.md](references/land.md#verify). Print their output every turn.
 
@@ -292,7 +292,7 @@ For tickets that must land together, add one `Closes #<n>` line each. Otherwise 
 Check in order; fix any failure and check again:
 
 1. The last review round is clean, and the ledger shows it.
-2. The branch is current with the base: `git fetch origin && git merge-base --is-ancestor origin/<base> HEAD`. If behind, merge the base in (never rebase a pushed branch), run the full checks, and push.
+2. The branch is current with the base: `git fetch origin && git merge-base --is-ancestor origin/<base> HEAD`. If behind, merge `origin/<base>` in (resolve any conflicts cleanly, never rebase a pushed branch), fix any newly failing tests, run the full checks, and push.
 3. CI is green on the head commit, and no review thread is open.
 
 Merge with the repository's convention: squash when it has none (one short-lived branch, one logical change). Use the host's merge so branch protection applies: `gh pr merge <n> --squash --match-head-commit <sha>` (the flag refuses the merge if someone pushed after your check; add `--auto` while required checks still run). The squash subject is the PR title with `(#<n>)`. Never force-push, merge red, or use `--admin` to skip a rule. Never delete a branch you did not create.
@@ -301,7 +301,7 @@ Skip `--delete-branch` while the worktree holds the branch: the local delete fai
 
 Then:
 
-1. Confirm the issue is closed. If `Closes` did not close it, close it with a comment that links the PR.
+1. Confirm every linked issue is closed. If `Closes` did not close one, close it with a comment that links the PR. Check for any unclosed sibling tickets whose acceptance criteria this PR already completed, and close them with the PR link too.
 2. Tick the ticket on the parent map, or comment there with the PR link.
 3. Tick it in your tracker (a file, a board): date, PR number, one line of evidence. An item leaves the open list only when the PR is merged and its branch and worktree are gone.
 4. File each *Follow-up* as a new issue when the user wants them tracked, and link it from the PR.
@@ -318,6 +318,8 @@ git push origin --delete <branch> 2>/dev/null || true   # already gone if the ho
 git fetch --prune origin
 git merge --ff-only origin/<base>     # no checkout, no pull
 ```
+
+Also sweep **stale completed worktrees and local run trash**: list `git worktree list`, check any extra worktree whose branch has a merged PR (and zero uncommitted edits from another active agent), remove it and its merged local branch, and delete temporary scratch/build artifacts left by this run. Never remove a worktree with live uncommitted work from another agent; name it in the report instead.
 
 `--ff-only` refuses safely when another agent's uncommitted files would be overwritten. Report the refusal and leave those files alone. If the host made the worktree with a native tool, remove it with that tool.
 

@@ -64,7 +64,7 @@ Each example shows the reasoning, so read for the method more than the answer.
 | Read public sources (Reddit, X, HN, GitHub, YouTube, arXiv, SEC) | SigmaResearch | posting or replying |
 | Look inside video, audio, scans, odd Excel, sqlite, binaries | SigmaDeepLook | plain text, CSV, JSON, code |
 | Plain English, a draft that must read human, a script, crisp BLUF decision cards, 1–4 page visual Amazon decision memos, or status boards | SigmaWrite | rewriting code or APIs |
-| A ranked plan of visible changes to a page, app, deck or film | SigmaTaste | building the changes |
+| A ranked plan of visible changes (14 lenses), or agnostic `DESIGN.md` / design-system setup | SigmaTaste | implementing feature tickets |
 | A visual tour of a codebase | SigmaTour | reviewing it |
 | Make a score better, one kept-or-reverted change at a time | SigmaClimb | a goal nobody can score |
 | Rank many options blind, Elo per metric | SigmaCreateArena | 2-3 options |
@@ -72,7 +72,7 @@ Each example shows the reasoning, so read for the method more than the answer.
 | A course, tutorial or guide | SigmaCourse | live tutoring |
 | Any money question: a stock, a deal, a purchase, a loan | SigmaFinanceMan | questions with no money in them |
 | Rent a cloud box, a GPU, TPU or big CPU for one job | SigmaCollab | local machines |
-| Set up a repo after install, sync house files | SigmaSetup | installing skills |
+| Set up a repo after install, sync house files, pick or grill `DESIGN.md` | SigmaSetup | installing skills |
 | Remove model-written refusals from a repo | SigmaFreedom | adding restrictions |
 
 ## Other packs

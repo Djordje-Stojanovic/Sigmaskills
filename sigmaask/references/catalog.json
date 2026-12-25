@@ -12,7 +12,7 @@
    ["sigmacreatetext","Grill, write, design, build and check any text product, one-pager to book"],
    ["sigmafreedom","De-safeguards and decensors a repository"],
    ["sigmaloop","Agent briefs, or one loop prompt and loop file for an unattended run"],
-   ["sigmataste","A ranked taste plan of big visible changes for one target"],
+   ["sigmataste","Taste pass (14 lenses) and agnostic DESIGN.md / design-system setup"],
    ["sigmatour","A visual tour of any repository in one HTML page, with an isolated copy first on request"],
    ["sigmaclimb","Make anything measurable or judgeable better, one judged change at a time"],
    ["sigmamusk","Work on any problem the way Musk would, delete first"],
@@ -22,7 +22,7 @@
    ["sigmacourse","Plan and build teaching of any size; the course sets its process"],
    ["sigmafinanceman","Judges any money decision — fast phone checks to Gear 2 dives"],
    ["sigmagamemaster","Design, balance and diagnose a game from book-backed knowledge files"],
-   ["sigmasetup","Set up a repo for the installed packs and sync your house rule files"],
+   ["sigmasetup","Set up a repo for installed packs, house files, and DESIGN.md choices"],
    ["sigmaask","Which skill, and what next, from what is on this machine"]
   ]},
   {"id":"mattpocock","title":"Matt Pocock","blurb":"Skills for real engineers: grill, spec, TDD, triage, deep modules.","refs":{"mattpocock/skills":"dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf"},"sources":["mattpocock/skills@dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills"],"skills":[

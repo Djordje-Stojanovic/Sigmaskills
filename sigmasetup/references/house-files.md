@@ -64,4 +64,4 @@ seed: docs/templates/CLAUDE-template.md -> CLAUDE.md
 
 ## DESIGN.md without a house source
 
-A repo with UI and no house `DESIGN.md` gets its design file from the Design.md pack (`packs/design-md.md`), or from `frontend-design` for a new look. Put it at the repo root and add one line to `AGENTS.md`: read `DESIGN.md` before any UI work. When `CLAUDE.md` starts with `@AGENTS.md`, that line reaches Claude Code too.
+A repo with UI and no house `DESIGN.md` can take one of three paths: pick a brand look from the 134-brand `design-md` pack (`packs/design-md.md`), run `sigmataste` Design setup to grill and author a custom `DESIGN.md` (drawing freely on public engineering design manuals, `awesome-design-md`, or the repo's own visual references), or blend a brand look with an engineering layout system. Put the result at the repo root as `DESIGN.md` and add one short read-first line to `AGENTS.md` (and any existing architecture doc the owner wants). When `CLAUDE.md` starts with `@AGENTS.md`, that line reaches Claude Code too.

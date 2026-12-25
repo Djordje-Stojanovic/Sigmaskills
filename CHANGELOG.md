@@ -32,6 +32,12 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Changed
+
+- `sigmataste` now has two modes via progressive disclosure: the 14-lens Taste Pass and an agnostic Design Setup workflow (`sigmataste/references/design-systems.md`) for authoring `DESIGN.md`, unifying project tokens, and running lightweight visual checks using the 134 `awesome-design-md` brand styles, 6 optional public engineering manuals (Apple HIG, Material Design 3, Fluent 2, IBM Carbon, Atlassian Design, Ant Design), or owner visual/research references (`sigmadeeplook`, `sigmaresearch`), with consistency scaled to the project. (#512)
+- `sigmasetup` now surfaces a UI-aware `DESIGN.md` step (house copy, `design-md` pack brand install, custom grill via `sigmataste`, hybrid blend, or skip) and supports an optional project-setup grill when asked; `house-files.md`, `packs/design-md.md`, and `packs/sigma.md` are updated in sync. (#512)
+- `sigmaship` makes full end-to-end autonomous delivery unmistakably the default, including conflict/test resolution, closing unclosed linked tickets, and sweeping stale already-merged worktrees and local run trash. (#512)
+
 ## [0.39.1] — 2026-12-24
 
 ### Changed
