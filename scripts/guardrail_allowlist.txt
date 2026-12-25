@@ -50,7 +50,7 @@ description: 'Make a design system end to end from one accent colour
 Do not use for 2-3 options or measured checks.
 Do not use to do the work or start the run.
 Do not use for an unattended rewrite or a performance audit.
-Do not use to build them or hunt bugs.
+Do not use to ship feature tickets (SigmaShip) or hunt bugs (SigmaReview).
 Do not use to fork, review or improve it.
 Do not use for questions with no money in them.
 Do not use to implement work or on ordinary chat.

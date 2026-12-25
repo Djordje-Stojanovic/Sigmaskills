@@ -20,21 +20,21 @@ The installer puts skills on the machine; a repo still needs its own setup (trac
 
 1. **House files.** Run `node <sigmasetup>/scripts/house.mjs check .` (`<sigmasetup>` is the folder this skill is installed in). It prints one row per house file: current, drift or missing, and the repo-only lines a section merge keeps. When it says there is no house source, ask the owner once where the masters live, and show how to save the answer: [house-files.md](references/house-files.md). Done when every house file has a row, or the owner says this repo has none.
 2. **Packs.** Run `npx @djordje-stojanovic/sigmaskills status --project . --json` and `--global --json`; map each skill to its pack with `npx @djordje-stojanovic/sigmaskills list --packs`. For each pack with an installed skill, read `references/packs/<pack>.md` and check what is in place: files, labels (`gh label list`), tools on `PATH`, environment variables by name. A skill the installer did not install (a plugin, a hand copy) counts when the owner names it. Done when every item of every guide is marked present or missing.
-3. **Ask once (or grill when asked).** One numbered list: the house-file rows first (one item for the whole sync, and one per section with repo-only lines: keep them, or `--exact`), then the **Design setup** item when `DESIGN.md` is missing (see below), then pack by pack what is missing, the step that fixes it, its undo, and a recommended answer. Mark the owner's own steps: a login, a key, a purchase. A `missing` row (a house file or section the repo lacks) is one question each, default no: a repo takes a house file only where it asks for one. A `drift` row is the sync itself. When the owner asks to **grill** the repo setup (custom stack, leaving defaults out, tailored design or architecture docs), run a quick grill before writing anything.
+3. **Ask once (or grill when asked).** One numbered list: the house-file rows first (one item for the whole sync, one per section with repo-only lines: keep them or `--exact`, and one per missing house file — except `DESIGN.md`, which is asked once under **Design setup** below), then pack by pack what is missing, the step that fixes it, its undo, and a recommended answer. Mark the owner's own steps: a login, a key, a purchase. A `missing` row is default no: a repo takes a house file only where it asks for one. A `drift` row is the sync itself. When the owner asks to **grill** the repo setup (custom stack, leaving defaults out, tailored design or architecture docs), run a quick grill and confirm the final list of changes before writing anything.
 4. **Do the yes items.** House files: `node <sigmasetup>/scripts/house.mjs apply . --add <the missing files he said yes to>` writes them in one go and prints its undo command; a missing file not in `--add` is not written. A `seed` row means the repo lacks that file: write it from the named template with this repo's facts. Run the chosen design setup if any, then each pack step. Check every step worked; run `house.mjs check .` again, it exits 0. Commit on a branch when the repo uses PRs.
 5. **Report.** A table with the columns Item, Set up, Checked and Undo, one row per change, then what is left for the owner.
 
 ## Design setup (`DESIGN.md`)
 
-When the repo has no `DESIGN.md` yet, detect whether the project has UI or visual surfaces (web, app, game, docs, slides, print). On pure backend or CLI repos, default to **skip** (still mention it once in case UI is planned). On UI repos, offer one clear choice in step 3:
+When the repo has no `DESIGN.md` yet, detect whether the project has UI or visual surfaces (web, app, game, docs, slides, print). On pure backend or CLI repos, default to **skip** (still mention it once in case UI is planned). On UI repos, offer one combined choice in step 3:
 
-1. **Sync your house `DESIGN.md`** (when a house source provides one).
-2. **Pick from the 134 brand styles in `design-md`** (`VoltAgent/awesome-design-md`, already in the SigmaSkills installer — up to 3 installed at a time: [packs/design-md.md](references/packs/design-md.md)).
-3. **Run a fast design grill to author a custom `DESIGN.md`** via `sigmataste` Design setup (choosing freely from the 6 public design manuals, `awesome-design-md`, or the owner's own screenshots, videos via `sigmadeeplook`, or live research via `sigmaresearch`).
-4. **Blend a brand look with an engineering layout system** (e.g., visual mood from a `design-md` brand plus spacing/grid/responsive mechanics from a public design manual).
+1. **Sync your house `DESIGN.md`** (when a house source provides one — passed via `--add DESIGN.md`).
+2. **Pick a brand from the `design-md` pack** (`VoltAgent/awesome-design-md`: [packs/design-md.md](references/packs/design-md.md)): read `.agents/skills/design-<brand>/DESIGN.md`, copy it to root `DESIGN.md`, and uninstall the temporary brand skill so one file owns the rules.
+3. **Run a fast design grill to author a custom `DESIGN.md`** via `sigmataste` Design setup.
+4. **Blend a `design-md` brand look with a public design manual** via `sigmataste` Design setup, then uninstall the temporary brand skill.
 5. **Skip** (no `DESIGN.md` needed here).
 
-Whichever option writes `DESIGN.md`, wire one short read-first pointer into `AGENTS.md` (and any existing repo doc the owner names, such as `ARCHITECTURE.md`) without duplicating the design rules. Undo: delete `DESIGN.md` and the added pointer line.
+For any repo-owned `DESIGN.md` (options 2–4), append `<!-- sigmasetup: local -->` at the bottom so `house.mjs check .` exits `0` and future house syncs leave it alone. Wire one short read-first pointer into `AGENTS.md` (and any existing repo doc the owner names) without duplicating design rules. Undo: delete `DESIGN.md`, remove the added pointer line, and if a `design-<brand>` skill was kept installed, run `npx @djordje-stojanovic/sigmaskills uninstall --skill design-<brand> --project . --yes`.
 
 ## Review board
 
@@ -548,7 +548,7 @@ Needs: any of the 8 first-class harnesses (Claude Code, Codex, DeepSeek Harness 
 
 ### sigmataste
 
-Needs: a browser or renderer for screenshots. Two modes: 14-lens Taste Pass (reads `DESIGN.md` when present) and agnostic Design Setup (authors `DESIGN.md` from `awesome-design-md`, 6 optional public engineering manuals, or owner references via `sigmadeeplook`/`sigmaresearch`). Setup: none.
+Needs: a browser or renderer for screenshots. Two modes: 14-lens Taste Pass and agnostic Design Setup (`sigmataste/references/design-systems.md`). Setup: none.
 
 ### sigmatour
 
@@ -758,13 +758,13 @@ seed: docs/templates/CLAUDE-template.md -> CLAUDE.md
 
 ## Check, apply, undo
 
-- `node <sigmasetup>/scripts/house.mjs check .`: a table with House file, Kind, State (`current`, `drift`, `missing`, `no master`) and Note. Exit 0 when all are current, 1 on drift.
+- `node <sigmasetup>/scripts/house.mjs check .`: a table with House file, Kind, State (`current`, `drift`, `missing`, `local`, `no master`) and Note. Exit 0 when all are current or `local`, 1 on drift. A `copy` file containing `<!-- sigmasetup: local -->` is marked `local` (repo-owned) and skipped by `apply`.
 - `node <sigmasetup>/scripts/house.mjs apply .`: saves the old copy of every file it will change, writes every `drift` row, and prints the undo command. A `missing` row is written only when `--add <file>[,<file>]` names it, after the owner said yes; the rest are listed as not written. Line endings alone are not drift; a copy and a merged section keep the repo file's line endings.
 - `node <sigmasetup>/scripts/house.mjs undo .`: puts back what the last apply changed and deletes the files it created. The saved copies live in the repo's git folder (`.git/sigmasetup-undo/`), outside the working tree; in a folder without git, in `.sigmasetup-undo/`.
 
 ## DESIGN.md without a house source
 
-A repo with UI and no house `DESIGN.md` can take one of three paths: pick a brand look from the 134-brand `design-md` pack (`packs/design-md.md`), run `sigmataste` Design setup to grill and author a custom `DESIGN.md` (drawing freely on public engineering design manuals, `awesome-design-md`, or the repo's own visual references), or blend a brand look with an engineering layout system. Put the result at the repo root as `DESIGN.md` and add one short read-first line to `AGENTS.md` (and any existing architecture doc the owner wants). When `CLAUDE.md` starts with `@AGENTS.md`, that line reaches Claude Code too.
+See `sigmasetup/SKILL.md` (**Design setup**) and `packs/design-md.md`. For a repo-owned `DESIGN.md` when a house source exists, append `<!-- sigmasetup: local -->` at the bottom so house sync leaves it alone.
 
 ---
 
@@ -772,15 +772,15 @@ A repo with UI and no house `DESIGN.md` can take one of three paths: pick a bran
 
 # Design.md pack setup
 
-Source: [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md). 134 skills, one brand's `DESIGN.md` per skill; the SigmaSkills installer keeps up to three installed at a time per scope.
+Source: [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md). One brand's `DESIGN.md` per skill; the SigmaSkills installer keeps up to three installed at a time per scope.
 
 - **Browse and install** any brand by skill ID (never `--pack design-md` whole):
-  - `npx @djordje-stojanovic/sigmaskills packs` lists every available `design-<brand>` ID.
-  - `npx @djordje-stojanovic/sigmaskills install design-<brand> --project .` installs a brand into the repo.
+  - `npx @djordje-stojanovic/sigmaskills list --packs --json` lists every available `design-<brand>` ID without truncation (`packs` truncates long lists).
+  - `npx @djordje-stojanovic/sigmaskills install design-<brand> --project .` installs a brand into `.agents/skills/design-<brand>/DESIGN.md`.
   - `npx @djordje-stojanovic/sigmaskills install design-<new> --drop design-<old> --project .` swaps one out when 3 are already installed.
-- **Apply to the repo:** place the chosen look at the project root as `DESIGN.md`. Ask first when `DESIGN.md` already exists: replace it, keep it, or blend selected tokens/visual mood with layout and spacing mechanics from `sigmataste` Design setup (public engineering manuals or custom rules).
-- **House precedence:** when the owner keeps a house `DESIGN.md` for this repo, that copy wins and house sync owns the file (`../house-files.md`).
-- **Wire once:** point `AGENTS.md` (and any existing repo doc the owner names) at `DESIGN.md` with one short line: read `DESIGN.md` before UI work and verify rendered output visually.
+- **Apply to the repo:** copy or blend `.agents/skills/design-<brand>/DESIGN.md` into root `DESIGN.md` (ask first if one exists), append `<!-- sigmasetup: local -->` if this repo uses a house source but owns its own design, and uninstall the temporary brand skill (`npx @djordje-stojanovic/sigmaskills uninstall --skill design-<brand> --project . --yes`) so its `SKILL.md` does not conflict with root `DESIGN.md`.
+- **House sync:** when the owner chooses their house `DESIGN.md` instead, house sync owns the file (`../house-files.md`).
+- **Wire once:** point `AGENTS.md` (and any existing repo doc the owner names) at `DESIGN.md`.
 - Tools, keys and MCP servers: none stated.
 
 ---

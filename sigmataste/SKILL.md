@@ -1,6 +1,6 @@
 ---
 name: sigmataste
-description: 'Use when asked for sigmataste, a taste pass on a page, app, deck, doc, image or film, or to set up or upgrade a repo''s DESIGN.md, design system, tokens and visual check workflow. Asks one round, then either writes a ranked taste plan (14 lenses) or authors DESIGN.md from public design manuals, awesome-design-md brands or your own references. Do not use to ship feature tickets (SigmaShip) or hunt bugs (SigmaReview).'
+description: 'Use when asked for sigmataste, a taste pass on a page, app, deck, doc, image or film, or to set up a repo''s DESIGN.md and design workflow. Do not use to ship feature tickets (SigmaShip) or hunt bugs (SigmaReview).'
 ---
 
 # SigmaTaste
@@ -8,7 +8,7 @@ description: 'Use when asked for sigmataste, a taste pass on a page, app, deck, 
 One Sigma design skill with two modes. Load only the branch the task needs:
 
 - **Taste pass** (default when reviewing or polishing an existing page, app, deck, doc, image or film): look through 14 lenses, ask one round, write `sigmataste-plan-DD-MM-YYYY.md` with ranked visible changes and how to verify each, then stop. Plans; never builds. Invoked together with a skill that builds (SigmaShip), it brings its lenses into that run instead: no plan file, no stop.
-- **Design setup** (when creating or upgrading `DESIGN.md`, choosing a design system or brand look, unifying design tokens, or setting up a repo's UI workflow — directly or from `sigmasetup`): read [references/design-systems.md](references/design-systems.md) and skip steps 1–5 below. Agnostic to framework, style, model and harness: combines the 134 `awesome-design-md` brand styles, 6 optional public engineering manuals (Apple HIG, Material 3, Fluent 2, IBM Carbon, Atlassian, Ant Design), or your own screenshots, videos (`sigmadeeplook`) and research (`sigmaresearch`), fits consistency to the project, writes `DESIGN.md` + minimal repo pointers, and sets up a lightweight visual screenshot check.
+- **Design setup** (when creating or upgrading `DESIGN.md`, choosing a design system or brand look, unifying design tokens, or setting up a repo's visual check workflow — directly or from `sigmasetup`): read [references/design-systems.md](references/design-systems.md) and follow only that file (skip the Taste pass sections below).
 
 ## Taste pass — Operating contract
 
@@ -50,7 +50,7 @@ Then the generic test on your own plan: would you write the same plan for any si
 
 Write `sigmataste-plan-DD-MM-YYYY.md` (today's date) from the template in [plan.md](references/plan.md): direction, ranked changes with a verify step each, findings by lens, wait-what fixes, what to keep, what was not judged, and the next step. Start no work.
 
-## Final response
+## Taste pass — Final response
 
 1. The plan path.
 2. The direction in one sentence and the top three changes, one line each.

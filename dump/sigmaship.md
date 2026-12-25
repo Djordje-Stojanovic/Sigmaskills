@@ -6,9 +6,9 @@ The files this skill would load on demand follow the main text, each under a "Fi
 
 # SigmaShip
 
-Take one measurable ticket and ship it **fully end to end without intervention**: built, conflicts resolved, failing or slow tests fixed, self-reviewed, merged, docs updated, deployed, and cleaned up (including stale completed worktrees and local run trash). The ticket is the contract. Every step ends on a check you can observe.
+Take one measurable ticket and ship it end to end without intervention: built, conflicts resolved, in-ticket test failures fixed, self-reviewed, merged, docs updated, deployed, and cleaned up (including stale completed worktrees and local run trash). The ticket is the contract. Every step ends on a check you can observe.
 
-**Default is everything.** Full autonomous ship-to-land (steps 1 to 6) always runs unless the user explicitly asks to stop early (`sigmaship stop`, `no merge`, `stop before merge` — which runs steps 1 to 5 and stops at a green ready PR). Never ask whether to stop at a ready PR when the user simply invoked `sigmaship`.
+**Default is full end-to-end (steps 1 to 6).** Stop at a green ready PR only when the user explicitly asks (`sigmaship stop`, `no merge`, `stop before merge`), which runs steps 1 to 5 and skips step 6.
 
 Read [review-round.md](references/review-round.md) at step 5, and [land.md](references/land.md) at step 6. Use the shell native to the machine that runs you.
 
@@ -55,7 +55,7 @@ Keep the change inside the ticket. Put anything else you notice under *Follow-up
 
 **Blast radius, before you mark it ready.** Tests cover the diff; the break hides outside it. A cut of mentor sources once broke 298 quotes on course pages, and every page still loaded. List what the change removes, renames or reshapes (a file, field, key, id, format, default). Find every reader of each outside the diff: other files, data, generated pages, configs, scripts, other repos on this machine; grep for the name and for the same value spelled as data. Write the one fact the change is safe because of ("no page reads `sources.mentor` any more"), and prove it with code that counts readers or broken items before and after: zero broken is the proof, "it still loads" is not. Put the fact and the command with its output in the ledger under *Blast radius*; a fact you could not prove says `unproven` and stays a review finding.
 
-Decide ambiguities yourself and record each as `Ruling: <decision> — <reason> — <cost if wrong>`. Solve merge conflicts, stale branches, failing tests, and sluggish test bottlenecks yourself instead of pausing. Stop and ask only for genuinely destructive actions outside the ticket (deleting repos, leaking secrets) or a spec that contradicts itself.
+Decide ambiguities yourself and record each as `Ruling: <decision> — <reason> — <cost if wrong>`. Resolve merge conflicts, stale branches, and test failures or timeouts caused by this change (keep unrelated pre-existing failures under *Known reds*). Stop and ask only for genuinely destructive actions outside the ticket (deleting repos, leaking secrets) or a spec that contradicts itself.
 
 **Done when:** every criterion is ticked with evidence, the full suite and the type check pass locally, run once now (no red except the named known reds). Update project docs or changelog whenever behavior changed. Then mark the PR ready.
 
@@ -295,7 +295,7 @@ Check in order; fix any failure and check again:
 2. The branch is current with the base: `git fetch origin && git merge-base --is-ancestor origin/<base> HEAD`. If behind, merge `origin/<base>` in (resolve any conflicts cleanly, never rebase a pushed branch), fix any newly failing tests, run the full checks, and push.
 3. CI is green on the head commit, and no review thread is open.
 
-Merge with the repository's convention: squash when it has none (one short-lived branch, one logical change). Use the host's merge so branch protection applies: `gh pr merge <n> --squash --match-head-commit <sha>` (the flag refuses the merge if someone pushed after your check; add `--auto` while required checks still run). The squash subject is the PR title with `(#<n>)`. Never force-push, merge red, or use `--admin` to skip a rule. Never delete a branch you did not create.
+Merge with the repository's convention: squash when it has none (one short-lived branch, one logical change). Use the host's merge so branch protection applies: `gh pr merge <n> --squash --match-head-commit <sha>` (the flag refuses the merge if someone pushed after your check; add `--auto` while required checks still run). The squash subject is the PR title with `(#<n>)`. Never force-push, merge red, or use `--admin` to skip a rule. Never delete an unmerged branch you did not create.
 
 Skip `--delete-branch` while the worktree holds the branch: the local delete fails. Clean up after the merge, as below.
 
@@ -319,7 +319,7 @@ git fetch --prune origin
 git merge --ff-only origin/<base>     # no checkout, no pull
 ```
 
-Also sweep **stale completed worktrees and local run trash**: list `git worktree list`, check any extra worktree whose branch has a merged PR (and zero uncommitted edits from another active agent), remove it and its merged local branch, and delete temporary scratch/build artifacts left by this run. Never remove a worktree with live uncommitted work from another agent; name it in the report instead.
+Also sweep **stale completed worktrees and local run trash**: list `git worktree list`; for any extra worktree whose branch has a merged PR, confirm both empty `git status --porcelain` (no modified or untracked files) and `git rev-parse HEAD` equals that merged PR's `headRefOid` before removing the worktree and its merged local branch, and delete temporary scratch/build files created by this run. Leave any worktree with uncommitted edits, untracked files, or post-merge local commits alone and name it in the report instead.
 
 `--ff-only` refuses safely when another agent's uncommitted files would be overwritten. Report the refusal and leave those files alone. If the host made the worktree with a native tool, remove it with that tool.
 

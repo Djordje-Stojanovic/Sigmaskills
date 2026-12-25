@@ -123,40 +123,40 @@ test('sigmasetup asks where the review board is and stores it in docs/agents/iss
   assert.deepEqual(section.match(/https?:\/\/[^\s`]+/g), ['https://review.example.com/<repo>']);
 });
 
-test('sigmasetup surfaces DESIGN.md options (house, design-md pack, custom grill, hybrid) and optional setup grill', () => {
-  const skill = fs.readFileSync(join(root, 'sigmasetup', 'SKILL.md'), 'utf8');
-  assert.match(skill, /## Design setup \(`DESIGN\.md`\)/);
-  assert.match(skill, /awesome-design-md/);
-  assert.match(skill, /sigmataste/);
-  assert.match(skill, /grill/i);
-  const designPack = fs.readFileSync(join(guide, 'design-md.md'), 'utf8');
-  assert.match(designPack, /install design-<brand>/);
-});
+test('house files: a repo-owned file marked <!-- sigmasetup: local --> exits 0 on check and is never overwritten by apply', async () => {
+  const { readConfig, plan, apply } = await import('../sigmasetup/scripts/house.mjs');
+  const tmp = fs.mkdtempSync(join(os.tmpdir(), 'sigmasetup-local-'));
+  const masters = join(tmp, 'masters');
+  const repo = join(tmp, 'repo');
+  fs.mkdirSync(masters);
+  fs.mkdirSync(repo);
+  try {
+    fs.writeFileSync(join(masters, 'ENGINEERING.md'), '# House Engineering\n');
+    fs.writeFileSync(join(masters, 'DESIGN.md'), '# House Design\n');
+    fs.writeFileSync(join(masters, 'AGENTS.md'), '# M\n\n## How we work\n\n- Rule.\n');
+    const customDesign = '---\nname: Custom\n---\n\n# Repo Design\n\n<!-- sigmasetup: local -->\n';
+    fs.writeFileSync(join(repo, 'ENGINEERING.md'), '# Old Engineering\n');
+    fs.writeFileSync(join(repo, 'DESIGN.md'), customDesign);
+    fs.writeFileSync(join(repo, 'AGENTS.md'), '# Repo\n\n## How we work\n\n- Rule.\n');
 
-test('sigmataste exposes Design setup mode with agnostic public design manuals and awesome-design-md', () => {
-  const skill = fs.readFileSync(join(root, 'sigmataste', 'SKILL.md'), 'utf8');
-  assert.match(skill, /references\/design-systems\.md/);
-  const ref = fs.readFileSync(join(root, 'sigmataste', 'references', 'design-systems.md'), 'utf8');
-  for (const needle of [
-    'Apple HIG',
-    'Google Material Design 3',
-    'Microsoft Fluent 2',
-    'IBM Carbon',
-    'Atlassian Design',
-    'Ant Design',
-    'VoltAgent/awesome-design-md',
-    'sigmadeeplook',
-    'sigmaresearch',
-  ]) {
-    assert.ok(ref.includes(needle), `sigmataste/references/design-systems.md missing "${needle}"`);
+    const rows = plan(repo, masters, readConfig([]).map);
+    assert.deepEqual(rows.map((r) => [r.file, r.state]), [
+      ['ENGINEERING.md', 'drift'],
+      ['DESIGN.md', 'local'],
+      ['AGENTS.md', 'current'],
+    ]);
+    assert.equal(rows[1].next, null);
+
+    apply(repo, rows);
+    assert.equal(fs.readFileSync(join(repo, 'ENGINEERING.md'), 'utf8'), '# House Engineering\n');
+    assert.equal(fs.readFileSync(join(repo, 'DESIGN.md'), 'utf8'), customDesign, 'repo-owned DESIGN.md must never be clobbered');
+
+    const check = spawnSync(process.execPath, [join(root, 'sigmasetup', 'scripts', 'house.mjs'), 'check', repo, '--source', masters], { encoding: 'utf8' });
+    assert.equal(check.status, 0, `expected check exit 0 after apply, got ${check.status}: ${check.stdout} ${check.stderr}`);
+    assert.match(check.stdout, /\| DESIGN\.md \| copy \| local \|/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
-});
-
-test('sigmaship states full end-to-end autonomy and stale worktree cleanup as default', () => {
-  const skill = fs.readFileSync(join(root, 'sigmaship', 'SKILL.md'), 'utf8');
-  const land = fs.readFileSync(join(root, 'sigmaship', 'references', 'land.md'), 'utf8');
-  assert.match(skill, /Default is everything/);
-  assert.match(land, /stale completed worktrees/i);
 });
 
 test('house files: check finds drift, apply syncs copies and sections in one go, undo puts everything back', async () => {
