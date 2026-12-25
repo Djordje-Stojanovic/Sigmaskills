@@ -100,6 +100,11 @@ export function plan(repo, masters, map, exact = false) {
     if (masterText === null) { rows.push({ file: rule.to, kind: rule.kind, state: 'no master', note: `${rule.from} is not in the house source` }); continue; }
     if (rule.kind === 'copy') {
       const repoText = read(path.join(repo, rule.to));
+      // A repo-owned file marked `<!-- sigmasetup: local -->` opts out of house overwrite so check exits 0.
+      if (repoText !== null && /<!--\s*sigmasetup:\s*local\s*-->/i.test(repoText)) {
+        rows.push({ file: rule.to, kind: 'copy', state: 'local', note: 'repo-owned (skipped)', next: null });
+        continue;
+      }
       // Line endings alone are not drift: git's autocrlf rewrites them on checkout.
       const state = repoText === null ? 'missing' : lf(repoText) === lf(masterText) ? 'current' : 'drift';
       rows.push({ file: rule.to, kind: 'copy', state, note: state === 'drift' ? diffLine(repoText, masterText) : '', next: state === 'current' ? null : sameEol(repoText, masterText) });

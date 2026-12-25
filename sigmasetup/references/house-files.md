@@ -58,10 +58,10 @@ seed: docs/templates/CLAUDE-template.md -> CLAUDE.md
 
 ## Check, apply, undo
 
-- `node <sigmasetup>/scripts/house.mjs check .`: a table with House file, Kind, State (`current`, `drift`, `missing`, `no master`) and Note. Exit 0 when all are current, 1 on drift.
+- `node <sigmasetup>/scripts/house.mjs check .`: a table with House file, Kind, State (`current`, `drift`, `missing`, `local`, `no master`) and Note. Exit 0 when all are current or `local`, 1 on drift. A `copy` file containing `<!-- sigmasetup: local -->` is marked `local` (repo-owned) and skipped by `apply`.
 - `node <sigmasetup>/scripts/house.mjs apply .`: saves the old copy of every file it will change, writes every `drift` row, and prints the undo command. A `missing` row is written only when `--add <file>[,<file>]` names it, after the owner said yes; the rest are listed as not written. Line endings alone are not drift; a copy and a merged section keep the repo file's line endings.
 - `node <sigmasetup>/scripts/house.mjs undo .`: puts back what the last apply changed and deletes the files it created. The saved copies live in the repo's git folder (`.git/sigmasetup-undo/`), outside the working tree; in a folder without git, in `.sigmasetup-undo/`.
 
 ## DESIGN.md without a house source
 
-A repo with UI and no house `DESIGN.md` can take one of three paths: pick a brand look from the 134-brand `design-md` pack (`packs/design-md.md`), run `sigmataste` Design setup to grill and author a custom `DESIGN.md` (drawing freely on public engineering design manuals, `awesome-design-md`, or the repo's own visual references), or blend a brand look with an engineering layout system. Put the result at the repo root as `DESIGN.md` and add one short read-first line to `AGENTS.md` (and any existing architecture doc the owner wants). When `CLAUDE.md` starts with `@AGENTS.md`, that line reaches Claude Code too.
+See `sigmasetup/SKILL.md` (**Design setup**) and `packs/design-md.md`. For a repo-owned `DESIGN.md` when a house source exists, append `<!-- sigmasetup: local -->` at the bottom so house sync leaves it alone.

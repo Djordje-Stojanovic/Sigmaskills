@@ -32,6 +32,12 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Fixed
+
+- `sigmasetup/scripts/house.mjs` now respects `<!-- sigmasetup: local -->` on `copy` house files so a repo-owned `DESIGN.md` exits `0` on `check` and is never overwritten by `apply`; `sigmasetup` deduplicates `DESIGN.md` in step 3, documents `.agents/skills/design-<brand>/DESIGN.md`, uninstalls temporary brand skills after copying/blending, and includes the uninstall command in Undo. (#515)
+- `sigmataste` fixes the 404 Material Design 3 link (`https://m3.material.io/foundations/layout`), switches brand browsing to `list --packs --json`, scopes `## Final response` to Taste Pass, adds `Done when` to `references/design-systems.md`, trims duplicated prose and hardcoded `134` counts, and updates `scripts/guardrail_allowlist.txt` so `guardrail_lint.py` passes cleanly. (#515)
+- `sigmaship` reconciles `references/land.md` branch-deletion rules, requires clean `git status --porcelain` and `HEAD == merged PR headRefOid` before sweeping extra stale worktrees, and tightens `SKILL.md` wording without widening past *Known reds*. (#515)
+
 ## [0.39.2] — 2026-12-25
 
 ### Changed
