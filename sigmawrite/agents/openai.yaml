@@ -1,9 +1,8 @@
 interface:
   display_name: SigmaWrite
-  short_description: Clear technical English, Amazon decision memos, human-sounding text, and status boards
-  default_prompt: Use $sigmawrite so explanations and summaries stay clear,
-    technical, and free of jargon gibberish. Say amazon memo for a visual decision
-    memo or easy talk for an interactive board.
+  short_description: Humanize drafts and match a reference voice
+  default_prompt: Use $sigmawrite to humanize my draft and check it for signs of AI writing.
+    Offer to match a reference voice and keep the facts intact.
 policy:
   products:
   - chatgpt

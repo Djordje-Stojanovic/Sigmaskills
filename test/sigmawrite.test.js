@@ -279,3 +279,12 @@ test('page-runtime.js check names cut-off and overlapping chart labels', () => {
   assert.deepEqual(run(label('a', 0, 40), label('b', 50, 90)), []);
   assert.deepEqual(run(label('a', 0, 60), label('b', 50, 120)), ['overlap: a / b', 'cut off: b']);
 });
+
+test('SigmaWrite offers a reference voice and checks its own drafts', () => {
+  const { description, body } = parseSkillFrontmatter(read('SKILL.md'));
+  assert.match(description, /humanizer.*reference.voice/i);
+  assert.match(body, /Reference-Voice Matching/);
+  const guide = read('references/human.md');
+  assert.match(guide, /Voice Card/);
+  assert.match(guide, /^5\. .*factcheck\.py.*aisigns\.py/m);
+});
