@@ -24,7 +24,7 @@ test('SigmaWrite reports draft lines and only fails on high signals in strict mo
 
 test('SigmaWrite leaves plain writing and weaker cues alone in strict mode', options, () => {
   const scan = text => run(['scripts/aisigns.py', '--strict'], text);
-  const clean = scan('I left the keys by the sink. Can you lock up?');
+  const clean = scan('As an airline pilot, I work nights. Can you lock up?');
   assert.equal(clean.status, 0, clean.stderr);
   assert.match(clean.stdout, /0 matches/);
   const weak = scan('A, B, and C — yes — all three.\n**A:** one\n**B:** two\n**C:** three\nDelve deeper.');

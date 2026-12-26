@@ -23,8 +23,8 @@ PATTERNS = {
     16: r"\b(?:game[- ]chang(?:er|ing)|groundbreaking|cutting[- ]edge|world[- ]class|"
         r"revolutionary|unparalleled|nestled in|breathtaking|must[- ]see)\b",
     19: r"^\s*(?:[-*+] |\d+\. )?\*\*[^*\n]{1,60}\*\*",
-    22: r"\b(?:as an AI(?: language model)?|I hope this helps|let me know if you['’]d like|"
-        r"here['’]s (?:the|your) (?:revised|rewritten) (?:text|version)|great question!)",
+    22: r"\b(?:as an AI\b(?: language model)?|I hope this helps\b|let me know if you['’]d like\b|"
+        r"here['’]s (?:the|your) (?:revised|rewritten) (?:text|version)\b|great question!)",
 }
 RULES = {key: re.compile(value, re.I) for key, value in PATTERNS.items()}
 
