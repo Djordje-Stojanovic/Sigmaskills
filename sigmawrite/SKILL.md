@@ -1,6 +1,6 @@
 ---
 name: sigmawrite
-description: Use when asked for sigmawrite, a humanizer (sigmahuman, humanize, de-AI, de-slop), reference-voice matching, a rewrite or a script. Check drafts against Wikipedia’s Signs of AI writing. Also use for plain English, less jargon, easy talk, a SigmaWriteGUI board, an EASYTALK REPLY, a pick tree, crisp decision questions (BLUF, SCQA, 1-3-1), or an Amazon memo (amazonmemo, amazon style memo, amazon decision, bezos memo, 6-pager, 4-pager, decision memo). Leave code and APIs alone.
+description: Use when asked for sigmawrite, a humanizer (sigmahuman, humanize, de-AI, de-slop), reference-voice matching, a rewrite or a script. Check drafts against Wikipedia’s Signs of AI writing. Also use for plain English, less jargon, easy talk, a SigmaWriteGUI board, an EASYTALK REPLY, a pick tree, crisp decision questions (BLUF, SCQA, 1-3-1), or an Amazon memo (amazonmemo, amazon style memo, amazon decision, bezos memo, 6-pager, 4-pager, decision memo). Do not use to rewrite code or APIs.
 metadata:
   upstream: "blader/humanizer v4.0.0 (MIT, Siqi Chen), the humanize mode"
 ---
