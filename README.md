@@ -58,7 +58,7 @@ Each skill has one job. Say its name to start it.
 | `sigmaship` | Ships one GitHub issue with checkable acceptance criteria: test-first PR, self-review (a reviewer only on request), merge, clean up. | `gh` with push rights |
 | `sigmadebug` | Lists every open question, grills one topic at a time, plans each fix and ships it in a background agent. | |
 | `sigmacorrect` | Turns a correction you gave twice into a type, a check or a test that fails on the real mistake; docs last. | |
-| `sigmamusk` | Works on your problem the way Musk would. Say what is on your mind (stuck, planning, bloated); it finds the real problem, asks what matters, deletes first. | |
+| `sigmamusk` | Finds the need behind a request, asks what would change the plan and shows the smallest change that preserves quality. | |
 | `sigmaclimb` | Makes anything you can measure or judge better (a speed, a size, a render, a text), one kept-or-reverted change at a time. A locked script or your own blind picks decide, never a model. Every command has a time cap, so a long run cannot hang. | Python 3 |
 | `sigmataste` | Two modes: a 14-lens taste pass (ranked plan of visible changes) and agnostic Design Setup that authors `DESIGN.md` from `awesome-design-md` brands, 6 optional public design manuals, or your own references, with a lightweight visual check loop. | A browser to see a page |
 | `sigmatour` | A visual tour of any repo in one HTML page. On request it copies the repo first, isolated, and tours the copy. | Python 3, `git`, a browser |
@@ -79,7 +79,7 @@ Each skill has one job. Say its name to start it.
 
 Every skill needs an agent that loads `SKILL.md`. Skills use the machine's own shell (PowerShell on Windows) and do not assume WSL.
 
-Not sure which? Wrong by a test, a doc or a budget: `sigmareview`. Could be better, and people could disagree: `sigmaimprove`. Too big, same behavior: `sigmamusk`. How one thing looks or reads: `sigmataste`. Text that must sound human, or plain technical English: `sigmawrite`.
+Not sure which? Wrong by a test, a doc or a budget: `sigmareview`. Could be better, and people could disagree: `sigmaimprove`. What to build or cut first: `sigmamusk`. How one thing looks or reads: `sigmataste`. Text that must sound human, or plain technical English: `sigmawrite`.
 
 ## Run
 

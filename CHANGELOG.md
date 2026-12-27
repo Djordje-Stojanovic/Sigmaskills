@@ -32,7 +32,11 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.39.4] — 2026-12-27
+
 ### Changed
+
+- SigmaMusk follows up on what users need, names the smallest implementation and checks that simplifications preserve behavior and quality. It uses the project’s own tools. (#520)
 
 - SigmaWrite now offers to match a reference voice and checks its drafts for writing habits from Wikipedia’s “Signs of AI writing”. The new `aisigns.py` points to the lines to review. (#518)
 
@@ -1257,7 +1261,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.3...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.4...HEAD
+[0.39.4]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.3...v0.39.4
 [0.39.3]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.2...v0.39.3
 [0.39.2]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.1...v0.39.2
 [0.39.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.0...v0.39.1

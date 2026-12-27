@@ -59,7 +59,7 @@ Use this map as guidance, not as a lookup table. Every edge here comes from the 
 
 Each example shows the reasoning, so read for the method more than the answer.
 
-- **Nothing yet** ("I want to build an app for X"). No repo and no plan, so a build skill has nothing to work on. Sharpen the idea first: `/sigmamusk` with no target grills it in one message. With Matt's pack and a repo, `grill-with-docs` does the same and leaves a glossary behind. Then `to-spec`. Add SigmaResearch when the user does not know what already exists.
+- **Nothing yet** ("I want to build an app for X"). No repo and no plan, so a build skill has nothing to work on. Sharpen the idea first: `/sigmamusk` asks about a real case and follows up until the next step is clear. With Matt's pack and a repo, `grill-with-docs` does the same and leaves a glossary behind. Then `to-spec`. Add SigmaResearch when the user does not know what already exists.
 - **An idea inside a repo** ("vague idea for a feature"). The repo gives context, so `/sigmamusk <the idea>` can question the idea, cut it down and file one issue with a Done-when. SigmaShip then ships that issue. When the idea is too big for one session, use `grill-with-docs` → `to-spec` → `to-tickets`.
 - **A plan with open questions.** If many topics are open, SigmaDebug settles them one at a time. If the plan is clear but large, `to-tickets` and then SigmaShip per ticket, or SigmaLoop to run it overnight.
 - **A build that half works.** Check whether one thing is broken or many. One bug: `diagnosing-bugs` first. A flaky test is that same loop, because it needs a command that fails on demand. Then SigmaShip with the regression test. Many unknowns: SigmaReview on the repo.
