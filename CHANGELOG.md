@@ -34,6 +34,8 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ### Changed
 
+- SigmaMusk follows up on what users need, names the smallest implementation and checks that simplifications preserve behavior and quality. It uses the project’s own tools. (#520)
+
 - SigmaWrite now offers to match a reference voice and checks its drafts for writing habits from Wikipedia’s “Signs of AI writing”. The new `aisigns.py` points to the lines to review. (#518)
 
 ## [0.39.3] — 2026-12-25

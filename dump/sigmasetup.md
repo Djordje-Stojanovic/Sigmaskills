@@ -568,7 +568,7 @@ Needs: nothing beyond the agent host. The goal prompt it ends with needs `sigmal
 
 ### sigmamusk
 
-Needs: nothing for `cut` and `reset` but the repo's tests; `gh` signed in to file the issue (without it, the issue body prints in chat). Hands off to `sigmaship` when installed. Setup: none.
+No setup. Describe the problem in your own words. SigmaMusk uses the project's own tools for checks. With no tracker access it prints the issue in chat. It can hand off to `sigmaship` when installed.
 
 ### sigmacorrect
 

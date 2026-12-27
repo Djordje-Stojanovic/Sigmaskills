@@ -2,22 +2,22 @@
 
 ## The issue
 
-Title: `sigmamusk: <the one change that buys the most>`. Keep it under ~600 words; the page carries the visual detail. Every acceptance criterion names a command and a target so SigmaShip can check it.
+Title: `sigmamusk: <the one change that buys the most>`. Keep it under ~600 words; the page carries the visual detail. Use the sections that apply. Write `unknown` or `not measured` where you have no evidence. Give SigmaShip repeatable checks with expected results. Where there is no command, give the exact action and what to observe.
 
 ```markdown
 ## Verdict
-<two or three blunt sentences with the key numbers>
+<who needs what, the case that proves it, and why the proposed change is the smallest one that works>
 
 ## Measured
 | Number | Value | Command |
 |---|---|---|
-| Lines of process / lines of product | 22,800 / 456 files | `git ls-files checks test | xargs wc -l` |
+| <constraint> | <result and unit> | `<command>` |
 
 ## Delete first (ranked by gain)
 1. <part or process> — <gain, measured or estimated and labelled> — <file or command>
 
 ## Keep
-- <part> — needed by: <name> — breaks without it: <number>
+- <part> — needed by: <name> — breaks without it: <observed consequence>
 
 ## Dumb requirements
 - "<requirement>" — owner: <name> — ask: <question>
@@ -26,17 +26,20 @@ Title: `sigmamusk: <the one change that buys the most>`. Keep it under ~600 word
 <the constraint now, and how to remove it>
 
 ## Smallest ship
-<the one task to do first>
+<entry point → change → visible result. Name the affected files, functions or process steps, what to reuse or remove, and what stays out.>
 
 ## Do not automate yet
 - <item>
 
 ## Acceptance criteria
-- [ ] `<command>` shows <number> at or below <target> (now <value>).
-- [ ] <the deleted part> is gone and `<test command>` passes.
+- [ ] <input and action> produces <required result>. Today it produces <observed result, if known>.
+- [ ] <unchanged case, including a failure or boundary> still produces <result> under <same conditions>.
+- [ ] `<command>` shows <measured improvement> within <quality limits>.
 
 Ship with: `sigmaship #<this issue>`
 ```
+
+For example, if writes already succeed but users cannot tell, show the last confirmed save in the editor's status area. Reuse the save result. Leave the writer alone. Save once, force the next save to fail and check that the timestamp stays put and the error remains visible.
 
 ## The report page
 

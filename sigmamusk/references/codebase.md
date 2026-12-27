@@ -20,9 +20,9 @@ Offer concrete choices per file: delete proven waste, prune duplicates (two copi
 
 ## 4. Cut
 
-- Run the tests first and record the result. A red baseline goes to the user before anything else.
+- Apply the skill's code checks before cutting. Preserve the original and the checks separately from the edit. Report a failing baseline to the user before you cut. If local rules defer execution, compare both versions after implementation and leave whatever the original already failed marked unverified.
 - One behavior-preserving change at a time. Public names, command output, stored data, error handling and user customizations stay unless the user approved a change.
-- Add a test only where no test can prove the agreed behavior. Never weaken or delete a test to save lines.
+- After each cut, compare the affected behavior as soon as the repo allows. A changed result means repair or undo that cut. Never weaken or delete a test to save lines.
 
 ## 5. Verify
 
