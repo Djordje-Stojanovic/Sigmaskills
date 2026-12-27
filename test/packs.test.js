@@ -20,11 +20,11 @@ function load(box, extra) {
   return loadPackCatalog({ catalog, packageRoot, homeDir: box.home, env: box.env });
 }
 
-test('packs: the registry lists the bundled Sigma pack and the forty-one outside packs', () => {
+test('packs: the registry lists the bundled Sigma pack and the forty-two outside packs', () => {
   const box = createSandbox();
   try {
     const packs = load(box);
-    assert.deepEqual(packs.packs.map((pack) => pack.id), ['sigma', 'mattpocock', 'threejs', 'hyperframes', 'minimax-h3', 'anthropic', 'design-md', 'last30days', 'financial-services', 'tstack', 'superpowers', 'impeccable', 'security-audit', 'anatomy', 'diagram-design', 'taste-skill', 'ponytail', 'anthropic-engineering', 'agent-skills', 'caveman', 'claude-red', 'dev-browser', 'emil-kowalski', 'marketingskills', 'linkedin', 'i-have-adhd', 'baoyu', 'gamedev', 'monorepo-doctor', 'design-kit', 'motion-kit', 'engineering-kit', 'threejs-graphics', 'threejs-games', 'pstack', 'karpathy', 'comfyui-nodes', 'claude-plugins', 'trading', 'frontend', 'local']);
+    assert.deepEqual(packs.packs.map((pack) => pack.id), ['sigma', 'mattpocock', 'threejs', 'hyperframes', 'minimax-h3', 'anthropic', 'design-md', 'last30days', 'financial-services', 'tstack', 'superpowers', 'impeccable', 'security-audit', 'anatomy', 'diagram-design', 'taste-skill', 'ponytail', 'anthropic-engineering', 'agent-skills', 'caveman', 'claude-red', 'dev-browser', 'emil-kowalski', 'marketingskills', 'linkedin', 'i-have-adhd', 'baoyu', 'gamedev', 'monorepo-doctor', 'design-kit', 'motion-kit', 'engineering-kit', 'threejs-graphics', 'threejs-games', 'pstack', 'karpathy', 'comfyui-nodes', 'claude-plugins', 'trading', 'frontend', 'nano-coding', 'local']);
     const sigma = findPack(packs, 'sigma');
     assert.equal(sigma.skills.length, catalog.skills.length);
     assert.ok(sigma.skills.every((skill) => skill.kind === 'bundled'));
@@ -37,8 +37,10 @@ test('packs: the registry lists the bundled Sigma pack and the forty-one outside
     // #273: the top-10 packs of October 2026, each pinned; anatomy is the one whose skill is the repo root
     assert.equal(findPack(packs, 'superpowers').skills.length, 15);
     assert.equal(findPack(packs, 'ponytail').skills.length, 7);
-    for (const id of ['impeccable', 'security-audit', 'anatomy', 'diagram-design', 'taste-skill', 'frontend']) assert.equal(findPack(packs, id).skills.length, 1, id);
+    for (const id of ['impeccable', 'security-audit', 'anatomy', 'diagram-design', 'taste-skill', 'frontend', 'nano-coding']) assert.equal(findPack(packs, id).skills.length, 1, id);
     assert.equal(findPack(packs, 'anatomy').skills[0].source.rootSkill, 'anatomy');
+    assert.equal(findPack(packs, 'nano').id, 'nano-coding');
+    assert.deepEqual(findPack(packs, 'nano-coding').skills.map((skill) => skill.id), ['nano-coding']);
     assert.equal(findPack(packs, 'obra').id, 'superpowers');
     // #408: one pack per category holds several one-skill repos; three of the four skills are their repo root
     assert.deepEqual(findPack(packs, 'design-kit').skills.map((skill) => skill.id), ['logo-design', 'lieflat-charts']);

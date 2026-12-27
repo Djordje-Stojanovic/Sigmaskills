@@ -32,6 +32,14 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Added
+
+- `nano-coding` pack (`NVlabs/nanolize` `nano-skill/`), pinned to `ea6433f`, installable per project via `--pack nano-coding` / `install nano-coding`. (#523)
+
+### Changed
+
+- Reverted `SigmaMusk` back to its pre-`0.39.4` version so the Musk workflow stays separate from standalone lean-coding rules. (#523)
+
 ## [0.39.4] — 2026-12-27
 
 ### Changed

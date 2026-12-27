@@ -15,7 +15,7 @@
    ["sigmataste","Taste pass (14 lenses) and agnostic DESIGN.md / design-system setup"],
    ["sigmatour","A visual tour of any repository in one HTML page, with an isolated copy first on request"],
    ["sigmaclimb","Make anything measurable or judgeable better, one judged change at a time"],
-   ["sigmamusk","Find the real need and design the smallest change that works"],
+   ["sigmamusk","Work on any problem the way Musk would, delete first"],
    ["sigmavast","Points to SigmaCollab, which now rents Colab and vast.ai compute"],
    ["sigmacollab","Run one job on a Colab runtime, a boat.dev box or a Vast GPU, then prove it is gone"],
    ["sigmadebug","Settle open topics one by one, ship each fix in the background"],
@@ -1045,6 +1045,9 @@
   ]},
   {"id":"frontend","title":"Frontend","blurb":"Adam Holter's frontend skill: pulls your own past design feedback before building UI, then checks four widths.","refs":{"adamholter/frontend-skill":"196f27ee8a2388a8bb36bd0087747d9d7c596846"},"sources":["adamholter/frontend-skill@196f27ee8a2388a8bb36bd0087747d9d7c596846/"],"skills":[
    ["frontend","Read for any front end or UI at all."]
+  ]},
+  {"id":"nano-coding","title":"Nano Coding","blurb":"NVIDIA's standalone lean-coding skill: flat layouts, minimal code, zero single-caller ceremony.","refs":{"NVlabs/nanolize":"ea6433f3a0481e274e93792c0ca027e27c7577f1"},"sources":["NVlabs/nanolize@ea6433f3a0481e274e93792c0ca027e27c7577f1/nano-skill"],"skills":[
+   ["nano-coding","Always-on lean engineering mode for everyday coding, greenfield repositories, feature edits, and"]
   ]}
  ],"hosts":[
   {"id":"adal","name":"AdaL","global":["home",".adal/skills"],"project":".adal/skills"},

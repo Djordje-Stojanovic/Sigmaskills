@@ -278,6 +278,14 @@ const PACKS = [
     sources: [{ repo: 'adamholter/frontend-skill', clone: 'frontend-skill', path: '', rootSkill: 'frontend', ref: '196f27ee8a2388a8bb36bd0087747d9d7c596846' }],
   },
   {
+    id: 'nano-coding',
+    title: 'Nano Coding',
+    blurb: "NVIDIA's standalone lean-coding skill: flat layouts, minimal code, zero single-caller ceremony.",
+    category: 'Engineering',
+    aliases: ['nano', 'nanolize'],
+    sources: [{ repo: 'NVlabs/nanolize', clone: 'nanolize', path: 'nano-skill', rootSkill: 'nano-coding', ref: 'ea6433f3a0481e274e93792c0ca027e27c7577f1', licenses: ['LICENSE'] }],
+  },
+  {
     id: 'local',
     title: 'Local',
     blurb: 'A folder of your own skills on this machine.',
@@ -328,13 +336,13 @@ for (const pack of PACKS) {
         entry.missing = source.clone;
         break;
       }
-      const found = source.rootSkill ? new Map([[source.rootSkill, root]]) : findSkillDirs(path.join(root, source.path));
+      const found = source.rootSkill ? new Map([[source.rootSkill, path.join(root, source.path || '')]]) : findSkillDirs(path.join(root, source.path));
       const skills = [...found.entries()]
         .filter(([id]) => (!source.only || source.only.includes(id)) && !source.skip?.includes(id)) // skip: unused, owner 2026-12-13
         .sort(([a], [b]) => a.localeCompare(b))
         .map(([id, dir]) => ({ id, description: shortDescription(readDescription(dir)) }));
       entry.sources.push({
-        type: 'git', repo: source.repo, path: source.path, ...(source.rootSkill ? { rootSkill: source.rootSkill } : {}), ...(source.ref ? { ref: source.ref } : {}), skills,
+        type: 'git', repo: source.repo, path: source.path, ...(source.rootSkill ? { rootSkill: source.rootSkill } : {}), ...(source.ref ? { ref: source.ref } : {}), ...(source.licenses ? { licenses: source.licenses } : {}), skills,
         ...(source.only ? { only: source.only } : {}), ...(source.skip ? { skip: source.skip } : {}),
       });
     }

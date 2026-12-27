@@ -451,6 +451,16 @@ Sources: [nolangz/pixel2motion](https://github.com/nolangz/pixel2motion) and [JD
 
 ---
 
+# File: references/packs/nano-coding.md
+
+# Nano Coding pack setup
+
+Source: [NVlabs/nanolize](https://github.com/NVlabs/nanolize) (`nano-skill/`), pinned to one commit. One standalone skill, `nano-coding`: flat layouts, minimal direct code, zero single-caller ceremony. License: Apache-2.0 (`LICENSE` copied into the skill folder).
+
+- Plain instructions: no tools, keys, MCP servers or repo files. The separate Nanolize repository-rewrite harness (`nanolize/skills/`) is not part of this pack.
+
+---
+
 # File: references/packs/ponytail.md
 
 # Ponytail pack setup
@@ -568,7 +578,7 @@ Needs: nothing beyond the agent host. The goal prompt it ends with needs `sigmal
 
 ### sigmamusk
 
-No setup. Describe the problem in your own words. SigmaMusk uses the project's own tools for checks. With no tracker access it prints the issue in chat. It can hand off to `sigmaship` when installed.
+Needs: nothing for `cut` and `reset` but the repo's tests; `gh` signed in to file the issue (without it, the issue body prints in chat). Hands off to `sigmaship` when installed. Setup: none.
 
 ### sigmacorrect
 
