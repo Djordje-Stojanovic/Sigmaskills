@@ -4938,6 +4938,34 @@
       ]
     },
     {
+      "id": "nano-coding",
+      "title": "Nano Coding",
+      "blurb": "NVIDIA's standalone lean-coding skill: flat layouts, minimal code, zero single-caller ceremony.",
+      "category": "Engineering",
+      "aliases": [
+        "nano",
+        "nanolize"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "repo": "NVlabs/nanolize",
+          "path": "nano-skill",
+          "rootSkill": "nano-coding",
+          "ref": "ea6433f3a0481e274e93792c0ca027e27c7577f1",
+          "licenses": [
+            "LICENSE"
+          ],
+          "skills": [
+            {
+              "id": "nano-coding",
+              "description": "Always-on lean engineering mode for everyday coding, greenfield repositories, feature edits, and refactoring."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "local",
       "title": "Local",
       "blurb": "A folder of your own skills on this machine.",
