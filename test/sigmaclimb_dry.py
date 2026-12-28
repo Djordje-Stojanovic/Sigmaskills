@@ -275,7 +275,7 @@ class Climb(unittest.TestCase):
     def test_stalled_and_finished_status(self):
         self.configure_steps()
         root = Path(self.proj)
-        put(root / "state/pass.json", {"run": "runs/0004", "started": time.time()-60, "finished": False, "pid": 1})
+        put(root / "state/pass.json", {"run": "runs/0004", "started": time.time()-3600, "finished": False, "pid": 1})
         stalled = self.py("climb.py", "status")
         self.assertRegex(stalled, r"^LOOP STALLED: .*runs/0004.*kill it, record the CRASH, take the next idea")
         self.py("climb.py", "record", "--run", "runs/0004", "--idea", "hung", "--category", "setup",
