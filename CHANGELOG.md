@@ -51,9 +51,6 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 - A new `sigmaloop` loop file tells the run to delete, after merge, only the captures it made and can make again. The loop file, the owner's words, scorers, scripts, references, source footage, the accepted build and anything an issue or doc names stay; if unsure, the run keeps the file and says so.
 - Removed dead and duplicate code in the installer, the maintainer scripts and the skill scripts. `sigmadeeplook` loses `look.py selftest`: its fixtures left the repository earlier, so it could not run. The other commands stay the same.
 
-### Fixed
-
-
 ## [0.39.4] — 2026-12-27
 
 ### Changed
