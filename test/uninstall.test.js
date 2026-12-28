@@ -3,7 +3,6 @@ import { execFileSync, execSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import test from 'node:test';
 import { getBackupRoot } from '../src/backup.js';
 import { getCatalog, findPackageRoot } from '../src/catalog.js';
 import { runCli } from '../src/cli.js';
@@ -21,6 +20,7 @@ import { executeProjectInstall } from '../src/transaction.js';
 import { executeUpdate } from '../src/update.js';
 import { createUninstallPlan, executeUninstall, UNINSTALL_JOURNAL_FILENAME } from '../src/uninstall.js';
 import { packInto, installTarball } from './packed.js';
+import test from './sharded.js';
 
 const ROOT = findPackageRoot();
 const LINK_METHOD = recommendedLinkMethod();

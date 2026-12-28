@@ -4,7 +4,6 @@ import { execFileSync, execSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import test from 'node:test';
 import { getCatalog, findPackageRoot } from '../src/catalog.js';
 import { runCli } from '../src/cli.js';
 import { extractRawCustomContent, injectRawCustomContent } from '../src/customization.js';
@@ -23,6 +22,7 @@ import {
   executeUpdate,
 } from '../src/update.js';
 import { packInto, installTarball } from './packed.js';
+import test from './sharded.js';
 
 const ROOT = findPackageRoot();
 

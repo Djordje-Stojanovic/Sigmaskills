@@ -4,13 +4,13 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import test from 'node:test';
 import { findPackageRoot, getCatalog } from '../src/catalog.js';
 import { computeSkillRevisionAndHashes } from '../src/revision.js';
 import { runCli } from '../src/cli.js';
 import { collectStatus } from '../src/status.js';
 import { executeProjectInstall } from '../src/transaction.js';
 import { executeUpdate } from '../src/update.js';
+import test from './sharded.js';
 
 const ROOT = findPackageRoot();
 const SKILL = 'sigmawrite';
