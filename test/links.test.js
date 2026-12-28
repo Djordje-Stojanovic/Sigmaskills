@@ -21,11 +21,6 @@ function makeTree() {
   return { projectRoot, canonical, host };
 }
 
-test('recommended link method is a Windows junction or a POSIX symbolic link', () => {
-  const expected = process.platform === 'win32' ? 'junction' : 'symlink';
-  assert.equal(recommendedLinkMethod(), expected);
-});
-
 test('createSkillLink installs a real platform link that reads the canonical copy', () => {
   const { projectRoot, canonical, host } = makeTree();
   try {

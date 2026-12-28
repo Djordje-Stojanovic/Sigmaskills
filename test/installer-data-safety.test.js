@@ -1,44 +1,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { verifyBackupIntegrity } from '../src/backup.js';
 import { findPackageRoot } from '../src/catalog.js';
-import { runCli } from '../src/cli.js';
 import { validateProjectLock } from '../src/project-lock.js';
-
-function makeDirs() {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-safety-'));
-  const project = path.join(base, 'project');
-  const home = path.join(base, 'home');
-  fs.mkdirSync(project);
-  fs.mkdirSync(home);
-  return { base, project, home };
-}
-
-async function run(dirs, args) {
-  let stdout = '';
-  let stderr = '';
-  const env = { ...process.env, HOME: dirs.home, USERPROFILE: dirs.home };
-  const code = await runCli([...args, '--project', dirs.project], {
-    stdout: { write: (s) => { stdout += s; } },
-    stderr: { write: (s) => { stderr += s; } },
-    env,
-  });
-  return { code, stdout, stderr };
-}
-
-function withDirs(fn) {
-  return async () => {
-    const dirs = makeDirs();
-    try {
-      await fn(dirs);
-    } finally {
-      fs.rmSync(dirs.base, { recursive: true, force: true });
-    }
-  };
-}
+import { run, withDirs } from './cli-sandbox.js';
 
 const GENERIC_LOCK = JSON.stringify({
   version: 1,

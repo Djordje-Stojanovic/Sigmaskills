@@ -1,56 +1,20 @@
 import assert from 'node:assert/strict';
-import { execFileSync, execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { getCatalog, findPackageRoot } from '../src/catalog.js';
 import { runCli } from '../src/cli.js';
-import { UNIVERSAL_PROJECT_DESTINATION, listProjectDestinationGroups, loadHostRegistry } from '../src/destinations.js';
 import { pathExists } from '../src/links.js';
 import { getProjectStateDir } from '../src/state.js';
-import { computeSkillRevisionAndHashes } from '../src/revision.js';
-import { executeProjectInstall } from '../src/transaction.js';
 import { exportSkillTree, inventorySkillTree } from '../src/backup.js';
 import { createUpdatePlan, executeUpdate } from '../src/update.js';
 import { packInto, installTarball } from './packed.js';
+import { ageOfficial, installWrite, readState, skillDir } from './install-fixtures.js';
+import { createMockIo } from './pack-fixtures.js';
 
 const ROOT = findPackageRoot();
-
-function createMockIo(env) {
-  let stdout = '';
-  let stderr = '';
-  return {
-    stdout: { write: (s) => { stdout += s; } },
-    stderr: { write: (s) => { stderr += s; } },
-    env,
-    getStdout: () => stdout,
-    getStderr: () => stderr,
-  };
-}
-
-function installWrite(projectRoot, skillId) {
-  return executeProjectInstall({
-    catalog: getCatalog(ROOT),
-    skillId,
-    projectRoot,
-    packageRoot: ROOT,
-    destinationGroups: listProjectDestinationGroups({
-      registry: loadHostRegistry(ROOT),
-      projectRoot,
-      env: {},
-    }),
-    selectedRoots: [UNIVERSAL_PROJECT_DESTINATION],
-  });
-}
-
-function skillDir(root, skillId) {
-  return path.join(root, '.agents', 'skills', skillId);
-}
-
-function readState(root) {
-  return JSON.parse(fs.readFileSync(path.join(root, '.agents', '.sigmaskills', 'state.json'), 'utf8'));
-}
 
 function plantPriorBackup(root, skillId, marker) {
   const stateDir = getProjectStateDir(root);
@@ -128,32 +92,9 @@ test('update: prompts distinguish local-only, upstream-only, and concurrent chan
 
     applyOutsideEdits(skillDir(projectRoot, 'sigmawrite'));
 
-    const briefMd = path.join(skillDir(projectRoot, 'sigmataste'), 'SKILL.md');
-    fs.writeFileSync(
-      briefMd,
-      fs.readFileSync(briefMd, 'utf8').replace('## Personal instructions', '<!-- sigma-older -->\n\n## Personal instructions'),
-      'utf8',
-    );
-    const hashes = JSON.parse(fs.readFileSync(path.join(projectRoot, '.agents', '.sigmaskills', 'state.json'), 'utf8'));
-    const briefLive = computeSkillRevisionAndHashes(skillDir(projectRoot, 'sigmataste'));
-    hashes.skills.sigmataste.baseHashes = briefLive.files;
-    hashes.skills.sigmataste.revision = briefLive.revision;
-    hashes.skills.sigmataste.release = '0.0.9';
-
-    const reviewMd = path.join(skillDir(projectRoot, 'sigmareview'), 'SKILL.md');
-    fs.writeFileSync(
-      reviewMd,
-      fs.readFileSync(reviewMd, 'utf8').replace(
-        '## Personal instructions',
-        '<!-- sigma-older -->\n\n## Personal instructions',
-      ),
-      'utf8',
-    );
-    const reviewBase = computeSkillRevisionAndHashes(skillDir(projectRoot, 'sigmareview'));
-    hashes.skills.sigmareview.baseHashes = reviewBase.files;
-    hashes.skills.sigmareview.revision = reviewBase.revision;
-    hashes.skills.sigmareview.release = '0.0.9';
-    fs.writeFileSync(path.join(projectRoot, '.agents', '.sigmaskills', 'state.json'), `${JSON.stringify(hashes, null, 2)}\n`);
+    // lockRelease false: the preview must not print the changelog, which also holds the words matched below.
+    ageOfficial(projectRoot, 'sigmataste', '0.0.9', { lockRelease: false });
+    ageOfficial(projectRoot, 'sigmareview', '0.0.9', { lockRelease: false });
     applyOutsideEdits(skillDir(projectRoot, 'sigmareview'));
 
     const io = createMockIo();
@@ -213,17 +154,7 @@ test('update: skip leaves that skill unchanged while another skill still updates
     installWrite(projectRoot, 'sigmataste');
     applyOutsideEdits(skillDir(projectRoot, 'sigmawrite'));
     const briefMd = path.join(skillDir(projectRoot, 'sigmataste'), 'SKILL.md');
-    const originalBrief = fs.readFileSync(briefMd, 'utf8');
-    fs.writeFileSync(
-      briefMd,
-      originalBrief.replace('## Personal instructions', '<!-- sigma-older -->\n\n## Personal instructions'),
-      'utf8',
-    );
-    const briefLive = computeSkillRevisionAndHashes(skillDir(projectRoot, 'sigmataste'));
-    const state = readState(projectRoot);
-    state.skills.sigmataste.baseHashes = briefLive.files;
-    state.skills.sigmataste.revision = briefLive.revision;
-    fs.writeFileSync(path.join(projectRoot, '.agents', '.sigmaskills', 'state.json'), `${JSON.stringify(state, null, 2)}\n`);
+    ageOfficial(projectRoot, 'sigmataste', null);
     const writeNotes = fs.readFileSync(path.join(skillDir(projectRoot, 'sigmawrite'), 'notes.txt'), 'utf8');
     const writeStateBefore = JSON.stringify(readState(projectRoot).skills.sigmawrite);
 

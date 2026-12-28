@@ -4,25 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { runCli } from '../src/cli.js';
-
-function createMockIo() {
-  let stdout = '';
-  let stderr = '';
-  return {
-    stdout: {
-      write: (s) => {
-        stdout += s;
-      },
-    },
-    stderr: {
-      write: (s) => {
-        stderr += s;
-      },
-    },
-    getStdout: () => stdout,
-    getStderr: () => stderr,
-  };
-}
+import { createMockIo } from './pack-fixtures.js';
 
 test('cli: install --dry-run prints plan without writing files', async () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-cli-dry-'));

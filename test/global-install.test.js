@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PassThrough } from 'node:stream';
 import test from 'node:test';
-import { commandLines } from './terminal-input.js';
+import { createMockIo } from './pack-fixtures.js';
+import { createTerminalIo } from './terminal-input.js';
+import { plantSkill, skillBytes } from './skill-helpers.js';
 import { getCatalog, findPackageRoot } from '../src/catalog.js';
 import { runCli } from '../src/cli.js';
 import {
@@ -35,86 +36,6 @@ function homeEnv(homeDir, extra = {}) {
     USERPROFILE: homeDir,
     CI: extra.CI ?? '',
   };
-}
-
-function createMockIo(env) {
-  let stdout = '';
-  let stderr = '';
-  return {
-    stdout: { write: (s) => { stdout += s; } },
-    stderr: { write: (s) => { stderr += s; } },
-    env,
-    getStdout: () => stdout,
-    getStderr: () => stderr,
-  };
-}
-
-function createTerminalIo(input, options = {}) {
-  const stdin = new PassThrough();
-  stdin.isTTY = options.tty ?? false;
-  stdin.isRaw = false;
-  const rawModes = [];
-  stdin.setRawMode = (enabled) => {
-    rawModes.push(enabled);
-    stdin.isRaw = enabled;
-  };
-
-  const stdout = new PassThrough();
-  stdout.isTTY = options.tty ?? false;
-  stdout.columns = options.columns ?? 100;
-  stdout.rows = 30;
-  stdout.getColorDepth = () => 24;
-
-  const stderr = new PassThrough();
-  let out = '';
-  let err = '';
-  stdout.setEncoding('utf8');
-  stderr.setEncoding('utf8');
-  stdout.on('data', (chunk) => {
-    out += chunk;
-    options.onStdout?.(chunk, out, stdin);
-  });
-  stderr.on('data', (chunk) => {
-    err += chunk;
-  });
-
-  if (!options.manualInput) queueMicrotask(() => stdin.end((!stdin.isTTY || options.forceNoColor || options.colorDepth === 1 || options.env?.CI) ? commandLines(input) : input));
-
-  const env = { ...(options.env ?? process.env), CI: options.env?.CI ?? '' };
-  delete env.NO_COLOR;
-  if (options.tty && (!env.TERM || env.TERM === 'dumb')) {
-    env.TERM = 'xterm-256color';
-  }
-
-  return {
-    stdin,
-    stdout,
-    stderr,
-    env,
-    getStdout: () => out,
-    getStderr: () => err,
-    getRawModes: () => rawModes,
-  };
-}
-
-function plantSkill(destDir, skillId = 'sigmawrite') {
-  fs.mkdirSync(path.dirname(destDir), { recursive: true });
-  fs.cpSync(path.join(ROOT, skillId), destDir, { recursive: true });
-}
-
-function skillBytes(destDir) {
-  const files = {};
-  const walk = (dir, prefix = '') => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name === '.sigma-backup.json') continue;
-      const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full, rel);
-      else files[rel] = fs.readFileSync(full);
-    }
-  };
-  walk(destDir);
-  return files;
 }
 
 function snapshotTree(root) {

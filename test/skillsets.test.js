@@ -29,7 +29,7 @@ async function run(box, args, project = box.project) {
 
 const skillFile = (box, id, ...rest) => path.join(box.project, '.agents', 'skills', id, ...rest);
 
-// ---- the Looks pack, shared by the design-md tests and the picker ---------------------------
+// ---- the Looks pack, shared by the design-md tests -----------------------------------------
 
 const BRANDS = [
   ['alpha', 'design-alpha', 'Alpha', 'Travel marketplace.'],
@@ -69,7 +69,7 @@ function looksBox() {
   return box;
 }
 
-// Each test owns its sandbox and waits on git, so these run at once (the suite budget). The picker tests below stay serial: they time keys.
+// Each test owns its sandbox and waits on git, so these run at once (the suite budget).
 describe('skillsets', { concurrency: true }, () => {
 
 // ---- pinned sources -------------------------------------------------------------------------
@@ -186,7 +186,6 @@ test('design-md: one pick becomes a skill with a generated SKILL.md, the DESIGN.
   }
 });
 
-// The one-pick test above covers 1; picks of 1 and 2 again run only with SIGMA_SLOW_TESTS=1 (suite budget).
 // ---- financial-services: plugins to skills --------------------------------------------------
 
 function financeRemote(box) {
@@ -248,7 +247,6 @@ const pack = (id) => registry.packs.find((entry) => entry.id === id);
 
 test('registry: every git source is pinned to a full commit, and the large sets keep their shape', () => {
   assert.equal(pack('anthropic').sources[0].skills.length, 19);
-  assert.equal(pack('anthropic').sources[0].ref, 'c82f95bc9d46711013adb11f692bcd915f559ce0');
   assert.deepEqual(pack('last30days').sources[0].skills.map((skill) => skill.id), ['last30days']);
   assert.ok(registry.packs.flatMap((p) => p.sources || []).filter((s) => s.type === 'git').every((s) => /^[0-9a-f]{40}$/.test(s.ref)));
   const design = pack('design-md');

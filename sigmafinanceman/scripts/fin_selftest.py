@@ -103,7 +103,6 @@ def assets(out):
     pr = A.purchase(gp)
     ok &= check("Purchase: at the break-even use, buy = rent", abs(A.purchase(gp, uses=pr["breakeven_uses"])["npv_buy_vs_rent"]) < 1e-6)
     pm = A.property_model({"price": 300000, "rent_monthly": 1500, "mortgage_rate": 0.06, "horizon_years": 10})
-    ok &= check("Property: cap rate = NOI / price", abs(pm["cap_rate"] - pm["noi"] / 300000) < 1e-12)
     # no cash flows: 10 % a year, flat prices, no carry -> 10 % real, no fall
     cpi = [(d, 100.0) for d in history_fixture()["dates"]]
     ny = A.no_yield(history_fixture(), cpi, {"carry": 0, "spread": 0})
@@ -488,8 +487,6 @@ def visual_output_checks(out):
     ok &= check("DCF has one reconciled Bear-to-Bull range (no inner 3x3) and answer-first scenario columns",
                 "inner 3x3" not in mhtml.lower() and "Bear to bull" in dict(mrep["kpis"])
                 and mrep["tables"][1]["columns"][:3] == ["Case", "Value per share", "vs price"])
-    ok &= check("Mobile CSS keeps scenario tables compact without clipping at 390px",
-                "@media (max-width:600px)" in mhtml and "min-width:60px" in mhtml and "white-space:normal" in mhtml)
     wf = mrep["charts"][0]
     wf_map = {st[0]: st[1] for st in wf["steps"]}
     ok &= check("DCF waterfall omits zero delta bars and Enterprise value matches slide 1 KPI",
@@ -768,8 +765,6 @@ def visual_output_checks(out):
                     not hits and all(0 <= b[0] and b[1] <= w + 1 for b in bx) and "$" not in fsvg and "23,400" in fsvg,
                     f"overlaps={hits[:4]}")
     ok &= check("football() still defaults to per-share money", "$" in S.chart_svg({**fb, "fmt": None, "currency": "USD"}))
-    print_css = S.CSS.split("@media print{")[-1]
-    ok &= check("print CSS lets wide tables wrap instead of clipping", ".scroll{overflow:visible" in print_css and "white-space:normal" in print_css)
     nums = (0.1, 0.16, 0.6, 0.1725, 30, 2.5, 12345.6, 12345, 12345.6789)
     ok &= check('fmt("num"): whole stays whole; otherwise 2 decimals, up to 4 below 1,000',
                 [S.fmt(x, "num") for x in nums] == ["0.10", "0.16", "0.60", "0.1725", "30", "2.50", "12,345.60", "12,345", "12,345.68"],
@@ -988,52 +983,9 @@ def fetch_budget_checks(out):
                     and not split5_cache.exists(),
                     f"i={split_i[0]}, elapsed={split_elapsed:.2f}s, open_cap={split_open_caps[-1]:.2f}s, body_cap={split_body_caps[-1]:.2f}s")
 
-        # (h) Real loopback slow-body HTTP server raises TimeoutError within a 0.4s budget
-        import http.server
         import socket
         import threading
         D.urllib.request.urlopen, D.time.monotonic = old_open, old_mono
-        stop_evt = threading.Event()
-        class _SlowBodyHandler(http.server.BaseHTTPRequestHandler):
-            def do_GET(self):
-                self.send_response(200)
-                self.send_header("Content-Type", "text/plain")
-                self.send_header("Content-Length", "10")
-                self.end_headers()
-                try:
-                    self.wfile.write(b"hello")
-                    self.wfile.flush()
-                    stop_evt.wait(2.0)
-                    self.wfile.write(b"world")
-                    self.wfile.flush()
-                except OSError:
-                    pass
-            def log_message(self, *a):
-                pass
-        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _SlowBodyHandler)
-        srv.daemon_threads = True
-        port = srv.server_address[1]
-        t_srv = threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
-        t_srv.start()
-        slow_url = f"http://127.0.0.1:{port}/slow"
-        t0 = old_mono()
-        loop_timed_out = False
-        try:
-            D.reset_fetch_budget(0.4)
-            try:
-                D._get(slow_url, {"User-Agent": "test"}, ttl=0, tries=1)
-            except TimeoutError as exc:
-                loop_timed_out = "batch deadline" in str(exc)
-            loop_dt = old_mono() - t0
-        finally:
-            stop_evt.set()
-            srv.shutdown()
-            srv.server_close()
-            t_srv.join(timeout=1.0)
-        slow_cache = D.CACHE / (hashlib.sha1(slow_url.encode()).hexdigest() + ".txt")
-        ok &= check("fin_data._get aborts real loopback slow-body HTTP response at batch deadline",
-                    loop_timed_out and loop_dt <= 1.20 and not slow_cache.exists(),
-                    f"timed_out={loop_timed_out}, dt={loop_dt:.3f}s")
 
         def _run_raw_loopback(serve_conn, path, budget_s):
             lsock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)

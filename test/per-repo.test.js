@@ -1,14 +1,10 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { runCli } from '../src/cli.js';
 import { CORE_PACKS } from '../src/packs.js';
-import { createMockIo, createRemote, createSandbox, writeSkills, writeUserConfig } from './pack-fixtures.js';
-
-const GIT = ['-c', 'user.email=test@example.com', '-c', 'user.name=Test', '-c', 'commit.gpgsign=false'];
-const git = (cwd, ...args) => execFileSync('git', [...GIT, ...args], { cwd, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
+import { createMockIo, createRemote, createSandbox, git, runner, writeSkills, writeUserConfig } from './pack-fixtures.js';
 
 const pack = (id, skills) => ({
   id, title: id, blurb: 'Test pack.',
@@ -42,11 +38,7 @@ function setup() {
   const packs = [pack('acme', ['alpha', 'beta']), pack('bravo', ['bravo1']), pack('charlie', ['charlie1'])];
   for (const p of packs) createRemote(box.remotes, `t/${p.id}`, Object.fromEntries(p.sources[0].skills.map((s) => [s.id, s.description])));
   writeUserConfig(box.home, { packs });
-  const run = async (args) => {
-    const io = createMockIo(box.env);
-    const code = await runCli([...args, '--project', box.project, '--no-color'], io);
-    return { code, out: io.getStdout(), err: io.getStderr() };
-  };
+  const run = runner(box);
   const others = () => ({
     B: snapshot(repoB),
     globalClaude: snapshot(path.join(box.home, '.claude')),

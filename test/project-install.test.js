@@ -30,21 +30,17 @@ const ROOT = findPackageRoot();
 test('project-lock: load, update, save, and validate timestamp-free sorted lock', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-lock-test-'));
   try {
-    // 1. Loading non-existent lock returns empty template
     const initial = loadProjectLock(tmpDir);
     assert.equal(initial.schemaVersion, 1);
     assert.equal(initial.release, null);
     assert.deepEqual(initial.skills, {});
 
-    // 2. Update skills in reverse alphabetical order
     let lock = updateProjectLockSkill(initial, 'sigmawrite', 'hash_w', '0.1.0');
     lock = updateProjectLockSkill(lock, 'sigmataste', 'hash_b', '0.1.0');
     lock = updateProjectLockSkill(lock, 'sigmareview', 'hash_r', '0.1.0');
 
-    // 3. Save lock
     saveProjectLock(tmpDir, lock);
 
-    // 4. Verify on-disk file content is sorted alphabetically and has no timestamps or machine paths
     const lockPath = path.join(tmpDir, PROJECT_LOCK_FILENAME);
     assert.ok(fs.existsSync(lockPath));
     const raw = fs.readFileSync(lockPath, 'utf8');
@@ -62,7 +58,6 @@ test('project-lock: load, update, save, and validate timestamp-free sorted lock'
     assert.equal(parsed.release, '0.1.0');
     assert.equal(parsed.skills.sigmataste.revision, 'hash_b');
 
-    // 5. Validation rejects lock with machine paths or timestamps
     assert.throws(
       () => {
         validateProjectLock({
@@ -117,7 +112,6 @@ test('state: record, save, load, and check destination ownership', () => {
     assert.ok(loaded.skills.sigmataste.installedAt);
     assert.ok(loaded.skills.sigmataste.updatedAt);
 
-    // Ownership check
     const destPath = path.join(tmpDir, '.agents', 'skills', 'sigmataste');
     assert.ok(isDestinationOwned(tmpDir, 'sigmataste', destPath));
     assert.ok(!isDestinationOwned(tmpDir, 'sigmawrite', path.join(tmpDir, '.agents', 'skills', 'sigmawrite')));
@@ -152,7 +146,6 @@ test('plan: dry run produces accurate preview without mutating files', () => {
     const parsed = JSON.parse(json);
     assert.equal(parsed.skill, 'sigmawrite');
 
-    // Verify no files were created during dry run
     assert.ok(!fs.existsSync(path.join(tmpDir, '.agents')));
     assert.ok(!fs.existsSync(path.join(tmpDir, PROJECT_LOCK_FILENAME)));
   } finally {
@@ -174,19 +167,16 @@ test('install: installs skill transactionally into universal destination', () =>
     assert.equal(result.success, true);
     assert.equal(result.dryRun, false);
 
-    // Verify installed files at universal project destination
     const destDir = path.join(tmpDir, '.agents', 'skills', 'sigmataste');
     assert.ok(fs.existsSync(destDir));
     assert.ok(fs.existsSync(path.join(destDir, 'SKILL.md')));
     assert.ok(fs.existsSync(path.join(destDir, 'agents', 'openai.yaml')));
     assert.ok(fs.existsSync(path.join(destDir, 'references', 'plan.md')));
 
-    // Verify project lockfile
     const lock = loadProjectLock(tmpDir);
     assert.equal(lock.release, catalog.manifest.version);
     assert.equal(lock.skills.sigmataste.revision, result.plan.sourceRevision);
 
-    // Verify private state
     const state = loadProjectState(tmpDir);
     assert.equal(state.skills.sigmataste.revision, result.plan.sourceRevision);
     assert.equal(state.skills.sigmataste.method, 'copy');
@@ -223,9 +213,7 @@ test('install: fails closed on unowned existing destination', () => {
       /already exists and is not owned by SigmaSkills/,
     );
 
-    // Verify foreign content remains untouched
     assert.equal(fs.readFileSync(path.join(foreignDir, 'SKILL.md'), 'utf8'), 'foreign content');
-    // Verify no lockfile or state was written
     assert.ok(!fs.existsSync(path.join(tmpDir, PROJECT_LOCK_FILENAME)));
     assert.ok(!fs.existsSync(path.join(tmpDir, '.agents', '.sigmaskills', STATE_FILENAME)));
   } finally {
@@ -236,7 +224,6 @@ test('install: fails closed on unowned existing destination', () => {
 test('install: concurrency lock blocks parallel runs and cleans stale lock', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-lock-concurrency-'));
   try {
-    // Acquire lock
     const release = acquireConcurrencyLock(tmpDir);
 
     // Second acquire in same process should fail because PID is alive
@@ -247,10 +234,8 @@ test('install: concurrency lock blocks parallel runs and cleans stale lock', () 
       /Concurrent SigmaSkills operation in progress/,
     );
 
-    // Release lock
     release();
 
-    // Now acquiring should succeed
     const release2 = acquireConcurrencyLock(tmpDir);
     release2();
 
@@ -273,7 +258,6 @@ test('install: reinstalling an owned exact skill is a no-op', () => {
   try {
     const catalog = getCatalog(ROOT);
 
-    // 1. Initial install
     executeProjectInstall({
       catalog,
       skillId: 'sigmawrite',
@@ -284,7 +268,6 @@ test('install: reinstalling an owned exact skill is a no-op', () => {
     const destDir = path.join(tmpDir, '.agents', 'skills', 'sigmawrite');
     assert.ok(fs.existsSync(path.join(destDir, 'SKILL.md')));
 
-    // 2. Reinstall
     const result2 = executeProjectInstall({
       catalog,
       skillId: 'sigmawrite',
