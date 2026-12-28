@@ -6,7 +6,7 @@ minimum, maximum, mean, sum, fill-value and NaN counts, plus the first and last 
 a range or the last time step is answered from the first print. netCDF-4 (HDF5) files are not read here.
 """
 import array
-import math
+import collections
 import re
 import struct
 import sys
@@ -187,9 +187,7 @@ def look_netcdf(look):
         if not look.quick and code and total:
             try:
                 vals = read_values(raw, nc, v, rec_vars, recsize)
-                fill = at.get("_FillValue", at.get("missing_value", FILL.get(v["type"] if tn in ("byte", "short", "int", "float", "double") else 0)))
-                if isinstance(fill, list):
-                    fill = fill[0] if fill else None
+                fill = _fill_of(v)
                 if vals is not None and len(vals):
                     st = _stats(vals, fill, tn in ("float", "double"))
                     cut = len(vals) < total
@@ -299,21 +297,11 @@ def slice_grid(raw, nc, v, dims, vs, recsize, fill, pk):
     names = [dims[d][0] for d in ids]
     coord = {x["name"]: x for x in vs if len(x["dimids"]) == 1 and x["type"] in TYPES and TYPES[x["type"]][1]}
 
-    def value(var, idx):
-        t = TYPES[var["type"]]
-        flat = 0
-        for d, i in zip(var["shape"][1:] if var["record"] else var["shape"], idx[1:] if var["record"] else idx):
-            flat = flat * d + i
-        at = var["begin"] + (idx[0] * recsize if var["record"] else 0) + flat * t[2]
-        if at < 0 or at + t[2] > len(raw):
-            return None
-        return struct.unpack_from(">" + t[1], raw, at)[0]
-
     def cval(name, i):
         c = coord.get(name)
         if c is None or c is v:
             return None
-        x = value(c, [i])
+        x = cell_at(raw, c, [i], recsize)
         return None if x is None else P.fmt(x)
 
     def cell(x):
@@ -329,7 +317,7 @@ def slice_grid(raw, nc, v, dims, vs, recsize, fill, pk):
     out = []
     for r in rows:
         lab = f"{names[-2]}[{r}]" + (f" ({cval(names[-2], r)})" if cval(names[-2], r) is not None else "")
-        out.append(lab + ": " + " ".join(cell(value(v, lead + [r, c])) for c in cols))
+        out.append(lab + ": " + " ".join(cell(cell_at(raw, v, lead + [r, c], recsize)) for c in cols))
     at = ""
     if lead:
         t = cval(names[0], lead[0])
@@ -391,7 +379,6 @@ def ask(path, question):
     of two or more dimensions. A dimension is given by `<dim> index N`, `last <dim>`, `first <dim>`, or `<dim> N` / `<coordinate variable> N`, which is a
     coordinate value when the dimension has a coordinate variable that holds it, else an index. Packed values are unpacked; a fill value is named."""
     import mmap
-    import re
     from dl_asklang import fold, unquote_numbers
     question = unquote_numbers(question)   # time index "3287" is time index 3287
     with open(path, "rb") as fh:
@@ -574,7 +561,7 @@ def char_forms_line(raw, nc, recsize):
             continue
         total = _prod(v["shape"])
         data = _var_bytes(raw, nc, v, recsize)[:200000]
-        alpha = collections_counter(data)
+        alpha = collections.Counter(b for b in data if b not in (0, 32))
         letters = [chr(b) for b, _ in alpha.most_common() if 33 <= b < 127]
         if letters and len(alpha) <= 6:   # a variable of flags: a few letters, many characters
             if flags is None or total > flags[2]:
@@ -589,8 +576,3 @@ def char_forms_line(raw, nc, recsize):
     if names:
         parts.append(f"\"how many entries of {names[0]} are '{names[1]}'\" (counts entries)")
     return "Ask a count: --ask " + " or ".join(parts) if parts else None
-
-
-def collections_counter(data):
-    import collections
-    return collections.Counter(b for b in data if b not in (0, 32))

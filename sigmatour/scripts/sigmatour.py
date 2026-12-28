@@ -582,7 +582,7 @@ def _prune(node, depth):
     if k:
         out["k"] = k
     tops = sorted(node["top"], reverse=True)[:TREE_FILES]
-    if tops and depth <= TREE_DEPTH:
+    if tops:
         out["t"] = [[n, c, lg] for c, n, lg in tops if c]
     return out
 
@@ -785,7 +785,7 @@ def readme_vs_repo(root: Path, files, entries) -> dict:
     docs = "\n".join(docs_text)
     out["env_used"] = len(env_used)
     out["env_hidden"] = [{"name": v, "used_in": p} for v, p in sorted(env_used.items()) if v not in docs][:40]
-    out["env_documented"] = out["env_used"] - len([1 for v in env_used if v not in docs])
+    out["env_documented"] = sum(v in docs for v in env_used)
     scripts, targets = entries["package_scripts"], entries["make_targets"]
     seen = set()
     for cmd in _commands(readme):

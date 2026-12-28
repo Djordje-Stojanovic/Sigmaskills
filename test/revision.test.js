@@ -28,47 +28,22 @@ test('revision: computes deterministic SHA-256 for a fixed test vector matching 
 
     const actualRevision = computeSkillRevision(tmpDir);
     assert.equal(actualRevision, expectedLiteral);
-    assert.match(actualRevision, /^[a-f0-9]{64}$/);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
 
-test('revision: fixed synthetic vector matches exact hardcoded hash literal', () => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-rev-vector-'));
+test('revision: files hash in full path order, not in folder walk order', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-rev-order-'));
   try {
-    fs.writeFileSync(path.join(tmpDir, 'a.txt'), 'hello', 'utf8');
-    fs.mkdirSync(path.join(tmpDir, 'sub'), { recursive: true });
-    fs.writeFileSync(path.join(tmpDir, 'sub', 'b.txt'), 'world', 'utf8');
-
-    // Expected hardcoded SHA-256 string literal:
-    const expectedLiteral = '59dc8d3beabc0065656012374ea708854468cceebe7bb493f1b2bec7c2ed4f6d';
-
-    const actual = computeSkillRevision(tmpDir);
-    assert.equal(actual, expectedLiteral);
+    // A folder walk gives a/b.txt first; by full path a.txt comes first ('.' sorts before '/').
+    fs.mkdirSync(path.join(tmpDir, 'a'));
+    fs.writeFileSync(path.join(tmpDir, 'a', 'b.txt'), 'inner', 'utf8');
+    fs.writeFileSync(path.join(tmpDir, 'a.txt'), 'outer', 'utf8');
+    const expected = crypto.createHash('sha256').update('a.txt\0outer\0a/b.txt\0inner\0').digest('hex');
+    assert.equal(computeSkillRevision(tmpDir), expected);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
-  }
-});
-
-test('revision: order of file creation does not change revision (path sorting)', () => {
-  const dirA = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-rev-order-a-'));
-  const dirB = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-rev-order-b-'));
-  try {
-    // In dirA, create z.txt then a.txt
-    fs.writeFileSync(path.join(dirA, 'z.txt'), 'content z', 'utf8');
-    fs.writeFileSync(path.join(dirA, 'a.txt'), 'content a', 'utf8');
-
-    // In dirB, create a.txt then z.txt
-    fs.writeFileSync(path.join(dirB, 'a.txt'), 'content a', 'utf8');
-    fs.writeFileSync(path.join(dirB, 'z.txt'), 'content z', 'utf8');
-
-    const revA = computeSkillRevision(dirA);
-    const revB = computeSkillRevision(dirB);
-    assert.equal(revA, revB);
-  } finally {
-    fs.rmSync(dirA, { recursive: true, force: true });
-    fs.rmSync(dirB, { recursive: true, force: true });
   }
 });
 

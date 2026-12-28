@@ -249,7 +249,8 @@ test('a fetched pack source holds the pinned bytes even when the machine sets co
     const source = { type: 'git', repo: 'acme/eol', path: 'skills', ref: headSha(repo) };
     const code = `import { createSourceFetcher } from ${JSON.stringify(pathToFileURL(path.join(path.dirname(script), '..', 'src', 'pack-source.js')).href)};
       import fs from 'node:fs'; import path from 'node:path';
-      const f = createSourceFetcher(); const r = f.fetch(${JSON.stringify(source)});
+      const f = createSourceFetcher(); const s = ${JSON.stringify(source)};
+      await f.warm([s]); const r = f.fetch(s);
       process.stdout.write(JSON.stringify([fs.readFileSync(path.join(r.repoRoot, 'LICENSE'), 'utf8'), fs.readFileSync(path.join(r.root, 'alpha', 'SKILL.md'), 'utf8')]));`;
     const run = spawnSync(process.execPath, ['--input-type=module', '-e', code], { env: { ...box.env, GIT_CONFIG_SYSTEM: system }, encoding: 'utf8' });
     assert.equal(run.status, 0, run.stderr);

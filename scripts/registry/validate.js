@@ -1,5 +1,3 @@
-'use strict';
-
 /**
  * validate.js — validate an attributed host registry against the schema
  * contracts and safety rules. Rejects unsafe traversal, roots, control

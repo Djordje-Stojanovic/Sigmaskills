@@ -448,10 +448,7 @@ def redact(text):
 # ---------------------------------------------------------------- detection
 EXT_VIDEO = {".mp4", ".mkv", ".webm", ".mov", ".avi", ".m4v", ".wmv", ".flv", ".mpg", ".mpeg", ".ogv", ".ts"}
 EXT_AUDIO = {".mp3", ".wav", ".flac", ".ogg", ".opus", ".m4a", ".aac", ".wma", ".aiff", ".aif"}
-EXT_CODE = {".py", ".js", ".mjs", ".ts", ".tsx", ".jsx", ".c", ".h", ".cpp", ".hpp", ".cc", ".cs", ".java", ".go", ".rs", ".rb", ".php",
-            ".sh", ".bash", ".ps1", ".bat", ".cmd", ".lua", ".kt", ".swift", ".sql", ".css", ".scss", ".r", ".pl", ".vue", ".svelte", ".md", ".txt", ".rst", ".ini", ".cfg", ".toml_", ".log"}
 OOXML = {"word/": ("docx", "docm"), "xl/": ("xlsx", "xlsm"), "ppt/": ("pptx", "pptm")}
-MACRO_CT = ("vnd.ms-word.document.macroEnabled", "vnd.ms-excel.sheet.macroEnabled", "vnd.ms-powerpoint.presentation.macroEnabled")
 
 
 def read_head(path, n=65536):
@@ -954,7 +951,6 @@ class Look:
         self.size = 0
         self.facts, self.summary, self.flags, self.artifacts, self.steps, self.ask = {}, [], [], [], [], []
         self.exit_code = 0
-        self.direct = False
         self.exec_log = []
         self.tools_used = set()
         self.children = []
@@ -1009,9 +1005,6 @@ class Look:
 
     def fail(self, name, tool, err):
         self.steps.append(dict(name=name, tool=tool or "", version="", status="failed", reason=f"{type(err).__name__}: {err}"[:300], install=""))
-
-    def ask_human(self, *qs):
-        """Kept for old call sites: the agent decides what to ask, so nothing is stored or printed."""
 
     # ---- tools and modules (honouring --no-tools)
     def tool(self, name):
@@ -1126,8 +1119,6 @@ class Look:
 
     # ---- tier and result
     def tier(self):
-        if self.direct:
-            return "direct"
         if self.no_tools:
             return "bare"
         if any(s["status"] == "skipped" and s["install"] for s in self.steps):

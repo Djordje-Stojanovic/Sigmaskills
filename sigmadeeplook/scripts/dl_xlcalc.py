@@ -11,6 +11,8 @@ that would need converting to a number, a wildcard, an overflow), gives no resul
 import math
 import re
 
+from dl_xl import col_num
+
 TOKEN = re.compile(r"""
     (?P<str>"(?:[^"]|"")*")
   | (?P<ref>(?:(?:'[^']+'|[A-Za-z_][A-Za-z0-9_.]*)!)?\$?[A-Z]{1,3}\$?\d{1,7}(?::\$?[A-Z]{1,3}\$?\d{1,7})?)(?![A-Za-z0-9_(])
@@ -22,13 +24,6 @@ TOKEN = re.compile(r"""
 """, re.X)
 NUM_RE = re.compile(r"^\s*[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?\s*$")
 MAX_FORMULA = 8192
-
-
-def col_num(s):
-    n = 0
-    for ch in s:
-        n = n * 26 + ord(ch) - 64
-    return n
 
 
 class Unsupported(Exception):
@@ -265,18 +260,17 @@ class Book:
             return self.memo[key]
         raw = self.cells.get(sheet, {}).get((r, c), "")
         f = self.formulas.get(sheet, {}).get((r, c))
-        if raw not in ("", None) and f is None:
+        v = None
+        if raw not in ("", None):
             v = num_or_text(raw)
-        elif f is not None and f != "(shared)":
+        elif f not in (None, "(shared)"):
             if key in self.busy:
                 raise Unsupported("circular")
             self.busy.add(key)
             try:
-                v = num_or_text(raw) if raw not in ("", None) else self.evaluate(f, sheet)
+                v = self.evaluate(f, sheet)
             finally:
                 self.busy.discard(key)
-        else:
-            v = num_or_text(raw) if raw not in ("", None) else None
         self.memo[key] = v
         return v
 
@@ -438,8 +432,7 @@ def report(look, store, defined, uncached_by_sheet):
     for s, (_c, fl) in store.items():
         d = {}
         for ref, text in fl:
-            m = re.match(r"([A-Z]+)(\d+)", ref)
-            d[(int(m.group(2)) - 1, col_num(m.group(1)) - 1)] = text
+            d[addr(ref)] = text
         forms[s] = d
     book = Book(cells, forms, {k: v for k, v in defined.items() if "#REF!" not in v})
     if defined:
@@ -463,15 +456,11 @@ def report(look, store, defined, uncached_by_sheet):
         # one-off formulas first (a total, a rate), then a few of the repeated pattern
         pats = {}
         for ref in refs:
-            m = re.match(r"([A-Z]+)(\d+)", ref)
-            key = (int(m.group(2)) - 1, col_num(m.group(1)) - 1)
-            pats.setdefault(re.sub(r"\d+", "#", forms[sheet].get(key, "")), []).append(ref)
+            pats.setdefault(re.sub(r"\d+", "#", forms[sheet].get(addr(ref), "")), []).append(ref)
         order = sorted(pats.values(), key=len)
         for group in order:
-            for ref in group[:3 if len(group) > 3 else 3]:
-                m = re.match(r"([A-Z]+)(\d+)", ref)
-                key = (int(m.group(2)) - 1, col_num(m.group(1)) - 1)
-                f = forms[sheet].get(key)
+            for ref in group[:3]:
+                f = forms[sheet].get(addr(ref))
                 if f in (None, "(shared)"):
                     continue
                 try:

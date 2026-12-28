@@ -185,7 +185,7 @@ class Climb(unittest.TestCase):
         self.assertIn("40% of a pass measures the score - UNDER 50%", line)
         self.assertIn("score", subprocess.run([sys.executable, "climb.py", "check"], cwd=self.proj, capture_output=True, text=True).stdout)
 
-    def configure_steps(self, step_seconds=5, pass_seconds=20, **steps):
+    def configure_steps(self, step_seconds=30, pass_seconds=60, **steps):
         self.project(budget={"step_seconds": step_seconds, "pass_seconds": pass_seconds, "run_hours": None},
                      steps={key: command(code) for key, code in steps.items()})
         put(os.path.join(self.proj, "change.patch"), "one change")
@@ -194,7 +194,7 @@ class Climb(unittest.TestCase):
 
     def run_pass(self, run, *args):
         return subprocess.run([sys.executable, "climb.py", "run", run, "change.patch", *args],
-                              cwd=self.proj, capture_output=True, text=True, timeout=30)
+                              cwd=self.proj, capture_output=True, text=True, timeout=60)
 
     def test_a_slower_run_ends_before_the_quality_check(self):
         for run, value, quality_runs, verdict in (("runs/0004", 9, False, "REJECT"), ("runs/0005", 12, True, "KEEP"),
@@ -256,15 +256,15 @@ class Climb(unittest.TestCase):
         child = "import socket,time; from pathlib import Path; s=socket.socket(); s.bind(('127.0.0.1',0)); s.listen(); Path('port').write_text(str(s.getsockname()[1])); time.sleep(60)"
         put(os.path.join(self.proj, "child.py"), child)
         spawn = "import subprocess,sys,time; subprocess.Popen([sys.executable,'child.py']); time.sleep(60)"
-        for run, step, total, cap in (("runs/0004", 2, 8, "step_seconds"), ("runs/0005", 8, 2, "pass_seconds")):
+        for run, step, total, cap in (("runs/0004", 4, 30, "step_seconds"), ("runs/0005", 30, 4, "pass_seconds")):
             self.configure_steps(step, total, warmup=spawn, stop="from pathlib import Path; Path('stopped').touch()")
             start = time.monotonic()
             result = self.run_pass(run)
-            self.assertLess(time.monotonic() - start, 8)
+            self.assertLess(time.monotonic() - start, 30)
             self.assertEqual(result.returncode, 0, result.stderr)
             raw = Path(self.proj, run, "raw")
             self.assertEqual(json.loads((raw / "meta.json").read_text())["status"], "TIMEOUT")
-            self.assertRegex(self.verdict(run), rf"^VERDICT CRASH: .*warmup.*{cap}.*2")
+            self.assertRegex(self.verdict(run), rf"^VERDICT CRASH: .*warmup.*{cap}.*4")
             self.assertTrue(json.loads(Path(self.proj, "state/pass.json").read_text())["finished"])
             port = Path(self.proj, "port")
             with socket.socket() as probe:

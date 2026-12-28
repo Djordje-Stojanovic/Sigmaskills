@@ -5,7 +5,6 @@ import {
   CUSTOM_BLOCK_END,
   SECTION_HEADING,
   validateCustomizationBlock,
-  extractCustomContent,
   extractRawCustomContent,
   injectRawCustomContent,
   diagnoseCustomizationMarkers,
@@ -27,7 +26,6 @@ test('customization: validates and extracts populated custom block with multilin
   const result = validateCustomizationBlock(md, 'sample');
   assert.equal(result.valid, true);
   assert.equal(result.customContent, custom);
-  assert.equal(extractCustomContent(md), custom);
 });
 
 test('customization: rejects missing section heading', () => {
@@ -60,7 +58,7 @@ test('customization: raw bytes between tags survive inject including CRLF and no
   );
 });
 
-test('customization: injectRawCustomContent replaces the custom block and extractCustomContent reads it back', () => {
+test('customization: injectRawCustomContent replaces the custom block and validateCustomizationBlock reads it back', () => {
   const base = `# Sample Skill\n\n${SECTION_HEADING}\n\n${CUSTOM_BLOCK_START}\n${CUSTOM_BLOCK_END}\n`;
   const custom = 'My specific instructions.\nLine 2.\n';
   const injected = injectRawCustomContent(base, `
@@ -69,7 +67,7 @@ ${custom}`);
     injected,
     `# Sample Skill\n\n${SECTION_HEADING}\n\n${CUSTOM_BLOCK_START}\n${custom}${CUSTOM_BLOCK_END}\n`,
   );
-  assert.equal(extractCustomContent(injected), custom);
+  assert.equal(validateCustomizationBlock(injected).customContent, custom);
 });
 
 test('customization: diagnose offers exact empty-block repair for missing markers and never classifies nearby user text', () => {
@@ -82,7 +80,7 @@ test('customization: diagnose offers exact empty-block repair for missing marker
     diagnosis.proposedRepair,
     `# Sample Skill\n\nKeep this prose.\n\n${SECTION_HEADING}\n\n${CUSTOM_BLOCK_START}\n${CUSTOM_BLOCK_END}\nuser notes with • unicode and <note>xml</note>\n`,
   );
-  assert.equal(extractCustomContent(diagnosis.proposedRepair, 'sample'), '');
+  assert.equal(validateCustomizationBlock(diagnosis.proposedRepair, 'sample').customContent, '');
   assert.match(diagnosis.proposedRepair, /user notes with • unicode and <note>xml<\/note>/);
 });
 
@@ -105,7 +103,7 @@ test('customization: diagnose inserts the heading before a unique well-ordered m
     diagnosis.proposedRepair,
     `# Sample Skill\n${SECTION_HEADING}\n\n${CUSTOM_BLOCK_START}\nkeep\n${CUSTOM_BLOCK_END}\n`,
   );
-  assert.equal(extractCustomContent(diagnosis.proposedRepair, 'sample'), 'keep\n');
+  assert.equal(validateCustomizationBlock(diagnosis.proposedRepair, 'sample').customContent, 'keep\n');
 });
 
 test('customization: diagnose swaps reversed empty markers and refuses reversed markers that enclose user text', () => {
@@ -149,7 +147,7 @@ test('customization: marker-like text and mixed line endings stay exact and are 
   const mixedMissing = `# Sample Skill\r\n\n${SECTION_HEADING}\nbody\r\n`;
   const repaired = diagnoseCustomizationMarkers(mixedMissing, 'sample');
   assert.equal(repaired.repairable, true);
-  assert.equal(extractCustomContent(repaired.proposedRepair, 'sample'), '');
+  assert.equal(validateCustomizationBlock(repaired.proposedRepair, 'sample').customContent, '');
   assert.match(repaired.proposedRepair, /body/);
 });
 

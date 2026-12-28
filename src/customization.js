@@ -278,18 +278,6 @@ export function inspectCustomizationBlock(markdownContent, skillId = 'skill') {
 }
 
 /**
- * Extract the user-customized instructions from a skill markdown string.
- *
- * @param {string} markdownContent
- * @param {string} [skillId]
- * @returns {string}
- */
-export function extractCustomContent(markdownContent, skillId = 'skill') {
-  const result = validateCustomizationBlock(markdownContent, skillId);
-  return result.customContent;
-}
-
-/**
  * Exact bytes between the customization markers, including leading newlines.
  *
  * @param {string} markdownContent
@@ -297,10 +285,7 @@ export function extractCustomContent(markdownContent, skillId = 'skill') {
  * @returns {string}
  */
 export function extractRawCustomContent(markdownContent, skillId = 'skill') {
-  validateCustomizationBlock(markdownContent, skillId);
-  const startIndex = markdownContent.indexOf(CUSTOM_BLOCK_START);
-  const endIndex = markdownContent.indexOf(CUSTOM_BLOCK_END);
-  return markdownContent.slice(startIndex + CUSTOM_BLOCK_START.length, endIndex);
+  return validateCustomizationBlock(markdownContent, skillId).rawCustomContent;
 }
 
 /**

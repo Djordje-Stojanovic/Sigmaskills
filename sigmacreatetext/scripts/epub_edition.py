@@ -99,7 +99,6 @@ class Images:
         return b.getvalue()
 
     def rasterise(self, browser):
-        pg = None
         for p, name in self.svgs:
             pg = browser.new_page(device_scale_factor=1)
             pg.goto(p.resolve().as_uri())
@@ -176,9 +175,8 @@ def clean(soup, images, alt_for):
     for d in soup.find_all("div", class_="dials"):
         dials_table(d, soup)
     # empty paragraphs and the print-only cursor
-    for p in soup.find_all(["p", "span", "div"]):
-        if p.name == "span" and "cur" in (p.get("class") or []):
-            p.decompose()
+    for s in soup.find_all("span", class_="cur"):
+        s.decompose()
     for p in soup.find_all("p"):
         if not p.get_text(strip=True) and not p.find("img"):
             p.decompose()

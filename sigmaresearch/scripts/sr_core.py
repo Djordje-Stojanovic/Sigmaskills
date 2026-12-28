@@ -109,14 +109,7 @@ def get(url, headers=None, use_cache=True):
         except (OSError, ValueError, KeyError):
             pass
     req_headers = {"User-Agent": UA, "Accept-Encoding": "gzip", **headers}
-    resp = Resp(0, note="no response")
-    for attempt in range(MAX_TRIES):
-        _wait_turn(url)
-        resp = _once(url, req_headers)
-        _respect_window(url, resp)
-        if resp.status != 429 or attempt == MAX_TRIES - 1:
-            break
-        sleep(_retry_wait(resp, attempt))
+    resp = _with_backoff(url, lambda: _once(url, req_headers))
     if resp.ok and USE_CACHE and use_cache:
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -136,6 +129,32 @@ def _rate(h):
     return num("x-ratelimit-reset"), num("x-ratelimit-remaining")
 
 
+def _with_backoff(url, send):
+    """Per-host spacing and bounded 429 backoff around one request."""
+    resp = Resp(0, note="no response")
+    for attempt in range(MAX_TRIES):
+        _wait_turn(url)
+        resp = send()
+        _respect_window(url, resp)
+        if resp.status != 429 or attempt == MAX_TRIES - 1:
+            break
+        sleep(_retry_wait(resp, attempt))
+    return resp
+
+
+def _read_resp(r, url):
+    raw = r.read()
+    if r.headers.get("Content-Encoding") == "gzip":
+        raw = gzip.decompress(raw)
+    reset, left = _rate(r.headers)
+    return Resp(r.status, raw.decode("utf-8", "replace"), url, reset=reset, remaining=left)
+
+
+def _error_resp(e, url):
+    reset, left = _rate(e.headers)
+    return Resp(e.code, url=url, note=e.headers.get("Retry-After", "") or "", reset=reset, remaining=left)
+
+
 def _once(url, headers, hops=0):
     class NoRedirect(urllib.request.HTTPRedirectHandler):
         def redirect_request(self, *a, **k):
@@ -144,11 +163,7 @@ def _once(url, headers, hops=0):
     opener = urllib.request.build_opener(NoRedirect)
     try:
         with opener.open(urllib.request.Request(url, headers=headers), timeout=30) as r:
-            raw = r.read()
-            if r.headers.get("Content-Encoding") == "gzip":
-                raw = gzip.decompress(raw)
-            reset, left = _rate(r.headers)
-            return Resp(r.status, raw.decode("utf-8", "replace"), url, reset=reset, remaining=left)
+            return _read_resp(r, url)
     except urllib.error.HTTPError as e:
         loc = e.headers.get("Location", "")
         if e.code in (301, 302, 303, 307, 308) and loc:
@@ -156,15 +171,14 @@ def _once(url, headers, hops=0):
                 return Resp(401, url=url, note="login wall")
             if hops < 3:
                 return _once(urllib.parse.urljoin(url, loc), headers, hops + 1)
-        reset, left = _rate(e.headers)
-        note = e.headers.get("Retry-After", "") or ""
-        if e.code == 403 and not note:
+        resp = _error_resp(e, url)
+        if e.code == 403 and not resp.note:
             try:  # Reddit answers some networks with "blocked due to a network policy": name it, so the next route is clear
                 if b"network policy" in e.read(4096):
-                    note = "network policy block"
+                    resp.note = "network policy block"
             except Exception:
                 pass
-        return Resp(e.code, url=url, note=note, reset=reset, remaining=left)
+        return resp
     except Exception as e:  # network down, timeout, DNS
         return Resp(0, url=url, note=type(e).__name__)
 
@@ -173,28 +187,18 @@ def post_json(url, payload, headers=None, timeout=30):
     """POST JSON with per-host spacing and bounded 429 backoff. Never caches and never logs auth headers."""
     body = json.dumps(payload).encode("utf-8")
     req_headers = {"User-Agent": UA, "Accept-Encoding": "gzip", "Content-Type": "application/json", **(headers or {})}
-    resp = Resp(0, note="no response")
-    for attempt in range(MAX_TRIES):
-        _wait_turn(url)
+
+    def send():
         try:
             req = urllib.request.Request(url, data=body, headers=req_headers, method="POST")
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                raw = r.read()
-                if r.headers.get("Content-Encoding") == "gzip":
-                    raw = gzip.decompress(raw)
-                reset, left = _rate(r.headers)
-                resp = Resp(r.status, raw.decode("utf-8", "replace"), url, reset=reset, remaining=left)
+                return _read_resp(r, url)
         except urllib.error.HTTPError as e:
-            reset, left = _rate(e.headers)
-            note = e.headers.get("Retry-After", "") or ""
-            resp = Resp(e.code, url=url, note=note, reset=reset, remaining=left)
+            return _error_resp(e, url)
         except Exception as e:
-            resp = Resp(0, url=url, note=type(e).__name__)
-        _respect_window(url, resp)
-        if resp.status != 429 or attempt == MAX_TRIES - 1:
-            break
-        sleep(_retry_wait(resp, attempt))
-    return resp
+            return Resp(0, url=url, note=type(e).__name__)
+
+    return _with_backoff(url, send)
 
 
 def run_cmd(args, timeout=180):

@@ -45,7 +45,7 @@ const packArgs = ['pack', '--silent', '--pack-destination', packDir];
 const npm = process.env.npm_execpath; // set by `npm test`; started without a shell, so its priority can be set
 const pack = npm?.endsWith('.js') ? [process.execPath, [npm, ...packArgs], {}] : [`npm pack --silent --pack-destination "${packDir}"`, [], { shell: true }];
 // npm hands each file from thread to thread. On a busy PC every handoff queues, so 4 s of work took 60 s: let it go first.
-const packing = run(pack[0], pack[1], { ...pack[2], ...left() }, constants.priority.PRIORITY_ABOVE_NORMAL).then(async ({ status, stdout }) => {
+const packing = run(pack[0], pack[1], { ...pack[2], ...left(), env: { ...process.env, UV_THREADPOOL_SIZE: '16' } }, constants.priority.PRIORITY_ABOVE_NORMAL).then(async ({ status, stdout }) => {
   const tarball = status === 0 ? stdout.trim().split(/\r?\n/).pop().trim() : '';
   const unpacked = tarball && (await run('tar', ['-xzf', tarball], { cwd: packDir })).status === 0;
   writeFileSync(join(packDir, 'packed.tmp'), unpacked ? tarball : ''); // empty: each test file packs for itself
@@ -53,17 +53,20 @@ const packing = run(pack[0], pack[1], { ...pack[2], ...left() }, constants.prior
 });
 
 env.SIGMA_TEST_TIMING = join(packDir, 'timing.json');
-// A long file (it imports `test` from ./sharded.js) starts as three files that each run a third of its tests, first in
-// line. The files that wait for the package go last.
+// Longest first: a file that imports `test` from ./sharded.js starts three times, each time with a third of its tests;
+// the files that wait for the package go last. `node --test` sorts by path, so numbered starters in one folder keep the order.
 const text = (file) => readFileSync(file, 'utf8');
-const parts = files.filter((file) => text(file).includes("from './sharded.js'")).flatMap((file) => [1, 2, 3].map((part) => {
-  const partFile = join(packDir, basename(file).replace('.test.js', `.part${part}.test.mjs`));
-  writeFileSync(partFile, `process.env.SIGMA_TEST_PART = '${part}/3';\nawait import(${JSON.stringify(pathToFileURL(file).href)});\n`);
-  return partFile;
-}));
-const whole = files.filter((file) => !text(file).includes("from './sharded.js'"));
-const usesPackage = (file) => text(file).includes("from './packed.js'");
-const ordered = [...parts, ...whole.filter((file) => !usesPackage(file)), ...whole.filter(usesPackage)];
+const sharded = files.filter((file) => text(file).includes("from './sharded.js'"));
+const packaged = files.filter((file) => !sharded.includes(file) && text(file).includes("from './packed.js'"));
+const starts = [
+  ...sharded.flatMap((file) => ['1/3', '2/3', '3/3'].map((part) => [file, part])),
+  ...files.filter((file) => !sharded.includes(file) && !packaged.includes(file)).map((file) => [file, '1/1']),
+  ...packaged.map((file) => [file, '1/1']),
+].map(([file, part], index) => {
+  const starter = join(packDir, `${String(index).padStart(3, '0')}-${basename(file, '.test.js')}.test.mjs`);
+  writeFileSync(starter, `process.env.SIGMA_TEST_PART = '${part}';\nawait import(${JSON.stringify(pathToFileURL(file).href)});\n`);
+  return starter;
+});
 // Most tests wait on child processes, so run more files at once than there are cores.
 const concurrency = String(Math.max(8, availableParallelism() * 2));
 // Hard limits in the default run: a test that awaits past 60 s fails; a blocking one, like a hang, ends at the run's kill.
@@ -71,7 +74,7 @@ const concurrency = String(Math.max(8, availableParallelism() * 2));
 const result = await run(process.execPath, ['--test', '--test-concurrency', concurrency, ...(fast ? ['--test-timeout', '60000'] : []),
   '--test-reporter', 'spec', '--test-reporter-destination', 'stdout',
   '--test-reporter', pathToFileURL(join(root, 'scripts', 'test-timing.js')).href, '--test-reporter-destination', join(packDir, 'timing.log'),
-  ...ordered], { stdio: 'inherit', env, ...left() });
+  ...starts], { stdio: 'inherit', env, ...left() });
 await packing;
 const timing = existsSync(env.SIGMA_TEST_TIMING) ? JSON.parse(readFileSync(env.SIGMA_TEST_TIMING, 'utf8')) : {};
 const seconds = (Date.now() - started) / 1000;

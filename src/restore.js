@@ -3,66 +3,28 @@ import path from 'node:path';
 import {
   BACKUP_METADATA_NAME,
   commitSkillBackup,
-  copySkillTree,
+  copyTreeNoFollow,
   findLatestBackupDir,
   inventoriesMatch,
   inventorySkillTree,
   pruneOlderBackups,
   verifyBackupIntegrity,
 } from './backup.js';
-import { resolveHomeDir } from './destinations.js';
 import { assertPathInside } from './paths.js';
 import { createSkillLink, pathExists, removeManagedPath } from './links.js';
 import { isForeignProjectLock, FOREIGN_LOCK_NOTICE, loadProjectLock, saveProjectLock, updateProjectLockSkill } from './project-lock.js';
 import { computeSkillRevisionAndHashes } from './revision.js';
 import {
-  getGlobalStateDir,
-  getProjectStateDir,
-  loadGlobalState,
-  loadProjectState,
+  recordedCopyDestinations,
   recordSkillInState,
   saveGlobalState,
   saveProjectState,
   migrateStateForCommand,
 } from './state.js';
-import { acquireConcurrencyLock } from './transaction.js';
+import { acquireConcurrencyLock, cleanupStaging } from './transaction.js';
+import { codedError, loadState, resolveRoot, resolveStateDir } from './uninstall.js';
 
 export const RESTORE_SCHEMA_VERSION = 1;
-
-function codedError(message, code) {
-  const err = new Error(message);
-  err.code = code;
-  return err;
-}
-
-function resolveRoot(options) {
-  const scope = options.scope || 'project';
-  if (scope === 'global') return path.resolve(options.homeDir || resolveHomeDir(options.env || process.env));
-  return path.resolve(options.projectRoot || process.cwd());
-}
-
-function resolveStateDir(scope, root, customStateDir) {
-  return scope === 'global'
-    ? getGlobalStateDir(root, customStateDir)
-    : getProjectStateDir(root, customStateDir);
-}
-
-function loadState(scope, root, customStateDir) {
-  return scope === 'global'
-    ? loadGlobalState(root, customStateDir)
-    : loadProjectState(root, customStateDir);
-}
-
-function recordedCopyDestinations(entry) {
-  const destinations = [];
-  if (entry?.destination) destinations.push(String(entry.destination).replace(/\\/g, '/'));
-  if (Array.isArray(entry?.copies)) {
-    for (const copy of entry.copies) {
-      if (copy?.destination) destinations.push(String(copy.destination).replace(/\\/g, '/'));
-    }
-  }
-  return destinations;
-}
 
 function ownerOfPath(state, relativePath) {
   const wanted = String(relativePath || '').replace(/\\/g, '/');
@@ -248,7 +210,7 @@ function swapLiveTree(staged, live, options) {
   const rename = options.renameDirectory || ((from, to) => fs.renameSync(from, to));
   const copy = options.copyDirectory || ((from, to) => {
     fs.mkdirSync(path.dirname(to), { recursive: true });
-    copySkillTree(from, to);
+    copyTreeNoFollow(from, to);
   });
   const displaced = `${live}.sigma-displace-${process.pid}-${Date.now()}`;
   const incoming = `${live}.sigma-incoming-${process.pid}-${Date.now()}`;
@@ -259,7 +221,7 @@ function swapLiveTree(staged, live, options) {
       try {
         fs.renameSync(displaced, live);
       } catch {
-        copySkillTree(displaced, live);
+        copyTreeNoFollow(displaced, live);
       }
     }
     if (pathExists(incoming)) {
@@ -278,14 +240,7 @@ function swapLiveTree(staged, live, options) {
       } catch (err) {
         try {
           copy(staged, incoming);
-          try {
-            rename(live, displaced);
-          } catch (liveErr) {
-            throw codedError(
-              `Windows fallback failed: ${liveErr.message}`,
-              liveErr.code || err.code || 'fallback',
-            );
-          }
+          rename(live, displaced);
           try {
             rename(incoming, live);
           } catch {
@@ -296,7 +251,6 @@ function swapLiveTree(staged, live, options) {
           if (pathExists(staged)) fs.rmSync(staged, { recursive: true, force: true });
           return;
         } catch (fallbackErr) {
-          restoreDisplaced();
           throw codedError(
             `Windows fallback failed: ${fallbackErr.message}`,
             fallbackErr.code || err.code || 'fallback',
@@ -339,7 +293,7 @@ function applyOwnedCopies(root, skill) {
     }
     if (copy.kind === 'host' || copy.method === 'copy') {
       if (pathExists(abs)) removeManagedPath(abs);
-      copySkillTree(skill.canonicalAbs, abs);
+      copyTreeNoFollow(skill.canonicalAbs, abs);
     }
   }
 }
@@ -355,19 +309,8 @@ function applyOneRestore(options, skill, state) {
   );
   let undoBackup = null;
 
-  const cleanupStaging = () => {
-    try {
-      if (pathExists(stagingDir)) fs.rmSync(stagingDir, { recursive: true, force: true });
-      if (pathExists(stagingParent) && fs.readdirSync(stagingParent).length === 0) {
-        fs.rmSync(stagingParent, { recursive: true, force: true });
-      }
-    } catch {
-      // Staging cleanup is best-effort.
-    }
-  };
-
   try {
-    copySkillTree(skill.backupDir, stagingDir);
+    copyTreeNoFollow(skill.backupDir, stagingDir);
     if (pathExists(path.join(stagingDir, BACKUP_METADATA_NAME))) {
       fs.unlinkSync(path.join(stagingDir, BACKUP_METADATA_NAME));
     }
@@ -396,7 +339,7 @@ function applyOneRestore(options, skill, state) {
 
     swapLiveTree(stagingDir, skill.canonicalAbs, options);
     applyOwnedCopies(root, skill);
-    cleanupStaging();
+    cleanupStaging({ stagingDir, stagingParent });
     return undoBackup;
   } catch (err) {
     if (undoBackup && pathExists(undoBackup)) {
@@ -406,7 +349,7 @@ function applyOneRestore(options, skill, state) {
         // Drop the unused undo snapshot so the retained backup stays the latest.
       }
     }
-    cleanupStaging();
+    cleanupStaging({ stagingDir, stagingParent });
     throw err;
   }
 }
@@ -510,18 +453,10 @@ export function executeRestore(options = {}) {
   }
 }
 
-/**
- * @param {object} result
- * @returns {string}
- */
 export function formatRestoreJson(result) {
   return `${JSON.stringify(result, null, 2)}\n`;
 }
 
-/**
- * @param {object} result
- * @returns {string}
- */
 export function formatRestoreHuman(result) {
   const lines = [
     `SigmaSkills Restore ${result.dryRun ? 'Preview' : 'Result'}`,

@@ -349,6 +349,17 @@ async function runCliCommand(args, io) {
         ? listGlobalDestinationGroups({ registry, homeDir, env })
         : listProjectDestinationGroups({ registry, projectRoot: projectBase, env });
     };
+    /** Add the destination roots of every --agent name to `hostRoots`; false after reporting an unknown one. */
+    const addAgentRoots = (groups, hostRoots) => {
+      const agentRoots = resolveAgentRoots(opts.agents, groups, detectPopularAgents(homeDir));
+      if (agentRoots.unknown.length > 0) {
+        const near = suggestAgents(agentRoots.unknown[0], groups);
+        writeErr(`sigmaskills error: unknown agent '${agentRoots.unknown[0]}'${near.length ? `. Did you mean: ${near.join(', ')}?` : ''}`);
+        return false;
+      }
+      agentRoots.roots.forEach((root) => hostRoots.add(root));
+      return true;
+    };
 
     if (opts.skillUrls.length > 0) {
       if (opts.skillUrls.length > 1) throw new Error('pass one GitHub skill URL at a time');
@@ -368,15 +379,7 @@ async function runCliCommand(args, io) {
 
       const hostRoots = new Set(opts.destinations);
       const groups = nonInteractive ? hostGroups() : null;
-      if (nonInteractive && opts.agents.length > 0) {
-        const agentRoots = resolveAgentRoots(opts.agents, groups, detectPopularAgents(homeDir));
-        if (agentRoots.unknown.length > 0) {
-          const near = suggestAgents(agentRoots.unknown[0], groups);
-          writeErr(`sigmaskills error: unknown agent '${agentRoots.unknown[0]}'${near.length ? `. Did you mean: ${near.join(', ')}?` : ''}`);
-          return 1;
-        }
-        agentRoots.roots.forEach((root) => hostRoots.add(root));
-      }
+      if (nonInteractive && opts.agents.length > 0 && !addAgentRoots(groups, hostRoots)) return 1;
       hostRoots.delete('.agents/skills');
 
       let cleanupTemp = () => {};
@@ -504,6 +507,15 @@ async function runCliCommand(args, io) {
       const env = io.env || process.env;
       const stdin = io.stdin || process.stdin;
       let confirmPurge = opts.confirmPurge;
+      const purgeParams = {
+        catalog,
+        projectRoot: opts.projectRoot || process.cwd(),
+        homeDir: resolveHomeDir(env),
+        scope: opts.global ? 'global' : 'project',
+        customStateDir: opts.stateDir,
+        packageRoot: rootDir,
+        env,
+      };
       if (!opts.dryRun && confirmPurge === undefined) {
         const nonInteractive = Boolean(opts.json)
           || isCiEnv(env)
@@ -512,30 +524,11 @@ async function runCliCommand(args, io) {
           writeErr('sigmaskills error: purge requires --confirm-purge with the typed confirmation phrase; --yes, CI, non-TTY, and JSON are not authority');
           return 1;
         }
-        writeOut(formatPurgeHuman(executePurge({
-          catalog,
-          projectRoot: opts.projectRoot || process.cwd(),
-          homeDir: resolveHomeDir(env),
-          scope: opts.global ? 'global' : 'project',
-          customStateDir: opts.stateDir,
-          packageRoot: rootDir,
-          dryRun: true,
-          env,
-        })));
+        writeOut(formatPurgeHuman(executePurge({ ...purgeParams, dryRun: true })));
         writeOut(`Type ${PURGE_CONFIRMATION_PHRASE} to purge, or nothing to cancel.`);
         confirmPurge = await readStdinLine(stdin);
       }
-      const result = executePurge({
-        catalog,
-        projectRoot: opts.projectRoot || process.cwd(),
-        homeDir: resolveHomeDir(env),
-        scope: opts.global ? 'global' : 'project',
-        customStateDir: opts.stateDir,
-        packageRoot: rootDir,
-        dryRun: opts.dryRun,
-        env,
-        confirmPurge,
-      });
+      const result = executePurge({ ...purgeParams, dryRun: opts.dryRun, confirmPurge });
       writeOut(opts.json ? formatPurgeJson(result) : formatPurgeHuman(result));
       return 0;
     }
@@ -849,15 +842,7 @@ async function runCliCommand(args, io) {
       }
       const hostRoots = new Set(opts.destinations);
       const groups = hostGroups();
-      if (opts.agents.length > 0) {
-        const agentRoots = resolveAgentRoots(opts.agents, groups, detectPopularAgents(homeDir));
-        if (agentRoots.unknown.length > 0) {
-          const near = suggestAgents(agentRoots.unknown[0], groups);
-          writeErr(`sigmaskills error: unknown agent '${agentRoots.unknown[0]}'${near.length ? `. Did you mean: ${near.join(', ')}?` : ''}`);
-          return 1;
-        }
-        agentRoots.roots.forEach((root) => hostRoots.add(root));
-      }
+      if (opts.agents.length > 0 && !addAgentRoots(groups, hostRoots)) return 1;
       hostRoots.delete('.agents/skills');
       const installedNow = packStatus(stateParams()).map((row) => row.id);
       const limited = packs.packs.filter((pack) => pack.limit);
@@ -1020,21 +1005,11 @@ async function runCliCommand(args, io) {
         catalog,
         packageRoot: rootDir,
         projectRoot: opts.projectRoot || process.cwd(),
-        homeDir: resolveHomeDir(io.env || process.env),
+        homeDir: resolveHomeDir(env),
         customStateDir: opts.stateDir,
         initialScope: opts.global ? 'global' : 'project',
-        io: {
-          stdin: io.stdin || process.stdin,
-          stdout: io.stdout,
-          stderr: io.stderr,
-          env: io.env || process.env,
-        },
-        options: {
-          noColor: opts.noColor,
-          static: opts.static,
-          narrow: opts.narrow,
-          json: opts.json,
-        },
+        io: interactiveIo,
+        options: rendererOptions,
       });
     }
 

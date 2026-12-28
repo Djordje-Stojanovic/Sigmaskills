@@ -146,6 +146,18 @@ test('sigmacreatetext: probe only marker names and request plain T3 replies', ()
   assert.ok(adapters.includes('`t3 thread send <id> - --wait`'));
 });
 
+test('sigmacreatetext: the round status parser refuses ambiguous JSON', (t) => {
+  const py = findPython();
+  if (!py) return t.skip('Python not available');
+  for (const [reply, status] of [
+    ['{"status":"OK",}', ''], ['{"status":"BLOCKED","status":"OK"}', ''], ['{"status":"OK","other":NaN}', ''], ['{"status":"OK"}', 'OK'],
+  ]) {
+    const result = spawnSync(py, [path.join(SCRIPTS_DIR, 'createtext_check.py'), '--round-status'], { input: reply, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout, status, reply);
+  }
+});
+
 const psFlags = ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File'];
 // The shells run at once too: this file only waits on child processes here.
 describe('round runners', { concurrency: true }, () => {
@@ -155,8 +167,7 @@ for (const [shell, flags, ext] of [['bash', [], 'sh'], ['powershell', psFlags, '
     if (!py || spawnSync(shell, ['-c', 'exit 0']).status !== 0) return t.skip('runner unavailable');
     // One folder for each reply, so the rounds run at once.
     await Promise.all([
-      ['{"status":"BLOCKED","previous":{"status":"OK"}}', 3], ['{bad "status":"OK"}', 1], ['{"status":"OK",}', 1],
-      ['{"status":"BLOCKED","status":"OK"}', 1], ['{"status":"OK","other":NaN}', 1],
+      ['{"status":"BLOCKED","previous":{"status":"OK"}}', 3], ['{bad "status":"OK"}', 1],
       ['{"status":"OK"}', 0], ['ROUND r4 OK', 0],
     ].map(async ([REPLY, code]) => {
       const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'round test '));

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SigmaDeepLook: look.py <file|dir|URL> [options]   |   look.py gate | doctor | selftest | gallery
+"""SigmaDeepLook: look.py <file|dir|URL> [options]   |   look.py gate | doctor | gallery
 
 Opt-in: run `look.py gate FILE` first (one line: READ or LOOK). A look turns a file that is too big to read, binary or media into a
 ranked stream of facts. The first call prints step 1 (about 1,000 tokens); `--more [N]` prints the next part from a cursor;
@@ -13,7 +13,7 @@ Use `python` on Windows and `python3` elsewhere. Do not run it with -I (that hid
   look.py FILE --more [N] | --from K | --remaining    continue / re-read / what is left
   look.py FILE --at M:SS --len S | --page A-B | --sheet NAME [--range A1:H40] | --sql "SELECT ..." | --table T
                | --func NAME | --member PATH | --grep REGEX | --lines [NAME:]A-B | --speaker S2
-  look.py doctor | selftest [--tier full|bare] | gallery DIR -o gallery.html
+  look.py doctor | gallery DIR -o gallery.html
 Exit: 0 looked, 1 internal error, 2 refused by a safety rule, 3 unknown type.
 """
 import argparse
@@ -63,18 +63,13 @@ def analyse(path, out, opts, sha=None, depth=0):
     except Exception as e:  # one broken step must never lose the Identity block
         look.exit_code = 1
         look.flag("INTERNAL-ERROR", f"{mod}.{fn}", f"{type(e).__name__}: {e}", traceback.format_exc().strip().splitlines()[-2][:200])
-    try:   # fix round 11: the ten most frequent capitalised words of a document
-        __import__("dl_wordcount").vocab_line(look)
-    except Exception as e:
-        look.fail("capitalised words", "stdlib", e)
-    try:   # fix round 13: where a reader learns that --ask counts a word in a document
-        __import__("dl_r13").word_pointer(look)
-    except Exception as e:
-        look.fail("word count pointer", "stdlib", e)
-    try:   # fix round 11: the counts a container's own header declares (cabinet folders, zip end record, OLE layout)
-        __import__("dl_cont").header_facts(look)
-    except Exception as e:
-        look.fail("container header facts", "stdlib", e)
+    for mod, fn, what in (("dl_wordcount", "vocab_line", "capitalised words"),        # fix round 11: the ten most frequent capitalised words of a document
+                          ("dl_r13", "word_pointer", "word count pointer"),           # fix round 13: where a reader learns that --ask counts a word in a document
+                          ("dl_cont", "header_facts", "container header facts")):     # fix round 11: the counts a container's own header declares
+        try:
+            getattr(__import__(mod), fn)(look)
+        except Exception as e:
+            look.fail(what, "stdlib", e)
     if (look.type == "unknown" or d["mismatch"]) and not direct:
         import dl_adapt
         dl_adapt.magika_second_opinion(look)
@@ -208,15 +203,12 @@ def main(argv):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-    if len(argv) > 1 and argv[1] in ("doctor", "gate", "selftest", "gallery"):
+    if len(argv) > 1 and argv[1] in ("doctor", "gate", "gallery"):
         if argv[1] == "doctor":
             return doctor()
         if argv[1] == "gate":
             import dl_gate
             return dl_gate.main(argv[2:])
-        if argv[1] == "selftest":
-            import dl_selftest
-            return dl_selftest.main(argv[2:])
         import dl_view
         return dl_view.gallery_main(argv[2:])
     o = build_parser().parse_args(argv[1:])

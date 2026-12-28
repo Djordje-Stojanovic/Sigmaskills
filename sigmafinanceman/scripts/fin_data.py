@@ -8,9 +8,7 @@ import datetime as dt
 import gzip
 import hashlib
 import http.client
-import io
 import json
-import math
 import os
 import socket
 import threading
@@ -171,19 +169,6 @@ def _close_sock(sock):
             pass
 
 
-def _abort_resp(resp):
-    """Non-blocking socket abort to interrupt a blocked read without blocking on BufferedReader locks."""
-    if resp is None:
-        return
-    fp = getattr(resp, "fp", None)
-    sock = (
-        getattr(getattr(fp, "raw", None), "_sock", None)
-        or getattr(fp, "_sock", None)
-        or getattr(resp, "_sock", None)
-    )
-    _close_sock(sock)
-
-
 def _build_tracked_opener(state, state_lock):
     """Build a urllib opener whose HTTP(S) connections register their socket in connect() before reading headers."""
     def _register(sock):
@@ -220,17 +205,6 @@ def _build_tracked_opener(state, state_lock):
 
 def _read_bounded(resp, host, url, timeout, max_bytes):
     """Read response body while enforcing both max_bytes and the shared batch deadline."""
-    rem = _remaining_budget()
-    if rem <= 0:
-        raise TimeoutError(f"{host}: {int(DEFAULT_BATCH_DEADLINE)}s fetch batch deadline reached")
-    is_stream = isinstance(resp, io.IOBase) or callable(getattr(resp, "read1", None)) or hasattr(resp, "fp")
-    if not is_stream:
-        body = resp.read(max_bytes + 1) if max_bytes is not None else resp.read()
-        if _remaining_budget() <= 0:
-            raise TimeoutError(f"{host}: {int(DEFAULT_BATCH_DEADLINE)}s fetch batch deadline reached")
-        if max_bytes is not None and len(body) > max_bytes:
-            raise ValueError(f"{url}: response size exceeds limit {max_bytes} bytes")
-        return body
     reader = getattr(resp, "read1", None)
     if not callable(reader):
         reader = resp.read
@@ -259,7 +233,7 @@ def _fetch_once(req, host, url, timeout, eff_timeout, budget_capped, max_bytes):
     started = time.monotonic()
     done = threading.Event()
     state_lock = threading.Lock()
-    state = {"body": None, "err": None, "resp": None, "socks": [], "aborted": False}
+    state = {"body": None, "err": None, "socks": [], "aborted": False}
     open_fn = _build_tracked_opener(state, state_lock).open if urllib.request.urlopen is _ORIG_URLOPEN else urllib.request.urlopen
 
     def _worker():
@@ -268,15 +242,9 @@ def _fetch_once(req, host, url, timeout, eff_timeout, budget_capped, max_bytes):
                 with state_lock:
                     if state["aborted"]:
                         return
-                    state["resp"] = r
                 cl = r.headers.get("Content-Length") if hasattr(r, "headers") and r.headers else None
-                if max_bytes is not None and cl is not None:
-                    try:
-                        if int(cl) > max_bytes:
-                            raise ValueError(f"{url}: response Content-Length {cl} exceeds limit {max_bytes} bytes")
-                    except ValueError as exc:
-                        if "exceeds limit" in str(exc):
-                            raise
+                if max_bytes is not None and cl and cl.isdigit() and int(cl) > max_bytes:
+                    raise ValueError(f"{url}: response Content-Length {cl} exceeds limit {max_bytes} bytes")
                 body = _read_bounded(r, host, url, timeout, max_bytes)
                 if (r.headers.get("Content-Encoding") if hasattr(r, "headers") and r.headers else None) == "gzip":
                     body = gzip.decompress(body)
@@ -290,8 +258,6 @@ def _fetch_once(req, host, url, timeout, eff_timeout, budget_capped, max_bytes):
                 if not state["aborted"]:
                     state["err"] = exc
         finally:
-            with state_lock:
-                state["resp"] = None
             done.set()
 
     # Building the opener loads the CA certificates: that time comes off the wait, not on top of the deadline.
@@ -302,13 +268,11 @@ def _fetch_once(req, host, url, timeout, eff_timeout, budget_capped, max_bytes):
         with state_lock:
             if not done.is_set():
                 state["aborted"] = True
-                resp = state["resp"]
                 socks = list(state["socks"])
             else:
                 finished = True
-                resp, socks = None, ()
+                socks = ()
         if not finished:
-            _abort_resp(resp)
             for sock in socks:
                 _close_sock(sock)
             if budget_capped or _remaining_budget() <= 0:
@@ -352,8 +316,6 @@ def _get(url, headers, ttl=86400, binary=False, timeout=DEFAULT_TIMEOUT, tries=D
             if attempt == tries - 1 or fails >= MAX_HOST_FAILS:
                 raise
             time.sleep(min(2 + 3 * attempt, max(0.0, rem)))
-    if _remaining_budget() <= 0:
-        raise TimeoutError(f"{host}: {int(DEFAULT_BATCH_DEADLINE)}s fetch batch deadline reached")
     f.write_bytes(body)
     return body if binary else body.decode("utf-8")
 
@@ -492,10 +454,7 @@ def fundamentals(ticker, years=5, cik=None):
     mixed_annual = False
     for c in CONCEPTS:
         vals, tag, forms = _series_with_forms(gaap, c, "bs" if c not in FLOWS else "fy")
-        if c not in FLOWS:   # a balance-sheet value: the instant on each fiscal-year end
-            annual[c] = {e: vals.get(e) for e in ends}
-        else:
-            annual[c] = {e: vals.get(e) for e in ends}
+        annual[c] = {e: vals.get(e) for e in ends}
         tags[c] = tag
         if ends[-1] in forms:
             f_latest = forms[ends[-1]]
@@ -516,7 +475,7 @@ def fundamentals(ticker, years=5, cik=None):
                 if v is not None and 0 < v < 1e5:
                     d[k] = v * 1e6
     # a missing gross profit is revenue - cost of revenue; a missing cost of revenue is revenue - gross profit
-    for d in (annual, quarters):   # a missing line read from lines that are filed
+    for d in (annual, quarters):
         for e in set(d["assets"]) | set(d["liab_equity"]):
             tot = d["equity_total"].get(e)
             if tot is None and d["equity"].get(e) is not None:
@@ -654,10 +613,6 @@ def company(ticker, years=5, with_market=True, with_rf=True, cik=None):
     if with_rf:
         f["rf"], f["rf_date"], f["rf_source"] = risk_free()
     return f
-
-
-def is_num(x):
-    return isinstance(x, (int, float)) and not (isinstance(x, float) and math.isnan(x))
 
 
 # ---------- readers for the other asset classes ----------

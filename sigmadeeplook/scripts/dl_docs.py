@@ -15,7 +15,6 @@ import re
 import sys
 import shutil
 import struct
-import tempfile
 import time
 import zipfile
 import zlib
@@ -280,7 +279,6 @@ def look_pdf(look):
         if rendered:
             page_sheets(look, rendered, "sheet-pages", "PDF pages")
         doc.close()
-    look.ask_human("Is it a scan or born-digital, and what language?", "Do headers, footers and footnotes matter?", "May the document leave this machine (remote OCR, upload)? Default: no.")
 
 
 def layer_runs(per_page):
@@ -373,19 +371,18 @@ def pdf_extras(look, doc, pages):
 
 
 def pdf_text(look, text_pages, pages):
-    for tool_name in ("pdftotext",):
-        tool = look.tool(tool_name)
-        if tool and pages:
-            tmp = look.path_for("_pdftotext.txt")
-            r = look.run([tool, "-f", "1", "-l", str(min(pages, PDF_MAX_PAGES)), "-enc", "UTF-8", str(look.path), str(tmp)])
-            if r is not None and r.returncode == 0 and tmp.exists():
-                t = tmp.read_text(encoding="utf-8", errors="replace")
-                tmp.unlink(missing_ok=True)
-                chunks = t.split("\f")
-                if any(c.strip() for c in chunks):
-                    look.step("text", "pdftotext")
-                    return "\n".join(f"<!-- page {i} -->\n{c.strip()}" for i, c in enumerate(chunks, 1) if i <= pages or c.strip())
+    tool = look.tool("pdftotext")
+    if tool and pages:
+        tmp = look.path_for("_pdftotext.txt")
+        r = look.run([tool, "-f", "1", "-l", str(min(pages, PDF_MAX_PAGES)), "-enc", "UTF-8", str(look.path), str(tmp)])
+        if r is not None and r.returncode == 0 and tmp.exists():
+            t = tmp.read_text(encoding="utf-8", errors="replace")
             tmp.unlink(missing_ok=True)
+            chunks = t.split("\f")
+            if any(c.strip() for c in chunks):
+                look.step("text", "pdftotext")
+                return "\n".join(f"<!-- page {i} -->\n{c.strip()}" for i, c in enumerate(chunks, 1) if i <= pages or c.strip())
+        tmp.unlink(missing_ok=True)
     if text_pages and any(t.strip() for t in text_pages):
         look.step("text", "PyMuPDF" if look.mod("fitz") else "stdlib stream scan")
         return "\n".join(f"<!-- page {i} -->\n{t.strip()}" for i, t in enumerate(text_pages, 1))
@@ -540,7 +537,6 @@ def look_office(look):
             dl_offx.props(look, z, names)
         except Exception as e:
             look.fail("document properties", "stdlib", e)
-    kind = st[:4] if st[:4] in ("docx", "xlsx", "pptx") else st
     try:   # fix round 11: a part with a damaged header or stream is a finding, not an internal error
         if st in ("docx", "docm"):
             office_docx(look, z, names)
@@ -801,7 +797,6 @@ def office_docx(look, z, names):
     look.write_text("text.md", text, "document text: headings, [+inserted+] / [-deleted-] text, footnotes, headers")
     look.excerpt("Text start", text, 10, 900)
     core.scan_injection(look, text, "text")
-    look.ask_human("Accepted view or all-changes view?", "Do deleted text and comments count as content?", "Are headers, footers and footnotes in scope?")
 
 
 def sheet_cells(look, z, sheet_path, shared):
@@ -947,7 +942,6 @@ def office_xlsx(look, z, names):
     look.write_text("text.md", "\n\n".join(md), "per sheet: shape, head 5, tail 5, 10 random rows, formula examples", value=6, slice_cmd="--sheet NAME --range A1:H40")
     if total_unc:
         recalc_xlsx(look, inv)
-    look.ask_human("Values or formulas?", "Are hidden sheets in scope?", "Which sheet holds the answer?")
 
 
 def lo_profile(look):
@@ -1150,7 +1144,6 @@ def office_pptx(look, z, names):
         look.line(ln, 72)
     for i, shown, note_ in contradictions:
         look.flag("NOTE-CONTRADICTS-SLIDE", f"slide {i}", f"the slide shows {shown!r}, its speaker note says: {note_[:110]}", "the note and the slide disagree: which figure is right?")
-    look.ask_human("Are speaker notes in scope?", "Should charts be read as pictures or as data?", "Are hidden slides in scope?")
 
 
 def office_odp(look, z, names):
@@ -1196,7 +1189,6 @@ def office_odp(look, z, names):
     slide_titles(look, titles)
     for ln in pptx_outline(recs)[0]:
         look.line(ln, 72)
-    look.ask_human("Are speaker notes in scope?", "Are hidden slides in scope?")
     return True
 
 
@@ -1373,7 +1365,6 @@ def look_notebook(look):
     look.write_text("cells.md", "\n\n".join(cm), "every cell with its saved text output (truncated)")
     look.write_text("code.py", "\n".join(pcs), "code cells as a percent-format script (magics may not run outside Jupyter)")
     look.write_text("stripped.ipynb", json.dumps(stripped, indent=1), f"copy without outputs ({core.human(len(json.dumps(stripped)))} vs {core.human(len(raw))})", "json")
-    look.ask_human("Which cell or figure matters?", "Should the notebook be run? This skill never runs it: run it yourself in a place you trust.")
 
 
 # ================================================================= email and calendars
@@ -1479,7 +1470,6 @@ def mail_eml(look):
         look.line(f"Attachments written to `{d}` (never executed).")
     elif atts:
         look.skip("attachment contents", "listed only; pass --extract or --recurse N to write and look at them", None, "python look.py FILE --recurse 3")
-    look.ask_human("Do you trust the sender, and should the attachments be opened (never run) with --recurse?", "May the message text leave this machine?")
 
 
 def _norm_subject(s):
@@ -1592,7 +1582,6 @@ def mail_mbox(look):
         look.flag("LINK-MISMATCH", f"message {r[0]}", r[7], "possible phishing: the visible address and the real target differ")
     if nauth > 4 or nlink > 4:
         look.flag("MORE-IN-FLAGGED", "flagged.csv", f"{len(flagged)} messages with notes", "only the first 4 of each kind are listed here")
-    look.ask_human("Which message matters? Each can be exported as .eml for a closer look.", "Should the attachments of the flagged messages be extracted (never run)?")
 
 
 def unfold(text):
@@ -1664,7 +1653,6 @@ def mail_msg(look):
             look.fail("Outlook .msg", "extract_msg", e)
     look.line(f"Outlook .msg (OLE compound file) with {len(names)} streams: {', '.join(names[:6])}. No reader is built in: export it to .eml from Outlook.")
     look.skip("Outlook .msg content", "no .msg reader (extract-msg) available" if not look.no_tools else "disabled by --no-tools", "extract_msg", "pip install extract-msg, or export the message to .eml from Outlook")
-    look.ask_human("Can you export the message to .eml from Outlook?")
 
 
 # ================================================================= web
@@ -1784,7 +1772,6 @@ def look_web(look):
     if len(main) < 200 and (p.scripts or p.inline_scripts > 2):
         look.flag("JS-ONLY?", "html", "little text but scripts", "the content is probably built in the browser: use the host's browser tool for the rendered page")
     screenshot(look)
-    look.ask_human("Is this the page you meant, and is its date and author what you expect?", "Should the rendered picture be checked for layout?")
 
 
 def screenshot(look):

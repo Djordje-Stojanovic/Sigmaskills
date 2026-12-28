@@ -87,10 +87,7 @@ def media_files(z, names):
     for n in names:
         low = n.lower()
         if ("/media/" in low or low.startswith(("pictures/", "media/"))) and not n.endswith("/"):
-            try:
-                out.append((n, z.getinfo(n).file_size))
-            except KeyError:
-                continue
+            out.append((n, z.getinfo(n).file_size))
     return sorted(out, key=lambda t: sort_key(t[0]))
 
 

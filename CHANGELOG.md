@@ -32,6 +32,8 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.40.0] — 2026-12-28
+
 ### Added
 
 - Optional Blender packs from arjun988 (16 selected skills) and el4cteo (28 skills). (#525)
@@ -39,7 +41,11 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ### Changed
 
+- SigmaCollab looks at the running sessions before each request, waits after a refusal (412: until a session ends or 15 minutes; 503: 30 minutes for that card) and lists how often each card started. It releases a `[?]` runtime only when its own request made it.
 - Reverted `SigmaMusk` back to its pre-`0.39.4` version so the Musk workflow stays separate from standalone lean-coding rules. (#523)
+- Test suite: removed 6 duplicate or never-failing tests, and made the finance deadline, install lock and wizard tests steady on a busy machine. The finance self-test now fails if a fetch adds its setup time on top of its deadline.
+- A new `sigmaloop` loop file tells the run to delete, after merge, only the captures it made and can make again. The loop file, the owner's words, scorers, scripts, references, source footage, the accepted build and anything an issue or doc names stay; if unsure, the run keeps the file and says so.
+- Removed dead and duplicate code in the installer, the maintainer scripts and the skill scripts. `sigmadeeplook` loses `look.py selftest`: its fixtures left the repository earlier, so it could not run. The other commands stay the same.
 
 ## [0.39.4] — 2026-12-27
 
@@ -1270,7 +1276,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.4...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.0...HEAD
+[0.40.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.4...v0.40.0
 [0.39.4]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.3...v0.39.4
 [0.39.3]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.2...v0.39.3
 [0.39.2]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.1...v0.39.2

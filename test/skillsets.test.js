@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { PassThrough } from 'node:stream';
 import test, { describe } from 'node:test';
 import { runCli } from '../src/cli.js';
 import { findPackageRoot, getCatalog } from '../src/catalog.js';
@@ -15,7 +14,6 @@ import {
 const packageRoot = findPackageRoot();
 const catalog = getCatalog(packageRoot);
 const registry = JSON.parse(fs.readFileSync(path.join(packageRoot, 'registry', 'packs.json'), 'utf8'));
-const ESC = '\x1b';
 
 function boxWithCache() {
   const box = createSandbox();
@@ -208,7 +206,7 @@ function financeRemote(box) {
   }, 'plugins');
 }
 
-test('financial-services: skills, agents and commands become skills; a command with a skill of the same name folds into it', (t) => {
+test('financial-services: skills, agents and commands become skills; a command with a skill of the same name folds into it', async (t) => {
   const box = createSandbox();
   try {
     const sha = financeRemote(box);
@@ -216,7 +214,9 @@ test('financial-services: skills, agents and commands become skills; a command w
     fs.mkdirSync(repoRoot, { recursive: true });
     const fetcher = createSourceFetcher({ env: box.env });
     t.after(() => fetcher.close());
-    const fetched = fetcher.fetch({ type: 'git', repo: 'acme/fin', ref: sha, path: 'plugins' });
+    const source = { type: 'git', repo: 'acme/fin', ref: sha, path: 'plugins' };
+    await fetcher.warm([source]);
+    const fetched = fetcher.fetch(source);
     const out = path.join(box.root, 'out');
     const list = buildTransform('financial-services', {
       repoRoot: path.dirname(fetched.root), sourcePath: 'plugins', outDir: out, revision: sha, skills: [],
@@ -246,12 +246,7 @@ test('financial-services: skills, agents and commands become skills; a command w
 
 const pack = (id) => registry.packs.find((entry) => entry.id === id);
 
-test('registry: the four new sets are pinned and listed, before Local', () => {
-  const ids = registry.packs.map((entry) => entry.id);
-  assert.deepEqual(ids, ['sigma', 'mattpocock', 'threejs', 'hyperframes', 'minimax-h3', 'anthropic', 'design-md', 'last30days', 'financial-services', 'tstack', 'superpowers', 'impeccable', 'security-audit', 'anatomy', 'diagram-design', 'taste-skill', 'ponytail', 'anthropic-engineering', 'agent-skills', 'caveman', 'claude-red', 'dev-browser', 'emil-kowalski', 'marketingskills', 'linkedin', 'i-have-adhd', 'baoyu', 'gamedev', 'monorepo-doctor', 'design-kit', 'motion-kit', 'engineering-kit', 'threejs-graphics', 'threejs-games', 'pstack', 'karpathy', 'comfyui-nodes', 'claude-plugins', 'trading', 'frontend', 'nano-coding', 'blender-arjun', 'blender-el4cteo', 'local']);
-  for (const id of ['anthropic', 'design-md', 'last30days', 'financial-services', 'superpowers', 'impeccable', 'security-audit', 'anatomy', 'diagram-design', 'taste-skill', 'ponytail', 'design-kit', 'motion-kit', 'engineering-kit', 'threejs-graphics', 'threejs-games', 'pstack', 'karpathy', 'comfyui-nodes', 'claude-plugins', 'trading', 'frontend', 'nano-coding', 'blender-arjun', 'blender-el4cteo']) {
-    for (const source of pack(id).sources) assert.match(source.ref, /^([0-9a-f]{40}|v\d+\.\d+\.\d+)$/, `${id} is pinned`);
-  }
+test('registry: every git source is pinned to a full commit, and the large sets keep their shape', () => {
   assert.equal(pack('anthropic').sources[0].skills.length, 19);
   assert.equal(pack('anthropic').sources[0].ref, 'c82f95bc9d46711013adb11f692bcd915f559ce0');
   assert.deepEqual(pack('last30days').sources[0].skills.map((skill) => skill.id), ['last30days']);
@@ -261,10 +256,6 @@ test('registry: the four new sets are pinned and listed, before Local', () => {
   assert.equal(design.limit.max, 3);
   assert.equal(design.sources[0].transform, 'design-md');
   assert.ok(design.sources[0].skills.every((skill) => skill.description.length <= 200 && skill.group));
-  // The owner's November 2026 list (#338): each pinned to a commit, baoyu to the English fork.
-  for (const id of ['anthropic-engineering', 'agent-skills', 'caveman', 'claude-red', 'dev-browser', 'emil-kowalski', 'marketingskills', 'linkedin', 'i-have-adhd', 'baoyu']) {
-    for (const source of pack(id).sources) assert.match(source.ref, /^[0-9a-f]{40}$/, `${id} is pinned`);
-  }
   assert.equal(pack('baoyu').sources[0].repo, 'Djordje-Stojanovic/baoyu-skills');
   assert.ok(!pack('caveman').sources[0].skills.some((skill) => ['caveman-setup', 'caveman-stats', 'cavecrew'].includes(skill.id)), 'caveman ships only the skills that work as plain files');
   const finance = pack('financial-services').sources[0];
@@ -304,40 +295,3 @@ test('registry: every set in a fresh catalog keeps all its skills (N of N)', () 
 });
 
 });
-
-// ---- the picker -----------------------------------------------------------------------------
-
-function terminal(box, keys) {
-  const stdin = new PassThrough();
-  stdin.isTTY = true;
-  stdin.setRawMode = () => {};
-  const stdout = new PassThrough();
-  stdout.isTTY = true;
-  stdout.columns = 110;
-  stdout.rows = 30;
-  stdout.getColorDepth = () => 24;
-  const stderr = new PassThrough();
-  let out = '';
-  stdout.setEncoding('utf8');
-  stdout.on('data', (chunk) => { out += chunk; });
-  if (Array.isArray(keys)) {
-    // Staged keys: a lone Esc must arrive on its own, or the terminal reads it as Alt+Enter.
-    // readline waits 500 ms after a lone Esc before it calls it a key. The next chunk waits until the screen changes (the Esc was read),
-    // not a fixed time: on a loaded PC two timers can fire in one turn and the order flips.
-    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-    (async () => {
-      for (const [index, chunk] of keys.entries()) {
-        await sleep(60);
-        if (index > 0 && keys[index - 1] === ESC) {
-          const seen = out.length;
-          for (let waited = 0; out.length === seen && waited < 15000; waited += 50) await sleep(50);
-        }
-        if (index === keys.length - 1) stdin.end(chunk); else stdin.write(chunk);
-      }
-    })();
-  } else {
-    queueMicrotask(() => stdin.end(keys));
-  }
-  return { stdin, stdout, stderr, env: { ...box.env, TERM: 'xterm-256color' }, text: () => out.replace(/\x1b\[[0-9;?]*[A-Za-z]/g, '') };
-}
-

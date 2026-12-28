@@ -12,14 +12,7 @@ async function run(box, args) {
   return { code, out: io.getStdout(), err: io.getStderr() };
 }
 
-test('parse: --preset, --pack, --agent, -a, --force, --classic and --packs', () => {
-  const parsed = parseCliArgs(['install', '--preset', 'sigma,matt', '--pack', 'threejs', '-a', 'claude', '--agent=codex', '--force', '--classic']);
-  assert.equal(parsed.command, 'install');
-  assert.deepEqual(parsed.presets, ['sigma,matt', 'threejs']);
-  assert.deepEqual(parsed.agents, ['claude', 'codex']);
-  assert.equal(parsed.force, true);
-  assert.equal(parsed.classic, true);
-  assert.equal(parseCliArgs(['list', '--packs']).packs, true);
+test('parse: --preset and --agent need a value, and presets default to none', () => {
   assert.throws(() => parseCliArgs(['install', '--preset']), /--preset requires a value/);
   assert.throws(() => parseCliArgs(['install', '--agent', '--copy']), /--agent requires a value/);
   assert.deepEqual(parseCliArgs(['install', 'sigmawrite']).presets, []);

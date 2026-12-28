@@ -149,7 +149,7 @@ def api_groups(imports):
     hit = {}
     allnames = [n for names in imports.values() for n in names]
     for g, keys in API_GROUPS.items():
-        found = sorted({n for n in allnames for k in keys if n == k or n == k + "A" or n == k + "W" or n == k + "ExA" or n == k + "ExW" or (k.endswith("_") and n.startswith(k))})
+        found = sorted({n for n in allnames for k in keys if n == k or n == k + "A" or n == k + "W" or n == k + "ExA" or n == k + "ExW"})
         if found:
             hit[g] = found
     return hit

@@ -181,7 +181,6 @@ class Doc:
         self.body_size = self.body_family = None
         self.toc = []
         self.fonts = {}
-        self.notes = []
         self.back_start = None     # first page of the back matter (sources, notes)
         self.back_heading_page = None
 
@@ -506,7 +505,7 @@ class _HTML(HTMLParser):
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.blocks, self.buf, self.stack, self.hidden, self.ids, self.hrefs, self.imgs = [], [], [], [], set(), [], []
+        self.blocks, self.buf, self.stack, self.hidden, self.ids, self.hrefs = [], [], [], [], set(), []
         self.skip = 0
         self.hide = 0
         self.in_fig = 0
@@ -522,9 +521,7 @@ class _HTML(HTMLParser):
         tag = tags[-1] if tags else "p"
         if tag[0] == "h" and tag[1:].isdigit():
             self.blocks.append(("h", t, 7 - int(tag[1])))
-        elif "figcaption" in self.stack or "caption" in self.stack:
-            self.blocks.append(("o", t, 0))
-        elif "nav" in self.stack or any(x.split("#")[0] in ("td", "th") for x in self.stack):
+        elif "figcaption" in self.stack or "caption" in self.stack or "nav" in self.stack or any(x.split("#")[0] in ("td", "th") for x in self.stack):
             self.blocks.append(("o", t, 0))
         else:
             self.blocks.append(("p", t, 0))
@@ -546,8 +543,6 @@ class _HTML(HTMLParser):
         if tag == "figure" or (tag in self.FIG and not self.in_fig):
             if not self.skip and not self.hide:
                 self.blocks.append(("f", tag, 0))
-        if tag == "img":
-            self.imgs.append(a)
         if tag in self.VOID:
             return
         self.stack.append(tag)
@@ -614,8 +609,7 @@ def load_html(path, cfg):
     for P in pages:
         P.text = " ".join(it.text for it in P.items if it.kind != "f")
         P.text_page = True
-    if pages:
-        pages[0].hidden = hp.hidden
+    pages[0].hidden = hp.hidden
     D.pages = pages
     D.styled = hp.styled
     D.toc = [(7 - int(round((it.size - 1) / 0.25)), it.text, P.n) for P in pages for it in P.items if it.kind == "h" and it.size >= 2.0]
@@ -1504,7 +1498,6 @@ def contact_sheets(pdf_path, out_dir, sheets=1, seed=None, spreads=False, width_
     spec = importlib.util.spec_from_file_location("contact_sheet", pathlib.Path(__file__).with_name("contact_sheet.py"))
     cs = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(cs)
-    cs.pymupdf = pymupdf
     return cs.page_sheets(pdf_path, out_dir, sheets, seed, spreads, width_px, first_left=first_left)
 
 

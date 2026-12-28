@@ -67,7 +67,6 @@ def look_unknown(look):
     st = [x for x in core.strings_of(b, 6, 4000) if wordy(x[2])]
     if st:
         look.write_text("strings.txt", "\n".join(f"{o:08x} {s[:200]}" for o, k, s in st), "printable strings that read as words, paths or names (min 6)")
-    look.ask_human("What is this file meant to be, and where did it come from?")
 
 
 # ================================================================= code
@@ -222,8 +221,6 @@ def look_code(look):
         r, out, _ = look.run_text([ctags, "--output-format=json", "-f", "-", str(look.path)])
         if r is not None and out.strip():
             look.write_text("ctags.jsonl", out, "ctags symbol list")
-    look.ask_human("Which part of this file matters (a function, a bug, the whole)?",
-                   "Is it OK to treat any hidden-Unicode or key-like findings in Flags as real problems?" if look.flags else "Do you need it run? This skill never runs code; say what to run and where.")
 
 
 def read_gitignore(root):
@@ -387,7 +384,6 @@ def look_repo(look):
     look.write_text("repo.json", json.dumps({"files": len(files), "by_language": by_lang, "manifests": man, "entry_points": entry}, indent=1), "repo facts", "json")
     look.step("repo map", "stdlib")
     look.line("The repository was only read, never built, tested or imported.")
-    look.ask_human("Which subsystem is in scope?", "Does generated or vendored code count?", "May any command run project code? Default: no.")
 
 
 # ================================================================= binary
@@ -583,7 +579,6 @@ def look_binary(look):
     elif not look.tool("ghidra"):
         look.skip("decompilation and function-level reading (Ghidra)", "Ghidra not found" if not look.no_tools else "disabled by --no-tools", "ghidra")
     look.flag("NOT-EXECUTED", "file", "static look only", "the binary was never run; do not run it outside a VM you chose")
-    look.ask_human("May the strings or the file be uploaded anywhere? Default: no.", "Which function or behaviour do you need explained?")
 
 
 _WORD = re.compile(r"[a-z]{4,}|[A-Za-z]{3,}[_./\:-][A-Za-z]{2,}|[A-Z][A-Z0-9]*_[A-Z0-9_]{3,}|https?://|\d{1,4}[.:/-]\d{1,4}[.:/-]\d{1,4}")
@@ -1333,7 +1328,6 @@ def look_archive(look):
         import dl_books
         dl_books.look_epub(look)
     look.step("list and screen", "stdlib")
-    look.ask_human("Do you trust where this archive came from?", "Should the members be extracted and looked at (--extract / --recurse N)?")
 
 
 UNWRAP_MAX = 2 << 30   # bytes: a single compressed stream is unpacked to the look folder up to this size (the ratio screen still applies)
@@ -1483,6 +1477,7 @@ def look_font(look):
         facts["license"] = names.get(13, "")[:200]
     else:
         raw = woff_unwrap(b) if st == "woff" else None
+        sf = b if st in ("ttf", "otf", "ttc") else None
         if raw:
             tabs, flavor = raw
             fake = b"\0\1\0\0" + struct.pack(">H", len(tabs)) + b"\0" * 6
@@ -1494,18 +1489,12 @@ def look_font(look):
             for tag, (o, l) in offs.items():
                 head += struct.pack(">4sIII", tag.encode("latin-1"), 0, o, l)
             sf = head + blob
+        if sf is not None:
             tb = sfnt_tables(sf)
             names = sfnt_names(sf, tb)
             facts["tables"] = sorted(tb)
             if "maxp" in tb:
                 facts["glyphs"] = struct.unpack_from(">H", sf, tb["maxp"][0] + 4)[0]
-            facts["variable"] = "fvar" in tb
-        elif st in ("ttf", "otf", "ttc"):
-            tb = sfnt_tables(b)
-            names = sfnt_names(b, tb)
-            facts["tables"] = sorted(tb)
-            if "maxp" in tb:
-                facts["glyphs"] = struct.unpack_from(">H", b, tb["maxp"][0] + 4)[0]
             facts["variable"] = "fvar" in tb
         else:
             names = {}
@@ -1545,7 +1534,6 @@ def look_font(look):
         else:
             look.skip("specimen picture", "Pillow not importable" if not look.no_tools else "disabled by --no-tools", "PIL")
     look.skip("sanitizer check (OTS) and quality checks (Font Bakery)", "not installed; run `pip install fontbakery` if you need a validity gate" if not look.no_tools else "disabled by --no-tools", None, "see references/font.md")
-    look.ask_human("Which scripts or languages must this font cover?", "Is the licence in the file the one you expect?")
 
 
 def font_details(look, font, facts):

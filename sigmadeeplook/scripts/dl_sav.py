@@ -172,7 +172,7 @@ class Sav:
     def cases(self):
         """Yield one tuple of values per case (numbers as float, None for system-missing, strings stripped). With `mask` set, a value the file declares
         missing (user-defined) is None too; either way `mcount` counts the cases that hold one."""
-        self._decl = self._declared()
+        self._decl = [(k, v["miss_spec"]) for k, v in enumerate(self.vars) if v.get("miss_spec")]
         self.mcount = {}   # every pass over the cases counts afresh
         r, cs = self.raw, self.case_size
         if self.compression == 0:
@@ -206,9 +206,6 @@ class Sav:
                 while len(slots) >= cs:
                     yield self._case(slots[:cs])
                     del slots[:cs]
-
-    def _declared(self):
-        return [(k, v["miss_spec"]) for k, v in enumerate(self.vars) if v.get("miss_spec")]
 
     def _case(self, slots):
         out = []

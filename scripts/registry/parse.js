@@ -1,5 +1,3 @@
-'use strict';
-
 /**
  * parse.js — extract declarative Agent Host data from upstream registry text.
  *
@@ -125,14 +123,6 @@ export function parseConditionalHelper(sourceText, name) {
   return { kind: 'conditional', base, cases };
 }
 
-/** Boolean value of an upstream literal boolean field. */
-function bool(value) {
-  if (value === null) return null;
-  if (value === 'true') return true;
-  if (value === 'false') return false;
-  return null;
-}
-
 /** Parse one host entry body into a declarative record. */
 function parseHostBody(id, body, line, sourceText) {
   const name = quoted(field(body, 'name')) ?? id;
@@ -148,8 +138,6 @@ function parseHostBody(id, body, line, sourceText) {
   const aliases = aliasesRaw ? aliasesRaw.replace(/^\[|\]$/g, '').split(',').map((s) => s.trim()) : [];
   const platformsRaw = field(body, 'platforms');
   const platforms = platformsRaw ? platformsRaw.replace(/^\[|\]$/g, '').split(',').map((s) => s.trim()) : [];
-  const showInUniversalList = bool(field(body, 'showInUniversalList'));
-  const showInUniversalPrompt = bool(field(body, 'showInUniversalPrompt'));
   const envVars = extractEnvVars(body);
 
   return {
@@ -160,8 +148,8 @@ function parseHostBody(id, body, line, sourceText) {
     global,
     aliases,
     platforms,
-    universal: showInUniversalList !== false,
-    universalPrompt: showInUniversalPrompt !== false,
+    universal: field(body, 'showInUniversalList') !== 'false',
+    universalPrompt: field(body, 'showInUniversalPrompt') !== 'false',
     envVars,
     line,
   };

@@ -243,7 +243,7 @@ export function loadProjectState(projectRoot, customStateDir) {
   try {
     const raw = fs.readFileSync(statePath, 'utf8');
     const parsed = JSON.parse(raw);
-    validateProjectState(parsed, { root: projectRoot, stateDir: getProjectStateDir(projectRoot, customStateDir) });
+    validateManagedState(parsed, 'project', { root: projectRoot, stateDir: getProjectStateDir(projectRoot, customStateDir) });
     return parsed;
   } catch (err) {
     throw new Error(`failed to read project state at ${statePath}: ${err.message}`);
@@ -354,31 +354,6 @@ function validateManagedState(state, expectedScope, bounds) {
   }
 }
 
-/**
- * Validate that a project state structure is valid.
- *
- * @param {object} state
- */
-export function validateProjectState(state, bounds) {
-  validateManagedState(state, 'project', bounds);
-}
-
-/**
- * Validate that a global state structure is valid.
- *
- * @param {object} state
- */
-export function validateGlobalState(state, bounds) {
-  validateManagedState(state, 'global', bounds);
-}
-
-/**
- * Serialize and atomically write project state.json file.
- *
- * @param {string} projectRoot
- * @param {object} state
- * @param {string} [customStateDir]
- */
 function writeStateFile(stateDir, state, scope) {
   ensureStateDir(stateDir);
 
@@ -418,7 +393,7 @@ function writeStateFile(stateDir, state, scope) {
  * @param {string} [customStateDir]
  */
 export function saveProjectState(projectRoot, state, customStateDir) {
-  validateProjectState(state);
+  validateManagedState(state, 'project');
   writeStateFile(getProjectStateDir(projectRoot, customStateDir), state, 'project');
 }
 
@@ -484,7 +459,7 @@ function migrateGlobalState(parsed) {
     scope: 'global',
     skills,
   };
-  validateGlobalState(migrated);
+  validateManagedState(migrated, 'global');
   return migrated;
 }
 
@@ -504,13 +479,8 @@ export function loadGlobalState(homeDir, customStateDir) {
 
   try {
     const parsed = JSON.parse(fs.readFileSync(statePath, 'utf8'));
-    if (typeof parsed?.schemaVersion === 'number' && parsed.schemaVersion > STATE_SCHEMA_VERSION) {
-      throw new Error(
-        `unsupported global state schemaVersion ${parsed.schemaVersion}; this installer supports ${STATE_SCHEMA_VERSION}`,
-      );
-    }
     if (parsed?.schemaVersion === STATE_SCHEMA_VERSION && parsed.scope === 'global') {
-      validateGlobalState(parsed, { root: homeDir, stateDir: getGlobalStateDir(homeDir, customStateDir) });
+      validateManagedState(parsed, 'global', { root: homeDir, stateDir: getGlobalStateDir(homeDir, customStateDir) });
       return parsed;
     }
     if (parsed?.schemaVersion === STATE_SCHEMA_VERSION) {
@@ -533,16 +503,11 @@ export function loadGlobalState(homeDir, customStateDir) {
  * @param {string} [customStateDir]
  */
 export function saveGlobalState(homeDir, state, customStateDir) {
-  if (typeof state?.schemaVersion === 'number' && state.schemaVersion > STATE_SCHEMA_VERSION) {
-    throw new Error(
-      `unsupported global state schemaVersion ${state.schemaVersion}; this installer supports ${STATE_SCHEMA_VERSION}`,
-    );
-  }
-  validateGlobalState(state);
+  validateManagedState(state, 'global');
   writeStateFile(getGlobalStateDir(homeDir, customStateDir), state, 'global');
 }
 
-function recordedCopyDestinations(entry) {
+export function recordedCopyDestinations(entry) {
   const destinations = [];
   if (entry?.destination) destinations.push(entry.destination);
   if (Array.isArray(entry?.copies)) {
@@ -550,7 +515,7 @@ function recordedCopyDestinations(entry) {
       if (copy?.destination) destinations.push(copy.destination);
     }
   }
-  return destinations;
+  return [...new Set(destinations.map((value) => String(value).replace(/\\/g, '/')))];
 }
 
 /**
@@ -574,8 +539,7 @@ export function isDestinationOwned(projectRoot, skillId, destinationPath, custom
   }
 
   const relDest = path.relative(projectRoot, destinationPath).replace(/\\/g, '/');
-  return recordedCopyDestinations(entry).some((recorded) => {
-    const recordedRel = recorded.replace(/\\/g, '/');
+  return recordedCopyDestinations(entry).some((recordedRel) => {
     return relDest === recordedRel || path.resolve(destinationPath) === path.resolve(projectRoot, recordedRel);
   });
 }

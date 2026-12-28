@@ -206,15 +206,13 @@ def sheet_aggregates(look, name, cells, formulas, header_hint=True):
                 for x in prof.enum_lines():
                     look.line(f"{name}: {x}", 40, "values")
     if formulas:
+        from dl_xl import col_num
         rows = []
         for ref, f in formulas:
             m = re.match(r"([A-Z]+)(\d+)", ref)
             v = None
             if m:
-                cn = 0
-                for ch in m.group(1):
-                    cn = cn * 26 + ord(ch) - 64
-                v = cells.get((int(m.group(2)) - 1, cn - 1))
+                v = cells.get((int(m.group(2)) - 1, col_num(m.group(1)) - 1))
             rows.append(f"{ref} = {P.short(f, 70)} -> {P.short(v, 30) if v not in (None, '') else '(no cached value)'}")
         for k in range(0, min(len(rows), 2000), 60):
             look.line(f"{name} formulas {k + 1}-{min(len(rows), k + 60)} of {len(rows)} (cell = formula -> cached value):\n" + "\n".join(rows[k:k + 60]), 52 if k == 0 else 25, "formulas")
@@ -228,7 +226,6 @@ AGG_RE = re.compile(r"(?i)\b(SUM|SUBTOTAL|AGGREGATE|AVERAGE|COUNTA?|MIN|MAX)\(\s
 def summary_rows(cells, formulas, hdr_row, nr, nc):
     """Rows (0-based) below the header that total the rows above: a row whose first text cell is a total label, or a row with an
     aggregate formula over a range of its own column that ends above it. -> set of row indexes."""
-    from dl_xl import col_num
     out = set()
     for ref, f in formulas:
         m = re.match(r"([A-Z]+)(\d+)", ref)

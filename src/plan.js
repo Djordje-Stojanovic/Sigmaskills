@@ -63,7 +63,7 @@ export function createProjectSkillClassifier({ catalog, projectRoot, customState
   };
 }
 
-function destinationGroupsFor(options, root, scope) {
+export function destinationGroupsFor(options, root, scope) {
   if (options.destinationGroups) return options.destinationGroups;
   const packageRoot = options.packageRoot || findPackageRoot();
   const registry = options.registry || loadHostRegistry(packageRoot);
@@ -108,18 +108,6 @@ function destinationMethod(kind, skillId, requestedMethod, copyRoots, relativeRo
   };
 }
 
-/**
- * Generate an install plan for a skill without mutating the filesystem.
- *
- * @param {object} catalog Catalog object containing manifest and validated skills
- * @param {object} options
- * @param {string} options.skillId
- * @param {string} [options.projectRoot]
- * @param {string} [options.customStateDir]
- * @param {boolean} [options.dryRun]
- * @param {string[]} [options.selectedRoots]
- * @returns {object} Versioned plan object
- */
 function destinationImpact(dest) {
   if (dest.migratable && !dest.resolution) {
     return { overwrite: 'needs replace, skip, or export', delete: 'none until a choice is made', backup: 'none until a choice is made' };
@@ -436,12 +424,6 @@ export function formatPlanHuman(plan) {
   return lines.join('\n');
 }
 
-/**
- * Format plan as versioned JSON.
- *
- * @param {object} plan
- * @returns {string}
- */
 /** JSON replacer: the user's personal lines stay out of a printed plan (#407); their status is enough. */
 export function withoutPersonalLines(key, value) {
   return key === 'customContent' || key === 'rawCustomContent' ? undefined : value;

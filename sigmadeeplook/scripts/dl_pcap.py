@@ -84,7 +84,6 @@ def _pcapng(f, info):
             blen = struct.unpack(e + "I", h[4:8])[0]
             f.read(max(0, blen - 12))
             ifaces = []
-            info["sections"] = info.get("sections", 0) + 1
             continue
         btype, blen = struct.unpack(e + "II", h)
         if blen < 12 or blen > 1 << 27:
@@ -109,7 +108,6 @@ def _pcapng(f, info):
                 i += 4 + ln + (-ln % 4)
             ifaces.append((link, res))
             info["linktypes"][link] += 0
-            info["interfaces"] = info.get("interfaces", 0) + 1
             info["resolution"] = "nanoseconds" if res < 1e-6 else "microseconds" if res == 1e-6 else f"{res:g} s"
         elif btype == 6 and len(body) >= 20:   # enhanced packet
             iid, hi, lo, cap, orig = struct.unpack(e + "IIIII", body[:20])
@@ -123,8 +121,6 @@ def _pcapng(f, info):
             iid, _drops, hi, lo, cap, orig = struct.unpack(e + "HHIIII", body[:20])
             link, res = ifaces[iid] if iid < len(ifaces) else (1, 1e-6)
             yield ((hi << 32) | lo) * res, link, body[20:20 + cap], orig
-        else:
-            info["other_blocks"][btype] += 1
 
 
 # ---------------------------------------------------------------- decoders
@@ -353,7 +349,7 @@ def utc(t):
 
 def look_pcap(look):
     import time
-    info = {"linktypes": Counter(), "notes": [], "other_blocks": Counter()}
+    info = {"linktypes": Counter(), "notes": []}
     t0 = time.time()
     n = cap_bytes = wire_bytes = cut = 0
     first = last = None
