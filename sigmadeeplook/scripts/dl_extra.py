@@ -533,29 +533,31 @@ SAFE_PREFIXES = ("torch", "numpy", "collections", "_codecs", "copyreg", "__built
 def scan_pickle(data):
     """pickletools.genops over the bytes: never unpickles. -> (globals list of 'module.name', strings that look like tensor names)."""
     globs, names = [], []
-    recent = []
-    memo = {}
+    stream = io.BytesIO(data)
     try:
-        for op, arg, pos in pickletools.genops(io.BytesIO(data)):
-            n = op.name
-            if n in ("GLOBAL", "INST") and isinstance(arg, str):
-                mod, _, name = arg.partition(" ")
-                globs.append(f"{mod}.{name}")
-            elif n in ("SHORT_BINUNICODE", "BINUNICODE", "UNICODE", "BINUNICODE8", "SHORT_BINSTRING", "BINSTRING", "STRING"):
-                s = arg if isinstance(arg, str) else arg.decode("latin-1", "replace")
-                recent.append(s)
-                recent = recent[-4:]
-                if re.search(r"\.(weight|bias|running_mean|running_var)$|^model\.|state_dict", s) and len(names) < 5000:
-                    names.append(s)
-            elif n == "MEMOIZE":
-                memo[len(memo)] = recent[-1] if recent else ""
-            elif n in ("BINPUT", "LONG_BINPUT", "PUT"):
-                memo[arg] = recent[-1] if recent else ""
-            elif n in ("BINGET", "LONG_BINGET", "GET"):
-                recent.append(memo.get(arg, ""))
-                recent = recent[-4:]
-            elif n == "STACK_GLOBAL" and len(recent) >= 2:
-                globs.append(f"{recent[-2]}.{recent[-1]}")
+        while stream.tell() < len(data):   # one file can hold several pickles (legacy torch.save): genops stops at each STOP
+            recent = []
+            memo = {}
+            for op, arg, pos in pickletools.genops(stream):
+                n = op.name
+                if n in ("GLOBAL", "INST") and isinstance(arg, str):
+                    mod, _, name = arg.partition(" ")
+                    globs.append(f"{mod}.{name}")
+                elif n in ("SHORT_BINUNICODE", "BINUNICODE", "UNICODE", "BINUNICODE8", "SHORT_BINSTRING", "BINSTRING", "STRING"):
+                    s = arg if isinstance(arg, str) else arg.decode("latin-1", "replace")
+                    recent.append(s)
+                    recent = recent[-4:]
+                    if re.search(r"\.(weight|bias|running_mean|running_var)$|^model\.|state_dict", s) and len(names) < 5000:
+                        names.append(s)
+                elif n == "MEMOIZE":
+                    memo[len(memo)] = recent[-1] if recent else ""
+                elif n in ("BINPUT", "LONG_BINPUT", "PUT"):
+                    memo[arg] = recent[-1] if recent else ""
+                elif n in ("BINGET", "LONG_BINGET", "GET"):
+                    recent.append(memo.get(arg, ""))
+                    recent = recent[-4:]
+                elif n == "STACK_GLOBAL" and len(recent) >= 2:
+                    globs.append(f"{recent[-2]}.{recent[-1]}")
     except Exception:
         pass
     return globs, names
@@ -577,23 +579,35 @@ def classify_globals(globs):
     return bad, unknown
 
 
+PICKLE_MEMBER_CAP = 400 << 20   # a data.pkl of this size or more is not scanned
+PICKLE_RAW_CAP = 200 << 20      # a raw pickle is scanned as far as this many bytes
+
+
 def model_pickle(look):
     data = b""
     members = 0
     storage = 0
+    unscanned = ""
     if look.subtype == "torch-zip" or zipfile.is_zipfile(look.path):
         with zipfile.ZipFile(look.path) as z:
             infos = z.infolist()
             pk = next((i for i in infos if i.filename.endswith("data.pkl")), None)
             members = len(infos)
             storage = sum(i.file_size for i in infos if "/data/" in i.filename)
-            if pk and pk.file_size < 400 << 20:
+            if pk and pk.file_size < PICKLE_MEMBER_CAP:
                 data = z.read(pk)
+            else:
+                unscanned = f"{pk.filename} is {core.human(pk.file_size)}, over the scan limit" if pk else "no data.pkl member found"
     else:
-        data = look.path.read_bytes()[:200 << 20]
+        with look.path.open("rb") as f:
+            data = f.read(PICKLE_RAW_CAP)
+            if f.read(1):
+                unscanned = f"only the first {core.human(len(data))} of the file were scanned"
     globs, names = scan_pickle(data)
     bad, unknown = classify_globals(globs)
-    look.headline = f"{'PyTorch checkpoint' if look.subtype == 'torch-zip' else 'pickle file'}: {len(set(globs))} imported callables, {'CODE EXECUTION ON LOAD' if bad else 'no dangerous imports found'}"
+    look.headline = f"{'PyTorch checkpoint' if look.subtype == 'torch-zip' else 'pickle file'}: {len(set(globs))} imported callables, {'CODE EXECUTION ON LOAD' if bad else 'PARTIAL: not fully scanned' if unscanned else 'no dangerous imports found'}"
+    if unscanned:
+        look.flag("PARTIAL", "pickle scan", unscanned, "imports in the unscanned part are unknown: do not treat this file as safe")
     look.fact("pickle_globals", len(set(globs)))
     look.line(f"Scanned with pickletools (never loaded). Imports: {len(set(globs))} distinct callables" + (f"; tensor storage {core.human(storage)} in {members} zip members" if storage else "") + f"; about {len(names)} weight-like names.", 98)
     if bad:

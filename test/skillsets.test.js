@@ -245,6 +245,21 @@ test('financial-services: skills, agents and commands become skills; a command w
 
 const pack = (id) => registry.packs.find((entry) => entry.id === id);
 
+test('financial-services: agents that share a name do not overwrite each other', () => {
+  const box = createSandbox();
+  try {
+    for (const plugin of ['a', 'b', 'c']) {
+      const dir = path.join(box.root, 'plugins', plugin, 'agents');
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'foo.md'), `Agent ${plugin}.\n`);
+    }
+    const list = buildTransform('financial-services', { repoRoot: box.root, sourcePath: 'plugins', outDir: path.join(box.root, 'out') });
+    assert.deepEqual(list.map((item) => item.id), ['foo', 'foo-agent', 'foo-agent-2']);
+  } finally {
+    box.cleanup();
+  }
+});
+
 test('registry: every git source is pinned to a full commit, and the large sets keep their shape', () => {
   assert.equal(pack('anthropic').sources[0].skills.length, 19);
   assert.deepEqual(pack('last30days').sources[0].skills.map((skill) => skill.id), ['last30days']);

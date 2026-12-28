@@ -6,6 +6,7 @@ compression. This reader prints the header and the dictionary in full (every var
 and sends the rows through the shared exact profiler, so counts, distinct values, ranges and the last row are in the first print.
 ZLIB-compressed files (compression 2) are named as not decoded.
 """
+import codecs
 import struct
 import time
 
@@ -14,8 +15,8 @@ import dl_prof as P
 short = P.short
 
 
-def _text(b):
-    return b.decode("utf-8", "replace").rstrip("\0 ")
+def _text(b, enc="utf-8"):
+    return b.decode(enc, "replace").rstrip("\0 ")
 
 
 LOW, HIGH = -1.7976931348623157e308, 1.7976931348623157e308
@@ -61,8 +62,8 @@ def miss_text(spec):
 
 
 class Sav:
-    def __init__(self, raw):
-        self.raw = raw
+    def __init__(self, raw, enc="utf-8"):
+        self.raw, self.enc = raw, enc
         self.e = "<"
         self.vars, self.labels, self.docs, self.ext = [], {}, [], {}
         self.long_names, self.p = {}, 0
@@ -78,7 +79,7 @@ class Sav:
         if r[:4] not in (b"$FL2", b"$FL3") or len(r) < 176:
             raise ValueError("not an SPSS system file")
         self.magic = r[:4].decode()
-        self.product = _text(r[4:64])
+        self.product = _text(r[4:64], self.enc)
         layout = struct.unpack_from("<i", r, 64)[0]
         if layout not in (2, 3):
             self.e = ">"
@@ -86,7 +87,7 @@ class Sav:
         self.layout = layout
         self.case_size, self.compression, self.weight, self.ncases = struct.unpack_from(self.e + "4i", r, 68)
         self.bias = struct.unpack_from(self.e + "d", r, 84)[0]
-        self.date, self.time, self.label = _text(r[92:101]), _text(r[101:109]), _text(r[109:173])
+        self.date, self.time, self.label = _text(r[92:101], self.enc), _text(r[101:109], self.enc), _text(r[109:173], self.enc)
         self.p = 176
         slot = 0
         pending_labels = []
@@ -94,18 +95,18 @@ class Sav:
             t = self.i32()
             if t == 2:
                 typ, has_label, nmiss, pf, wf = struct.unpack_from(self.e + "5i", r, self.p + 4)
-                name = _text(r[self.p + 24:self.p + 32])
+                name = _text(r[self.p + 24:self.p + 32], self.enc)
                 self.p += 32
                 label = ""
                 if has_label:
                     n = self.i32()
-                    label = _text(r[self.p + 4:self.p + 4 + n])
+                    label = _text(r[self.p + 4:self.p + 4 + n], self.enc)
                     self.p += 4 + ((n + 3) // 4) * 4
                 miss = []
                 if nmiss:   # numeric: doubles; string: 8 bytes of text each
                     for k in range(abs(nmiss)):
                         raw8 = r[self.p + 8 * k:self.p + 8 * k + 8]
-                        miss.append(struct.unpack(self.e + "d", raw8)[0] if typ == 0 else _text(raw8))
+                        miss.append(struct.unpack(self.e + "d", raw8)[0] if typ == 0 else _text(raw8, self.enc))
                 self.p += 8 * abs(nmiss)
                 if typ == -1:
                     slot += 1
@@ -119,7 +120,7 @@ class Sav:
                 for _ in range(n):
                     v = r[self.p:self.p + 8]
                     ln = r[self.p + 8]
-                    pairs.append((v, _text(r[self.p + 9:self.p + 9 + ln])))
+                    pairs.append((v, _text(r[self.p + 9:self.p + 9 + ln], self.enc)))
                     self.p += 8 + (((1 + ln) + 7) // 8) * 8
                 pending_labels.append(pairs)
             elif t == 4:
@@ -131,7 +132,7 @@ class Sav:
                     self.labels.setdefault(i - 1, []).extend(pairs)
             elif t == 6:
                 n = self.i32(self.p + 4)
-                self.docs = [_text(r[self.p + 8 + 80 * k:self.p + 88 + 80 * k]) for k in range(n)]
+                self.docs = [_text(r[self.p + 8 + 80 * k:self.p + 88 + 80 * k], self.enc) for k in range(n)]
                 self.p += 8 + 80 * n
             elif t == 7:
                 sub, size, count = struct.unpack_from(self.e + "3i", r, self.p + 4)
@@ -143,9 +144,16 @@ class Sav:
                 break
             else:
                 raise ValueError(f"unknown record type {t} at {self.p}")
+        try:   # record 7/20 names the encoding, but it comes after the dictionary text: read the file again with it
+            enc = codecs.lookup(self.ext.get(20, b"").decode("ascii", "replace").strip("\0 ")).name
+        except LookupError:
+            enc = self.enc
+        if enc != self.enc:
+            self.__init__(self.raw, enc)
+            return self.parse()
         ln = self.ext.get(13)
         if ln:
-            for pair in ln.decode("utf-8", "replace").split("\t"):
+            for pair in ln.decode(self.enc, "replace").split("\t"):
                 k, _, v = pair.partition("=")
                 if v:
                     self.long_names[k.strip()] = v.strip()
@@ -166,7 +174,7 @@ class Sav:
                 x = struct.unpack(self.e + "d", raw)[0]
                 out.append((int(x) if x == int(x) else x, lab))
             else:
-                out.append((_text(raw), lab))
+                out.append((_text(raw, self.enc), lab))
         return out
 
     def cases(self):
@@ -215,7 +223,7 @@ class Sav:
                 x = struct.unpack(self.e + "d", blk[0])[0]
                 out.append(None if x <= -1.7976931348623157e308 else (int(x) if x == int(x) and abs(x) < 1e15 else x))
             else:
-                out.append(b"".join(blk)[:v["type"]].decode("utf-8", "replace").rstrip(" \0"))
+                out.append(b"".join(blk)[:v["type"]].decode(self.enc, "replace").rstrip(" \0"))
         for k, spec in self._decl:
             if is_missing(spec, out[k]):
                 self.mcount[k] = self.mcount.get(k, 0) + 1

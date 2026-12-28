@@ -42,7 +42,7 @@ def load_buffers(js, binchunk, base_dir):
             bufs.append(base64.b64decode(uri.split(",", 1)[1]))
         else:
             p = (Path(base_dir) / uri).resolve()
-            if p.is_file() and str(p).startswith(str(Path(base_dir).resolve())):
+            if p.is_file() and Path(base_dir).resolve() in p.parents:
                 bufs.append(p.read_bytes())
             else:
                 bufs.append(b"")

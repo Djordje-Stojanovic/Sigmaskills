@@ -464,7 +464,7 @@ def parse(q):
     stop = STOP | L["stop"]
     return {"blank": blank, "allw": set(words(blank)), "ops": ops, "group": [stem(g) for g in grp], "which": stem(which.group(1)) if which else None, "cmps": cmps, "cmp_read": cmp_read, "lang": lang, "fq": fq,
             "order": order, "order_n": int(ordn.group(1)) if ordn else 1, "order_next": stem(onext.group(1)) if onext else None,
-            "years": YEAR_RE.findall(q), "words": [w for w in words(q) if w not in stop and not w.isdigit()]}
+            "years": YEAR_RE.findall(blank), "words": [w for w in words(q) if w not in stop and not w.isdigit()]}
 
 
 QUOTED_RE = re.compile(r"(?<!\w)(['\"‘“«„])(.+?)(['\"’”»“])(?!\w)")

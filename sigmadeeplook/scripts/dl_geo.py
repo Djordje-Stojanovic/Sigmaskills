@@ -38,7 +38,7 @@ def km(m):
 
 # ================================================================= calendar
 def unescape(v):
-    return v.replace("\\n", " ").replace("\\N", " ").replace("\\,", ",").replace("\\;", ";").replace("\\\\", "\\")
+    return re.sub(r"\\([nN,;\\])", lambda m: " " if m[1] in "nN" else m[1], v)   # one pass: \\n is a backslash and an n
 
 
 def parse_ics_dt(v, params):

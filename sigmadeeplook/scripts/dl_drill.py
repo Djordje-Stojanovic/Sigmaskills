@@ -113,14 +113,15 @@ def do_lines(o, path, out, lj):
 
 
 # ---------------------------------------------------------------- SQL (read-only, LIMIT 50)
-BLOCK = re.compile(r"(?is)\b(insert|update|delete|drop|create|alter|attach|detach|copy|export|import|install|load|pragma|call|set|reset|vacuum|replace|truncate|checkpoint|read_\w+|glob|\w+_scan)\b|from\s+['\"]|;\s*\S")
+BLOCK = re.compile(r"(?is)\b(insert|update|delete|drop|create|alter|attach|detach|copy|export|import|install|load|pragma|call|set|reset|vacuum|replace|truncate|checkpoint|read_\w+|glob|\w+_scan)\b|;\s*\S")
+FROM_FILE = re.compile(r"(?i)from\s+['\"]")   # duckdb reads FROM 'file'; on sqlite the quotes only name a table
 
 
-def check_sql(q):
+def check_sql(q, sqlite=False):
     q = q.strip().rstrip(";").strip()
     if not re.match(r"(?is)^(select|with)\b", q):
         return None, "--sql takes one SELECT (or WITH ... SELECT)."
-    m = BLOCK.search(q)
+    m = BLOCK.search(q) or (None if sqlite else FROM_FILE.search(q))
     if m:
         return None, f"--sql is read-only: `{m.group(0).strip()[:20]}` is not allowed."
     return q, None
@@ -150,10 +151,10 @@ def sqlite_con(path, pragmas=False):
 
 
 def do_sql(o, path, out, lj):
-    q, err = check_sql(o.sql)
+    st = lj.get("subtype")
+    q, err = check_sql(o.sql, sqlite=st == "sqlite")
     if err:
         return refuse(err)
-    st = lj.get("subtype")
     limited = f"SELECT * FROM ({q}) AS _q LIMIT {MAX_ROWS}"
     if st == "sqlite":
         try:

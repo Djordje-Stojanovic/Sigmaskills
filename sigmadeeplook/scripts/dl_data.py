@@ -295,7 +295,7 @@ def data_csv(look):
     rd = csv.reader(io.StringIO(text, newline=""), delimiter=delim)
     t0 = time.time()
     header, rows, rejects, n, tail, prof, repeats = None, [], [], 0, [], [], []
-    ncols, partial = 0, False
+    ncols, partial, nrej = 0, False, 0
     import dl_prof as P
     gp, gcols = P.Profiler(True, "line"), None
     import dl_listcol
@@ -310,6 +310,7 @@ def data_csv(look):
             continue
         if len(rec) != ncols:
             n += 1
+            nrej += 1
             if len(rejects) < 100:
                 rejects.append((at(rd.line_num), len(rec), rec))
             continue
@@ -335,7 +336,6 @@ def data_csv(look):
             look.flag("PARTIAL", "row count", f"stopped after {n} rows", "time cap reached; counts are lower bounds")
             break
     header = header or []
-    nrej = len(rejects)
     profiled = n
     if prefix_cut:   # rows and repeated headers come from the whole file's bytes; the column profile from its first rows
         repeats = list(whole_repeats)
@@ -407,7 +407,7 @@ def data_csv(look):
         w.writerow(["line", "fields_found", "fields_expected", "raw"])
         for ln, k, rec in rejects:
             w.writerow([ln, k, len(header), delim.join(rec)])
-        look.write_text("rejects.csv", buf.getvalue(), f"{nrej} rows with the wrong number of fields")
+        look.write_text("rejects.csv", buf.getvalue(), f"{nrej} rows with the wrong number of fields" + (f" (only the first {len(rejects)} are listed)" if nrej > len(rejects) else ""))
         for ln, k, rec in rejects[:5]:
             look.flag("REJECT-ROW", f"line {ln}", f"{k} fields, expected {len(header)}", "short or long row: a missing or unquoted delimiter")
     look.step("schema and rejects", "stdlib csv")

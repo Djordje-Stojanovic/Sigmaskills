@@ -631,7 +631,7 @@ export async function runWizard(params) {
             [installed.has(heldId) ? 'installed' : 'picked in this run', C.mute],
           ]));
         });
-        screen.footer(lines, [[['↑↓ move · enter drop this one and add the new pick', C.mute]]], [['esc keep all three', C.ink, true]]);
+        screen.footer(lines, [[['↑↓ move · enter drop this one and add the new pick', C.mute]]], [[`esc keep all ${held.length}`, C.ink, true]]);
         screen.paint(lines);
       };
       renderer.paint = paint;

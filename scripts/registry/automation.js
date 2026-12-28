@@ -207,8 +207,8 @@ export function planGeneratedBranchCleanup({ dryRun = true, branches = [], prote
   const protectedSet = new Set(protectedRefs);
   const wouldDelete = [];
   const refused = [];
-  for (const branch of branches) {
-    const name = branch.name;
+  // A branch both local and on origin is listed twice; it is deleted once.
+  for (const name of new Set(branches.map((branch) => branch.name))) {
     if (protectedSet.has(name)) {
       refused.push({ name, reason: 'protected' });
       continue;

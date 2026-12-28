@@ -10,6 +10,7 @@ that would need converting to a number, a wildcard, an overflow), gives no resul
 """
 import math
 import re
+from decimal import ROUND_HALF_UP, Decimal
 
 from dl_xl import col_num
 
@@ -401,7 +402,10 @@ def match(x, op, val):
 
 def f_round(x, n=0):
     x, n = num(x), int(num(n))
-    return round(x + 1e-12 * (1 if x >= 0 else -1) * min(1.0, abs(x)), n) if abs(x) < 1e15 else x
+    if not abs(x) < 1e15:
+        return x
+    d = Decimal(f"{x:.15g}")   # Excel rounds the 15 digits it shows, ties away from zero
+    return float(d.quantize(Decimal(1).scaleb(-n), ROUND_HALF_UP)) if d.as_tuple().exponent < -n else x
 
 
 FUNCS = {

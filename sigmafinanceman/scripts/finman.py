@@ -43,6 +43,7 @@ PRINCIPLES = []   # tags such as "Buffett P1", set by --principles; every writer
 KINDS = ("dcf", "lbo", "comps", "three", "ratios", "analyze", "score", "earnings", "dividend")
 DCF_SETS = ("price", "beta", "rf", "erp", "debt", "cash", "shares", "minority", "preferred", "investments", "terminal_g")   # carried to score and comps
 FETCH_SETS = ("cik",)   # read before the fetch, not model inputs
+DIVIDEND_SETS = ("price", "dps_ttm", "rf", "beta", "erp", "g1", "g2", "years", "ke")   # what `all` carries to the dividend model
 FILE_KINDS = ("venture", "purchase", "property", "collectible", "bond")   # read a JSON file of inputs
 TICKER_KINDS = ("asset", "fund")                                         # price history only, no filings
 
@@ -136,6 +137,8 @@ def run_company(kind, f, args, peers=None, cache=None):
         if "history" not in f:
             import fin_data as D
             f["history"] = D.history(f["ticker"])
+        if getattr(args, "cmd", None) == "all":   # the other models' inputs are not this one's
+            o = {k: v for k, v in o.items() if k in DIVIDEND_SETS}
         return A.dividend_report(f, A.dividend(f, f["history"], o)), None
     raise SystemExit(f"unknown model: {kind}")
 

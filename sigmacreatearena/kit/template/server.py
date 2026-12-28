@@ -8,7 +8,7 @@ Files next to this script: arena.json (config + items), picks.jsonl (append-only
 results.json / results.md (rewritten on every board view),
 ratings.json (grid mode: item id -> 1-5 rating and comment). Media paths in arena.json are relative to this folder.
 """
-import json, mimetypes, os, random, socket, string, sys, threading, time, uuid, webbrowser
+import ipaddress, json, mimetypes, os, random, socket, string, sys, threading, time, uuid, webbrowser
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, unquote, quote
 
@@ -90,6 +90,18 @@ def rate(c, code, r, comment):
     return True
 
 
+def allowed_origin(origin, host):
+    """A local page, or (--lan) the page this server sent to another device: its Origin is the IP address in Host."""
+    u = urlparse(origin)
+    if u.hostname in ("127.0.0.1", "localhost"):
+        return True
+    try:
+        ipaddress.ip_address(u.hostname or "")  # no other names: DNS rebinding would make them match Host
+    except ValueError:
+        return False
+    return u.netloc == host
+
+
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
@@ -161,7 +173,7 @@ class H(BaseHTTPRequestHandler):
         start, end = 0, size - 1
         if rng and rng.startswith("bytes="):
             s, _, e = rng[6:].partition("-")
-            start = int(s) if s else max(0, size - int(e)); end = int(e) if (e and s) else size - 1
+            start = int(s) if s else max(0, size - int(e)); end = min(int(e), size - 1) if (e and s) else size - 1
         length = end - start + 1
         self.send_response(206 if rng else 200)
         self.send_header("Content-Type", ctype); self.send_header("Accept-Ranges", "bytes")
@@ -183,7 +195,7 @@ class H(BaseHTTPRequestHandler):
 
     def do_POST(self):
         p = urlparse(self.path).path
-        if self.headers.get("Origin") and not any(h in self.headers.get("Origin", "") for h in ("127.0.0.1", "localhost")):
+        if self.headers.get("Origin") and not allowed_origin(self.headers["Origin"], self.headers.get("Host")):
             return self.send(403, {"error": "local page only"})
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
         c = arena.cfg()

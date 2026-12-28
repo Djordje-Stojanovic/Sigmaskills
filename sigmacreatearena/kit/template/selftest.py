@@ -5,7 +5,7 @@ grid mode (all options at once, fixed order, ratings persist) and refs (a group'
 
   python selftest.py          (writes nothing next to the arena: it works in a temp copy)
 """
-import json, os, random, shutil, sys, tempfile
+import json, os, random, shutil, sys, tempfile, threading, urllib.request
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 tmp = tempfile.mkdtemp(prefix="arena-selftest-")
@@ -92,7 +92,35 @@ ok_grid = (len(g1) == 3 and all(len(g["options"]) == 18 for g in g1) and g1 == g
            and all(o["player"] and "meta" in o and "src" not in o for g in g1 for o in g["options"]))
 print("grid:", "PASS" if ok_grid else "FAIL")
 
-ok = ok_rank and ok_anchor and ok_refs and ok_grid
+# 5. a corrupt JSON file raises instead of reading as empty (the next save would overwrite it)
+arena.save("corrupt.json", "{")
+try:
+    arena.load("corrupt.json", {})
+    ok_load = False
+except ValueError:
+    ok_load = arena.load("missing.json", {}) == {}
+print("corrupt file:", "PASS" if ok_load else "FAIL")
+
+# 6. POST origins: this computer, or with --lan the same IP address as Host; a look-alike name is refused
+lan = "192.168.1.5:3410"
+ok_origin = (server.allowed_origin("http://" + lan, lan) and server.allowed_origin("http://localhost:3410", "localhost:3410")
+             and not server.allowed_origin("http://localhost.attacker.example", "127.0.0.1:3410")
+             and not server.allowed_origin("http://attacker.example", "attacker.example"))
+print("origin:", "PASS" if ok_origin else "FAIL")
+
+# 7. a Range end past the file size is cut to the last byte
+arena.save("ref.txt", "x" * 100)
+arena.save("arena.json", dict(c, groups={"r": {"refs": ["ref.txt"]}}))
+srv = server.ThreadingHTTPServer(("127.0.0.1", 0), server.H)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+req = urllib.request.Request(f"http://127.0.0.1:{srv.server_port}/g/r/0", headers={"Range": "bytes=0-999999"})
+opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+with opener.open(req, timeout=10) as res:
+    ok_range = (res.headers["Content-Range"], res.headers["Content-Length"]) == ("bytes 0-99/100", "100")
+srv.shutdown(); srv.server_close()
+print("range:", "PASS" if ok_range else "FAIL")
+
+ok = ok_rank and ok_anchor and ok_refs and ok_grid and ok_load and ok_origin and ok_range
 shutil.rmtree(tmp, ignore_errors=True)
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)

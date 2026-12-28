@@ -131,11 +131,10 @@ def dividend_inputs(f, h, o=None):
          "g1": I(clamp(g5 if g5 is not None else 0.03, 0.0, 0.10), "5-year dividend-per-share CAGR, held 0-10 %"),
          "g2": I(min(0.025, rf), "long-run growth 2.5 %, never above the risk-free rate"),
          "years": I(5, "years of stage-1 growth")}
-    for k, v in o.items():
-        if k in a:
-            a[k] = I(v, "set by the user")
-    a["ke"] = I(o.get("ke", a["rf"]["value"] + a["beta"]["value"] * a["erp"]["value"]),
-                "set by the user" if "ke" in o else "cost of equity = rf + beta x ERP (CAPM)")
+    a["ke"] = I(None, "cost of equity = rf + beta x ERP (CAPM)")
+    F.overrides(a, o, "dividend")
+    if "ke" not in o:
+        a["ke"]["value"] = a["rf"]["value"] + a["beta"]["value"] * a["erp"]["value"]
     return a, {"full": full, "ttm": ttm, "g5": g5, "g10": g10, "streak": streak(full)}
 
 
@@ -536,8 +535,9 @@ def venture_report(data, r):
     steps = [f"Start with the founders: {', '.join(founders)} own 100 % of {m(sum(fd['shares'] for fd in data['founders']))} shares"
              + (f", with {m(data.get('pool', 0))} more set aside for staff options." if data.get("pool") else ".")]
     for s in data.get("safes", []) + data.get("notes", []):
-        steps.append(f"{s['name']}: {cur_} {m(s['amount'])} in, no price yet; it converts at the first priced round at the cap of "
-                     f"{m(s.get('cap'))}" + (f" or a {pct(s['discount'], 0)} discount, whichever is cheaper." if s.get("discount") else "."))
+        terms = ([f"the cap of {m(s['cap'])}"] if s.get("cap") else []) + ([f"a {pct(s['discount'], 0)} discount"] if s.get("discount") else [])
+        steps.append(f"{s['name']}: {cur_} {m(s['amount'])} in, no price yet; it converts at the first priced round at "
+                     + (" or ".join(terms) or "the round price") + (", whichever is cheaper." if len(terms) > 1 else "."))
     for x in r["rounds"]:
         steps.append(f"{x['name']}: {cur_} {m(x['amount'])} at {m(x['pre_money'])} pre-money gives a post-money of {m(x['post_money'])} and a "
                      f"price of {cur(x['price'])} a share; the pool grows by {m(x['pool_add'])} shares first, inside the pre-money.")
