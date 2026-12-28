@@ -4,10 +4,16 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const file = path.join(path.dirname(fileURLToPath(import.meta.url)), 'sigmaclimb_dry.py');
+const dir = path.dirname(fileURLToPath(import.meta.url));
 const python = ['python3', 'python'].find((cmd) => spawnSync(cmd, ['--version']).status === 0);
 
-test('sigmaclimb template: bounded passes, verdicts, promotion, held-out checks, status and chart', { skip: !python && 'python not found' }, () => {
-  const r = spawnSync(python, [file], { encoding: 'utf8' });
-  assert.equal(r.status, 0, r.stderr);
-});
+for (const [script, title] of [
+  ['sigmaclimb_dry.py', 'sigmaclimb template: bounded passes, verdicts, promotion, held-out checks, status and chart'],
+  ['sigmadeeplook_dry.py', 'sigmadeeplook: DeepSeek OCR, Files API default for long docs, and offline guards work offline'],
+  ['sigmaresearch_dry.py', 'sigmaresearch: the X, arXiv and SEC parsers read fixed answers offline'],
+]) {
+  test(title, { skip: !python && 'python not found' }, () => {
+    const r = spawnSync(python, [path.join(dir, script)], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+  });
+}

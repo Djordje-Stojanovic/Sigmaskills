@@ -3,25 +3,11 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { runCli } from '../src/cli.js';
+import { createMockIo } from './pack-fixtures.js';
 
 const PACKAGE_VERSION = JSON.parse(
   fs.readFileSync(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf8'),
 ).version;
-
-function createMockIo() {
-  const stdout = [];
-  const stderr = [];
-  return {
-    stdout: {
-      write: (str) => stdout.push(str),
-    },
-    stderr: {
-      write: (str) => stderr.push(str),
-    },
-    getStdout: () => stdout.join(''),
-    getStderr: () => stderr.join(''),
-  };
-}
 
 test('cli: --version prints package version', async () => {
   const io = createMockIo();

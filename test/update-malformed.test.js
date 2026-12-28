@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { execFileSync, execSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -12,64 +11,13 @@ import {
   applyProposedRepair,
   diagnoseCustomizationMarkers,
 } from '../src/customization.js';
-import { UNIVERSAL_PROJECT_DESTINATION, listProjectDestinationGroups, loadHostRegistry } from '../src/destinations.js';
 import { pathExists } from '../src/links.js';
-import { computeSkillRevisionAndHashes } from '../src/revision.js';
 import { getProjectStateDir } from '../src/state.js';
-import { executeProjectInstall } from '../src/transaction.js';
 import { createUpdatePlan, executeUpdate } from '../src/update.js';
-import { packInto, installTarball } from './packed.js';
+import { ageOfficial, installWrite, readState, skillDir, snapshotTree } from './install-fixtures.js';
+import { createMockIo } from './pack-fixtures.js';
 
 const ROOT = findPackageRoot();
-
-function createMockIo() {
-  let stdout = '';
-  let stderr = '';
-  return {
-    stdout: { write: (s) => { stdout += s; } },
-    stderr: { write: (s) => { stderr += s; } },
-    getStdout: () => stdout,
-    getStderr: () => stderr,
-  };
-}
-
-function installWrite(projectRoot, skillId) {
-  return executeProjectInstall({
-    catalog: getCatalog(ROOT),
-    skillId,
-    projectRoot,
-    packageRoot: ROOT,
-    destinationGroups: listProjectDestinationGroups({
-      registry: loadHostRegistry(ROOT),
-      projectRoot,
-      env: {},
-    }),
-    selectedRoots: [UNIVERSAL_PROJECT_DESTINATION],
-  });
-}
-
-function skillDir(root, skillId) {
-  return path.join(root, '.agents', 'skills', skillId);
-}
-
-function readState(root) {
-  return JSON.parse(fs.readFileSync(path.join(root, '.agents', '.sigmaskills', 'state.json'), 'utf8'));
-}
-
-function snapshot(root) {
-  const files = {};
-  const walk = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      const rel = path.relative(root, full).replace(/\\/g, '/');
-      if (entry.isDirectory() && !entry.isSymbolicLink()) walk(full);
-      else if (entry.isSymbolicLink()) files[rel] = `link:${fs.readlinkSync(full)}`;
-      else files[rel] = fs.readFileSync(full);
-    }
-  };
-  walk(root);
-  return files;
-}
 
 function breakMarkers(skillMd, kind) {
   const original = fs.readFileSync(skillMd, 'utf8');
@@ -90,28 +38,13 @@ function breakMarkers(skillMd, kind) {
   }
 }
 
-function ageOfficial(root, skillId) {
-  const dest = skillDir(root, skillId);
-  const skillMd = path.join(dest, 'SKILL.md');
-  fs.writeFileSync(
-    skillMd,
-    fs.readFileSync(skillMd, 'utf8').replace('## Personal instructions', '<!-- sigma-older -->\n\n## Personal instructions'),
-    'utf8',
-  );
-  const hashes = computeSkillRevisionAndHashes(dest);
-  const state = readState(root);
-  state.skills[skillId].baseHashes = hashes.files;
-  state.skills[skillId].revision = hashes.revision;
-  fs.writeFileSync(path.join(root, '.agents', '.sigmaskills', 'state.json'), `${JSON.stringify(state, null, 2)}\n`);
-}
-
 test('update: malformed markers block automatic update and dry-run shows exact repair bytes', async () => {
   const projectRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-malformed-block-'));
   try {
     installWrite(projectRoot, 'sigmawrite');
     const skillMd = path.join(skillDir(projectRoot, 'sigmawrite'), 'SKILL.md');
     breakMarkers(skillMd, 'missing');
-    const before = snapshot(projectRoot);
+    const before = snapshotTree(projectRoot);
     const diagnosis = diagnoseCustomizationMarkers(fs.readFileSync(skillMd, 'utf8'), 'sigmawrite');
 
     const plan = createUpdatePlan({ catalog: getCatalog(ROOT), projectRoot, packageRoot: ROOT });
@@ -129,13 +62,13 @@ test('update: malformed markers block automatic update and dry-run shows exact r
     const payload = JSON.parse(io.getStdout());
     const drySkill = payload.skills.find((item) => item.id === 'sigmawrite');
     assert.equal(drySkill.proposedRepair, diagnosis.proposedRepair);
-    assert.deepEqual(snapshot(projectRoot), before);
+    assert.deepEqual(snapshotTree(projectRoot), before);
 
     const yesIo = createMockIo();
     const yesCode = await runCli(['update', '--yes', '--project', projectRoot], yesIo);
     assert.equal(yesCode, 1);
     assert.match(yesIo.getStderr(), /malformed|--malformed-markers/);
-    assert.deepEqual(snapshot(projectRoot), before);
+    assert.deepEqual(snapshotTree(projectRoot), before);
     assert.equal(fs.readFileSync(skillMd, 'utf8').includes(CUSTOM_BLOCK_START), false);
   } finally {
     fs.rmSync(projectRoot, { recursive: true, force: true });
@@ -148,7 +81,7 @@ test('update: skip leaves malformed skill unchanged while another skill updates'
     installWrite(projectRoot, 'sigmawrite');
     installWrite(projectRoot, 'sigmataste');
     breakMarkers(path.join(skillDir(projectRoot, 'sigmawrite'), 'SKILL.md'), 'duplicate');
-    ageOfficial(projectRoot, 'sigmataste');
+    ageOfficial(projectRoot, 'sigmataste', null);
     const writeBefore = fs.readFileSync(path.join(skillDir(projectRoot, 'sigmawrite'), 'SKILL.md'), 'utf8');
     const writeStateBefore = JSON.stringify(readState(projectRoot).skills.sigmawrite);
 
@@ -291,51 +224,5 @@ test('update: invalid repair, editor failure, backup failure, and cancel write n
     assert.equal(fs.readFileSync(skillMd, 'utf8'), missingBefore);
   } finally {
     fs.rmSync(projectRoot, { recursive: true, force: true });
-  }
-});
-
-test('packed CLI skips a malformed skill and updates a sibling Project Installation', () => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-pack-malformed-'));
-  try {
-    const tarballFileName = packInto(tmpDir);
-    const tarballPath = path.join(tmpDir, tarballFileName);
-    const appDir = path.join(tmpDir, 'test-app');
-    fs.mkdirSync(appDir, { recursive: true });
-    installTarball(appDir, tarballPath);
-    const installedBin = path.join(appDir, 'node_modules', '@djordje-stojanovic', 'sigmaskills', 'bin', 'sigmaskills.js');
-    const project = path.join(tmpDir, 'proj');
-    execFileSync('node', [installedBin, 'install', 'sigmawrite', '--project', project], {
-      cwd: appDir,
-      encoding: 'utf8',
-    });
-    execFileSync('node', [installedBin, 'install', 'sigmataste', '--project', project], {
-      cwd: appDir,
-      encoding: 'utf8',
-    });
-    const writeMd = path.join(skillDir(project, 'sigmawrite'), 'SKILL.md');
-    breakMarkers(writeMd, 'missing');
-    const broken = fs.readFileSync(writeMd, 'utf8');
-    const briefMd = path.join(skillDir(project, 'sigmataste'), 'SKILL.md');
-    fs.writeFileSync(
-      briefMd,
-      fs.readFileSync(briefMd, 'utf8').replace('## Personal instructions', '<!-- sigma-older -->\n\n## Personal instructions'),
-      'utf8',
-    );
-    const briefLive = computeSkillRevisionAndHashes(skillDir(project, 'sigmataste'));
-    const statePath = path.join(project, '.agents', '.sigmaskills', 'state.json');
-    const state = JSON.parse(fs.readFileSync(statePath, 'utf8'));
-    state.skills.sigmataste.baseHashes = briefLive.files;
-    state.skills.sigmataste.revision = briefLive.revision;
-    fs.writeFileSync(statePath, `${JSON.stringify(state, null, 2)}\n`);
-
-    execFileSync(
-      'node',
-      [installedBin, 'update', '--yes', '--malformed-markers', 'skip', '--project', project],
-      { cwd: appDir, encoding: 'utf8' },
-    );
-    assert.equal(fs.readFileSync(writeMd, 'utf8'), broken);
-    assert.equal(fs.readFileSync(briefMd, 'utf8').includes('<!-- sigma-older -->'), false);
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
