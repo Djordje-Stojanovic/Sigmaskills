@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import test from 'node:test';
 import { getBackupRoot } from '../src/backup.js';
 import { getCatalog, findPackageRoot } from '../src/catalog.js';
 import { runCli } from '../src/cli.js';
@@ -18,6 +17,7 @@ import { getProjectStateDir } from '../src/state.js';
 import { executeProjectInstall } from '../src/transaction.js';
 import { executeUpdate } from '../src/update.js';
 import { createUninstallPlan, executeUninstall, UNINSTALL_JOURNAL_FILENAME } from '../src/uninstall.js';
+import test from './sharded.js';
 import { installWrite, readState, skillDir } from './install-fixtures.js';
 import { createMockIo } from './pack-fixtures.js';
 

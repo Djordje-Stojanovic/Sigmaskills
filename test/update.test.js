@@ -3,7 +3,6 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import test from 'node:test';
 import { getCatalog, findPackageRoot } from '../src/catalog.js';
 import { runCli } from '../src/cli.js';
 import { extractRawCustomContent, injectRawCustomContent } from '../src/customization.js';
@@ -17,6 +16,7 @@ import {
   formatUpdateHuman,
   executeUpdate,
 } from '../src/update.js';
+import test from './sharded.js';
 import { ageOfficial, installWrite, refreshRecordedHashes, skillDir, snapshotTree } from './install-fixtures.js';
 import { createMockIo } from './pack-fixtures.js';
 

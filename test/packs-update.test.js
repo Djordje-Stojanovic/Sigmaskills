@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import test from 'node:test';
+import { describe, it as test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { stageSkills } from '../src/pack-source.js';
 import { commitAll, createRemote, createSandbox, headSha, writeSkills } from './pack-fixtures.js';
@@ -17,21 +17,27 @@ function pack(id, repo, ref, ids, extra = {}) {
 }
 
 function setup(box, packs) {
-  const file = path.join(box.root, 'packs.json');
+  const file = path.join(fs.mkdtempSync(path.join(box.root, 'packs-')), 'packs.json');
   fs.writeFileSync(file, `${JSON.stringify({ schemaVersion: 1, packs }, null, 2)}\n`);
   return file;
 }
 
-function runScript(box, file, ...args) {
-  const run = spawnSync(process.execPath, [script, '--file', file, ...args], { env: box.env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-  const lines = run.stdout.trimEnd().split('\n');
-  lines.status = run.status;
+async function runScript(box, file, ...args) {
+  const { status, stdout } = await new Promise((done) => {
+    execFile(process.execPath, [script, '--file', file, ...args], { env: box.env, encoding: 'utf8' },
+      (err, stdout) => done({ status: err ? err.code : 0, stdout }));
+  });
+  const lines = stdout.trimEnd().split('\n');
+  lines.status = status;
   return lines;
 }
 
 const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8')).packs;
 
-test('packs-update: a passing pack moves its pin and skill list; a failing pack keeps its pin; no install happens', () => {
+// Each test owns its sandbox and waits on child processes, so the file's tests run at once (the suite budget).
+describe('packs-update', { concurrency: true }, () => {
+
+test('packs-update: a passing pack moves its pin and skill list; a failing pack keeps its pin; no install happens', async () => {
   const box = createSandbox();
   try {
     const good = createRemote(box.remotes, 'acme/good', { alpha: 'Alpha.' });
@@ -51,7 +57,7 @@ test('packs-update: a passing pack moves its pin and skill list; a failing pack 
       pack('head', 'acme/head', null, ['gamma']),
     ]);
 
-    const lines = runScript(box, file);
+    const lines = await runScript(box, file);
     assert.equal(lines.length, 3, 'one line per pack that has a git source (bundled packs have none)');
     assert.equal(lines.status, 1, 'a failing pack gives exit code 1');
     const goodNew = headSha(good);
@@ -71,7 +77,7 @@ test('packs-update: a passing pack moves its pin and skill list; a failing pack 
   }
 });
 
-test('packs-update: a new upstream skill whose name an earlier pack or a Sigma skill owns is not listed', () => {
+test('packs-update: a new upstream skill whose name an earlier pack or a Sigma skill owns is not listed', async () => {
   const box = createSandbox();
   try {
     createRemote(box.remotes, 'acme/first', { shared: 'Shared.' });
@@ -81,14 +87,14 @@ test('packs-update: a new upstream skill whose name an earlier pack or a Sigma s
     commitAll(later, 'add three');
     const file = setup(box, [pack('first', 'acme/first', null, ['shared']), pack('later', 'acme/later', old, ['own'])]);
 
-    runScript(box, file);
+    await runScript(box, file);
     assert.deepEqual(read(file).find((entry) => entry.id === 'later').sources[0].skills.map((skill) => skill.id), ['fresh', 'own']);
   } finally {
     box.cleanup();
   }
 });
 
-test('packs-update: a skill under a narrower sibling source of the same pack stays with that sibling', () => {
+test('packs-update: a skill under a narrower sibling source of the same pack stays with that sibling', async () => {
   // claude-plugins lists `plugins` and `plugins/claude-security/skills`; the second carries the licence files.
   const box = createSandbox();
   try {
@@ -102,47 +108,53 @@ test('packs-update: a skill under a narrower sibling source of the same pack sta
     const entry = pack('plugins', 'acme/plugins', old, ['alpha']);
     entry.sources.push({ ...entry.sources[0], path: 'skills/security/skills', licenses: ['LICENSE'], skills: [{ id: 'sec', description: 'Sec.' }] });
     const file = setup(box, [entry]);
-    assert.match(runScript(box, file).find((line) => line.startsWith('plugins')), /PASS/);
+    // Five independent cases: start them all, then check each.
+    const run = runScript(box, file);
+    const slashed = pack('plugins', 'acme/plugins', old, ['alpha']);
+    slashed.sources[0].path = 'skills/';
+    slashed.sources.push({ ...slashed.sources[0], path: 'skills/security/skills/', skills: [{ id: 'sec', description: 'Sec.' }] });
+    const slashFile = setup(box, [slashed]);
+    const slashRun = runScript(box, slashFile);
+    const other = createRemote(box.remotes, 'acme/other', { lone: 'Lone.' }, 'skills/security/skills');
+    const mixed = pack('plugins', 'acme/plugins', old, ['alpha', 'sec']);
+    mixed.sources.push({ type: 'git', repo: 'acme/other', path: 'skills/security/skills', ref: headSha(other), skills: [{ id: 'lone', description: 'Lone.' }] });
+    const mixedFile = setup(box, [mixed]);
+    const mixedRun = runScript(box, mixedFile);
+    const twin = pack('plugins', 'acme/plugins', old, ['alpha']);
+    twin.sources.push({ ...twin.sources[0], licenses: ['LICENSE'], skills: [{ id: 'sec', description: 'Sec.' }] });
+    const twinFile = setup(box, [twin]);
+    const twinRun = runScript(box, twinFile);
+    const licensed = pack('plugins', 'acme/plugins', old, ['alpha'], { licenses: ['LICENSE'] });
+    licensed.sources.push({ ...licensed.sources[0], path: 'skills/security/skills', skills: [{ id: 'sec', description: 'Sec.' }] });
+    const licensedFile = setup(box, [licensed]);
+    const licensedRun = runScript(box, licensedFile);
+    assert.match((await run).find((line) => line.startsWith('plugins')), /PASS/);
     const [broad, narrow] = read(file)[0].sources;
     assert.deepEqual(broad.skills.map((skill) => skill.id), ['alpha', 'beta']);
     assert.deepEqual(narrow.skills.map((skill) => skill.id), ['sec', 'sec-two']);
 
     // A trailing slash on either path changes nothing.
-    const slashed = pack('plugins', 'acme/plugins', old, ['alpha']);
-    slashed.sources[0].path = 'skills/';
-    slashed.sources.push({ ...slashed.sources[0], path: 'skills/security/skills/', skills: [{ id: 'sec', description: 'Sec.' }] });
-    const slashFile = setup(box, [slashed]);
-    runScript(box, slashFile);
+    await slashRun;
     assert.deepEqual(read(slashFile)[0].sources.map((source) => source.skills.map((skill) => skill.id)), [['alpha', 'beta'], ['sec', 'sec-two']]);
 
     // Another repo whose path only looks nested takes nothing away.
-    const other = createRemote(box.remotes, 'acme/other', { lone: 'Lone.' }, 'skills/security/skills');
-    const mixed = pack('plugins', 'acme/plugins', old, ['alpha', 'sec']);
-    mixed.sources.push({ type: 'git', repo: 'acme/other', path: 'skills/security/skills', ref: headSha(other), skills: [{ id: 'lone', description: 'Lone.' }] });
-    const mixedFile = setup(box, [mixed]);
-    runScript(box, mixedFile);
+    await mixedRun;
     assert.deepEqual(read(mixedFile)[0].sources[0].skills.map((skill) => skill.id), ['alpha', 'beta', 'sec', 'sec-two']);
 
     // Two sources on the same repo and path: a new skill goes to the first one only.
-    const twin = pack('plugins', 'acme/plugins', old, ['alpha']);
-    twin.sources.push({ ...twin.sources[0], licenses: ['LICENSE'], skills: [{ id: 'sec', description: 'Sec.' }] });
-    const twinFile = setup(box, [twin]);
-    runScript(box, twinFile);
+    await twinRun;
     const ids = read(twinFile)[0].sources.flatMap((source) => source.skills.map((skill) => skill.id));
     assert.equal(new Set(ids).size, ids.length, `no id listed twice: ${ids}`);
 
     // A broad source with `licenses` is staged flat; its nested sibling still keeps its skills.
-    const licensed = pack('plugins', 'acme/plugins', old, ['alpha'], { licenses: ['LICENSE'] });
-    licensed.sources.push({ ...licensed.sources[0], path: 'skills/security/skills', skills: [{ id: 'sec', description: 'Sec.' }] });
-    const licensedFile = setup(box, [licensed]);
-    runScript(box, licensedFile);
+    await licensedRun;
     assert.deepEqual(read(licensedFile)[0].sources.map((source) => source.skills.map((skill) => skill.id)), [['alpha', 'beta'], ['sec', 'sec-two']]);
   } finally {
     box.cleanup();
   }
 });
 
-test('packs-update: a pack that fails or does not move claims nothing, so a later pack keeps its skill', () => {
+test('packs-update: a pack that fails or does not move claims nothing, so a later pack keeps its skill', async () => {
   const box = createSandbox();
   try {
     const first = createRemote(box.remotes, 'acme/first', { own: 'Own.' });
@@ -160,14 +172,14 @@ test('packs-update: a pack that fails or does not move claims nothing, so a late
     const failing = pack('first', 'acme/first', firstOld, ['own']);
     failing.sources.push(pack('x', 'acme/bad', badOld, ['beta']).sources[0]);
     const file = setup(box, [failing, pack('later', 'acme/later', laterOld, ['shared'])]);
-    runScript(box, file);
+    await runScript(box, file);
     assert.deepEqual(read(file)[1].sources[0].skills.map((skill) => skill.id), ['more', 'shared']);
   } finally {
     box.cleanup();
   }
 });
 
-test('packs-update: an unmoved source claims only its kept list, so a moved sibling keeps its skill', () => {
+test('packs-update: an unmoved source claims only its kept list, so a moved sibling keeps its skill', async () => {
   const box = createSandbox();
   try {
     const first = createRemote(box.remotes, 'acme/first', { own: 'Own.', shared: 'Shared.' });
@@ -178,14 +190,14 @@ test('packs-update: an unmoved source claims only its kept list, so a moved sibl
     const entry = pack('two', 'acme/first', headSha(first), ['own']);
     entry.sources.push(pack('x', 'acme/second', secondOld, ['shared']).sources[0]);
     const file = setup(box, [entry]);
-    assert.match(runScript(box, file).find((line) => line.startsWith('two')), /PASS/);
+    assert.match((await runScript(box, file)).find((line) => line.startsWith('two')), /PASS/);
     assert.deepEqual(read(file)[0].sources.map((source) => source.skills.map((skill) => skill.id)), [['own'], ['more', 'shared']]);
   } finally {
     box.cleanup();
   }
 });
 
-test('packs-update: a router that names a skill its pack does not install fails; a rename makes the route resolve', () => {
+test('packs-update: a router that names a skill its pack does not install fails; a rename makes the route resolve', async () => {
   const box = createSandbox();
   try {
     createRemote(box.remotes, 'acme/first', { shared: 'Shared.' });
@@ -197,19 +209,19 @@ test('packs-update: a router that names a skill its pack does not install fails;
     const packs = (extra) => [pack('first', 'acme/first', null, ['shared']), pack('later', 'acme/later', old, ['own'], extra)];
 
     const plain = setup(box, packs());
-    const lines = runScript(box, plain);
+    const lines = await runScript(box, plain);
     assert.match(lines.find((line) => line.startsWith('later')), /FAIL: .*router routes to shared, which this pack does not install/);
     assert.equal(lines.status, 1);
 
     const renamed = setup(box, packs({ licenses: ['LICENSE'], rename: { shared: 'game-shared' } }));
-    assert.match(runScript(box, renamed).find((line) => line.startsWith('later')), /PASS/);
+    assert.match((await runScript(box, renamed)).find((line) => line.startsWith('later')), /PASS/);
     assert.deepEqual(read(renamed).find((entry) => entry.id === 'later').sources[0].skills.map((skill) => skill.id), ['game-shared', 'own', 'router']);
   } finally {
     box.cleanup();
   }
 });
 
-test('packs-update: a router that still names a skill upstream deleted fails', () => {
+test('packs-update: a router that still names a skill upstream deleted fails', async () => {
   const box = createSandbox();
   try {
     const repo = createRemote(box.remotes, 'acme/gone', { router: 'Routes. For speed load `some-skill`.', 'some-skill': 'Some.' });
@@ -217,7 +229,7 @@ test('packs-update: a router that still names a skill upstream deleted fails', (
     fs.rmSync(path.join(repo, 'skills', 'some-skill'), { recursive: true, force: true });
     commitAll(repo, 'delete some-skill');
     const file = setup(box, [pack('gone', 'acme/gone', old, ['router', 'some-skill'])]);
-    const lines = runScript(box, file);
+    const lines = await runScript(box, file);
     assert.match(lines.find((line) => line.startsWith('gone')), /FAIL: .*router routes to some-skill, which this pack does not install/);
     assert.equal(lines.status, 1);
     assert.equal(read(file)[0].sources[0].ref, old, 'the pack keeps its old pin');
@@ -226,7 +238,7 @@ test('packs-update: a router that still names a skill upstream deleted fails', (
   }
 });
 
-test('a fetched pack source holds the pinned bytes even when the machine sets core.autocrlf=true', () => {
+test('a fetched pack source holds the pinned bytes even when the machine sets core.autocrlf=true', async () => {
   const box = createSandbox();
   try {
     const repo = createRemote(box.remotes, 'acme/eol', { alpha: 'Alpha.' });
@@ -250,7 +262,7 @@ test('a fetched pack source holds the pinned bytes even when the machine sets co
   }
 });
 
-test('stageSkills: licence files go into every skill folder, and a renamed skill is renamed in every Markdown file', () => {
+test('stageSkills: licence files go into every skill folder, and a renamed skill is renamed in every Markdown file', async () => {
   const box = createSandbox();
   try {
     const repo = path.join(box.root, 'repo');
@@ -282,7 +294,7 @@ test('stageSkills: licence files go into every skill folder, and a renamed skill
   }
 });
 
-test('packs-update: --dry-run reports the move and writes nothing; an unchanged pack says so', () => {
+test('packs-update: --dry-run reports the move and writes nothing; an unchanged pack says so', async () => {
   const box = createSandbox();
   try {
     const repo = createRemote(box.remotes, 'acme/same', { alpha: 'Alpha.' });
@@ -293,7 +305,7 @@ test('packs-update: --dry-run reports the move and writes nothing; an unchanged 
     const file = setup(box, [pack('same', 'acme/same', headSha(repo), ['alpha']), pack('moved', 'acme/moved', movedOld, ['beta'])]);
     const before = fs.readFileSync(file, 'utf8');
 
-    const lines = runScript(box, file, '--dry-run');
+    const lines = await runScript(box, file, '--dry-run');
     assert.match(lines.find((line) => line.startsWith('same')), /unchanged\s+PASS/);
     assert.match(lines.find((line) => line.startsWith('moved')), /->.*PASS/);
     assert.equal(fs.readFileSync(file, 'utf8'), before);
@@ -301,4 +313,6 @@ test('packs-update: --dry-run reports the move and writes nothing; an unchanged 
   } finally {
     box.cleanup();
   }
+});
+
 });

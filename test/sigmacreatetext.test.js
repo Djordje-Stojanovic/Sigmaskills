@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import test from 'node:test';
+import test, { describe } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -137,25 +137,6 @@ test('sigmacreatetext: Python scripts work end-to-end on a standalone test docum
   }
 });
 
-test('sigmacreatetext: store_book.py sizes a print book from the store data, and its self-test passes', (t) => {
-  const py = findPython();
-  if (!py) {
-    t.skip('Python not available');
-    return;
-  }
-  const script = path.join(SCRIPTS_DIR, 'store_book.py');
-  const spec = spawnSync(py, [script, 'spec', '100', '--trim', '6x9', '--paper', 'white'], { encoding: 'utf8' });
-  assert.equal(spec.status, 0, spec.stderr);
-  assert.match(spec.stdout, /cover +12\.4752 x 9\.2500 in, spine 0\.2252 in/);
-  const over = spawnSync(py, [script, 'spec', '600', '--trim', '8.5x11', '--paper', 'white'], { encoding: 'utf8' });
-  assert.equal(over.status, 1, 'the store prints 8.5x11 up to 590 pages');
-  const store = JSON.parse(fs.readFileSync(path.join(SCRIPTS_DIR, 'store_book.json'), 'utf8')).kdp;
-  for (const url of Object.values(store.sources)) assert.match(url, /^https:\/\/kdp\.amazon\.com\//);
-  if (spawnSync(py, ['-c', 'import pymupdf']).status !== 0) return;
-  const self = spawnSync(py, [script, '--selftest'], { encoding: 'utf8' });
-  assert.equal(self.status, 0, `${self.stdout}\n${self.stderr}`);
-});
-
 test('sigmacreatetext: probe only marker names and request plain T3 replies', () => {
   const probe = fs.readFileSync(path.join(REFS_DIR, '01-environment-and-mode.md'), 'utf8');
   assert.doesNotMatch(probe, /\u00e2\u20ac/);
@@ -178,27 +159,33 @@ test('sigmacreatetext: the round status parser refuses ambiguous JSON', (t) => {
 });
 
 const psFlags = ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File'];
+// The shells run at once too: this file only waits on child processes here.
+describe('round runners', { concurrency: true }, () => {
 for (const [shell, flags, ext] of [['bash', [], 'sh'], ['powershell', psFlags, 'ps1'], ['pwsh', psFlags, 'ps1']]) {
-  test(`sigmacreatetext: ${shell} passes quoted arguments and reads only the round status`, (t) => {
+  test(`sigmacreatetext: ${shell} passes quoted arguments and reads only the round status`, async (t) => {
     const py = findPython();
     if (!py || spawnSync(shell, ['-c', 'exit 0']).status !== 0) return t.skip('runner unavailable');
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'round test '));
-    t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
-    fs.writeFileSync(path.join(tmp, 'fake cli.py'), [
-      'import sys, os',
-      'assert sys.argv[1:] == ["thread $id"]',
-      'assert sys.stdin.read().startswith("Use sigmacreatetext")',
-      'print(os.environ["REPLY"])',
-    ].join('\n'));
-    for (const [REPLY, code] of [
+    // One folder for each reply, so the rounds run at once.
+    await Promise.all([
       ['{"status":"BLOCKED","previous":{"status":"OK"}}', 3], ['{bad "status":"OK"}', 1],
       ['{"status":"OK"}', 0], ['ROUND r4 OK', 0],
-    ]) {
-      const result = spawnSync(shell, [...flags, path.join(SCRIPTS_DIR, 'createtext_round.' + ext), tmp], {
-        encoding: 'utf8', timeout: 30000,
-        env: { ...process.env, CREATETEXT_HARNESS: py + ' "fake cli.py" "thread $id"', CREATETEXT_PROMPT_VIA: 'stdin', id: 'expanded', REPLY },
+    ].map(async ([REPLY, code]) => {
+      const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'round test '));
+      t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+      fs.writeFileSync(path.join(tmp, 'fake cli.py'), [
+        'import sys, os',
+        'assert sys.argv[1:] == ["thread $id"]',
+        'assert sys.stdin.read().startswith("Use sigmacreatetext")',
+        'print(os.environ["REPLY"])',
+      ].join('\n'));
+      const [status, output] = await new Promise((done) => {
+        execFile(shell, [...flags, path.join(SCRIPTS_DIR, 'createtext_round.' + ext), tmp], {
+          encoding: 'utf8', timeout: 45000,
+          env: { ...process.env, CREATETEXT_HARNESS: py + ' -S "fake cli.py" "thread $id"', CREATETEXT_PROMPT_VIA: 'stdin', id: 'expanded', REPLY },
+        }, (err, stdout, stderr) => done([err ? err.code : 0, stdout + stderr])).stdin.end();
       });
-      assert.equal(result.status, code, REPLY + result.stdout + result.stderr);
-    }
+      assert.equal(status, code, REPLY + output);
+    }));
   });
 }
+});

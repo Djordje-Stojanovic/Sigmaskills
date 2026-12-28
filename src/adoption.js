@@ -58,6 +58,15 @@ export function diffSkillFiles(liveFiles = {}, upstreamFiles = {}) {
  * @returns {Record<string, { revision: string, files?: Record<string, string> }[]>}
  */
 export function loadSkillBaselines(packageRoot = findPackageRoot()) {
+  if (path.resolve(packageRoot) !== findPackageRoot()) return readSkillBaselines(packageRoot);
+  // The running package does not change, and this file is over 2 MB: read it once per process, not once per skill.
+  ownBaselines ??= readSkillBaselines(packageRoot);
+  return ownBaselines;
+}
+
+let ownBaselines;
+
+function readSkillBaselines(packageRoot) {
   const baselinePath = path.join(packageRoot, 'registry', BASELINES_FILENAME);
   if (!pathExists(baselinePath)) return {};
   const parsed = JSON.parse(fs.readFileSync(baselinePath, 'utf8'));

@@ -3,7 +3,6 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import test from 'node:test';
 import { BACKUP_METADATA_NAME, inventorySkillTree } from '../src/backup.js';
 import { getCatalog, findPackageRoot } from '../src/catalog.js';
 import { runCli } from '../src/cli.js';
@@ -12,6 +11,7 @@ import { createRestorePlan, executeRestore } from '../src/restore.js';
 import { getProjectStateDir } from '../src/state.js';
 import { executeUpdate } from '../src/update.js';
 import { packInto, installTarball } from './packed.js';
+import test from './sharded.js';
 import { installWrite, readState, skillDir } from './install-fixtures.js';
 import { createMockIo } from './pack-fixtures.js';
 

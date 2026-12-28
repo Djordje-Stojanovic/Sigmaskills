@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PassThrough } from 'node:stream';
-import test from 'node:test';
 import { runCli } from '../src/cli.js';
 import { buildPackRows, orderPacks, previewFrame, windowRows } from '../src/wizard.js';
 import { loadPackCatalog } from '../src/packs.js';
@@ -10,6 +9,7 @@ import { findPackageRoot, getCatalog } from '../src/catalog.js';
 import {
   ACME_PACK, createMockIo, createRemote, createSandbox, writeUserConfig,
 } from './pack-fixtures.js';
+import test from './sharded.js';
 
 const UP = '[A';
 const DOWN = '\x1b[B';

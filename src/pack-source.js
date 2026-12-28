@@ -1,4 +1,4 @@
-import { execFile, execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -137,7 +137,7 @@ function describeSource(source) {
 function planFetch(url, dest, source) {
   const ref = source.ref || 'HEAD';
   const steps = [
-    { args: ['init', '-q', dest] },
+    { args: ['init', '-q', '--template=', dest] },
     { args: ['-C', dest, 'remote', 'add', 'origin', url] },
   ];
   if (source.path) steps.push({ args: ['-C', dest, 'sparse-checkout', 'set', '--cone', source.path] });
@@ -147,7 +147,6 @@ function planFetch(url, dest, source) {
   });
   // The pinned bytes, never line endings converted by a machine's git (Git for Windows sets core.autocrlf=true).
   steps.push({ args: ['-c', 'core.autocrlf=false', '-c', 'advice.detachedHead=false', '-C', dest, 'checkout', '-q', '--detach', 'FETCH_HEAD'] });
-  steps.push({ args: ['-C', dest, 'rev-parse', 'HEAD'], capture: true });
   return steps;
 }
 
@@ -172,18 +171,15 @@ function execGit(args) {
 }
 
 async function fetchGitAsync(url, dest, source) {
-  let revision = '';
   for (const step of planFetch(url, dest, source)) {
-    let out;
     try {
-      out = await execGit(step.args);
+      await execGit(step.args);
     } catch (err) {
       if (!step.fallback) throw err;
-      out = await execGit(step.fallback);
+      await execGit(step.fallback);
     }
-    if (step.capture) revision = out.trim();
   }
-  return verifyRevision(source, revision);
+  return verifyRevision(source, headOf(dest));
 }
 
 function cacheRoot(env) {
@@ -198,8 +194,9 @@ function cacheKey(source) {
   return `${name}@${source.ref}${part ? `#${part}` : ''}~raw`;
 }
 
+/** The commit of a checkout made by planFetch(): its HEAD is detached, so the file holds the full SHA. */
 function headOf(dir) {
-  return execFileSync('git', ['-C', dir, 'rev-parse', 'HEAD'], GIT_OPTS).trim();
+  return fs.readFileSync(path.join(dir, '.git', 'HEAD'), 'utf8').trim();
 }
 
 /**

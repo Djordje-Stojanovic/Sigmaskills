@@ -14,7 +14,7 @@ and barcode lines) and -ebook-cover.jpg. book.json: see store_book.example.json.
 Store numbers live in store_book.json beside this file, each with its help page and the date it was read.
 Exit 0 = no FAIL. Needs: `spec` nothing; `check` pymupdf; `cover` pymupdf, pillow, playwright and Chrome (or Playwright's Chromium).
 """
-import argparse, html, io, json, pathlib, re, sys, tempfile
+import argparse, contextlib, html, io, json, pathlib, re, sys, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 PT = 72
@@ -176,7 +176,7 @@ def front_source(pymupdf, base, ref):
     return src, n
 
 
-def cover(a):
+def cover(a, browser=None):
     pymupdf = need_pymupdf()
     from PIL import Image
     from playwright.sync_api import sync_playwright
@@ -211,17 +211,17 @@ def cover(a):
            f'{CSS}body{{width:{W}in;height:{H}in}}{user_css}@page{{size:{W}in {H}in;margin:0}}</style></head><body>'
            f'<div id="back" style="{box(b + pad, b + pad + 0.3, trim[0] - 2 * pad, trim[1] - 2 * pad - 0.3)}">{blurb}</div>'
            f'<div id="spine" style="{box(fold1, 0, spine, H)}">{spine_html}</div>{front_html}</body></html>')
-    with tempfile.TemporaryDirectory() as td, sync_playwright() as p:
+    with tempfile.TemporaryDirectory() as td, (contextlib.nullcontext() if browser else sync_playwright()) as p:
         page_file = pathlib.Path(td) / "cover.html"
         page_file.write_text(doc, encoding="utf-8")
-        br = open_browser(p)
+        br = browser or open_browser(p)
         pg = br.new_page(viewport={"width": int(W * 96) + 1, "height": int(H * 96) + 1})
         pg.goto(page_file.as_uri(), wait_until="networkidle")
         pg.evaluate("document.fonts.ready.then(() => 1)")
         fit = pg.evaluate(FIT, {"barcodeTop": (barcode_top - 0.1) * 96, "spineLen": (trim[1] - 2 * inset) * 96,
                                 "spineRoom": (spine - 2 * edge) * PT, "fontMin": st["font_min_pt"]})
         sheet = pg.pdf(prefer_css_page_size=True, print_background=True)
-        br.close()
+        (pg if browser else br).close()
     if fit["bad"]:
         die("; ".join(fit["bad"]))
     # Set on a page of the exact size: a browser rounds page sizes, the store measures them.
@@ -431,7 +431,11 @@ def check(a):
 
 # ---------------------------------------------------------------- selftest
 def selftest():
-    import contextlib
+    with contextlib.ExitStack() as late:
+        return run_selftest(late)
+
+
+def run_selftest(late):
     from argparse import Namespace as N
     pymupdf = need_pymupdf()
     st, bad = store("kdp"), []
@@ -441,11 +445,11 @@ def selftest():
         if not ok:
             bad.append(name)
 
-    def run(fn, ns):
+    def run(fn, *ns):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             try:
-                code = fn(ns)
+                code = fn(*ns)
             except SystemExit as e:
                 code = 1
                 print(e)
@@ -476,7 +480,8 @@ def selftest():
         expect("the same with bleed passes", chk(book("bleed.pdf", 120, bleed=True, fill=True))[0] == 0)
         expect("20 pages fail", chk(book("short.pdf", 20))[0] == 1)
         try:
-            import PIL, playwright  # noqa: F401
+            import PIL  # noqa: F401
+            from playwright.sync_api import sync_playwright
         except ImportError:
             print("skip cover: needs pillow and playwright")
         else:
@@ -484,18 +489,22 @@ def selftest():
 
             def make(interior, **over):
                 (td / "book.json").write_text(json.dumps({**cfg, **over}), encoding="utf-8")
-                return run(cover, N(config=str(td / "book.json"), interior=interior, out=str(td / "o")))
-            code, text = make(good)
-            if "no browser" in text:
+                return run(cover, N(config=str(td / "book.json"), interior=interior, out=str(td / "o")), browser)
+            # One browser for every cover, closed after the result is printed: on a busy Windows PC, Chrome can take 30 s to close.
+            p = late.enter_context(sync_playwright())
+            try:
+                browser = open_browser(p)
+            except SystemExit:
                 print("skip cover: no browser")
-            else:
-                expect("the cover builds and passes", code == 0)
+                browser = None
+            if browser:
+                expect("the cover builds and passes", make(good)[0] == 0)
                 expect("interior and cover pass together", chk(good, cover=str(td / "o" / "good-cover.pdf"))[0] == 0)
                 expect("a cover for another page count fails", chk(book("long.pdf", 300), cover=str(td / "o" / "good-cover.pdf"))[0] == 1)
                 expect("a finished front from a PDF page works", make(good, front="good.pdf#1")[0] == 0)
                 expect("a blurb that hits the barcode fails", "barcode" in make(good, blurb="Too many words. " * 400)[1])
                 expect("90 thin pages get no spine text", "no spine text" in make(book("thin.pdf", 90))[1])
-    print("selftest " + (f"FAIL: {len(bad)}" if bad else "PASS"))
+    print("selftest " + (f"FAIL: {len(bad)}" if bad else "PASS"), flush=True)
     return 1 if bad else 0
 
 

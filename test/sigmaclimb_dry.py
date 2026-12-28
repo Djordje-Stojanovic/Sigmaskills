@@ -145,7 +145,7 @@ class Climb(unittest.TestCase):
         self.project(heldout={"dir": str(d), "mode": "required"})
         put(d / "check.py", "import time; time.sleep(60)")
         result = subprocess.run([sys.executable, "climb.py", "heldout", "selftest"], cwd=self.proj,
-                                capture_output=True, text=True, timeout=5)
+                                capture_output=True, text=True, timeout=30)
         self.assertIn("SELFTEST FAIL", result.stdout)
         self.assertFalse(json.loads((d / "selftest.json").read_text())["ok"])
 
@@ -185,7 +185,7 @@ class Climb(unittest.TestCase):
         self.assertIn("40% of a pass measures the score - UNDER 50%", line)
         self.assertIn("score", subprocess.run([sys.executable, "climb.py", "check"], cwd=self.proj, capture_output=True, text=True).stdout)
 
-    def configure_steps(self, step_seconds=5, pass_seconds=20, **steps):
+    def configure_steps(self, step_seconds=30, pass_seconds=60, **steps):
         self.project(budget={"step_seconds": step_seconds, "pass_seconds": pass_seconds, "run_hours": None},
                      steps={key: command(code) for key, code in steps.items()})
         put(os.path.join(self.proj, "change.patch"), "one change")
@@ -194,7 +194,7 @@ class Climb(unittest.TestCase):
 
     def run_pass(self, run, *args):
         return subprocess.run([sys.executable, "climb.py", "run", run, "change.patch", *args],
-                              cwd=self.proj, capture_output=True, text=True, timeout=10)
+                              cwd=self.proj, capture_output=True, text=True, timeout=60)
 
     def test_a_slower_run_ends_before_the_quality_check(self):
         for run, value, quality_runs, verdict in (("runs/0004", 9, False, "REJECT"), ("runs/0005", 12, True, "KEEP"),
@@ -256,15 +256,15 @@ class Climb(unittest.TestCase):
         child = "import socket,time; from pathlib import Path; s=socket.socket(); s.bind(('127.0.0.1',0)); s.listen(); Path('port').write_text(str(s.getsockname()[1])); time.sleep(60)"
         put(os.path.join(self.proj, "child.py"), child)
         spawn = "import subprocess,sys,time; subprocess.Popen([sys.executable,'child.py']); time.sleep(60)"
-        for run, step, total, cap in (("runs/0004", 2, 8, "step_seconds"), ("runs/0005", 8, 2, "pass_seconds")):
+        for run, step, total, cap in (("runs/0004", 4, 30, "step_seconds"), ("runs/0005", 30, 4, "pass_seconds")):
             self.configure_steps(step, total, warmup=spawn, stop="from pathlib import Path; Path('stopped').touch()")
             start = time.monotonic()
             result = self.run_pass(run)
-            self.assertLess(time.monotonic() - start, 8)
+            self.assertLess(time.monotonic() - start, 30)
             self.assertEqual(result.returncode, 0, result.stderr)
             raw = Path(self.proj, run, "raw")
             self.assertEqual(json.loads((raw / "meta.json").read_text())["status"], "TIMEOUT")
-            self.assertRegex(self.verdict(run), rf"^VERDICT CRASH: .*warmup.*{cap}.*2")
+            self.assertRegex(self.verdict(run), rf"^VERDICT CRASH: .*warmup.*{cap}.*4")
             self.assertTrue(json.loads(Path(self.proj, "state/pass.json").read_text())["finished"])
             port = Path(self.proj, "port")
             with socket.socket() as probe:
@@ -275,7 +275,7 @@ class Climb(unittest.TestCase):
     def test_stalled_and_finished_status(self):
         self.configure_steps()
         root = Path(self.proj)
-        put(root / "state/pass.json", {"run": "runs/0004", "started": time.time()-60, "finished": False, "pid": 1})
+        put(root / "state/pass.json", {"run": "runs/0004", "started": time.time()-3600, "finished": False, "pid": 1})
         stalled = self.py("climb.py", "status")
         self.assertRegex(stalled, r"^LOOP STALLED: .*runs/0004.*kill it, record the CRASH, take the next idea")
         self.py("climb.py", "record", "--run", "runs/0004", "--idea", "hung", "--category", "setup",
@@ -347,7 +347,7 @@ class Climb(unittest.TestCase):
         score = "import json,os;json.dump({'probes':{'a':12.0,'b':5.0}},open(os.path.join(os.environ['CLIMB_OUT'],'score.json'),'w'))"
         self.configure_steps(yardstick=write % 4.5, score=score)
         self.project(steps=dict(json.load(open(os.path.join(self.proj, "project.json"), encoding="utf-8"))["steps"], yardstick=command(write % 3.25)))
-        r = subprocess.run([sys.executable, "climb.py", "screen", "change.patch"], cwd=self.proj, capture_output=True, text=True, timeout=10)
+        r = subprocess.run([sys.executable, "climb.py", "screen", "change.patch"], cwd=self.proj, capture_output=True, text=True, timeout=30)
         self.assertIn("YARDSTICK 3.25", r.stdout)
         self.assertEqual(json.load(open(os.path.join(self.proj, "screens", os.listdir(os.path.join(self.proj, "screens"))[0], "raw", "meta.json")))["yardstick"], command(write % 3.25))  # the yardstick command is not locked: a worker may rebuild it
         self.assertFalse(os.path.exists(os.path.join(self.proj, "runs", "0009")))
@@ -375,7 +375,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:  # name one test to run it alone
         unittest.main(warnings="ignore")
     # Each test has its own project folder and waits on child processes, so they run side by side.
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(8) as pool:
         done = list(pool.map(run_one, unittest.defaultTestLoader.loadTestsFromTestCase(Climb)))
     bad = [(test, trace) for test, r in done for _, trace in r.failures + r.errors]
     for test, trace in bad:

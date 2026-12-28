@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import test from 'node:test';
 import { buildHelpText, parseCliArgs, runCli } from '../src/cli.js';
 import { getCatalog } from '../src/catalog.js';
 import { ACME_PACK, commitAll, createMockIo, createRemote, createSandbox, headSha, writeSkills, writeUserConfig } from './pack-fixtures.js';
+import test from './sharded.js';
 
 async function run(box, args) {
   const io = createMockIo(box.env);

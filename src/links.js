@@ -28,6 +28,10 @@ export function pathExists(destPath) {
   }
 }
 
+function insideRepo(dir) {
+  return fs.existsSync(path.join(dir, '.git')) || (path.dirname(dir) !== dir && insideRepo(path.dirname(dir)));
+}
+
 /**
  * Whether git tracks a file under `dir`. A skill the repo commits belongs to the repo, so no command of the installer deletes it.
  *
@@ -36,6 +40,8 @@ export function pathExists(destPath) {
  */
 export function gitTracked(dir) {
   try {
+    // Starting git costs up to a second on a busy Windows PC, so ask it only inside a repo.
+    if (!process.env.GIT_DIR && !insideRepo(fs.realpathSync(dir))) return false;
     return execFileSync('git', ['ls-files', '--', '.'], { cwd: dir, stdio: ['ignore', 'pipe', 'ignore'], encoding: 'utf8' }).trim() !== '';
   } catch {
     return false; // no git, no repo, or no folder: nothing is committed there

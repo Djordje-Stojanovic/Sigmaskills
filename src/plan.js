@@ -38,11 +38,11 @@ function resolutionFor(classification, relativeDestination, options = {}) {
  * @param {object} params
  * @returns {(skillId: string, destination: string) => object}
  */
-export function createProjectSkillClassifier({ catalog, projectRoot, customStateDir, packageRoot, scope = 'project', homeDir }) {
+export function createProjectSkillClassifier({ catalog, projectRoot, customStateDir, packageRoot, scope = 'project', homeDir, state }) {
   const root = scope === 'global' ? path.resolve(homeDir) : projectRoot;
-  const managedState = scope === 'global'
+  const managedState = state || (scope === 'global'
     ? loadGlobalState(root, customStateDir)
-    : loadProjectState(root, customStateDir);
+    : loadProjectState(root, customStateDir));
   const baselines = loadSkillBaselines(packageRoot || findPackageRoot());
   const resolvePath = scope === 'global' ? resolveGlobalSkillPath : resolveSkillPath;
   return (skillId, destination) => {
@@ -56,7 +56,7 @@ export function createProjectSkillClassifier({ catalog, projectRoot, customState
       bundledFiles: skill?.files || {},
       bundledBaselines: Array.isArray(baselines?.[skillId]) ? baselines[skillId] : [],
       expectedCanonicalPath: expectedCanonical.destination,
-      sigmaOwned: isDestinationOwned(root, skillId, destination, customStateDir, { scope }),
+      sigmaOwned: isDestinationOwned(root, skillId, destination, customStateDir, { scope, state: managedState }),
       sigmaRevision: entry?.revision || null,
       baseHashes: entry?.baseHashes || null,
     });
@@ -171,12 +171,13 @@ export function createInstallPlan(catalog, options) {
     packageRoot: options.packageRoot,
     scope,
     homeDir,
+    state: recordedState,
   });
   const conflictErrors = findDestinationConflicts({
     projectRoot: root,
     skillIds: [skillId],
     selectedRoots,
-    isOwned: (id, destination) => isDestinationOwned(root, id, destination, customStateDir, { scope }),
+    isOwned: (id, destination) => isDestinationOwned(root, id, destination, customStateDir, { scope, state: recordedState }),
     classify,
     resolvePath: resolvePath,
   });
@@ -194,7 +195,7 @@ export function createInstallPlan(catalog, options) {
     const resolved = resolvePath(root, relativeRoot, skillId);
     const group = groupByRoot.get(relativeRoot);
     const kind = relativeRoot === UNIVERSAL_PROJECT_DESTINATION ? 'canonical' : 'host';
-    const owned = isDestinationOwned(root, skillId, resolved.destination, customStateDir, { scope });
+    const owned = isDestinationOwned(root, skillId, resolved.destination, customStateDir, { scope, state: recordedState });
     const classification = classify(skillId, resolved.destination);
     const planned = destinationMethod(kind, skillId, requestedMethod, copyRoots, relativeRoot);
     const method = classification.adoptable ? (classification.method || 'copy') : planned.method;

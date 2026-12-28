@@ -217,7 +217,15 @@ export function validateSkillPack(rootDir, manifest) {
  * @returns {{ manifest: object, skills: object[] }}
  */
 export function getCatalog(rootDir = findPackageRoot()) {
+  if (path.resolve(rootDir) !== findPackageRoot()) return readCatalog(rootDir);
+  // The running package does not change, and hashing it opens every shipped skill file: do it once per process.
+  ownCatalog ??= readCatalog(rootDir);
+  return structuredClone(ownCatalog);
+}
+
+let ownCatalog;
+
+function readCatalog(rootDir) {
   const manifest = loadManifest(rootDir);
-  const skills = validateSkillPack(rootDir, manifest);
-  return { manifest, skills };
+  return { manifest, skills: validateSkillPack(rootDir, manifest) };
 }
