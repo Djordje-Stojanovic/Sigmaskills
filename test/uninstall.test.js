@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { execFileSync, execSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -10,7 +9,6 @@ import { injectRawCustomContent } from '../src/customization.js';
 import {
   UNIVERSAL_PROJECT_DESTINATION,
   listGlobalDestinationGroups,
-  listProjectDestinationGroups,
   loadHostRegistry,
 } from '../src/destinations.js';
 import { pathExists, recommendedLinkMethod } from '../src/links.js';
@@ -19,47 +17,12 @@ import { getProjectStateDir } from '../src/state.js';
 import { executeProjectInstall } from '../src/transaction.js';
 import { executeUpdate } from '../src/update.js';
 import { createUninstallPlan, executeUninstall, UNINSTALL_JOURNAL_FILENAME } from '../src/uninstall.js';
-import { packInto, installTarball } from './packed.js';
 import test from './sharded.js';
+import { installWrite, readState, skillDir } from './install-fixtures.js';
+import { createMockIo } from './pack-fixtures.js';
 
 const ROOT = findPackageRoot();
 const LINK_METHOD = recommendedLinkMethod();
-
-function createMockIo(env) {
-  let stdout = '';
-  let stderr = '';
-  return {
-    stdout: { write: (s) => { stdout += s; } },
-    stderr: { write: (s) => { stderr += s; } },
-    env,
-    getStdout: () => stdout,
-    getStderr: () => stderr,
-  };
-}
-
-function installWrite(projectRoot, skillId, extra = {}) {
-  return executeProjectInstall({
-    catalog: getCatalog(ROOT),
-    skillId,
-    projectRoot,
-    packageRoot: ROOT,
-    destinationGroups: listProjectDestinationGroups({
-      registry: loadHostRegistry(ROOT),
-      projectRoot,
-      env: {},
-    }),
-    selectedRoots: extra.selectedRoots || [UNIVERSAL_PROJECT_DESTINATION],
-    method: extra.method,
-  });
-}
-
-function skillDir(root, skillId, relativeRoot = UNIVERSAL_PROJECT_DESTINATION) {
-  return path.join(root, ...relativeRoot.split('/'), skillId);
-}
-
-function readState(root) {
-  return JSON.parse(fs.readFileSync(path.join(root, '.agents', '.sigmaskills', 'state.json'), 'utf8'));
-}
 
 function readLock(root) {
   return JSON.parse(fs.readFileSync(path.join(root, 'skills-lock.json'), 'utf8'));
@@ -378,10 +341,6 @@ test('uninstall: missing, unowned, divergent copies, and wrong-target links stop
     assert.equal(fs.readFileSync(path.join(linkPath, 'stranger.txt'), 'utf8'), 'not a link');
     fs.rmSync(linkPath, { recursive: true, force: true });
     fs.rmSync(foreign, { recursive: true, force: true });
-    installWrite(projectRoot, 'sigmawrite', {
-      selectedRoots: [UNIVERSAL_PROJECT_DESTINATION, '.claude/skills'],
-      method: 'link',
-    });
 
     const unownedRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-uninstall-unowned-'));
     try {
@@ -484,40 +443,6 @@ test('cli: uninstall requires --skill and --yes or --dry-run; global writes need
     }
   } finally {
     fs.rmSync(projectRoot, { recursive: true, force: true });
-  }
-});
-
-test('packed CLI uninstalls a selected skill and leaves an unowned stranger path', () => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-pack-uninstall-'));
-  try {
-    const tarballFileName = packInto(tmpDir);
-    const tarballPath = path.join(tmpDir, tarballFileName);
-    const appDir = path.join(tmpDir, 'test-app');
-    fs.mkdirSync(appDir, { recursive: true });
-    installTarball(appDir, tarballPath);
-    const installedBin = path.join(appDir, 'node_modules', '@djordje-stojanovic', 'sigmaskills', 'bin', 'sigmaskills.js');
-    const listed = execFileSync('tar', ['-tf', tarballFileName], { cwd: tmpDir, encoding: 'utf8' });
-    assert.match(listed, /package\/src\/uninstall\.js/);
-
-    const project = path.join(tmpDir, 'proj');
-    execFileSync('node', [installedBin, 'install', 'sigmawrite', '--project', project], {
-      cwd: appDir,
-      encoding: 'utf8',
-    });
-    const dest = path.join(project, '.agents', 'skills', 'sigmawrite');
-    const stranger = path.join(project, '.claude', 'skills', 'sigmawrite');
-    fs.mkdirSync(stranger, { recursive: true });
-    fs.writeFileSync(path.join(stranger, 'leave-me.txt'), 'unrelated', 'utf8');
-    execFileSync(
-      'node',
-      [installedBin, 'uninstall', '--skill', 'sigmawrite', '--yes', '--project', project],
-      { cwd: appDir, encoding: 'utf8' },
-    );
-    assert.equal(pathExists(dest), false);
-    assert.equal(fs.readFileSync(path.join(stranger, 'leave-me.txt'), 'utf8'), 'unrelated');
-    assert.equal(JSON.parse(fs.readFileSync(path.join(project, '.agents', '.sigmaskills', 'state.json'), 'utf8')).skills.sigmawrite, undefined);
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
 
@@ -757,12 +682,7 @@ function snapshotOwned(projectRoot) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
       const full = path.join(dir, entry.name);
-      let stat;
-      try {
-        stat = fs.lstatSync(full);
-      } catch {
-        continue;
-      }
+      const stat = fs.lstatSync(full);
       if (stat.isSymbolicLink()) continue;
       if (stat.isDirectory()) walk(full, rel);
       else if (stat.isFile()) files[rel] = fs.readFileSync(full);

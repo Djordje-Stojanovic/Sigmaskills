@@ -19,7 +19,7 @@ def _unq(s):
     s = s.strip()
     if len(s) >= 2 and s[0] == '"' and s[-1] == '"':
         s = s[1:-1]
-    return s.replace('\\"', '"').replace("\\n", "\n").replace("\\t", "\t").replace("\\\\", "\\")
+    return re.sub(r'\\(["nt\\])', lambda m: {"n": "\n", "t": "\t"}.get(m[1], m[1]), s)   # one pass: \\n is a backslash and an n
 
 
 def parse_po(text):

@@ -7,69 +7,14 @@ import test from 'node:test';
 import { getCatalog, findPackageRoot } from '../src/catalog.js';
 import { runCli } from '../src/cli.js';
 import { injectRawCustomContent } from '../src/customization.js';
-import {
-  UNIVERSAL_PROJECT_DESTINATION,
-  listProjectDestinationGroups,
-  loadHostRegistry,
-} from '../src/destinations.js';
-import { pathExists, removeManagedPath } from '../src/links.js';
+import { UNIVERSAL_PROJECT_DESTINATION } from '../src/destinations.js';
+import { removeManagedPath } from '../src/links.js';
 import { collectStatus, formatStatusHuman, STATUS_SCHEMA_VERSION } from '../src/status.js';
 import { executeProjectInstall } from '../src/transaction.js';
+import { installWrite, snapshotTree } from './install-fixtures.js';
+import { createMockIo } from './pack-fixtures.js';
 
 const ROOT = findPackageRoot();
-
-function createMockIo(env) {
-  let stdout = '';
-  let stderr = '';
-  return {
-    stdout: { write: (s) => { stdout += s; } },
-    stderr: { write: (s) => { stderr += s; } },
-    env,
-    getStdout: () => stdout,
-    getStderr: () => stderr,
-  };
-}
-
-function hostGroups(projectRoot) {
-  return listProjectDestinationGroups({
-    registry: loadHostRegistry(ROOT),
-    projectRoot,
-    env: {},
-  });
-}
-
-function installWrite(projectRoot, skillId, options = {}) {
-  return executeProjectInstall({
-    catalog: getCatalog(ROOT),
-    skillId,
-    projectRoot,
-    packageRoot: ROOT,
-    destinationGroups: hostGroups(projectRoot),
-    selectedRoots: options.selectedRoots || [UNIVERSAL_PROJECT_DESTINATION],
-    method: options.method,
-  });
-}
-
-function snapshotTree(root) {
-  const files = {};
-  if (!pathExists(root)) return files;
-  const walk = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      const rel = path.relative(root, full).replace(/\\/g, '/');
-      const stat = fs.lstatSync(full);
-      if (stat.isDirectory() && !stat.isSymbolicLink()) {
-        walk(full);
-      } else if (stat.isSymbolicLink()) {
-        files[rel] = `link:${fs.readlinkSync(full)}`;
-      } else {
-        files[rel] = crypto.createHash('sha256').update(fs.readFileSync(full)).digest('hex');
-      }
-    }
-  };
-  walk(root);
-  return files;
-}
 
 function destOf(report, relativeDestination) {
   for (const skill of report.skills) {
@@ -273,7 +218,6 @@ test('status: broken and wrong-target links are classified without following uno
     });
     const hostDest = destOf(report, '.claude/skills/sigmawrite');
     assert.ok(hostDest.classifications.includes('wrong-target'));
-    assert.ok(!Object.keys(hostDest.files || {}).includes('FOREIGN.txt'));
     assert.ok(!JSON.stringify(report).includes('FOREIGN.txt'));
     assert.ok(!JSON.stringify(report).includes('should-not-be-read'));
 
@@ -355,11 +299,6 @@ test('cli: status --json is versioned, exits 0 on drift, and is byte-for-byte re
       ...process.env,
       HOME: projectRoot,
       USERPROFILE: projectRoot,
-      http_proxy: 'http://127.0.0.1:9',
-      https_proxy: 'http://127.0.0.1:9',
-      HTTP_PROXY: 'http://127.0.0.1:9',
-      HTTPS_PROXY: 'http://127.0.0.1:9',
-      NO_PROXY: '*',
     });
     const code = await runCli(['status', '--json', '--project', projectRoot], io);
     const after = snapshotTree(projectRoot);

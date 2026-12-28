@@ -15,6 +15,7 @@ epub.json: {"title", "subtitle", "author", "language": "en", "date": "YYYY-MM-DD
 "front_file": the chapter file with the front matter, "toc_h3_prefixes": [file prefixes whose h3 enter the contents]}
 """
 import io, re, sys, json, uuid, zipfile, pathlib, datetime, hashlib, html as _html
+from urllib.request import url2pathname
 from bs4 import BeautifulSoup, NavigableString
 from PIL import Image
 import pymupdf
@@ -66,8 +67,10 @@ class Images:
         self.svgs = []    # pending svg rasterisations: (src path, epub path)
 
     def add_chart(self, src_uri):
-        p = pathlib.Path(src_uri[len("file:///"):]) if src_uri.startswith("file:///") else pathlib.Path(src_uri)
-        p = pathlib.Path(str(p).replace("%20", " "))
+        if src_uri.startswith("file:///"):
+            p = pathlib.Path(url2pathname(src_uri[len("file://"):]))   # keeps the root slash on POSIX, drops it before a Windows drive
+        else:
+            p = pathlib.Path(src_uri.replace("%20", " "))
         if p.suffix == ".svg":
             name = f"images/{p.stem}.png"
             if name not in self.items:

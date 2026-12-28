@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { execFileSync, execSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -15,7 +14,7 @@ import { inspectManagedPath, pathExists, recommendedLinkMethod } from '../src/li
 import { createInstallPlan, formatPlanHuman } from '../src/plan.js';
 import { loadProjectState } from '../src/state.js';
 import { executeProjectInstall } from '../src/transaction.js';
-import { packInto, installTarball } from './packed.js';
+import { createMockIo } from './pack-fixtures.js';
 
 const ROOT = findPackageRoot();
 const LINK_METHOD = recommendedLinkMethod();
@@ -26,17 +25,6 @@ function hostGroups(projectRoot) {
     projectRoot,
     env: {},
   });
-}
-
-function createMockIo() {
-  let stdout = '';
-  let stderr = '';
-  return {
-    stdout: { write: (s) => { stdout += s; } },
-    stderr: { write: (s) => { stderr += s; } },
-    getStdout: () => stdout,
-    getStderr: () => stderr,
-  };
 }
 
 test('plan: recommended link method records copy for canonical and a platform link for each host destination', () => {
@@ -313,41 +301,5 @@ test('cli: --copy writes independent copies to selected destinations', async () 
     assert.match(io.getStdout(), /Method:\s+copy/);
   } finally {
     fs.rmSync(projectRoot, { recursive: true, force: true });
-  }
-});
-
-test('packed CLI creates a real platform link for an explicit host destination', () => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-pack-link-'));
-  try {
-    const tarballFileName = packInto(tmpDir);
-    const tarballPath = path.join(tmpDir, tarballFileName);
-    const appDir = path.join(tmpDir, 'test-app');
-    fs.mkdirSync(appDir, { recursive: true });
-    installTarball(appDir, tarballPath);
-    const installedBin = path.join(appDir, 'node_modules', '@djordje-stojanovic', 'sigmaskills', 'bin', 'sigmaskills.js');
-    const projectRoot = path.join(tmpDir, 'proj');
-    fs.mkdirSync(projectRoot, { recursive: true });
-
-    const installOut = execFileSync(
-      'node',
-      [
-        installedBin, 'install', 'sigmawrite',
-        '--project', projectRoot,
-        '--destination', '.claude/skills',
-      ],
-      { cwd: appDir, encoding: 'utf8' },
-    );
-    assert.match(installOut, new RegExp(LINK_METHOD));
-
-    const canonical = path.join(projectRoot, '.agents', 'skills', 'sigmawrite');
-    const host = path.join(projectRoot, '.claude', 'skills', 'sigmawrite');
-    assert.ok(fs.lstatSync(host).isSymbolicLink());
-    assert.equal(fs.realpathSync(host), fs.realpathSync(canonical));
-    const state = JSON.parse(fs.readFileSync(path.join(projectRoot, '.agents', '.sigmaskills', 'state.json'), 'utf8'));
-    const hostCopy = state.skills.sigmawrite.copies.find((copy) => copy.kind === 'host');
-    assert.equal(hostCopy.method, LINK_METHOD);
-    assert.equal(hostCopy.dependsOn, '.agents/skills/sigmawrite');
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });

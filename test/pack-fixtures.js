@@ -1,8 +1,10 @@
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { deflateSync } from 'node:zlib';
+import { runCli } from '../src/cli.js';
 
 /** A sandbox: a project folder, a fake home, a folder of local git "remotes", and an env that points at them. */
 export function createSandbox() {
@@ -32,6 +34,12 @@ function initRepo(dir) {
   for (const sub of ['objects', 'refs']) fs.mkdirSync(path.join(dir, '.git', sub), { recursive: true });
   fs.writeFileSync(path.join(dir, '.git', 'HEAD'), 'ref: refs/heads/main\n');
   fs.writeFileSync(path.join(dir, '.git', 'config'), '[core]\n\trepositoryformatversion = 0\n\tbare = false\n[uploadpack]\n\tallowAnySHA1InWant = true\n');
+}
+
+const GIT = ['-c', 'user.email=test@example.com', '-c', 'user.name=Test', '-c', 'commit.gpgsign=false'];
+
+export function git(cwd, ...args) {
+  return execFileSync('git', [...GIT, ...args], { cwd, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' }).trim();
 }
 
 /**
@@ -151,5 +159,14 @@ export function createMockIo(env) {
     stderr: { write: (text) => { stderr += text; } },
     getStdout: () => stdout,
     getStderr: () => stderr,
+  };
+}
+
+/** Run the CLI in the sandbox's project, without colour. */
+export function runner(box) {
+  return async (args) => {
+    const io = createMockIo(box.env);
+    const code = await runCli([...args, '--project', box.project, '--no-color'], io);
+    return { code, out: io.getStdout(), err: io.getStderr() };
   };
 }

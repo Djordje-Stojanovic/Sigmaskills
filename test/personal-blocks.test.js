@@ -239,8 +239,6 @@ test('#407 one replace run over two folders of a skill keeps both backups (the e
 }));
 
 // Review round 1 of PR #416.
-const stderrOf = (r) => r.out;
-
 test('#407 r1-1 purge as the first command keeps the lines in the personal file', withProject(async (t) => {
   await installBoth(t);
   setBlock(canonical(t), SEVEN);
@@ -292,12 +290,12 @@ test('#407 r1-6 a replace that saves a block, and a refused render, both print t
   setBlock(copy(t), '\nother\n');
   let r = await cli(t, ['install', SKILL, ...BOTH, '--adopt-changed', 'replace', '--yes']);
   assert.equal(r.code, 0, r.out);
-  assert.match(stderrOf(r), /saved byte for byte to .*sigmawrite\.saved-/);
+  assert.match(r.out, /saved byte for byte to .*sigmawrite\.saved-/);
   fs.writeFileSync(personalFile(t), 'x </sigmaskills-custom> y\n');
   r = await cli(t, ['install', SKILL, ...BOTH, '--adopt-changed', 'skip', '--yes']);
   assert.equal(r.code, 0, r.out);
-  assert.match(stderrOf(r), /marker; its lines were not written/);
-  assert.ok(stderrOf(r).includes(personalFile(t)));
+  assert.match(r.out, /marker; its lines were not written/);
+  assert.ok(r.out.includes(personalFile(t)));
 }));
 
 test('#407 r1-2 r1-7 a saved block keeps its exact bytes and is written once, also on a retry', withProject(async (t) => {

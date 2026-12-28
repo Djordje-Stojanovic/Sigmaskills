@@ -153,7 +153,7 @@ out.push(`packs: ${packLines.join(' · ') || 'none'}${anyStale ? ` · update: np
 const retiredHere = [...installed.keys()].filter((id) => cat.retired[id]);
 for (const id of retiredHere) out.push(`retired: ${id} → use ${cat.retired[id]} (${[...installed.get(id).values()].flat()[0]}; remove: npx ${NPM} uninstall --skill ${id} --global --yes)`);
 // A project copy shadowing a global one is normal; two global copies are waste.
-const inProject = (shown) => shown.startsWith(short(project) + '/');
+const inProject = (shown) => project !== home && shown.startsWith(short(project) + '/'); // run from home, every copy is global
 const dupes = [...installed].filter(([, copies]) => copies.size > 1);
 const shadow = []; const waste = [];
 for (const [id, copies] of dupes) {

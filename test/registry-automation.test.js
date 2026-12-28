@@ -228,6 +228,7 @@ test('registry automation: generated-branch cleanup dry-run refuses human, prote
       { name: 'feature/sigma-installer', generated: false },
       { name: 'main', generated: false },
       { name: 'registry/please-delete-me', generated: false },
+      { name: `${GENERATED_BRANCH_PREFIX}${UPSTREAM.slice(0, 12)}`, generated: true }, // the same branch on origin
     ],
     protectedRefs: ['main'],
   });

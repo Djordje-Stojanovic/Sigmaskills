@@ -286,7 +286,7 @@ PYC_RANGES = ((3379, "3.6"), (3399, "3.7"), (3413, "3.8"), (3429, "3.9"), (3449,
 def pyc_version(magic):
     for top, v in PYC_RANGES:
         if magic <= top:
-            return v if magic > 3300 else "3.5 or older"
+            return v if magic >= 3360 else "3.5 or older"   # 3360: first 3.6 magic
     return "3.14 or newer"
 
 

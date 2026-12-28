@@ -610,12 +610,11 @@ def read_x(target, limit=10, depth=3, threads=0, from_json=None):
                 q = f"site:x.com {q}"
             res = read_deepseek_search(q, limit=limit, platform="x")
             x_hits = [it for it in res["items"] if re.search(r"https?://(?:www\.)?(?:x|twitter)\.com/", it["url"])]
-            if x_hits:
-                dropped = len(res["items"]) - len(x_hits)
-                if dropped:
-                    res["gaps"].append(f"filtered out {dropped} non-X result(s) from DeepSeek Search")
-                res["items"] = x_hits
-                res["dropped"] = dropped
+            dropped = len(res["items"]) - len(x_hits)
+            if dropped:
+                res["gaps"].append(f"filtered out {dropped} non-X result(s) from DeepSeek Search")
+            res["items"] = x_hits
+            res["dropped"] = dropped
             res["gaps"].append("snippet search via DeepSeek; replies and full threads need the browser route in references/x.md")
             return res
         return _result([], [X_GAP], "browser")

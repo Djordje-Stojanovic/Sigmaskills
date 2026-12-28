@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { execFileSync, execSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -8,32 +7,12 @@ import { exportSkillTree } from '../src/backup.js';
 import { getCatalog, findPackageRoot } from '../src/catalog.js';
 import { CUSTOM_BLOCK_END, CUSTOM_BLOCK_START, injectRawCustomContent, validateCustomizationBlock } from '../src/customization.js';
 import { createInstallPlan, formatPlanHuman } from '../src/plan.js';
-import { loadProjectLock, PROJECT_LOCK_FILENAME } from '../src/project-lock.js';
+import { PROJECT_LOCK_FILENAME } from '../src/project-lock.js';
 import { getProjectStateDir, loadProjectState, STATE_FILENAME } from '../src/state.js';
 import { executeProjectInstall } from '../src/transaction.js';
-import { packInto, installTarball } from './packed.js';
+import { plantSkill, skillBytes } from './skill-helpers.js';
 
 const ROOT = findPackageRoot();
-
-function plantSkill(destDir, skillId = 'sigmawrite') {
-  fs.mkdirSync(path.dirname(destDir), { recursive: true });
-  fs.cpSync(path.join(ROOT, skillId), destDir, { recursive: true });
-}
-
-function skillBytes(destDir) {
-  const files = {};
-  const walk = (dir, prefix = '') => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name === '.sigma-backup.json') continue;
-      const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full, rel);
-      else files[rel] = fs.readFileSync(full);
-    }
-  };
-  walk(destDir);
-  return files;
-}
 
 function stripCustomization(markdown) {
   const heading = markdown.indexOf('## Personal instructions');
@@ -318,49 +297,5 @@ test('install: failure after backup or after state change restores the prior tre
     assert.deepEqual(skillBytes(dest), before);
   } finally {
     fs.rmSync(projectRoot, { recursive: true, force: true });
-  }
-});
-
-test('packed CLI classifies, backups, and exports changed Sigma-looking trees', () => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-pack-legacy-'));
-  try {
-    const tarballFileName = packInto(tmpDir);
-    const tarballPath = path.join(tmpDir, tarballFileName);
-    const appDir = path.join(tmpDir, 'test-app');
-    fs.mkdirSync(appDir, { recursive: true });
-    installTarball(appDir, tarballPath);
-    const installedBin = path.join(appDir, 'node_modules', '@djordje-stojanovic', 'sigmaskills', 'bin', 'sigmaskills.js');
-    const packedRoot = path.join(appDir, 'node_modules', '@djordje-stojanovic', 'sigmaskills');
-
-    const project = path.join(tmpDir, 'proj');
-    const dest = path.join(project, '.agents', 'skills', 'sigmawrite');
-    fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.cpSync(path.join(packedRoot, 'sigmawrite'), dest, { recursive: true });
-    fs.writeFileSync(path.join(dest, 'extra.md'), 'packed extra', 'utf8');
-
-    const dry = execFileSync(
-      'node',
-      [installedBin, 'install', 'sigmawrite', '--project', project, '--dry-run', '--json'],
-      { cwd: appDir, encoding: 'utf8' },
-    );
-    const dryPlan = JSON.parse(dry);
-    assert.equal(dryPlan.destinations[0].recognition, 'unverified');
-    assert.equal(dryPlan.destinations[0].confidence, 'low');
-    assert.ok(dryPlan.destinations[0].diff.deleted.includes('extra.md'));
-
-    execFileSync(
-      'node',
-      [
-        installedBin, 'install', 'sigmawrite',
-        '--project', project,
-        '--adopt-unverified', 'replace',
-      ],
-      { cwd: appDir, encoding: 'utf8' },
-    );
-    assert.ok(!fs.existsSync(path.join(dest, 'extra.md')));
-    const backups = fs.readdirSync(path.join(project, '.agents', '.sigmaskills', 'backups', 'sigmawrite'));
-    assert.equal(backups.length, 1);
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });

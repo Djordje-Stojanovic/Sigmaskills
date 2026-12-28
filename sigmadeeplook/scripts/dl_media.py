@@ -510,6 +510,13 @@ def look_video(look):
         facts = mp4_facts(look.path) if look.subtype == "mp4" else {}
         return video_bare(look, facts)
     dur = duration_of(ffp)
+    if not vs:   # only subtitle, data or attached-picture streams
+        look.fact("duration", round(dur, 2))
+        look.fact("audio_streams", 0)
+        look.fact("subtitle_streams", len(sub))
+        look.flag("NO-STREAMS", "container", "ffprobe found no video or audio stream", "nothing to play")
+        look.line(f"Container without video or audio: {dur:.1f} s, {len(streams)} stream(s) ({', '.join(s.get('codec_name', '?') for s in streams)}), {len(sub)} subtitle stream(s).", 35)
+        return None
     v = vs[0]
     look.fact("duration", round(dur, 2))
     look.fact("width", v.get("width"))

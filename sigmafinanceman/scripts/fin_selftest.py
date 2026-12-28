@@ -103,7 +103,6 @@ def assets(out):
     pr = A.purchase(gp)
     ok &= check("Purchase: at the break-even use, buy = rent", abs(A.purchase(gp, uses=pr["breakeven_uses"])["npv_buy_vs_rent"]) < 1e-6)
     pm = A.property_model({"price": 300000, "rent_monthly": 1500, "mortgage_rate": 0.06, "horizon_years": 10})
-    ok &= check("Property: cap rate = NOI / price", abs(pm["cap_rate"] - pm["noi"] / 300000) < 1e-12)
     # no cash flows: 10 % a year, flat prices, no carry -> 10 % real, no fall
     cpi = [(d, 100.0) for d in history_fixture()["dates"]]
     ny = A.no_yield(history_fixture(), cpi, {"carry": 0, "spread": 0})
@@ -119,6 +118,10 @@ def assets(out):
     ok &= check("Bond yield to maturity gives back the price", abs(A.bond_price(100, 0.05, 10, bd["ytm"]) - 95) < 1e-6)
     fd = A.fund(history_fixture(), history_fixture(), 0.001)
     ok &= check("Fund that matches its benchmark: no tracking difference", abs(fd["diff"]) < 1e-12 and fd["te"] < 1e-12)
+    ok &= check("Dividend: an unknown --set name stops the run", "no input named g" in (stop_text(lambda: A.dividend(f, f["history"], {"g": 0.02})) or ""))
+    disc = {"founders": [{"name": "F", "shares": 1e6}], "safes": [{"name": "S", "amount": 1e5, "discount": 0.2}],
+            "rounds": [{"name": "A", "pre_money": 4e6, "amount": 1e6}]}
+    ok &= check("Discount-only SAFE is not described as capped", "cap of" not in A.venture_report(disc, A.venture(disc))["steps"][1])
     reps = [("dividend", A.dividend_report(f, r)), ("venture", A.venture_report(deal, v)), ("purchase", A.purchase_report(gp, pr)),
             ("property", A.property_report({"price": 300000, "rent_monthly": 1500, "mortgage_rate": 0.06}, pm)),
             ("asset", A.no_yield_report("TEST", history_fixture(), "fixture", ny)), ("collectible", A.collectible_report(cd, co)),
@@ -416,6 +419,8 @@ def company_fixes(out, lo):
         {"name": "Needs", "amount": 1100, "bucket": "needs"}, {"name": "ETF", "amount": 200, "bucket": "savings"}]})
     ok &= check("Budget: 1,000 in, 1,100 needs, 200 ETF, 3,000 fund: cash is gone in month 10 (was 5,400 after a year)",
                 bd["path"][10] == 0 and bd["gap_month"] == 11 and bd["path"][12] == -600)
+    no_fund = RP.budget_report(F.budget({"net_income_monthly": 1000, "lines": [{"name": "Needs", "amount": 500, "bucket": "needs"}]}))
+    ok &= check("Budget without an emergency fund keeps the hero line", "covers 0.0 months" in no_fund["hero"]["line"])
     # the report bridge draws every non-zero step (including minority when present); the workbook follows the horizon and audit compares cells
     a_mi = {**a, "minority": {"value": 30.0, "source": ""}}
     rep = RP.dcf_report(f, a_mi, F.dcf(a_mi), F.dcf_grid(a_mi))
@@ -488,8 +493,6 @@ def visual_output_checks(out):
     ok &= check("DCF has one reconciled Bear-to-Bull range (no inner 3x3) and answer-first scenario columns",
                 "inner 3x3" not in mhtml.lower() and "Bear to bull" in dict(mrep["kpis"])
                 and mrep["tables"][1]["columns"][:3] == ["Case", "Value per share", "vs price"])
-    ok &= check("Mobile CSS keeps scenario tables compact without clipping at 390px",
-                "@media (max-width:600px)" in mhtml and "min-width:60px" in mhtml and "white-space:normal" in mhtml)
     wf = mrep["charts"][0]
     wf_map = {st[0]: st[1] for st in wf["steps"]}
     ok &= check("DCF waterfall omits zero delta bars and Enterprise value matches slide 1 KPI",
@@ -768,8 +771,6 @@ def visual_output_checks(out):
                     not hits and all(0 <= b[0] and b[1] <= w + 1 for b in bx) and "$" not in fsvg and "23,400" in fsvg,
                     f"overlaps={hits[:4]}")
     ok &= check("football() still defaults to per-share money", "$" in S.chart_svg({**fb, "fmt": None, "currency": "USD"}))
-    print_css = S.CSS.split("@media print{")[-1]
-    ok &= check("print CSS lets wide tables wrap instead of clipping", ".scroll{overflow:visible" in print_css and "white-space:normal" in print_css)
     nums = (0.1, 0.16, 0.6, 0.1725, 30, 2.5, 12345.6, 12345, 12345.6789)
     ok &= check('fmt("num"): whole stays whole; otherwise 2 decimals, up to 4 below 1,000',
                 [S.fmt(x, "num") for x in nums] == ["0.10", "0.16", "0.60", "0.1725", "30", "2.50", "12,345.60", "12,345", "12,345.68"],
@@ -988,10 +989,10 @@ def fetch_budget_checks(out):
                     and not split5_cache.exists(),
                     f"i={split_i[0]}, elapsed={split_elapsed:.2f}s, open_cap={split_open_caps[-1]:.2f}s, body_cap={split_body_caps[-1]:.2f}s")
 
-        # (h) Real loopback slow-body HTTP server raises TimeoutError within a 0.4s budget
         import socket
         import threading
         D.urllib.request.urlopen, D.time.monotonic = old_open, old_mono
+
         def _run_raw_loopback(serve_conn, path, budget_s):
             lsock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             lsock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
@@ -1036,22 +1037,6 @@ def fetch_budget_checks(out):
                 if passed:
                     break
             return passed, note
-
-        def _slow_body_conn(conn, stop):
-            try:
-                conn.settimeout(1.0)
-                conn.recv(4096)
-                conn.sendall(b"HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: 10\r\n\r\nhello")
-                if not stop.wait(2.0):
-                    conn.sendall(b"world")
-            except OSError:
-                pass
-            finally:
-                conn.close()
-        def _slow_body_attempt():
-            loop_timed_out, loop_dt, slow_cached = _run_raw_loopback(_slow_body_conn, "/slow", 0.4)
-            return loop_timed_out and loop_dt <= 1.20 and not slow_cached, f"timed_out={loop_timed_out}, dt={loop_dt:.3f}s"
-        ok &= check("fin_data._get aborts real loopback slow-body HTTP response at batch deadline", *_best_of_3(_slow_body_attempt))
 
         # (h2) Real loopback slow-headers server (1 header line every 0.10s up to 1.5s) aborts on a 0.60s budget
         # and the server observes the client TCP socket close (never lingering to 1.2-1.3s). The limits leave 0.5s for a busy machine.

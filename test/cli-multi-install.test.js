@@ -7,17 +7,7 @@ import { runCli } from '../src/cli.js';
 import { findPackageRoot, getCatalog } from '../src/catalog.js';
 import { saveProjectState } from '../src/state.js';
 import { executeProjectInstallBatch } from '../src/transaction.js';
-
-function createMockIo() {
-  let stdout = '';
-  let stderr = '';
-  return {
-    stdout: { write: (s) => { stdout += s; } },
-    stderr: { write: (s) => { stderr += s; } },
-    getStdout: () => stdout,
-    getStderr: () => stderr,
-  };
-}
+import { createMockIo } from './pack-fixtures.js';
 
 function tempProject(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-multi-'));

@@ -9,13 +9,11 @@ import { computeSkillRevision, computeFileHashes, computeSkillRevisionAndHashes 
 test('revision: computes deterministic SHA-256 for a fixed test vector matching hardcoded literal', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-rev-test-'));
   try {
-    // File 1: SKILL.md
     fs.writeFileSync(
       path.join(tmpDir, 'SKILL.md'),
       '---\nname: demo\ndescription: Demo skill\n---\n# Demo\n',
       'utf8',
     );
-    // File 2: agents/openai.yaml
     fs.mkdirSync(path.join(tmpDir, 'agents'), { recursive: true });
     fs.writeFileSync(
       path.join(tmpDir, 'agents', 'openai.yaml'),

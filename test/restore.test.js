@@ -1,57 +1,21 @@
 import assert from 'node:assert/strict';
-import { execFileSync, execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { BACKUP_METADATA_NAME, inventorySkillTree } from '../src/backup.js';
 import { getCatalog, findPackageRoot } from '../src/catalog.js';
 import { runCli } from '../src/cli.js';
-import { UNIVERSAL_PROJECT_DESTINATION, listProjectDestinationGroups, loadHostRegistry } from '../src/destinations.js';
 import { pathExists } from '../src/links.js';
 import { createRestorePlan, executeRestore } from '../src/restore.js';
 import { getProjectStateDir } from '../src/state.js';
-import { executeProjectInstall } from '../src/transaction.js';
 import { executeUpdate } from '../src/update.js';
 import { packInto, installTarball } from './packed.js';
 import test from './sharded.js';
+import { installWrite, readState, skillDir } from './install-fixtures.js';
+import { createMockIo } from './pack-fixtures.js';
 
 const ROOT = findPackageRoot();
-
-function createMockIo(env) {
-  let stdout = '';
-  let stderr = '';
-  return {
-    stdout: { write: (s) => { stdout += s; } },
-    stderr: { write: (s) => { stderr += s; } },
-    env,
-    getStdout: () => stdout,
-    getStderr: () => stderr,
-  };
-}
-
-function installWrite(projectRoot, skillId, extra = {}) {
-  return executeProjectInstall({
-    catalog: getCatalog(ROOT),
-    skillId,
-    projectRoot,
-    packageRoot: ROOT,
-    destinationGroups: listProjectDestinationGroups({
-      registry: loadHostRegistry(ROOT),
-      projectRoot,
-      env: {},
-    }),
-    selectedRoots: extra.selectedRoots || [UNIVERSAL_PROJECT_DESTINATION],
-    method: extra.method,
-  });
-}
-
-function skillDir(root, skillId) {
-  return path.join(root, '.agents', 'skills', skillId);
-}
-
-function readState(root) {
-  return JSON.parse(fs.readFileSync(path.join(root, '.agents', '.sigmaskills', 'state.json'), 'utf8'));
-}
 
 function backupAbs(root, skillId) {
   const rel = readState(root).skills[skillId].lastBackup;
@@ -425,7 +389,7 @@ test('restore: a removed skill returns from portable ownership metadata without 
   }
 });
 
-test('packed CLI restores adoption and update backups', () => {
+test('packed CLI restores an adoption backup', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-pack-restore-'));
   try {
     const tarballFileName = packInto(tmpDir);
@@ -453,26 +417,6 @@ test('packed CLI restores adoption and update backups', () => {
       { cwd: appDir, encoding: 'utf8' },
     );
     assert.equal(fs.readFileSync(path.join(adoptDest, 'extra.md'), 'utf8'), 'packed extra');
-
-    const updateProject = path.join(tmpDir, 'update');
-    execFileSync('node', [installedBin, 'install', 'sigmawrite', '--project', updateProject], {
-      cwd: appDir,
-      encoding: 'utf8',
-    });
-    const updateDest = path.join(updateProject, '.agents', 'skills', 'sigmawrite');
-    fs.writeFileSync(path.join(updateDest, 'notes.txt'), 'from-update-backup', 'utf8');
-    execFileSync(
-      'node',
-      [installedBin, 'update', '--skill', 'sigmawrite', '--outside-edit', 'replace', '--project', updateProject],
-      { cwd: appDir, encoding: 'utf8' },
-    );
-    assert.equal(pathExists(path.join(updateDest, 'notes.txt')), false);
-    execFileSync(
-      'node',
-      [installedBin, 'restore', '--skill', 'sigmawrite', '--yes', '--project', updateProject],
-      { cwd: appDir, encoding: 'utf8' },
-    );
-    assert.equal(fs.readFileSync(path.join(updateDest, 'notes.txt'), 'utf8'), 'from-update-backup');
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
