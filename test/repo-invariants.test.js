@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { parseNpmPackJson } from '../scripts/release-pack.js';
+import { execNpm } from '../scripts/release-util.js';
 import { parseSkillFrontmatter } from '../src/catalog.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -306,4 +309,30 @@ test('sigmacollab/references/cards.md is the single centralized compute card tab
   assert.match(read('sigmacollab/SKILL.md'), /COLAB_CLI_REQUEST_TIMEOUT=600/);
   assert.match(read('sigmaclimb/SKILL.md'), /sigmacollab\/references\/cards\.md/);
   assert.match(read('sigmaloop/SKILL.md'), /sigmacollab\/references\/cards\.md/);
+});
+
+// The Release digest must not depend on the machine: Windows cannot keep an executable bit, so a shipped 100755 file
+// packs differently there than on the Linux runner. Start shipped scripts with python3, node or bash instead.
+test('no shipped file has the executable bit in git', () => {
+  const shipped = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).files.filter((f) => !f.startsWith('!'));
+  const executable = execFileSync('git', ['ls-files', '-s', '--', ...shipped], { cwd: ROOT, encoding: 'utf8' })
+    .split('\n').filter((line) => line.startsWith('100755')).map((line) => line.split('\t')[1]);
+  assert.deepEqual(executable, [], 'clear it with: git update-index --chmod=-x <file>');
+});
+
+// npm packs git-ignored files inside a listed folder, and `git status` does not show them.
+test('npm pack leaves local cache files out of the package', () => {
+  const { files } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-pack-files-'));
+  try {
+    fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: 'pack-files', version: '1.0.0', files }));
+    for (const file of ['SKILL.md', 'scripts/a.py', 'scripts/__pycache__/a.cpython-313.pyc', '.pytest_cache/README.md', 'run.log']) {
+      fs.mkdirSync(path.dirname(path.join(dir, 'sigmawrite', file)), { recursive: true });
+      fs.writeFileSync(path.join(dir, 'sigmawrite', file), 'x');
+    }
+    const [info] = parseNpmPackJson(execNpm(['pack', '--dry-run', '--json'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }));
+    assert.deepEqual(info.files.map((f) => f.path).sort(), ['package.json', 'sigmawrite/SKILL.md', 'sigmawrite/scripts/a.py']);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

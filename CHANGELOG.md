@@ -32,6 +32,10 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Fixed
+
+- A Release tarball now has the same SHA-256 digest on Windows and Linux. A shipped script lost its executable bit, and Python caches and logs left in a skill folder stay out of the package. (#528)
+
 ## [0.40.0] — 2026-12-28
 
 ### Added
