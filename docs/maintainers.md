@@ -108,8 +108,9 @@ Ordinary merges never publish. `--yes` and informal text cannot dispatch a Relea
 
 The trusted `release.yml` workflow then checks everything again on its own:
 
-- It checks out the approved commit, runs the tests again, and rebuilds the tarball.
-- It verifies the commit, version, and digest before the publish job.
+- It checks out the approved commit, rebuilds the tarball, and verifies the commit, version, digest, and gate. A mismatch stops the run before the tests.
+- Then it runs the tests. The publish job starts only after they pass.
+- The publish job rebuilds and verifies everything again. It does not repeat the tests: they passed on the same commit in the same run.
 - Validation runs with `contents: read` only.
 - Only the final job gets `id-token: write`, `contents: write`, and the protected `release` environment.
 - Every action is pinned by commit SHA.

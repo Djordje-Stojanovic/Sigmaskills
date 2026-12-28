@@ -36,6 +36,7 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 - `npm test` needs far less process starting and waiting: long test files run in three parts, packing runs beside the tests, test git repos are written without git, and one browser serves every book cover check. The goal is under 60 s; the limit goes from 180 s to 150 s. (#534)
 - Installs and updates read the bundled catalog, baselines and saved state once per run instead of once per skill, and start git only inside a repo. (#534)
+- The Release workflow checks the approved digest before the tests, and the publish job no longer repeats the tests that the validate job passed on the same commit. (#528)
 
 ### Fixed
 
@@ -179,21 +180,17 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 - **`sigmawrite` (`Amazon Memo` + crisp questioning modes).** Adds the **Amazon Memo** decision mode (`amazon memo`, `amazonmemo`, `amazon style memo`, `amazon decision`, `bezos memo`, `6-pager`, `4-pager`) in `sigmawrite/references/amazon-memo.md` with a self-contained, dark/light-aware HTML template (`sigmawrite/memo-template.html`) written to an ephemeral output folder (`$TMPDIR/sigma-memos/`, `%TEMP%\sigma-memos\`, or gitignored `.scratch/memos/`). Memos pair Bezos narrative clarity, Musk five-step anti-bloat (1–4 pages; split above 10 independent decisions), and Jensen top-5 signal density across four sections: Executive BLUF & Decision Ask, Current State & Hard Facts, Visual Option Comparison & Trade-Offs (SVG chart + comparison table), and 4 ranked solutions (`#1`–`#4` with pros, cons, effort, cost, and reversibility) plus a `#5` custom input box with one-click copy. Also adds `sigmawrite/references/questioning.md` covering BLUF, Minto SCQA, 1-3-1, GROW, TED, and The Mom Test for crisp everyday decision asks.
 
-
 ### Added
 
 - **`sigmafinanceman` (v3.4).** `103,566 -> 105,991 / 106,000` `o200k_base` tokens. A figure not found in the sources checked now gets a Fermi estimate: say what was checked, search filings, supplier and customer filings and regional disclosures first, then align period, currency and scope and compare a bottom-up and a top-down chain; only two overlapping chains count as reconciled, and a gap stays visible as an unresolved range. Every estimate keeps its `Fermi estimate` tag, and every country meets the same evidence bar. `stockanalysis.com/stocks/screener/` is the default free screen: an industry or theme ask sets the country or exchange, turns the user's criteria into filters, records the match count and sort order, keeps the top 100+ (or every qualifier when fewer match), and logs every cut. Every investment analysis states one Buy, Hold, Sell or Pass call at the top, cross-examined against Buffett's 1977 criteria and Pershing Square's 2026 criteria. Length follows the ask (5 lines to 15k–25k+ words); the story opens on what the price assumes and closes on the trigger that would change the call; a new visual-craft section sets type, whitespace, colour, a verdict card, keyboard and touch access, a print view, and up to 50+ tables and interactive explorers for deep reports. Long PDF tables split across pages with repeated headers. Adds `KPI` to the Legend. The Gear 2 research steps in `## Numbers` now point to the one funnel instead of repeating it.
-
 
 ### Added
 
 - **Frontend pack (`frontend`).** Pins [adamholter/frontend-skill](https://github.com/adamholter/frontend-skill) (`196f27e`, MIT): pulls your own past design feedback before building UI and checks four widths. Added to both `CORE_PACKS` (global install) and `design-pack` (alongside `impeccable` and `taste-skill`), with setup guide in `sigmasetup/references/packs/frontend.md`.
 
-
 ### Added
 
 - **`sigmafinanceman` (v3.3).** `101,893 -> 103,566 / 104,000` `o200k_base` tokens. Adds an earned-conviction loop (no bull/bear fence-sitting; dig for primary evidence until you can take a stand, stress-test it hard, and drop it if bear evidence breaks it), user-chosen depth & anti-shortcut long-form monograph mode (15k–25k+ word reports using 64k–128k output windows, year-by-year founding-to-present history, 4-part `carry-forward` handoff blocks, and optional research-brief co-pilot), Finance Evidence Standard checks (full-page reads, `not disclosed` over `~`, Fact/Estimate/Judgment tags, code-checked table sums, `>7d` stale quote flags), Top-5 monograph valuation stack with consistency locks, 10-year market-cap endpoint sanity check, exact one-realization after-tax CAGR, head-to-head winner + explicit trade-off mode, 20%-off moat price & kryptonite test, management promise hit-rate, 5-year `-50%` pre-mortem, and narrative-first engaging human writing with vivid analogies.
-
 
 ### Added
 
@@ -977,7 +974,6 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 - `sigmaresearch`: the merge conflict in `SKILL.md` is gone and the freedom side stays; the model-written bans (never log in, stop on 403 or 429, no mirrors) are deleted from the card and its references. New persistence ladder in the card, "Keep going until the answer is found": name the target, walk the routes, keep a route list (it goes under `## Access gaps`), retry a 429 slower with backoff, take another route when a login wall, paywall, CAPTCHA or bot check closes one (solving the check is not a route), widen the query, and stop only when a second source agrees or every fitting route is listed. New `references/deep-routes.md`: site feeds, sitemaps and the JSON a page loads, Wayback, archive.today, Common Crawl, search operators, PDFs, filings and transcripts, GitHub code and issue search, Hacker News Algolia, Reddit JSON, RSS and archives, academic indexes, other languages, and the owner's signed-in Chrome as a reading route on any site.
 - `sigmaloop`: one portable card, one host file per host. `references/hosts.md` is now a table (loop mechanism, clock wake, headless run, skill folder) and the plain instruction; `host-claude-code.md`, `host-codex.md`, `host-antigravity.md`, `host-pi.md` and `host-t3-code.md` hold each host's facts, each marked run, doc or source, and the prompt skeleton. New: Antigravity `agy` (`/goal`, `/schedule`, Stop hook), the lapi plan-file loop for pi (a `lapi-workflow` box fence, or nothing loops), T3 Code's `schedule_task` tool (the old card said it had no scheduler), headless runs (`claude -p "/goal"`, `agy -p "/goal"`, a Codex `Stop` hook; `codex exec` does not expand `/goal`, and `claude -p "/loop"` runs once), and the Git Bash path rewrite of a leading `/word` on Windows.
-
 
 ### Added
 
