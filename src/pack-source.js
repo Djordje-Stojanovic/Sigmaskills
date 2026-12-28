@@ -147,7 +147,6 @@ function planFetch(url, dest, source) {
   });
   // The pinned bytes, never line endings converted by a machine's git (Git for Windows sets core.autocrlf=true).
   steps.push({ args: ['-c', 'core.autocrlf=false', '-c', 'advice.detachedHead=false', '-C', dest, 'checkout', '-q', '--detach', 'FETCH_HEAD'] });
-  steps.push({ args: ['-C', dest, 'rev-parse', 'HEAD'], capture: true });
   return steps;
 }
 
@@ -166,22 +165,19 @@ function verifyRevision(source, revision) {
 }
 
 function fetchGitSync(url, dest, source) {
-  let revision = '';
   for (const step of planFetch(url, dest, source)) {
-    let out;
     try {
-      out = execFileSync('git', step.args, GIT_OPTS);
+      execFileSync('git', step.args, GIT_OPTS);
     } catch (err) {
       if (!step.fallback) throw gitFailure(err);
       try {
-        out = execFileSync('git', step.fallback, GIT_OPTS);
+        execFileSync('git', step.fallback, GIT_OPTS);
       } catch (second) {
         throw gitFailure(second);
       }
     }
-    if (step.capture) revision = String(out).trim();
   }
-  return verifyRevision(source, revision);
+  return verifyRevision(source, headOf(dest));
 }
 
 function execGit(args) {
@@ -191,18 +187,15 @@ function execGit(args) {
 }
 
 async function fetchGitAsync(url, dest, source) {
-  let revision = '';
   for (const step of planFetch(url, dest, source)) {
-    let out;
     try {
-      out = await execGit(step.args);
+      await execGit(step.args);
     } catch (err) {
       if (!step.fallback) throw err;
-      out = await execGit(step.fallback);
+      await execGit(step.fallback);
     }
-    if (step.capture) revision = out.trim();
   }
-  return verifyRevision(source, revision);
+  return verifyRevision(source, headOf(dest));
 }
 
 function cacheRoot(env) {
@@ -217,8 +210,9 @@ function cacheKey(source) {
   return `${name}@${source.ref}${part ? `#${part}` : ''}~raw`;
 }
 
+/** The commit of a checkout made by planFetch(): its HEAD is detached, so the file holds the full SHA. */
 function headOf(dir) {
-  return execFileSync('git', ['-C', dir, 'rev-parse', 'HEAD'], GIT_OPTS).trim();
+  return fs.readFileSync(path.join(dir, '.git', 'HEAD'), 'utf8').trim();
 }
 
 /**

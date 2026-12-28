@@ -1,7 +1,8 @@
-import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { deflateSync } from 'node:zlib';
 
 /** A sandbox: a project folder, a fake home, a folder of local git "remotes", and an env that points at them. */
 export function createSandbox() {
@@ -26,12 +27,6 @@ export function createSandbox() {
   };
 }
 
-const GIT = ['-c', 'user.email=test@example.com', '-c', 'user.name=Test', '-c', 'commit.gpgsign=false'];
-
-function git(cwd, ...args) {
-  return execFileSync('git', [...GIT, ...args], { cwd, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' }).trim();
-}
-
 /** What `git init` and `git config` leave, without starting git: the suite makes over 50 of these repos. */
 function initRepo(dir) {
   for (const sub of ['objects', 'refs']) fs.mkdirSync(path.join(dir, '.git', sub), { recursive: true });
@@ -48,8 +43,7 @@ export function createRemote(remotes, repo, skills, skillsPath = 'skills') {
   fs.mkdirSync(dir, { recursive: true });
   initRepo(dir);
   writeSkills(dir, skills, skillsPath);
-  git(dir, 'add', '-A');
-  git(dir, 'commit', '-q', '-m', 'init');
+  commitAll(dir, 'init');
   return dir;
 }
 
@@ -62,9 +56,39 @@ export function writeSkills(dir, skills, skillsPath = 'skills') {
   }
 }
 
+/** Write one git object and return its SHA. */
+function writeObject(dir, type, body) {
+  const data = Buffer.concat([Buffer.from(`${type} ${body.length}\0`), body]);
+  const sha = createHash('sha1').update(data).digest('hex');
+  const file = path.join(dir, '.git', 'objects', sha.slice(0, 2), sha.slice(2));
+  if (!fs.existsSync(file)) {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, deflateSync(data));
+  }
+  return sha;
+}
+
+function writeTree(dir, folder) {
+  const entries = fs.readdirSync(folder, { withFileTypes: true }).filter((entry) => entry.name !== '.git').map((entry) => {
+    const full = path.join(folder, entry.name);
+    return entry.isDirectory()
+      ? { mode: '40000', name: entry.name, order: `${entry.name}/`, sha: writeTree(dir, full) }
+      : { mode: '100644', name: entry.name, order: entry.name, sha: writeObject(dir, 'blob', fs.readFileSync(full)) };
+  }).sort((a, b) => Buffer.compare(Buffer.from(a.order), Buffer.from(b.order)));
+  return writeObject(dir, 'tree', Buffer.concat(entries.flatMap(({ mode, name, sha }) => [Buffer.from(`${mode} ${name}\0`), Buffer.from(sha, 'hex')])));
+}
+
+let clock = 1700000000;
+
+/** `git add -A` and `git commit` without starting git, which costs up to a second per call on a busy Windows PC. */
 export function commitAll(dir, message = 'change') {
-  git(dir, 'add', '-A');
-  git(dir, 'commit', '-q', '-m', message);
+  const who = `Test <test@example.com> ${clock++} +0000`;
+  const head = path.join(dir, '.git', 'refs', 'heads', 'main');
+  const parent = fs.existsSync(head) ? `parent ${headSha(dir)}\n` : '';
+  const commit = `tree ${writeTree(dir, dir)}\n${parent}author ${who}\ncommitter ${who}\n\n${message}\n`;
+  const sha = writeObject(dir, 'commit', Buffer.from(commit));
+  fs.mkdirSync(path.dirname(head), { recursive: true });
+  fs.writeFileSync(head, `${sha}\n`);
 }
 
 /** Write files (relative path to text) into a remote and commit them. Returns the new commit SHA. */
@@ -79,7 +103,7 @@ export function commitFiles(dir, files, message = 'files') {
 }
 
 export function headSha(dir) {
-  return git(dir, 'rev-parse', 'HEAD');
+  return fs.readFileSync(path.join(dir, '.git', 'refs', 'heads', 'main'), 'utf8').trim();
 }
 
 /** An empty remote at <remotes>/<owner>/<name> that accepts a fetch of any commit. */
@@ -92,7 +116,9 @@ export function createEmptyRemote(remotes, repo) {
 
 /** Tag the current commit of a remote made by createRemote(). */
 export function tagRemote(dir, name) {
-  git(dir, 'tag', name);
+  const tags = path.join(dir, '.git', 'refs', 'tags');
+  fs.mkdirSync(tags, { recursive: true });
+  fs.writeFileSync(path.join(tags, name), `${headSha(dir)}\n`);
 }
 
 /** Remove a skill folder from a remote and commit, like an upstream that moved a skill. */
