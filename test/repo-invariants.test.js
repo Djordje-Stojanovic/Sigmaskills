@@ -325,6 +325,14 @@ test('no tracked file outside the history names a private repository, host or pa
   assert.deepEqual(hits, []);
 });
 
+test('sigmacollab looks first, waits after a refusal and spares other machines\' runtimes', () => {
+  const skill = read('sigmacollab/SKILL.md');
+  assert.match(skill, /Look before every `new`:\*\* run `colab --auth adc sessions`/);
+  assert.match(skill, /`412`.*do not try another card.*15 minutes/);
+  assert.match(skill, /`503`.*next card.*30 minutes/);
+  for (const text of [skill, read('sigmacollab/references/cards.md')]) assert.doesNotMatch(text, /any unnamed `\[\?\]`/);
+});
+
 test('sigmacollab/references/cards.md is the single centralized compute card table', () => {
   const cards = read('sigmacollab/references/cards.md');
   assert.match(cards, /TPU v6e-1/);
