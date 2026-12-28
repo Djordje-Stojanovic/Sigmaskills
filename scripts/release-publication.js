@@ -59,6 +59,7 @@ export function inspectReleaseWorkflow(yaml) {
   if (validate.permissions['id-token']) errors.push('validate job must not receive id-token');
   if (publish.permissions['id-token'] !== 'write') errors.push('publish job must use id-token: write');
   if (publish.permissions.contents !== 'write') errors.push('publish job must use contents: write');
+  if (!/\n {2}publish:\n(?: {4}.*\n)*? {4}needs: validate\n/.test(text)) errors.push('publish job must need the validate job, which runs the tests');
   if (publish.environment !== RELEASE_ENVIRONMENT) errors.push(`publish job must use environment ${RELEASE_ENVIRONMENT}`);
   if (!/node \.\/scripts\/release-ci\.js validate/.test(text)) errors.push('validate job must rebuild through release-ci.js');
   if (!/node \.\/scripts\/release-ci\.js publish/.test(text)) errors.push('publish job must publish through release-ci.js');
