@@ -32,6 +32,16 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Changed
+
+- `npm test` needs far less process starting and waiting: long test files run in three parts, packing runs beside the tests, test git repos are written without git, and one browser serves every book cover check. The goal is under 60 s; the limit goes from 180 s to 150 s. (#534)
+- Installs and updates read the bundled catalog, baselines and saved state once per run instead of once per skill, and start git only inside a repo. (#534)
+
+### Fixed
+
+- Updating a skill installed from a GitHub URL no longer downloads a whole pack that has a skill of the same name. (#534)
+- The SigmaFinanceMan network checks get three tries at their time limits, so a busy PC no longer turns the self-test red. (#534)
+
 ## [0.40.0] — 2026-12-28
 
 ### Added

@@ -37,7 +37,7 @@ The tests use Node.js only, with no dependencies:
 npm test
 ```
 
-A local `npm test` must finish in 180 s, or it fails and names the slowest files. Slow checks (the packed CLI's full lifecycle, LibreOffice, real media passes) run only with `SIGMA_SLOW_TESTS=1 npm test`. Run `node --test test/tarball.test.js test/release-candidate.test.js` with that variable before a Release.
+The goal for a local `npm test` is under 60 s: a slower run names its slowest files, and it fails at 150 s (other work on a busy PC can double the time). A test file that imports `test` from `test/sharded.js` runs as three parts side by side; do that for a file whose tests take long one after another. Slow checks (the packed CLI's full lifecycle, LibreOffice, real media passes) run only with `SIGMA_SLOW_TESTS=1 npm test`. Run `node --test test/tarball.test.js test/release-candidate.test.js` with that variable before a Release.
 
 They cover the installer, the package contents, and the repository itself: the skill registry, `SKILL.md` frontmatter, `agents/openai.yaml`, README and installer-guide install lines, the package contents, and the manifest.
 
