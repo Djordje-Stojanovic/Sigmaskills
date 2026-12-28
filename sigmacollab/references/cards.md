@@ -8,6 +8,22 @@ Single source of truth for rented-compute cards. Colab changes rates and capacit
 - **CUDA / NVENC / >32 GiB VRAM:** **L4** (everyday CUDA/TTS) or **G4** (`95 GiB` VRAM); try A100 once and fall back to TPU/G4/L4 on HTTP `503`.
 - **CPU renders or exact local GPU match:** **CPU High-RAM** for CPU/browser/FFmpeg renders; **Vast.ai** when matching a specific local chip (e.g. ARM64 GB10) or a card Colab refuses.
 
+## What Colab gave, 18 to 28 Dec 2026
+
+One Ultra account, 1,447 requests in the CLI's log. Counted without the 412 answers (no slot free), which say nothing about the card:
+
+| Card | Started / asked |
+|---|---:|
+| CPU, CPU High-RAM | 114 / 114 |
+| T4 | 26 / 26 |
+| T4 High-RAM | 30 / 36 |
+| L4 | 24 / 208 |
+| A100 High-RAM | 1 / 174 |
+| G4, A100 40 GB, H100 | 0 / 508 |
+
+- If the job fits 15 GiB, ask for a T4 before an L4. Split off the CPU part of a job and start it at once.
+- While any GPU or TPU ran on the account, all 223 requests for another one got 412. Between 24 Nov and 17 Dec several ran side by side, so the limit moves: `sessions` and the answer decide, not this line.
+
 ## Google Colab cards
 
 | Card | CU/h | Memory / CPUs | Measured throughput | TFLOP/s per CU/h | Boot & notes |
@@ -24,7 +40,7 @@ Single source of truth for rented-compute cards. Colab changes rates and capacit
 ## Boot flags & `[?]` orphan cleanup
 
 - **TPU v6e-1 boot fix:** `COLAB_CLI_REQUEST_TIMEOUT=600 COLAB_CLI_ASSIGN_RETRIES=0` (~156 s allocation, ~158 s kernel ready).
-- **Orphan check after any timeout:** the CLI saves a session name only after allocation returns. Run `colab --auth adc sessions`; if an unnamed `[?]` endpoint appears, release it via `colab_cli`'s `client.unassign(endpoint)` before retrying so it does not keep burning units.
+- **Orphan check after any timeout:** the CLI saves a session name only after allocation returns. Run `colab --auth adc sessions`; if a `[?]` endpoint appears that was not in the list before your request and is the card you asked for, release it via `colab_cli`'s `client.unassign(endpoint)` before retrying so it does not keep burning units.
 
 ## Vast.ai
 

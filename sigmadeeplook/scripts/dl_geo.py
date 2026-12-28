@@ -37,12 +37,8 @@ def km(m):
 
 
 # ================================================================= calendar
-def unfold(text):
-    return re.sub(r"\r?\n[ \t]", "", text)
-
-
 def unescape(v):
-    return v.replace("\\n", " ").replace("\\N", " ").replace("\\,", ",").replace("\\;", ";").replace("\\\\", "\\")
+    return re.sub(r"\\([nN,;\\])", lambda m: " " if m[1] in "nN" else m[1], v)   # one pass: \\n is a backslash and an n
 
 
 def parse_ics_dt(v, params):
@@ -149,6 +145,7 @@ def look_ics(look):
     import io
     raw = open(look.path, "rb").read(32 << 20)
     import dl_delim
+    from dl_docs import unfold
     text = unfold(re.sub(r"\r\n?", "\n", dl_delim.sniff_encoding(raw)[0]))
     cal = {k: v for k, v in (ln.split(":", 1) for ln in text.split("BEGIN:V")[1].splitlines()[1:] if ":" in ln and not ln.startswith(("BEGIN", "END"))) if k in ("PRODID", "X-WR-CALNAME", "METHOD", "X-WR-TIMEZONE", "CALSCALE", "VERSION")} if "BEGIN:V" in text else {}
     evs = [event_row(p) for p in parse_components(text, "VEVENT")]
@@ -400,9 +397,7 @@ def look_kml(look, root):
         name = next((c.text for c in el.iter() if _local(c.tag) == "name" and c.text), "(no name)")
         for g in el.iter():
             gt = _local(g.tag)
-            if gt not in ("Point", "LineString", "Polygon", "LinearRing", "Track"):
-                continue
-            if gt == "LinearRing":
+            if gt not in ("Point", "LineString", "Polygon", "Track"):
                 continue
             kinds[gt] += 1
             coords = []

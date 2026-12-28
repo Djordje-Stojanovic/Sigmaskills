@@ -73,8 +73,6 @@ def parse_reddit_listing(doc, scope="search hit; thread not opened"):
 def parse_reddit_thread(doc, limit, depth=3):
     """doc = [post listing, comment listing]. Keeps the top `limit` comments by score, any depth <= `depth`."""
     posts = parse_reddit_listing(doc[0], scope="full post")
-    for p in posts:
-        p["scope"] = "full post"
     flat = []
 
     def walk(children, level):
@@ -160,13 +158,13 @@ def parse_reddit_rss(xml_text, kind):
     return out
 
 
-def parse_ddg(html_text, host="reddit.com"):
+def parse_ddg(html_text):
     out = []
     for m in re.finditer(r'(?s)<a[^>]+class="result__a"[^>]+href="([^"]+)"[^>]*>(.*?)</a>.*?(?:class="result__snippet"[^>]*>(.*?)</a>)?', html_text):
         href = m.group(1)
         if "uddg=" in href:
             href = urllib.parse.unquote(href.split("uddg=")[1].split("&")[0])
-        if host in href:
+        if "reddit.com" in href:
             out.append(item("reddit", href, strip_html(m.group(2)), strip_html(m.group(3) or ""), None, "", "",
                             "search engine", "post", "search snippet only; page not read"))
     return out
@@ -612,12 +610,11 @@ def read_x(target, limit=10, depth=3, threads=0, from_json=None):
                 q = f"site:x.com {q}"
             res = read_deepseek_search(q, limit=limit, platform="x")
             x_hits = [it for it in res["items"] if re.search(r"https?://(?:www\.)?(?:x|twitter)\.com/", it["url"])]
-            if x_hits:
-                dropped = len(res["items"]) - len(x_hits)
-                if dropped:
-                    res["gaps"].append(f"filtered out {dropped} non-X result(s) from DeepSeek Search")
-                res["items"] = x_hits
-                res["dropped"] = dropped
+            dropped = len(res["items"]) - len(x_hits)
+            if dropped:
+                res["gaps"].append(f"filtered out {dropped} non-X result(s) from DeepSeek Search")
+            res["items"] = x_hits
+            res["dropped"] = dropped
             res["gaps"].append("snippet search via DeepSeek; replies and full threads need the browser route in references/x.md")
             return res
         return _result([], [X_GAP], "browser")

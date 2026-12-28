@@ -1,17 +1,16 @@
 import { UNIVERSAL_PROJECT_DESTINATION, searchHosts } from './destinations.js';
 
+/** Which rows scroll into view. Pure, so tests can check it. */
+export function windowRows(total, cursor, limit) {
+  if (total <= limit) return { start: 0, end: total };
+  let start = Math.max(0, cursor - Math.floor(limit / 2));
+  if (start + limit > total) start = total - limit;
+  return { start, end: start + limit };
+}
+
 export function visibleDestinationItems(items, cursor, limit) {
-  if (!items.length || items.length <= limit) {
-    return { items, start: 0, total: items.length };
-  }
-  const half = Math.floor(limit / 2);
-  let start = Math.max(0, cursor - half);
-  if (start + limit > items.length) start = items.length - limit;
-  return {
-    items: items.slice(start, start + limit),
-    start,
-    total: items.length,
-  };
+  const { start, end } = windowRows(items.length, cursor, limit);
+  return { items: items.slice(start, end), start, total: items.length };
 }
 
 export function destinationRowTitle(item) {

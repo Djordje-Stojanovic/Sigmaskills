@@ -9,11 +9,9 @@ import re
 import struct
 from collections import Counter
 
-import dl_core as core
 import dl_prof as P
 
 short = P.short
-fmt = P.fmt
 
 
 # ---------------------------------------------------------------------------------------------- gettext
@@ -21,7 +19,7 @@ def _unq(s):
     s = s.strip()
     if len(s) >= 2 and s[0] == '"' and s[-1] == '"':
         s = s[1:-1]
-    return s.replace('\\"', '"').replace("\\n", "\n").replace("\\t", "\t").replace("\\\\", "\\")
+    return re.sub(r'\\(["nt\\])', lambda m: {"n": "\n", "t": "\t"}.get(m[1], m[1]), s)   # one pass: \\n is a backslash and an n
 
 
 def parse_po(text):
@@ -358,24 +356,29 @@ def decode_bmp(raw, i):
     return w, h, bytes(rgb), (bytes(alpha) if alpha is not None else None)
 
 
+def pcx_rle(raw, i, need):
+    """The run-length decoded pixel bytes, up to `need` of them; fewer when the data is cut short."""
+    data, pos, end = bytearray(), 128, len(raw) - (769 if i["has_vga_palette"] else 0)
+    while pos < end and len(data) < need:
+        b = raw[pos]
+        pos += 1
+        if b >= 0xC0:
+            if pos >= end:
+                break
+            data += raw[pos:pos + 1] * (b & 0x3F)
+            pos += 1
+        else:
+            data.append(b)
+    return data
+
+
 def decode_pcx(raw, i):
     w, h, planes, bpl, bpp = i["w"], i["h"], i["planes"], i["bpl"], i["bpp"]
     planar = planes > 1 and bpp in (1, 2, 4, 8) and bpp * planes <= 8   # fix round 14: 2 to 8 bit planes (the 16-colour EGA layout is 4 planes of 1 bit)
     if w * h > 40_000_000 or not ((bpp == 8 and planes in (1, 3)) or (bpp == 1 and planes == 1) or planar):
         return None
-    data, pos, end = bytearray(), 128, len(raw) - (769 if i["has_vga_palette"] else 0)
     need = bpl * planes * h
-    while pos < end and len(data) < need:
-        b = raw[pos]
-        pos += 1
-        if b >= 0xC0:
-            n = b & 0x3F
-            if pos >= end:
-                break
-            data += raw[pos:pos + 1] * n
-            pos += 1
-        else:
-            data.append(b)
+    data = pcx_rle(raw, i, need)
     if len(data) < need:
         return None
     pal = []

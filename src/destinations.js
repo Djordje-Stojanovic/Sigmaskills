@@ -130,29 +130,20 @@ function compareRoots(a, b) {
   return compareIds(a, b);
 }
 
-/**
- * Group every Agent Host by its Project Installation destination.
- * Hosts without a project destination still appear under a non-selectable group.
- *
- * @param {object} params
- * @param {object} params.registry
- * @param {string} params.projectRoot
- * @param {NodeJS.ProcessEnv} [params.env]
- * @returns {object[]}
- */
-export function listProjectDestinationGroups({ registry, projectRoot, env = process.env }) {
-  const resolvedProjectRoot = path.resolve(projectRoot);
+/** Group hosts by the destination that `locate(host)` returns: `{ relativeRoot, absoluteRoot }` or null. */
+function groupHosts(registry, env, locate) {
   const grouped = new Map();
 
   for (const host of registry.hosts || []) {
-    const relativeRoot = expandProjectRelativeRoot(host.destinations?.project);
+    const location = locate(host);
+    const relativeRoot = location?.relativeRoot || '';
     const key = relativeRoot || `__none__:${host.id}`;
     if (!grouped.has(key)) {
       const universal = relativeRoot === UNIVERSAL_PROJECT_DESTINATION;
       grouped.set(key, {
         key,
-        relativeRoot: relativeRoot || '',
-        absoluteRoot: relativeRoot ? path.resolve(resolvedProjectRoot, ...relativeRoot.split('/')) : '',
+        relativeRoot,
+        absoluteRoot: location?.absoluteRoot || '',
         universal,
         selectedByDefault: universal,
         selectable: Boolean(relativeRoot),
@@ -165,7 +156,7 @@ export function listProjectDestinationGroups({ registry, projectRoot, env = proc
       displayName: host.displayName,
       aliases: [...(host.aliases || [])],
       detected: detectHost(host, env),
-      relativeRoot: relativeRoot || '',
+      relativeRoot,
     });
   }
 
@@ -174,6 +165,26 @@ export function listProjectDestinationGroups({ registry, projectRoot, env = proc
     group.hosts.sort((a, b) => compareIds(a.id, b.id));
   }
   return groups;
+}
+
+/**
+ * Group every Agent Host by its Project Installation destination.
+ * Hosts without a project destination still appear under a non-selectable group.
+ *
+ * @param {object} params
+ * @param {object} params.registry
+ * @param {string} params.projectRoot
+ * @param {NodeJS.ProcessEnv} [params.env]
+ * @returns {object[]}
+ */
+export function listProjectDestinationGroups({ registry, projectRoot, env = process.env }) {
+  const resolvedProjectRoot = path.resolve(projectRoot);
+  return groupHosts(registry, env, (host) => {
+    const relativeRoot = expandProjectRelativeRoot(host.destinations?.project);
+    return relativeRoot
+      ? { relativeRoot, absoluteRoot: path.resolve(resolvedProjectRoot, ...relativeRoot.split('/')) }
+      : null;
+  });
 }
 
 /**
@@ -369,39 +380,7 @@ function expandGlobalRelativeRoot(formula, homeDir, env) {
  */
 export function listGlobalDestinationGroups({ registry, homeDir, env = process.env }) {
   const resolvedHome = path.resolve(homeDir);
-  const grouped = new Map();
-
-  for (const host of registry.hosts || []) {
-    const expanded = expandGlobalRelativeRoot(host.destinations?.global, resolvedHome, env);
-    const relativeRoot = expanded?.relativeRoot || '';
-    const key = relativeRoot || `__none__:${host.id}`;
-    if (!grouped.has(key)) {
-      const universal = relativeRoot === UNIVERSAL_PROJECT_DESTINATION;
-      grouped.set(key, {
-        key,
-        relativeRoot,
-        absoluteRoot: expanded?.absoluteRoot || '',
-        universal,
-        selectedByDefault: universal,
-        selectable: Boolean(relativeRoot),
-        hosts: [],
-      });
-    }
-    grouped.get(key).hosts.push({
-      id: host.id,
-      name: host.name,
-      displayName: host.displayName,
-      aliases: [...(host.aliases || [])],
-      detected: detectHost(host, env),
-      relativeRoot,
-    });
-  }
-
-  const groups = [...grouped.values()].sort((a, b) => compareRoots(a.relativeRoot || a.key, b.relativeRoot || b.key));
-  for (const group of groups) {
-    group.hosts.sort((a, b) => compareIds(a.id, b.id));
-  }
-  return groups;
+  return groupHosts(registry, env, (host) => expandGlobalRelativeRoot(host.destinations?.global, resolvedHome, env));
 }
 
 /**

@@ -10,7 +10,7 @@ Run one job on rented compute, then prove the machine is gone. Take the provider
 
 1. **Google Colab first,** for a GPU, a TPU, High-RAM or a CPU job, repo work included: a Google AI or Colab plan pays for its compute units, so it costs no extra money, and its CPU costs less than a boat box. Any card the plan lists, any model the job runs.
 2. **boat.dev second:** what Colab cannot hold, such as a box that must outlive Colab's runtime limit, a dev server preview, or a box per worker. CPU only. Read [references/boat.md](references/boat.md) and follow it; the sections below are for Colab and Vast.
-3. **vast.ai third:** a card Colab refuses or times out on (record the exact text, try the next card first), or a job Colab's rules forbid.
+3. **vast.ai third:** a card Colab refuses or times out on (record the exact text, follow the refusal rules in section 5 first), or a job Colab's rules forbid.
 
 Colab and vast.ai are driven by their own CLIs, `colab` and `vastai`; read `--help` and the docs before you guess a flag.
 
@@ -57,14 +57,14 @@ A long job never hangs on one open connection. A dropped socket can kill a block
 - Before an input over 500 MB, a GPU batch (CUDA libraries, NVENC, WebGL), a detached job's output or a Windows program under Wine, read [references/long-jobs.md](references/long-jobs.md): the runtime fetches big inputs itself, and a one-second probe proves the GPU path before the batch.
 - A crew of parallel workers gets one runtime each (`-s JOB-1`, `-s JOB-2`), so no two wait on one build lock; each sends its work back as a `git bundle`. Drive a runtime with `colab exec`: a runtime takes a limited number of SSH sessions, set by the plan, and answers `429` past it.
 - Name every runtime of the job; touch only those names. Other workers' runtimes are not yours: never `stop --all`.
-- Before a big card, stop your own idle runtimes: they burn units, and it may clear a 412.
-- **TPU v6e-1 boot & timeout orphans:** set `COLAB_CLI_REQUEST_TIMEOUT=600 COLAB_CLI_ASSIGN_RETRIES=0` (~156 s allocate, ~158 s kernel). After any timeout, check `colab --auth adc sessions` and release any unnamed `[?]` endpoint via `colab_cli`'s `client.unassign` (all card specs, rates and quick picks: [references/cards.md](references/cards.md)).
+- **Look before every `new`:** run `colab --auth adc sessions`. One of your own runtimes fits the next job: use it again. One is idle: stop it, it burns units and may hold the slot you need.
+- **TPU v6e-1 boot & timeout orphans:** set `COLAB_CLI_REQUEST_TIMEOUT=600 COLAB_CLI_ASSIGN_RETRIES=0` (~156 s allocate, ~158 s kernel). After any timeout, run `colab --auth adc sessions` again. Release a `[?]` endpoint via `colab_cli`'s `client.unassign` only when it is new since your look before `new` and is the card you asked for: `[?]` is also how another machine's live job looks (all card specs, rates and quick picks: [references/cards.md](references/cards.md)).
 - A refusal: record the exact text and read it ([the CLI's own skill](https://github.com/googlecolab/google-colab-cli/blob/main/skills/colab-operator/SKILL.md), its `commands/session.py`, [#73](https://github.com/googlecolab/google-colab-cli/issues/73)):
   - `400`: this account may not use the card. Take one `usage` lists as eligible.
-  - `412` "Allocation refused": too many active runtimes, or a temporary usage or capacity limit for that card; the answer does not say which. Stop your own idle runtimes, ask once more, then the next card.
-  - `503` "Service Unavailable": on the first request or after the CLI's own retries; the answer says neither which nor why. Ask once more at most, then the next card.
+  - `412` "Allocation refused": no free slot, or a temporary limit on the account; the answer does not say which. All GPUs and TPUs share the slots, so do not try another card. Stop your own idle runtimes. Ask again when a row has left `sessions` or 15 minutes have passed, not before. A CPU runtime counts separately and may still start.
+  - `503` "Service Unavailable": that card is full. The CLI has often asked four times already, over 3 minutes. Go to the next card that fits, and leave the refused one alone for 30 minutes.
   - "Bad Gateway", or a start that times out: check for `[?]` orphans, then move to the next card you picked before starting.
-- Ask for a refused card once more at most, never in a loop. One user reported an account blocked for "suspected abusive activity" after an agent retried a refused G4 all night ([colabtools#6288](https://github.com/googlecolab/colabtools/issues/6288), 22 Nov 2026, no answer from Google). When the cards run out: Vast, or stop and report.
+- Never ask in a loop or rotate through the cards on a timer: use the wait for work that needs no card. One user reported an account blocked for "suspected abusive activity" after an agent retried a refused G4 all night ([colabtools#6288](https://github.com/googlecolab/colabtools/issues/6288), 22 Nov 2026, no answer from Google). When the cards run out: Vast, or stop and report which session holds the slot.
 
 ## 6. Run on Vast
 
@@ -230,6 +230,22 @@ Single source of truth for rented-compute cards. Colab changes rates and capacit
 - **CUDA / NVENC / >32 GiB VRAM:** **L4** (everyday CUDA/TTS) or **G4** (`95 GiB` VRAM); try A100 once and fall back to TPU/G4/L4 on HTTP `503`.
 - **CPU renders or exact local GPU match:** **CPU High-RAM** for CPU/browser/FFmpeg renders; **Vast.ai** when matching a specific local chip (e.g. ARM64 GB10) or a card Colab refuses.
 
+## What Colab gave, 18 to 28 Dec 2026
+
+One Ultra account, 1,447 requests in the CLI's log. Counted without the 412 answers (no slot free), which say nothing about the card:
+
+| Card | Started / asked |
+|---|---:|
+| CPU, CPU High-RAM | 114 / 114 |
+| T4 | 26 / 26 |
+| T4 High-RAM | 30 / 36 |
+| L4 | 24 / 208 |
+| A100 High-RAM | 1 / 174 |
+| G4, A100 40 GB, H100 | 0 / 508 |
+
+- If the job fits 15 GiB, ask for a T4 before an L4. Split off the CPU part of a job and start it at once.
+- While any GPU or TPU ran on the account, all 223 requests for another one got 412. Between 24 Nov and 17 Dec several ran side by side, so the limit moves: `sessions` and the answer decide, not this line.
+
 ## Google Colab cards
 
 | Card | CU/h | Memory / CPUs | Measured throughput | TFLOP/s per CU/h | Boot & notes |
@@ -246,7 +262,7 @@ Single source of truth for rented-compute cards. Colab changes rates and capacit
 ## Boot flags & `[?]` orphan cleanup
 
 - **TPU v6e-1 boot fix:** `COLAB_CLI_REQUEST_TIMEOUT=600 COLAB_CLI_ASSIGN_RETRIES=0` (~156 s allocation, ~158 s kernel ready).
-- **Orphan check after any timeout:** the CLI saves a session name only after allocation returns. Run `colab --auth adc sessions`; if an unnamed `[?]` endpoint appears, release it via `colab_cli`'s `client.unassign(endpoint)` before retrying so it does not keep burning units.
+- **Orphan check after any timeout:** the CLI saves a session name only after allocation returns. Run `colab --auth adc sessions`; if a `[?]` endpoint appears that was not in the list before your request and is the card you asked for, release it via `colab_cli`'s `client.unassign(endpoint)` before retrying so it does not keep burning units.
 
 ## Vast.ai
 

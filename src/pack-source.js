@@ -165,25 +165,6 @@ function verifyRevision(source, revision) {
   return revision;
 }
 
-function fetchGitSync(url, dest, source) {
-  let revision = '';
-  for (const step of planFetch(url, dest, source)) {
-    let out;
-    try {
-      out = execFileSync('git', step.args, GIT_OPTS);
-    } catch (err) {
-      if (!step.fallback) throw gitFailure(err);
-      try {
-        out = execFileSync('git', step.fallback, GIT_OPTS);
-      } catch (second) {
-        throw gitFailure(second);
-      }
-    }
-    if (step.capture) revision = String(out).trim();
-  }
-  return verifyRevision(source, revision);
-}
-
 function execGit(args) {
   return new Promise((resolve, reject) => {
     execFile('git', args, GIT_OPTS, (err, stdout) => (err ? reject(gitFailure(err)) : resolve(String(stdout))));
@@ -231,8 +212,8 @@ function headOf(dir) {
  * A source with a `transform` is turned into skill folders after the fetch (see pack-transform.js).
  *
  * `await warm(sources)` fetches every distinct git source at once. `fetch(source)` returns
- * `{ root, revision, label }`, where `root` holds the skill folders; it fetches on the spot when
- * the source was not warmed. `close()` removes the temporary folders.
+ * `{ root, revision, label }`, where `root` holds the skill folders; a git source must be warmed
+ * first, a folder source need not be. `close()` removes the temporary folders.
  *
  * @param {object} [options]
  * @param {NodeJS.ProcessEnv} [options.env]
@@ -325,7 +306,8 @@ export function createSourceFetcher({ env = process.env } = {}) {
       const key = JSON.stringify(source);
       if (!done.has(key)) {
         try {
-          done.set(key, { value: source.type === 'dir' ? fetchDir(source) : fetchNow(source) });
+          if (source.type !== 'dir') throw new Error(`${describeSource(source)} was not warmed`);
+          done.set(key, { value: fetchDir(source) });
         } catch (err) {
           done.set(key, { error: err });
         }
@@ -365,16 +347,4 @@ export function createSourceFetcher({ env = process.env } = {}) {
       for (const temp of temps.splice(0)) fs.rmSync(temp, { recursive: true, force: true });
     },
   };
-
-  function fetchNow(source) {
-    const target = gitTarget(source);
-    let revision;
-    try {
-      revision = target.hit ? headOf(target.final) : fetchGitSync(gitUrl(source, env), target.temp, source);
-    } catch (err) {
-      discard(target);
-      throw failure(source, err);
-    }
-    return settle(source, target.hit ? target.final : keep(target), revision);
-  }
 }

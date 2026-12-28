@@ -368,15 +368,14 @@ export async function runTrustedValidate(env, options = {}) {
   if (tarball.digest !== expectedDigest) {
     throw codedError(`rebuilt tarball sha256:${tarball.digest} does not match approved digest sha256:${expectedDigest}`, 'digest-mismatch');
   }
-  const catalog = options.catalog || getCatalog(rootDir);
   const result = executeRelease({
     rootDir,
-    catalog,
+    catalog: options.catalog,
     dryRun: true,
     git,
     pack: () => tarball,
     probes: options.probes,
-    workflow: options.workflow || loadWorkflow(rootDir),
+    workflow: options.workflow,
   });
   if (result.version !== expectedVersion) {
     throw codedError(`prepared version ${result.version} is not the approved version ${expectedVersion}`, 'version-mismatch');
@@ -388,32 +387,34 @@ export async function runTrustedValidate(env, options = {}) {
   return result;
 }
 
-// Tag, GitHub Release, then npm, each only when the recovery plan asks for it.
-function publishWithTools(preview, recovery, rootDir) {
-  if (recovery.createTag) {
-    createGitTag(preview.tag, preview.commit, { cwd: rootDir });
-    execFileSync('git', ['push', 'origin', preview.tag], { cwd: rootDir, encoding: 'utf8' });
-  }
-  if (recovery.createGithubRelease) {
-    execFileSync(
-      'gh',
-      ['release', 'create', preview.tag, '--target', preview.commit, '--title', preview.tag, '--notes', formatReleaseHuman(preview)],
-      { cwd: rootDir, encoding: 'utf8' },
-    );
-  }
-  if (recovery.publishNpm) {
-    const artifact = preview.tarball?.path;
-    const publishArgs = ['publish', ...(artifact ? [artifact] : []), '--access', 'public', '--tag', RELEASE_DIST_TAG, '--provenance'];
-    try {
-      execNpm(publishArgs, { cwd: rootDir, encoding: 'utf8', stdio: ['ignore', 'inherit', 'pipe'] });
-    } catch (err) {
-      const detail = `${err.message || ''}\n${err.stderr || ''}\n${err.stdout || ''}`;
-      if (/ENEEDAUTH|unable to authenticate|not authorized/i.test(detail)) {
-        throw codedError(TRUSTED_PUBLISHER_SETUP, 'trusted-publisher');
+// The real tag, GitHub Release and npm steps. runPublishers calls each only when the recovery plan asks for it.
+export function toolPublishers(rootDir, releaseNotes) {
+  return {
+    createTag: (preview) => {
+      createGitTag(preview.tag, preview.commit, { cwd: rootDir });
+      execFileSync('git', ['push', 'origin', preview.tag], { cwd: rootDir, encoding: 'utf8' });
+    },
+    createGithubRelease: (preview) => {
+      execFileSync(
+        'gh',
+        ['release', 'create', preview.tag, '--target', preview.commit, '--title', preview.tag, '--notes', releaseNotes(preview)],
+        { cwd: rootDir, encoding: 'utf8' },
+      );
+    },
+    publishNpm: (preview) => {
+      const artifact = preview.tarball?.path;
+      const publishArgs = ['publish', ...(artifact ? [artifact] : []), '--access', 'public', '--tag', RELEASE_DIST_TAG, '--provenance'];
+      try {
+        execNpm(publishArgs, { cwd: rootDir, encoding: 'utf8', stdio: ['ignore', 'inherit', 'pipe'] });
+      } catch (err) {
+        const detail = `${err.message || ''}\n${err.stderr || ''}\n${err.stdout || ''}`;
+        if (/ENEEDAUTH|unable to authenticate|not authorized/i.test(detail)) {
+          throw codedError(TRUSTED_PUBLISHER_SETUP, 'trusted-publisher');
+        }
+        throw err;
       }
-      throw err;
-    }
-  }
+    },
+  };
 }
 
 export async function runTrustedPublish(env, options = {}) {
@@ -422,8 +423,8 @@ export async function runTrustedPublish(env, options = {}) {
   const preview = await runTrustedValidate(env, { runTests: () => {}, ...options });
   const recovery = preview.recovery;
   if (!recovery.ok) throw codedError(recovery.errors[0], 'conflict');
-  runPublishers(options.publishers || {}, recovery, preview);
-  if (!options.publishers) publishWithTools(preview, recovery, options.rootDir || process.cwd());
+  const publishers = options.publishers || toolPublishers(options.rootDir || process.cwd(), formatReleaseHuman);
+  runPublishers(publishers, recovery, preview);
   return { ...preview, dryRun: false, published: recovery };
 }
 
@@ -467,20 +468,9 @@ export async function runReleaseCli(args = process.argv.slice(2), io = { stdout:
     if (opts.unknown.length > 0) throw new Error(`unknown option: ${opts.unknown[0]}`);
     const adapters = io.release || {};
     const result = executeRelease({
+      ...adapters,
+      ...opts,
       rootDir: adapters.rootDir || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'),
-      catalog: adapters.catalog,
-      dryRun: opts.dryRun,
-      yes: opts.yes,
-      writeIdentities: opts.writeIdentities,
-      expectedCommit: opts.expectedCommit,
-      expectedVersion: opts.expectedVersion,
-      expectedDigest: opts.expectedDigest,
-      git: adapters.git,
-      pack: adapters.pack,
-      probes: adapters.probes,
-      dispatch: adapters.dispatch,
-      workflow: adapters.workflow,
-      now: adapters.now,
     });
     const out = opts.json ? formatReleaseJson(result) : formatReleaseHuman(result);
     io.stdout.write(out.endsWith('\n') ? out : `${out}\n`);

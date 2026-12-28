@@ -27,36 +27,12 @@ const KNOWN_SKILLS = [
   { id: 'sigmagamemaster', title: 'SigmaGameMaster', needsReferences: true },
   { id: 'sigmasetup', title: 'SigmaSetup', needsReferences: true },
   { id: 'sigmaask', title: 'SigmaAsk', needsReferences: true },
-  {
-    id: 'sigmareview',
-    title: 'SigmaReview',
-    needsReferences: true,
-  },
-  {
-    id: 'sigmaimprove',
-    title: 'SigmaImprove',
-    needsReferences: true,
-  },
-  {
-    id: 'sigmaship',
-    title: 'SigmaShip',
-    needsReferences: true,
-  },
-  {
-    id: 'sigmawrite',
-    title: 'SigmaWrite',
-    needsReferences: false,
-  },
-  {
-    id: 'sigmaresearch',
-    title: 'SigmaResearch',
-    needsReferences: true,
-  },
-  {
-    id: 'sigmadeeplook',
-    title: 'SigmaDeepLook',
-    needsReferences: true,
-  },
+  { id: 'sigmareview', title: 'SigmaReview', needsReferences: true },
+  { id: 'sigmaimprove', title: 'SigmaImprove', needsReferences: true },
+  { id: 'sigmaship', title: 'SigmaShip', needsReferences: true },
+  { id: 'sigmawrite', title: 'SigmaWrite', needsReferences: false },
+  { id: 'sigmaresearch', title: 'SigmaResearch', needsReferences: true },
+  { id: 'sigmadeeplook', title: 'SigmaDeepLook', needsReferences: true },
 ];
 
 function read(rel) {
@@ -76,12 +52,6 @@ function listSkillDirs() {
     .sort();
 }
 
-function parseFrontmatter(md) {
-  return parseSkillFrontmatter(md);
-}
-
-
-
 test('repo ships required root docs and license', () => {
   for (const file of [
     'README.md',
@@ -97,20 +67,10 @@ test('repo ships required root docs and license', () => {
   assert.match(read('LICENSE'), /MIT/);
 });
 
-test('discovered skill folders match the known registry', () => {
-  const found = listSkillDirs();
-  const expected = KNOWN_SKILLS.map((s) => s.id).sort();
-  assert.deepEqual(
-    found,
-    expected,
-    `skill folders drifted.\nfound: ${found.join(', ')}\nexpected: ${expected.join(', ')}\nUpdate KNOWN_SKILLS in test/repo-invariants.test.js and README together.`,
-  );
-});
-
 test('each skill has valid SKILL.md and openai.yaml', () => {
   for (const skill of KNOWN_SKILLS) {
     const skillMd = read(path.join(skill.id, 'SKILL.md'));
-    const { name, description, body } = parseFrontmatter(skillMd);
+    const { name, description, body } = parseSkillFrontmatter(skillMd);
 
     assert.equal(name, skill.id, `${skill.id}: frontmatter name must match folder`);
     assert.ok(description.length > 40, `${skill.id}: description too short`);
@@ -133,8 +93,6 @@ test('each skill has valid SKILL.md and openai.yaml', () => {
   }
 });
 
-// The README ships in the npm package and shows on npmjs.com, so a relative link
-// works only when its target ships too. Other targets need an absolute GitHub URL.
 test('shipped text files hold no raw control bytes (a heredoc can turn \\b into a backspace)', () => {
   const textExt = new Set(['.py', '.js', '.mjs', '.md', '.txt', '.yaml', '.yml', '.json', '.html', '.css', '.sh', '.ps1']);
   const roots = [...listSkillDirs(), 'scripts', 'src', 'bin'];
@@ -173,7 +131,7 @@ test('package.json is publishable, requires Node 22+, exposes bin, and defines f
   assert.doesNotMatch(pkg.scripts.test, /\*\*/, 'Node 20 does not expand ** globs in npm test');
 });
 
-test('manifest.json agrees with KNOWN_SKILLS and discovered skills', () => {
+test('manifest.json and the skill folders agree with KNOWN_SKILLS', () => {
   assert.ok(exists('manifest.json'), 'missing manifest.json');
   const manifest = JSON.parse(read('manifest.json'));
   assert.equal(manifest.schemaVersion, 1);
@@ -183,10 +141,9 @@ test('manifest.json agrees with KNOWN_SKILLS and discovered skills', () => {
 
   const manifestIds = manifest.skills.map((s) => s.id).sort();
   const knownIds = KNOWN_SKILLS.map((s) => s.id).sort();
-  const diskIds = listSkillDirs();
 
   assert.deepEqual(manifestIds, knownIds, 'manifest.json skills must match KNOWN_SKILLS');
-  assert.deepEqual(manifestIds, diskIds, 'manifest.json skills must match on-disk skill folders');
+  assert.deepEqual(listSkillDirs(), knownIds, 'skill folders drifted: update KNOWN_SKILLS in test/repo-invariants.test.js and README together');
 });
 
 test('every shipped skill contains approved Personal instructions customization block', () => {
@@ -225,7 +182,7 @@ test('every openai.yaml lists only products that Codex knows', () => {
 
 test('skill names and descriptions follow the Agent Skills limits', () => {
   for (const skill of KNOWN_SKILLS) {
-    const { name, description } = parseFrontmatter(read(path.join(skill.id, 'SKILL.md')));
+    const { name, description } = parseSkillFrontmatter(read(path.join(skill.id, 'SKILL.md')));
     assert.match(name, /^[a-z0-9]+(-[a-z0-9]+)*$/, `${skill.id}: name must be lowercase letters, digits, and single hyphens`);
     assert.ok(name.length <= 64, `${skill.id}: name is over 64 characters`);
     assert.ok(description.length <= 1024, `${skill.id}: description has ${description.length} characters (max 1024)`);
@@ -322,11 +279,19 @@ test('every relative link and anchor in the skill folders resolves', () => {
 const PRIVATE_PARTS = /Thinkcenter_Setup|Design_Experiments|geldtools|lazy_toolkits|\bCT100\b|storgestudio|StorgeStudio/i;
 
 test('no tracked file outside the history names a private repository, host or path', () => {
-  const skip = new Set(['CHANGELOG.md', 'ENGINEERING.md', 'AGENTS.md', 'CLAUDE.md', 'registry/skill-baselines.json', 'test/repo-invariants.test.js', 'test/sigmawrite-gui.test.js']);
+  const skip = new Set(['CHANGELOG.md', 'ENGINEERING.md', 'AGENTS.md', 'CLAUDE.md', 'registry/skill-baselines.json', 'test/repo-invariants.test.js']);
   const files = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean)
     .filter((f) => !skip.has(f) && !f.startsWith('docs/audits/') && !/\.(png|jpe?g|gif|webp|ico|woff2?|pdf|mp4|wav)$/i.test(f));
   const hits = files.filter((f) => fs.existsSync(path.join(ROOT, f)) && PRIVATE_PARTS.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
   assert.deepEqual(hits, []);
+});
+
+test('sigmacollab looks first, waits after a refusal and spares other machines\' runtimes', () => {
+  const skill = read('sigmacollab/SKILL.md');
+  assert.match(skill, /Look before every `new`:\*\* run `colab --auth adc sessions`/);
+  assert.match(skill, /`412`.*do not try another card.*15 minutes/);
+  assert.match(skill, /`503`.*next card.*30 minutes/);
+  for (const text of [skill, read('sigmacollab/references/cards.md')]) assert.doesNotMatch(text, /any unnamed `\[\?\]`/);
 });
 
 test('sigmacollab/references/cards.md is the single centralized compute card table', () => {

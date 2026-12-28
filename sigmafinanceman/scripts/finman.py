@@ -43,6 +43,7 @@ PRINCIPLES = []   # tags such as "Buffett P1", set by --principles; every writer
 KINDS = ("dcf", "lbo", "comps", "three", "ratios", "analyze", "score", "earnings", "dividend")
 DCF_SETS = ("price", "beta", "rf", "erp", "debt", "cash", "shares", "minority", "preferred", "investments", "terminal_g")   # carried to score and comps
 FETCH_SETS = ("cik",)   # read before the fetch, not model inputs
+DIVIDEND_SETS = ("price", "dps_ttm", "rf", "beta", "erp", "g1", "g2", "years", "ke")   # what `all` carries to the dividend model
 FILE_KINDS = ("venture", "purchase", "property", "collectible", "bond")   # read a JSON file of inputs
 TICKER_KINDS = ("asset", "fund")                                         # price history only, no filings
 
@@ -136,13 +137,10 @@ def run_company(kind, f, args, peers=None, cache=None):
         if "history" not in f:
             import fin_data as D
             f["history"] = D.history(f["ticker"])
+        if getattr(args, "cmd", None) == "all":   # the other models' inputs are not this one's
+            o = {k: v for k, v in o.items() if k in DIVIDEND_SETS}
         return A.dividend_report(f, A.dividend(f, f["history"], o)), None
     raise SystemExit(f"unknown model: {kind}")
-
-
-def live(x, value, source):
-    """An input the user left out, filled from a live source."""
-    return x if x is not None else {"value": value, "source": source}
 
 
 def run_asset(cmd, args):
@@ -196,7 +194,7 @@ def run_asset(cmd, args):
         cpi, url = D.fred("CPIAUCSL")
         ratio = D.history(args.peers) if args.peers else None
         r = A.no_yield(h, cpi, o, ratio)
-        return A.no_yield_report(args.target, h, f"FRED CPIAUCSL to {cpi[-1][0]}", r, args.peers or None, o), args.target.lower()
+        return A.no_yield_report(args.target, h, f"FRED CPIAUCSL to {cpi[-1][0]}", r, args.peers or None), args.target.lower()
     if cmd == "fund":
         if not args.peers or "fee" not in o:
             raise SystemExit("fund needs --peers BENCHMARK and --set fee=0.0003 (the expense ratio from the fact sheet)")

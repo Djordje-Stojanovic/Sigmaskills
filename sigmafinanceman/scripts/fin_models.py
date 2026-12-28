@@ -7,6 +7,8 @@ The xlsx writer rebuilds the same maths as live formulas; `selftest` checks both
 import math
 import statistics
 
+from fin_data import _days
+
 M = 1e6
 LABELS = {  # one plain name per input and per filed line, used in every output
     "revenue_base": "Revenue, last fiscal year", "growth_y1": "Revenue growth, year 1", "ebit_margin": "EBIT margin", "tax_rate": "Tax rate",
@@ -47,31 +49,25 @@ def cagr(first, last, years):
     return (last / first) ** (1 / years) - 1
 
 
-def money(x, unit="m"):
+def money(x):
     if x is None:
         return "n/a"
     s = f"{abs(x):,.0f}"
     return f"({s})" if x < 0 else s
 
 
-def money_human(x, cur="$", unit="m"):
-    """Human-scaled currency from millions (e.g. 2_174_410 -> '$2.17T', 245_100 -> '$245.1B', 850 -> '$850m') or raw units."""
+def money_human(x, cur="$"):
+    """Human-scaled currency from millions (e.g. 2_174_410 -> '$2.17T', 245_100 -> '$245.1B', 850 -> '$850m')."""
     if x is None:
         return "n/a"
     sign = "-" if x < 0 else ""
     ax = abs(x)
-    if unit == "m":
-        if ax >= 1e6:
-            return f"{sign}{cur}{ax / 1e6:,.2f}T"
-        if ax >= 1e3:
-            b = ax / 1e3
-            return f"{sign}{cur}{b:,.2f}B" if b < 10 else f"{sign}{cur}{b:,.1f}B"
-        return f"{sign}{cur}{ax:,.0f}m"
-    if ax >= 1e9:
-        return f"{sign}{cur}{ax / 1e9:,.2f}B"
     if ax >= 1e6:
-        return f"{sign}{cur}{ax / 1e6:,.2f}M"
-    return f"{sign}{cur}{ax:,.0f}"
+        return f"{sign}{cur}{ax / 1e6:,.2f}T"
+    if ax >= 1e3:
+        b = ax / 1e3
+        return f"{sign}{cur}{b:,.2f}B" if b < 10 else f"{sign}{cur}{b:,.1f}B"
+    return f"{sign}{cur}{ax:,.0f}m"
 
 
 def pct(x, nd=1):
@@ -130,11 +126,6 @@ def balance(f, date=None):
     return date, get
 
 
-def debt_and_cash(last):
-    """Last fiscal year's total debt and cash (0 when not filed), as fin_assets reads them."""
-    return last("debt", 0) or 0, last("cash_all", 0) or 0
-
-
 def check_debt(f, debt, o=()):
     """Stop when the debt read looks incomplete: interest above 12 % of it, or interest with no debt at all."""
     i = view(f)[2]("interest")
@@ -166,11 +157,6 @@ def overrides(out, o, model):
     for k, val in o.items():
         out[k] = {"value": val, "source": "set by the user"}
     return out
-
-
-def _days(a, b):
-    import datetime as dt
-    return (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days
 
 
 def src(f, concept):
@@ -721,11 +707,10 @@ def budget(data):
     spent = tot["needs"] + tot["wants"]
     left = net - spent - tot["savings"]
     target = {"needs": 0.5, "wants": 0.3, "savings": 0.2}
-    monthly_save = left
     fund = float(data.get("emergency_fund", 0))
     path = [fund + left * m for m in range(13)]
     return {"net": net, "lines": lines, "totals": tot, "left": left, "share": {b: div(tot[b], net) for b in BUCKETS}, "target": target,
-            "gap": {b: tot[b] - target[b] * net for b in BUCKETS}, "monthly_save": monthly_save, "path": path,
+            "gap": {b: tot[b] - target[b] * net for b in BUCKETS}, "path": path,
             "emergency_months": div(fund, tot["needs"]), "currency": data.get("currency", "EUR"),
             "gap_month": next((m for m, x in enumerate(path) if x < 0), None)}
 

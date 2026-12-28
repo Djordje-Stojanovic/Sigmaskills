@@ -289,20 +289,19 @@ function decodeSkillMd(bytes, url, requireFrontmatter = false) {
 }
 
 async function fetchRawSkillMd(parsed, { rawBase, allowedRawOrigins, fetchImpl, signal }) {
-  let lastStatus = 404;
   let lastUrl = parsed.url;
   for (const candidate of parsed.candidates) {
     const mdPath = candidate.skillPath ? `${candidate.skillPath}/SKILL.md` : 'SKILL.md';
     const url = buildRawUrl(rawBase, parsed.owner, parsed.repo, candidate.rawRef, mdPath);
     lastUrl = url;
     const res = await fetchChecked(fetchImpl, url, { allowedOrigins: allowedRawOrigins, headers: { 'User-Agent': 'sigmaskills' }, signal });
-    if (res.status === 404 && parsed.candidates.length > 1) { lastStatus = 404; continue; }
+    if (res.status === 404 && parsed.candidates.length > 1) continue;
     if (!res.ok) throw new Error(`failed to fetch SKILL.md (HTTP ${res.status}): ${safeDiag(url)}`);
     const bytes = await readBoundedBytes(res, MAX_TOTAL_BYTES, 'SKILL.md');
     decodeSkillMd(bytes, url, true);
     return { files: new Map([['SKILL.md', bytes]]), fetchedVia: 'raw', resolved: candidate };
   }
-  throw new Error(`failed to fetch SKILL.md (HTTP ${lastStatus}): ${safeDiag(lastUrl)}`);
+  throw new Error(`failed to fetch SKILL.md (HTTP 404): ${safeDiag(lastUrl)}`);
 }
 
 async function fetchViaContentsApi(parsed, { apiBase, rawBase, allowedApiOrigins, allowedRawOrigins, token, fetchImpl, signal }) {
@@ -432,10 +431,9 @@ export async function fetchGitHubSkill(rawUrl, options = {}) {
   }
 
   const skillMdBytes = fetched.files.get('SKILL.md');
-  if (!skillMdBytes) throw new Error(`no SKILL.md found at ${safeDiag(parsed.url)}`);
   const skillMdText = decodeSkillMd(skillMdBytes, parsed.url, fetched.fetchedVia === 'raw');
 
-  const resolved = fetched.resolved || parsed;
+  const resolved = fetched.resolved;
   const folderName = resolved.skillPath ? resolved.skillPath.split('/').at(-1) : parsed.repo;
   const meta = parseRemoteSkillMetadata(skillMdText);
   const id = sanitizeSkillName(meta.name, folderName);

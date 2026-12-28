@@ -5,10 +5,8 @@ Core is stdlib. SQLite opens read-only and immutable. XML with entity declaratio
 import csv
 import io
 import json
-import random
 import re
 import sqlite3
-import struct
 import time
 from collections import Counter
 
@@ -60,7 +58,6 @@ def look_data(look):
           "ini": lambda lk: __import__("dl_conf").look_ini(lk), "reg": lambda lk: __import__("dl_reg").look_reg(lk), "pcap": lambda lk: __import__("dl_pcap").look_pcap(lk),
           "pcapng": lambda lk: __import__("dl_pcap").look_pcap(lk), "dbf": lambda lk: __import__("dl_dbf").look_dbf(lk)}.get(st) or getattr(__import__("dl_tab2"), "look_" + st, None) or getattr(__import__("dl_legacy"), "look_" + st, None) or getattr(__import__("dl_misc"), "look_" + st, data_text_struct)
     fn(look)
-    look.ask_human("What question should this data answer?", "Which columns or tables matter, and are any of them personal data?")
 
 
 # ---------------------------------------------------------------- csv
@@ -176,33 +173,26 @@ class ColProfile:
         return d
 
 
-def profile_findings(look, header, prof, total, repeats):
-    """Turn the full-pass profiles into flags (leads, not verdicts). -> lines for the Summary."""
-    notes = []
+def profile_findings(look, header, prof, repeats):
+    """Turn the full-pass profiles into flags (leads, not verdicts)."""
     if repeats:
         look.flag("REPEATED-HEADER", f"line {repeats[0]}", f"the header row appears again {len(repeats)} time(s)", "two exports pasted together; the repeats were left out of every count")
-        notes.append(f"the header row repeats at line {repeats[0]}" + (f" (+{len(repeats) - 1} more)" if len(repeats) > 1 else ""))
     for p in prof:
         nonempty = sum(n for k, n in p.kinds.items() if k not in ("empty", "null-token"))
         if not nonempty:
-            if total > 0:
-                notes.append(f"{p.name}: always empty")
             continue
         dom = p.dominant()
         numeric_col = dom in ("int", "float")
         if ID_NAME_RE.search(p.name or "") or (p is prof[0]):
             if not p.overflow and p.dup and p.dup / nonempty < 0.5 and len(p.distinct) / nonempty > 0.5:
                 look.flag("DUPLICATE-KEYS", f"{p.name}, first repeat at line {p.dup_line}", f"{p.dup} repeated values among {nonempty}", "looks like an identifier but is not unique")
-                notes.append(f"{p.name}: {p.dup} duplicate values")
         for kind, n in p.kinds.items():
             if kind in ("empty", "null-token") or kind == dom:
                 continue
             if numeric_col and kind in ("text", "num-sep", "date-iso", "date-dmy"):
                 look.flag("MIXED-TYPES", f"{p.name}, first at line {p.first_line[kind]}", f"{n} cells are {kind}, the rest are {dom}", "a number column with text or formatted numbers in it")
-                notes.append(f"{p.name}: {n} cells {kind} in a {dom} column")
             elif kind.startswith("date") and dom.startswith("date") and n >= 2:
                 look.flag("MIXED-DATE-FORMATS", f"{p.name}, first at line {p.first_line[kind]}", f"{p.kinds[dom]} {dom}, {n} {kind}", "two date formats in one column")
-                notes.append(f"{p.name}: dates in two formats")
         nt = p.kinds.get("null-token", 0)
         if nt:
             look.flag("NULL-TOKENS", f"{p.name}, first at line {p.first_line['null-token']}", f"{nt} cells hold a null word such as N/A", "counted as missing, not as values")
@@ -210,10 +200,8 @@ def profile_findings(look, header, prof, total, repeats):
             p99 = p.pct(0.99)
             if p99 and p.hi > 20 * abs(p99) and p.hi > 100:
                 look.flag("OUTLIER", f"{p.name}, line {p.hi_line}", f"max {num(p.hi)} vs 99th percentile {num(p99)}", "one value dwarfs the rest: a typo or a placeholder")
-                notes.append(f"{p.name}: max {num(p.hi)} against p99 {num(p99)}")
             if p.neg and p.neg / max(1, p.nnum) < 0.01:
                 look.flag("NEGATIVE-VALUES", f"{p.name}, first at line {p.neg_line}", f"{p.neg} negative of {p.nnum}", "negative numbers in a column that is otherwise positive")
-                notes.append(f"{p.name}: {p.neg} negative values")
         if p.top:
             groups = {}
             for v in p.top:
@@ -221,10 +209,6 @@ def profile_findings(look, header, prof, total, repeats):
             variants = [g for g in groups.values() if len(g) > 1]
             if variants:
                 look.flag("CASE-VARIANTS", p.name, "; ".join(" / ".join(f"{v} ({p.top[v]})" for v in g) for g in variants[:3]), "the same value spelled in more than one way")
-                notes.append(f"{p.name}: same value spelled several ways ({' / '.join(variants[0])})")
-        if total and p.kinds.get("empty", 0) / total >= 0.9 and nonempty:
-            notes.append(f"{p.name}: {100 * p.kinds['empty'] / total:.0f} % empty")
-    return notes
 
 
 COLUMN_LEGEND = ("Columns (name: type, null and empty counts, distinct values, min and max with the file line where each first occurs "
@@ -232,20 +216,6 @@ COLUMN_LEGEND = ("Columns (name: type, null and empty counts, distinct values, m
 
 
 QUICK_BYTES = 4 << 20   # the quick tier profiles the first 4 MB of a big table; the line count and the repeated-header search cover the whole file
-
-
-def whole_file_scan(raw):
-    """Quick tier: (lines in the file, [line numbers where the header row appears again]) from the bytes alone, no CSV parsing."""
-    nl = raw.count(b"\n")
-    lines = nl + (0 if raw.endswith(b"\n") or not raw else 1)
-    first = raw[:raw.find(b"\n")].rstrip(b"\r") if b"\n" in raw else raw
-    if first.startswith(b"\xef\xbb\xbf"):
-        first = first[3:]   # the byte-order mark sits before the first header only
-    repeats = []
-    if first:
-        for m in re.finditer(b"\n" + re.escape(first) + rb"\r?(?=\n|$)", raw):
-            repeats.append(raw.count(b"\n", 0, m.start()) + 2)
-    return lines, repeats
 
 
 CSV_READ_CAP = U.byte_cap("CSV", 256 << 20)   # the standard tier holds this many bytes of a table in memory; a bigger file is read as far as the cap, flagged PARTIAL, with the whole file's line count
@@ -307,11 +277,10 @@ def data_csv(look):
     if look.subtype in ("csv", "tsv"):
         look.subtype = "tsv" if delim == "\t" else "csv"
     off = fw.linemap if fw else 0   # physical lines before the table (a title block above the header row); every line number below adds it. A fixed-width table has the line of the file for every row
-    at = (lambda k: off[k - 1] if 0 < k <= len(off) else k) if fw else (lambda k: k + off)
+    at = lambda k: at_line(off, k)
     region = None if (prefix_cut or fw) else D.table_region(text, delim, mode_n)
     if region:
         text, off = region_facts(look, region, delim)
-        at = lambda k: k + off
     if fw:
         for pri, sec, line in dl_r14.describe(fw):
             look.line(line, pri, sec)
@@ -326,7 +295,7 @@ def data_csv(look):
     rd = csv.reader(io.StringIO(text, newline=""), delimiter=delim)
     t0 = time.time()
     header, rows, rejects, n, tail, prof, repeats = None, [], [], 0, [], [], []
-    ncols, partial = 0, False
+    ncols, partial, nrej = 0, False, 0
     import dl_prof as P
     gp, gcols = P.Profiler(True, "line"), None
     import dl_listcol
@@ -341,6 +310,7 @@ def data_csv(look):
             continue
         if len(rec) != ncols:
             n += 1
+            nrej += 1
             if len(rejects) < 100:
                 rejects.append((at(rd.line_num), len(rec), rec))
             continue
@@ -366,7 +336,6 @@ def data_csv(look):
             look.flag("PARTIAL", "row count", f"stopped after {n} rows", "time cap reached; counts are lower bounds")
             break
     header = header or []
-    nrej = len(rejects)
     profiled = n
     if prefix_cut:   # rows and repeated headers come from the whole file's bytes; the column profile from its first rows
         repeats = list(whole_repeats)
@@ -394,10 +363,9 @@ def data_csv(look):
     else:   # the rows, columns, delimiter, encoding and reject rows are in the Counts and Read as lines: only the full-pass statement is kept, short, so it stays in step 1
         look.line(f"{n:,} data rows, {len(header)} columns. Every row was read; the profile below is a full pass, not a sample.", 87, "structure")
     total_ok = sum(prof[0].kinds.values()) if prof else 0
-    notes = profile_findings(look, header, prof, total_ok, repeats)
+    profile_findings(look, header, prof, repeats)
     schema = [p.summary(total_ok) for p in prof]
     look.write_text("schema.json", json.dumps(schema, indent=1, default=str), ("per-column profile over the first rows only (PARTIAL read)" if read_cut else "per-column profile over every row") + ": type mix, empty %, distinct, range, median, top values", "json")
-    notes = [n for n in notes if "empty" in n]   # every other finding is a flag and is listed once, under Watch out; the empty % sits in each column row
     if prof:   # one legend, then one compact row per column, exact counts over every row (positions are file line numbers)
         extra = csv_second_pass(look, text, delim, header, gp, norm=norm, line_off=off) if gp.n else []
         crow = gp.field_lines()
@@ -439,7 +407,7 @@ def data_csv(look):
         w.writerow(["line", "fields_found", "fields_expected", "raw"])
         for ln, k, rec in rejects:
             w.writerow([ln, k, len(header), delim.join(rec)])
-        look.write_text("rejects.csv", buf.getvalue(), f"{nrej} rows with the wrong number of fields")
+        look.write_text("rejects.csv", buf.getvalue(), f"{nrej} rows with the wrong number of fields" + (f" (only the first {len(rejects)} are listed)" if nrej > len(rejects) else ""))
         for ln, k, rec in rejects[:5]:
             look.flag("REJECT-ROW", f"line {ln}", f"{k} fields, expected {len(header)}", "short or long row: a missing or unquoted delimiter")
     look.step("schema and rejects", "stdlib csv")
@@ -1408,12 +1376,9 @@ def plain(v):
     """A database or Arrow value as the profiler counts it: numbers stay numbers, Decimal becomes float, times and bytes become text."""
     if v is None or isinstance(v, (bool, int, float, str)):
         return v
-    try:
-        import decimal
-        if isinstance(v, decimal.Decimal):
-            return float(v)
-    except ImportError:
-        pass
+    import decimal
+    if isinstance(v, decimal.Decimal):
+        return float(v)
     if isinstance(v, (bytes, bytearray, memoryview)):
         b = bytes(v)
         if len(b) <= 4096:   # text that a reader left as bytes (SAS, some databases) is counted as the text it is, never as "<8 bytes>" for every value

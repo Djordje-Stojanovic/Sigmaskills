@@ -2,60 +2,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PassThrough } from 'node:stream';
 import test from 'node:test';
-import { commandLines } from './terminal-input.js';
+import { createTerminalIo } from './terminal-input.js';
 import { runCli } from '../src/cli.js';
 import { runProjectInstaller } from '../src/interactive.js';
 import { getCatalog, findPackageRoot } from '../src/catalog.js';
-
-function createTerminalIo(input, options = {}) {
-  const stdin = new PassThrough();
-  stdin.isTTY = options.tty ?? false;
-  stdin.isRaw = false;
-  const rawModes = [];
-  stdin.setRawMode = (enabled) => {
-    rawModes.push(enabled);
-    stdin.isRaw = enabled;
-  };
-
-  const stdout = new PassThrough();
-  stdout.isTTY = options.tty ?? false;
-  stdout.columns = options.columns ?? 100;
-  stdout.rows = 30;
-  stdout.getColorDepth = () => 24;
-
-  const stderr = new PassThrough();
-  let out = '';
-  let err = '';
-  stdout.setEncoding('utf8');
-  stderr.setEncoding('utf8');
-  stdout.on('data', (chunk) => {
-    out += chunk;
-    options.onStdout?.(chunk, out, stdin);
-  });
-  stderr.on('data', (chunk) => {
-    err += chunk;
-  });
-
-  if (!options.manualInput) queueMicrotask(() => stdin.end((options.static || !stdin.isTTY || options.forceNoColor || options.colorDepth === 1 || options.env?.CI) ? commandLines(input) : input));
-
-  const env = { ...(options.env ?? process.env), CI: options.env?.CI ?? '' };
-  delete env.NO_COLOR;
-  if (options.tty && (!env.TERM || env.TERM === 'dumb')) {
-    env.TERM = 'xterm-256color';
-  }
-
-  return {
-    stdin,
-    stdout,
-    stderr,
-    env,
-    getStdout: () => out,
-    getStderr: () => err,
-    getRawModes: () => rawModes,
-  };
-}
 
 test('interactive Project Installation reads the skill picker from the manifest in static no-color mode', async () => {
   const projectRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-interactive-catalog-'));

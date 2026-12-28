@@ -63,24 +63,16 @@ function assertOnlyUniversalProjectWrites(projectRoot) {
   const allowed = new Set(['.agents', 'skills-lock.json']);
   const extra = fs.readdirSync(projectRoot).filter((name) => !allowed.has(name));
   assert.deepEqual(extra, []);
-  assert.ok(!fs.existsSync(path.join(projectRoot, '.claude')));
-  assert.ok(!fs.existsSync(path.join(projectRoot, '.pi')));
-  assert.ok(!fs.existsSync(path.join(projectRoot, '.adal')));
-  assert.ok(!fs.existsSync(path.join(projectRoot, '.qoder')));
-  assert.ok(!fs.existsSync(path.join(projectRoot, 'agent')));
-  assert.ok(!fs.existsSync(path.join(projectRoot, 'skills')));
 }
 
 test('tarball: pack, inspect contents, install into sandbox, and spawn installed executable', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-tarball-test-'));
   try {
-    // 1. Pack tarball into tmpDir
     const tarballFileName = packInto(tmpDir);
     assert.ok(tarballFileName, 'expected tarball filename from npm pack');
     const tarballPath = path.join(tmpDir, tarballFileName);
     assert.ok(fs.existsSync(tarballPath), `tarball does not exist at ${tarballPath}`);
 
-    // 2. List tarball contents using tar -tf
     const listOutput = execFileSync('tar', ['-tf', tarballFileName], {
       cwd: tmpDir,
       encoding: 'utf8',
@@ -90,7 +82,7 @@ test('tarball: pack, inspect contents, install into sandbox, and spawn installed
       .map((f) => f.trim().replace(/\\/g, '/'))
       .filter(Boolean);
 
-    // 3. The tarball holds exactly the user package: no more, no less
+    // The tarball holds exactly the user package: no more, no less
     const expectedFiles = [
       'package/package.json',
       'package/README.md',
@@ -109,42 +101,6 @@ test('tarball: pack, inspect contents, install into sandbox, and spawn installed
     ].sort();
     assert.deepEqual([...packedFiles].sort(), expectedFiles);
 
-    // 4. Verify excluded files / paths are strictly absent
-    const forbiddenPrefixes = [
-      'package/test/',
-      'package/docs/',
-      'package/.github/',
-      'package/.agents/',
-      'package/.cursor/',
-      'package/.git/',
-      'package/scripts/',
-      'package/src/registry/',
-    ];
-    const forbiddenExact = [
-      'package/skills-lock.json',
-      'package/.env',
-      'package/src/release.js',
-      'package/src/release-ci.js',
-      'package/src/baselines.js',
-    ];
-
-    for (const file of packedFiles) {
-      for (const prefix of forbiddenPrefixes) {
-        assert.ok(
-          !file.startsWith(prefix),
-          `tarball contains forbidden file from ${prefix}: ${file}`,
-        );
-      }
-      for (const exact of forbiddenExact) {
-        assert.notEqual(
-          file,
-          exact,
-          `tarball contains forbidden file: ${file}`,
-        );
-      }
-    }
-
-    // 5. Install the tarball into an isolated test app directory
     const appDir = path.join(tmpDir, 'test-app');
     fs.mkdirSync(appDir, { recursive: true });
     if (process.env.SIGMA_SLOW_TESTS) {
@@ -157,14 +113,12 @@ test('tarball: pack, inspect contents, install into sandbox, and spawn installed
     const installedBin = path.join(appDir, 'node_modules', '@djordje-stojanovic', 'sigmaskills', 'bin', 'sigmaskills.js');
     assert.ok(fs.existsSync(installedBin), `installed bin script missing at ${installedBin}`);
 
-    // Spawn --version
     const versionOut = execFileSync('node', [installedBin, '--version'], {
       cwd: appDir,
       encoding: 'utf8',
     }).trim();
     assert.equal(versionOut, PACKAGE_VERSION);
 
-    // Spawn --help
     const helpOut = execFileSync('node', [installedBin, '--help'], {
       cwd: appDir,
       encoding: 'utf8',
@@ -178,7 +132,6 @@ test('tarball: pack, inspect contents, install into sandbox, and spawn installed
     assert.doesNotMatch(helpOut, /release/);
     assert.doesNotMatch(helpOut, /--write-identities|--expected-(?:commit|version|digest)/);
 
-    // Spawn list --json
     const jsonOut = execFileSync('node', [installedBin, 'list', '--json'], {
       cwd: appDir,
       encoding: 'utf8',
@@ -205,7 +158,6 @@ test('tarball: pack, inspect contents, install into sandbox, and spawn installed
     assert.ok(fs.existsSync(path.join(interactiveProject, '.agents', 'skills', MANIFEST.skills[0].id, 'SKILL.md')));
     assertOnlyUniversalProjectWrites(interactiveProject);
 
-    // Spawn install --dry-run --json on isolated project
     const isolatedProject = path.join(tmpDir, 'isolated-proj');
     fs.mkdirSync(isolatedProject, { recursive: true });
 
@@ -219,7 +171,6 @@ test('tarball: pack, inspect contents, install into sandbox, and spawn installed
     assert.equal(dryRunParsed.dryRun, true);
     assert.ok(!fs.existsSync(path.join(isolatedProject, '.agents')));
 
-    // Spawn real install on isolated project
     const installOut = execFileSync(
       'node',
       [installedBin, 'install', 'sigmawrite', '--project', isolatedProject],
@@ -231,7 +182,6 @@ test('tarball: pack, inspect contents, install into sandbox, and spawn installed
     assert.ok(fs.existsSync(path.join(isolatedProject, '.agents', '.sigmaskills', 'state.json')));
     assertOnlyUniversalProjectWrites(isolatedProject);
 
-    // Verify skills-lock.json is timestamp-free and sorted
     const lockRaw = fs.readFileSync(path.join(isolatedProject, 'skills-lock.json'), 'utf8');
     assert.ok(!lockRaw.includes('installedAt'));
     assert.ok(!lockRaw.includes('destination'));
@@ -239,7 +189,6 @@ test('tarball: pack, inspect contents, install into sandbox, and spawn installed
     assert.equal(lockParsed.release, PACKAGE_VERSION);
     assert.match(lockParsed.skills.sigmawrite.revision, /^[a-f0-9]{64}$/);
 
-    // Verify state.json records ownedPaths and baseHashes
     const stateRaw = fs.readFileSync(path.join(isolatedProject, '.agents', '.sigmaskills', 'state.json'), 'utf8');
     const stateParsed = JSON.parse(stateRaw);
     assert.equal(stateParsed.scope, 'project');
@@ -262,10 +211,9 @@ test('tarball: pack, inspect contents, install into sandbox, and spawn installed
     assert.ok(fs.existsSync(path.join(customStateDir, 'state.json')));
 
     // The every-skill lifecycle below (install twice, customize, update, fail closed) spawns the packed CLI six more times:
-    // SIGMA_SLOW_TESTS=1 runs it, as a separate CI step on every pull request.
+    // Only SIGMA_SLOW_TESTS=1 runs it; no workflow sets that, so run it by hand.
     if (!process.env.SIGMA_SLOW_TESTS) return;
 
-    // Compare every file and byte, then exercise the complete five-skill installation.
     const skillProject = path.join(tmpDir, 'all-skills');
     fs.mkdirSync(skillProject, { recursive: true });
     // One CLI run per step for all skills at once: one run per skill took minutes on a loaded PC.
@@ -324,7 +272,7 @@ test('tarball: pack, inspect contents, install into sandbox, and spawn installed
       },
       (err) => {
         const out = (err.stdout || '') + (err.stderr || '');
-        return out.includes('already exists and is not owned by SigmaSkills') || err.status !== 0;
+        return out.includes('already exists and is not owned by SigmaSkills');
       },
       'install should fail closed on unowned directory',
     );
@@ -336,18 +284,15 @@ test('tarball: pack, inspect contents, install into sandbox, and spawn installed
 test('tarball: packaging fails when manifest or skill resources are malformed (prepack gate)', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-pack-fail-'));
   try {
-    // Copy package files to tmpDir
     fs.cpSync(ROOT, tmpDir, {
       recursive: true,
       filter: (src) => !src.includes('node_modules') && !src.includes('.git'),
     });
 
-    // Introduce a malformed customization marker in a skill
     const skillPath = path.join(tmpDir, 'sigmawrite', 'SKILL.md');
     const validContent = fs.readFileSync(skillPath, 'utf8');
     fs.writeFileSync(skillPath, validContent.replace('<sigmaskills-custom>', '<broken-custom>'), 'utf8');
 
-    // Attempting npm pack in this directory must fail during prepack
     assert.throws(
       () => {
         execSync('npm pack', {
@@ -358,7 +303,7 @@ test('tarball: packaging fails when manifest or skill resources are malformed (p
       },
       (err) => {
         const output = (err.stdout || '') + (err.stderr || '');
-        return output.includes('Prepack validation failed') || err.status !== 0;
+        return output.includes('Prepack validation failed');
       },
       'npm pack should fail when customization marker is malformed',
     );

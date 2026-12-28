@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
+import { once } from 'node:events';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -64,9 +65,11 @@ test('lock: release waits for a competing guard and permits the next operation',
   try {
     const release = acquireConcurrencyLock(root);
     fs.mkdirSync(`${file}.guard`);
-    const script = `const fs = require('node:fs'); setTimeout(() => fs.rmdirSync(${JSON.stringify(`${file}.guard`)}), 100);`;
-    const child = spawn(process.execPath, ['-e', script], { stdio: 'ignore' });
+    const script = `const fs = require('node:fs'); process.stdout.write('up'); setTimeout(() => fs.rmdirSync(${JSON.stringify(`${file}.guard`)}), 200);`;
+    const child = spawn(process.execPath, ['-e', script], { stdio: ['ignore', 'pipe', 'ignore'] });
     const exited = new Promise((resolve, reject) => { child.on('error', reject); child.on('exit', resolve); });
+    // release() retries for about 1 s: do not let the start of a new process on a busy machine use that up.
+    await once(child.stdout, 'data');
     release();
     assert.equal(fs.existsSync(file), false);
     acquireConcurrencyLock(root)();

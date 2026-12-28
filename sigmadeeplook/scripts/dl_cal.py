@@ -3,6 +3,7 @@
 The full RFC 5545 rule set (BYSETPOS, RDATE, time-zone database transitions) needs the icalendar and recurring-ical-events packages;
 when they are missing the look says so with the install line and shows the occurrences this simple expander can prove.
 """
+import calendar
 import datetime as dt
 import re
 
@@ -60,19 +61,24 @@ def expand(start, rule, limit=50, horizon_years=3, exdates=()):
     end = start + dt.timedelta(days=366 * horizon_years)
     ex = {e for e in exdates}
     guard = 0
+    if freq in ("MONTHLY", "YEARLY"):
+        cur = start.replace(day=1)   # step whole months: a month without the day is skipped, the day never drifts
     while len(out) < limit and guard < 20000:
         guard += 1
         cands = [cur]
         if freq == "WEEKLY" and byday:
             monday = cur - dt.timedelta(days=cur.weekday())
             cands = [monday + dt.timedelta(days=d) for d in sorted(byday)]
-        elif freq == "MONTHLY" and bymd:
-            cands = []
-            for d in bymd:
+        elif freq == "DAILY" and byday:
+            cands = [cur] if cur.weekday() in byday else []
+        elif freq in ("MONTHLY", "YEARLY"):
+            days = set()
+            for d in (bymd if freq == "MONTHLY" and bymd else [start.day]):
                 try:
-                    cands.append(cur.replace(day=d))
+                    days.add(cur.replace(day=d if d >= 0 else calendar.monthrange(cur.year, cur.month)[1] + 1 + d))
                 except ValueError:
                     pass
+            cands = sorted(days)
         for c in cands:
             if c < start:
                 continue

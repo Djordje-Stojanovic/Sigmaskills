@@ -104,20 +104,26 @@ def total(ws, row, c1, c2, double=False):
         cell.border = Border(top=THIN, bottom=DOUBLE if double else None)
 
 
+PCT_KEYS = {"growth_y1", "ebit_margin", "tax_rate", "terminal_g", "rf", "erp", "kd", "rate", "fees", "sweep", "premium", "payout",
+            "interest_rate"}
+
+
+def input_fmt(k):
+    """The number format of one input key."""
+    return "pct" if "pct" in k or k in PCT_KEYS else "x" if k in ("entry_multiple", "exit_multiple", "leverage") else "num2" if k == "beta" \
+        else "ps" if k == "price" else "num1" if k in ("dso", "dio", "dpo") else "int" if k == "years" else \
+        "0.000" if k.startswith("years_to") else "money"
+
+
 def inputs_sheet(book, a, name="Inputs"):
     """Every assumption as a blue input with its source; returns {key: absolute ref}."""
     ws = book.sheet(name, (24, 16, 90))
     title(ws, 1, "Inputs", "Blue = typed input. Change a value here and every sheet moves.")
     header(ws, 3, ["Input", "Value", "Source"])
     refs = {}
-    pcts = {"growth_y1", "ebit_margin", "tax_rate", "da_pct", "capex_pct_y0", "ppe_pct", "nwc_pct", "rf", "erp", "kd", "terminal_g", "premium",
-            "rate", "fees", "sweep", "cogs_pct", "opex_pct", "interest_rate", "payout"}
     for i, (k, v) in enumerate(a.items(), start=4):
-        fmt = "pct" if k in pcts else "x" if k in ("entry_multiple", "exit_multiple", "leverage") else "num2" if k == "beta" else \
-            "ps" if k == "price" else "num1" if k in ("dso", "dio", "dpo") else "int" if k == "years" else \
-            "0.000" if k.startswith("years_to") else "money"
         put(ws, f"A{i}", F.LABELS.get(k, k))
-        put(ws, f"B{i}", v["value"], "input", fmt, comment="Source: " + v["source"])
+        put(ws, f"B{i}", v["value"], "input", input_fmt(k), comment="Source: " + v["source"])
         put(ws, f"C{i}", v["source"], "muted")
         refs[k] = f"{name}!$B${i}"
     ws.freeze_panes = "B4"
@@ -130,12 +136,15 @@ def links(ws, refs, keys, row, label_col="A", val_col="B"):
     for i, k in enumerate(keys):
         r = row + i
         put(ws, f"{label_col}{r}", F.LABELS.get(k, k))
-        put(ws, f"{val_col}{r}", "=" + refs[k], "link", "pct" if "pct" in k or k in ("growth_y1", "ebit_margin", "tax_rate", "terminal_g", "rf", "erp", "kd",
-                                                                                     "rate", "fees", "sweep", "premium", "payout", "cogs_pct", "opex_pct", "interest_rate")
-            else "x" if k in ("entry_multiple", "exit_multiple", "leverage") else "num2" if k == "beta" else "ps" if k == "price"
-            else "num1" if k in ("dso", "dio", "dpo") else "int" if k == "years" else "0.000" if k.startswith("years_to") else "money")
+        put(ws, f"{val_col}{r}", "=" + refs[k], "link", input_fmt(k))
         out[k] = f"${val_col}${r}"
     return out
+
+
+def filed_in(f, concept):
+    """'SEC 10-K', 'SEC 20-F'...: the annual form a concept was filed on, as far as the data says."""
+    form = (f.get("concept_forms") or {}).get(concept, f.get("annual_form"))
+    return f"SEC {form}" if form else "SEC company facts"
 
 
 def history_sheet(book, f, name="Historicals"):
@@ -150,7 +159,7 @@ def history_sheet(book, f, name="Historicals"):
         for j, v in enumerate(hist(c)):
             if v is not None:
                 put(ws, f"{L(2 + j)}{i}", v, "input", "ps" if c == "eps" else "money",
-                    comment=f"Source: SEC 10-K, us-gaap:{f['tags'].get(c)}, period end {ends[j]}")
+                    comment=f"Source: {filed_in(f, c)}, us-gaap:{f['tags'].get(c)}, period end {ends[j]}")
         rows[c] = i
     ws.freeze_panes = "B4"
     return rows, [L(2 + j) for j in range(len(ends))]
@@ -393,9 +402,9 @@ def comps_book(c, path):
         put(ws, f"T{row}", r["investments"], "input", "money", comment="Source: us-gaap:EquityMethodInvestments at book: their profit is outside EBITDA")
         put(ws, f"K{row}", f"=B{row}*C{row}", "calc", "money")
         put(ws, f"L{row}", f"=K{row}+D{row}-E{row}+R{row}+S{row}-T{row}", "calc", "money")
-        put(ws, f"M{row}", f"=IFERROR(L{row}/F{row},\"n/a\")", "calc", "x")
-        put(ws, f"N{row}", f"=IFERROR(IF(G{row}>0,L{row}/G{row},\"n/a\"),\"n/a\")", "calc", "x")
-        put(ws, f"O{row}", f"=IFERROR(IF(H{row}>0,L{row}/H{row},\"n/a\"),\"n/a\")", "calc", "x")
+        put(ws, f"M{row}", f"=IFERROR(IF(L{row}>0,L{row}/F{row},\"n/a\"),\"n/a\")", "calc", "x")
+        put(ws, f"N{row}", f"=IFERROR(IF(AND(L{row}>0,G{row}>0),L{row}/G{row},\"n/a\"),\"n/a\")", "calc", "x")
+        put(ws, f"O{row}", f"=IFERROR(IF(AND(L{row}>0,H{row}>0),L{row}/H{row},\"n/a\"),\"n/a\")", "calc", "x")
         put(ws, f"P{row}", f"=IFERROR(IF(I{row}>0,K{row}/I{row},\"n/a\"),\"n/a\")", "calc", "x")
         put(ws, f"Q{row}", f"=IFERROR(H{row}/F{row},\"n/a\")", "calc", "pct")
     for i, r in enumerate(c["peers"]):
@@ -671,7 +680,7 @@ def three_book(f, a, m, path):
     for j, row in enumerate(h):
         col = hc[j]
         for lab, key in hk.items():
-            put(ws, f"{col}{R[lab]}", row[key], "input", "money", comment=f"Source: SEC 10-K, fiscal {row['year']}" if lab == "Revenue" else None)
+            put(ws, f"{col}{R[lab]}", row[key], "input", "money", comment=f"Source: {filed_in(f, 'revenue')}, fiscal {row['year']}" if lab == "Revenue" else None)
         put(ws, f"{col}{R['Total assets']}", f"=SUM({col}{R['Cash and investments']}:{col}{R['Other assets']})", "calc", "money")
         put(ws, f"{col}{R['Liabilities and equity']}", f"=SUM({col}{R['Payables']}:{col}{R['Equity (incl. minority)']})", "calc", "money")
         put(ws, f"{col}{R['Balance check']}", f"={col}{R['Total assets']}-{col}{R['Liabilities and equity']}", "calc", "money")

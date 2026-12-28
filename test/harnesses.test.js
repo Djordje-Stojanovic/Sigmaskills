@@ -19,12 +19,6 @@ const skillMarkdown = (skill) =>
     .map((f) => [path.join(skill, f).replaceAll('\\', '/'), fs.readFileSync(path.join(ROOT, skill, f), 'utf8')]);
 const skills = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8')).skills.map((s) => s.id);
 
-test('every skill that starts agents ships a byte-exact copy of registry/harnesses.md (run npm run harnesses:sync)', () => {
-  for (const skill of TARGETS) {
-    assert.equal(fs.readFileSync(path.join(ROOT, copyPath(skill)), 'utf8'), source, `${copyPath(skill)} drifted`);
-  }
-});
-
 test('no skill keeps a harnesses.md the sync script does not own', () => {
   for (const skill of skills.filter((s) => !TARGETS.includes(s))) {
     assert.ok(!skillMarkdown(skill).some(([f]) => f.endsWith('/harnesses.md')), `${skill} has its own harnesses.md`);

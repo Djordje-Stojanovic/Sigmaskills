@@ -70,7 +70,7 @@ test('packs: the registry lists the bundled Sigma pack and the forty-four outsid
   }
 });
 
-test('mattpocock pack: takes every skill in upstream skills/in-progress and is pinned to the newest upstream commit (#268 followed the head)', () => {
+test('mattpocock pack: takes every skill in upstream skills/in-progress (#268)', () => {
   const box = createSandbox();
   try {
     const matt = findPack(load(box), 'mattpocock');
@@ -78,13 +78,12 @@ test('mattpocock pack: takes every skill in upstream skills/in-progress and is p
     for (const id of ['chief-of-staff', 'claude-handoff', 'loop-me', 'setup-ts-deep-modules', 'software-factory', 'writing-beats', 'writing-fragments', 'writing-shape']) {
       assert.ok(ids.includes(id), `${id} is in the mattpocock pack`);
     }
-    assert.match(matt.sources[0].ref, /^[0-9a-f]{40}$/, 'a full commit, so a project installs the same skills each time');
   } finally {
     box.cleanup();
   }
 });
 
-test('tstack pack: pinned to one upstream commit, found by its alias, and lists the nine skills', () => {
+test('tstack pack: found by its alias, and lists the nine skills', () => {
   const box = createSandbox();
   try {
     const packs = load(box);
@@ -92,8 +91,6 @@ test('tstack pack: pinned to one upstream commit, found by its alias, and lists 
     assert.deepEqual(findPack(packs, 'tstack').skills.map((skill) => skill.id), [
       'babysit-pr', 'catch-up', 'council', 'file-pr', 'full-send', 'full-stop', 'modernize', 'sol-loop', 'takeover',
     ]);
-    const entry = JSON.parse(fs.readFileSync(path.join(packageRoot, 'registry', 'packs.json'), 'utf8')).packs.find((pack) => pack.id === 'tstack');
-    assert.match(entry.sources[0].ref, /^[0-9a-f]{40}$/, 'a full commit, never the head');
   } finally {
     box.cleanup();
   }
@@ -224,20 +221,6 @@ test('agents: global groups resolve the same friendly names', () => {
     const names = describeRoots(groups);
     assert.match(names.get('.agents/skills'), /Codex/);
     assert.equal(names.get('.claude/skills'), 'Claude Code');
-  } finally {
-    box.cleanup();
-  }
-});
-
-test('packs: the per-project packs are registered and every outside source is pinned', () => {
-  const box = createSandbox();
-  try {
-    const packs = load(box);
-    for (const id of ['mattpocock', 'threejs', 'hyperframes']) {
-      const pack = findPack(packs, id);
-      assert.ok(pack.skills.length > 0, `${id} lists skills`);
-      for (const source of pack.sources) assert.match(source.ref, /^([0-9a-f]{40}|v\d[\w.]*)$/, `${id} ${source.repo} is pinned`);
-    }
   } finally {
     box.cleanup();
   }

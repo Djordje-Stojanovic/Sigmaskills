@@ -11,15 +11,14 @@ import {
   classifySemanticAuthority,
   executeRegistryAutomation,
 } from './automation.js';
-import { createGitTag } from '../release-util.js';
+import { defaultGit, defaultProbes } from '../release-probes.js';
 import { diffSnapshots } from './diff.js';
 import { validateSnapshot } from './validate.js';
 import {
-  RELEASE_DIST_TAG,
-  RELEASE_ENVIRONMENT,
   RELEASE_PACKAGE_NAME,
   applyRegistryPatchIdentities,
   executeTrustedPatchRelease,
+  toolPublishers,
 } from '../release.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -101,46 +100,13 @@ function githubVersions(env) {
 }
 
 function probePublication(version, env) {
-  const npmPackage = { exists: false, versions: {} };
-  const name = absentOn404(
-    () => execFileSync('npm', ['view', RELEASE_PACKAGE_NAME, 'name'], { encoding: 'utf8' }).trim(),
-    '',
-  );
-  npmPackage.exists = name === RELEASE_PACKAGE_NAME;
-  if (npmPackage.exists) {
-    const integrity = absentOn404(() => execFileSync(
-      'npm',
-      ['view', `${RELEASE_PACKAGE_NAME}@${version}`, 'dist.integrity'],
-      { encoding: 'utf8' },
-    ).trim(), '');
-    if (integrity) npmPackage.versions[version] = { integrity };
-  }
-
-  const tag = `v${version}`;
-  const parsedRelease = absentOn404(
-    () => ghJson(['release', 'view', tag, '--json', 'tagName,targetCommitish'], env),
-    null,
-  );
-  const githubRelease = parsedRelease
-    ? { tag: parsedRelease.tagName, targetCommit: parsedRelease.targetCommitish }
-    : null;
-  const tagCommit = absentOn404(() => git(['rev-list', '-n', '1', tag]), null);
-  const gitTag = tagCommit === null ? null : { name: tag, commit: tagCommit };
-
-  const repo = env.GITHUB_REPOSITORY || 'Djordje-Stojanovic/Sigmaskills';
-  const parsedEnvironment = absentOn404(() => JSON.parse(execFileSync(
-    'gh',
-    ['api', `repos/${repo}/environments/${RELEASE_ENVIRONMENT}`],
-    { encoding: 'utf8', env },
-  )), null);
-  const environment = parsedEnvironment
-    ? {
-      name: parsedEnvironment.name,
-      protected: Array.isArray(parsedEnvironment.protection_rules) && parsedEnvironment.protection_rules.length > 0,
-    }
-    : null;
-
-  return { npmPackage, githubRelease, gitTag, environment, trustedPublisher: env.GITHUB_ACTIONS === 'true' };
+  // Only tagCommit is passed, so a Release keeps the targetCommitish GitHub reports.
+  const probes = defaultProbes({
+    git: { tagCommit: defaultGit(ROOT).tagCommit },
+    expected: { version, tag: `v${version}` },
+    rootDir: ROOT,
+  });
+  return { ...probes, trustedPublisher: env.GITHUB_ACTIONS === 'true' };
 }
 
 function createRealIo(env, mode) {
@@ -180,13 +146,7 @@ function createRealIo(env, mode) {
       openPullRequest: openGeneratedPullRequestExists(branch, env),
     }),
     createPullRequest: async (result) => {
-      const branch = result.branch
-        || `${GENERATED_BRANCH_PREFIX}${result.upstreamRevision.slice(0, 12)}`;
-      const pushPlan = result.pushPlan;
-      if (!pushPlan || !pushPlan.ok) {
-        throw new Error(`refusing to publish ${pushPlan && pushPlan.reason ? pushPlan.reason : 'unknown'} branch ${branch}`);
-      }
-      if (pushPlan.action === 'reuse') return;
+      const { branch, pushPlan } = result;
       if (env.GITHUB_ACTIONS) {
         git(['config', 'user.name', 'github-actions[bot]']);
         git(['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
@@ -207,7 +167,6 @@ function createRealIo(env, mode) {
       } else {
         git(['push', '-u', 'origin', branch]);
       }
-      if (pushPlan.createPr === false) return;
       try {
         execFileSync('gh', [
           'pr', 'create',
@@ -223,7 +182,6 @@ function createRealIo(env, mode) {
     },
     listBranches: async () => git(['branch', '-a']).split(/\n/).map((line) => ({
       name: line.replace(/^\*?\s*/, '').replace(/^remotes\/origin\//, ''),
-      generated: line.includes('registry/sync-'),
     })),
     protectedRefs: async () => ['main'],
     inspectPullRequest: async () => {
@@ -356,29 +314,7 @@ function createRealIo(env, mode) {
         commit: payload.commit,
         rootDir,
         ...probes,
-        publishers: {
-          createTag: (preview) => {
-            createGitTag(preview.tag, preview.commit, { cwd: rootDir });
-            execFileSync('git', ['push', 'origin', preview.tag], { cwd: rootDir, encoding: 'utf8' });
-          },
-          createGithubRelease: (preview) => {
-            execFileSync(
-              'gh',
-              ['release', 'create', preview.tag, '--target', preview.commit, '--title', preview.tag, '--notes', `Agent Host registry patch ${preview.version}`],
-              { cwd: rootDir, encoding: 'utf8', env },
-            );
-          },
-          publishNpm: (preview) => {
-            const artifact = preview.tarball?.path;
-            execFileSync(
-              'npm',
-              artifact
-                ? ['publish', artifact, '--access', 'public', '--tag', RELEASE_DIST_TAG, '--provenance']
-                : ['publish', '--access', 'public', '--tag', RELEASE_DIST_TAG, '--provenance'],
-              { cwd: rootDir, encoding: 'utf8', env },
-            );
-          },
-        },
+        publishers: toolPublishers(rootDir, (preview) => `Agent Host registry patch ${preview.version}`),
       });
     },
     verifyPublication: async (published) => {
@@ -411,8 +347,7 @@ try {
     ok: result.ok !== false,
     dryRun: result.dryRun === true,
     autoEligible: result.classification && result.classification.autoEligible,
-    autoAuthorized: result.autoAuthorized === true
-      || (result.autoAuthorization && result.autoAuthorization.autoAuthorized),
+    autoAuthorized: result.autoAuthorized === true,
     blockedReasons: result.deniedReasons
       || (result.classification && result.classification.blockedReasons)
       || [],

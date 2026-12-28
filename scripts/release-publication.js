@@ -9,6 +9,20 @@ export const SETUP_NODE_ACTION_PIN = '8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce';
 export const TRUSTED_PUBLISHER_SETUP =
   'Configure an npm trusted publisher for this GitHub repository, workflow filename `release.yml`, and environment `release`. Publication cannot start until that one-time setup exists.';
 
+export function parsePerms(block) {
+  const perms = {};
+  for (const line of String(block || '').split(/\n/)) {
+    const match = line.match(/^\s+([a-z-]+):\s+(\w+)\s*$/);
+    if (match) perms[match[1]] = match[2];
+  }
+  return perms;
+}
+
+export function jobPermissions(text, job) {
+  const match = text.match(new RegExp(`${job}:[\\s\\S]*?permissions:\\s*\\n((?:\\s{6,}[^\\n]+\\n)+)`));
+  return parsePerms(match ? match[1] : '');
+}
+
 export function inspectReleaseWorkflow(yaml) {
   const text = String(yaml || '');
   const errors = [];
@@ -34,22 +48,10 @@ export function inspectReleaseWorkflow(yaml) {
   if (checkoutPin !== CHECKOUT_ACTION_PIN) errors.push('actions/checkout pin is missing or drifted');
   if (setupNodePin !== SETUP_NODE_ACTION_PIN) errors.push('actions/setup-node pin is missing or drifted');
 
-  const parsePerms = (block) => {
-    const perms = {};
-    for (const line of String(block || '').split(/\n/)) {
-      const match = line.match(/^\s+([a-z-]+):\s+(\w+)\s*$/);
-      if (match) perms[match[1]] = match[2];
-    }
-    return perms;
-  };
-  const jobPermissions = (job) => {
-    const match = text.match(new RegExp(`${job}:[\\s\\S]*?permissions:\\s*\\n((?:\\s{6,}[^\\n]+\\n)+)`));
-    return parsePerms(match ? match[1] : '');
-  };
   const environmentMatch = text.match(/publish:[\s\S]*?environment:\s+(\S+)/);
-  const validate = { permissions: jobPermissions('validate') };
+  const validate = { permissions: jobPermissions(text, 'validate') };
   const publish = {
-    permissions: jobPermissions('publish'),
+    permissions: jobPermissions(text, 'publish'),
     environment: environmentMatch ? environmentMatch[1] : null,
   };
 
@@ -117,7 +119,7 @@ export function evaluatePublicationGate({
   if (workflow && workflow.ok === false) errors.push(...(workflow.errors || ['release workflow failed inspection']));
   if (!npmPackage?.exists) {
     errors.push(
-      'Reserve the npm name `sigmaskills` at https://www.npmjs.com/package/sigmaskills, then configure a trusted publisher for workflow `release.yml` and GitHub Environment `release`.',
+      `Reserve the npm name \`${RELEASE_PACKAGE_NAME}\` at https://www.npmjs.com/package/${RELEASE_PACKAGE_NAME}, then configure a trusted publisher for workflow \`release.yml\` and GitHub Environment \`release\`.`,
     );
   }
   if (trustedPublisher === false) errors.push(TRUSTED_PUBLISHER_SETUP);

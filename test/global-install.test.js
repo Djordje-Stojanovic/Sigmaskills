@@ -2,19 +2,18 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PassThrough } from 'node:stream';
 import test from 'node:test';
-import { commandLines } from './terminal-input.js';
+import { createMockIo } from './pack-fixtures.js';
+import { createTerminalIo } from './terminal-input.js';
+import { plantSkill, skillBytes } from './skill-helpers.js';
 import { getCatalog, findPackageRoot } from '../src/catalog.js';
 import { runCli } from '../src/cli.js';
 import {
   UNIVERSAL_PROJECT_DESTINATION,
-  findDestinationConflicts,
   listGlobalDestinationGroups,
   loadHostRegistry,
   resolveGlobalSkillPath,
 } from '../src/destinations.js';
-import { runProjectInstaller } from '../src/interactive.js';
 import { createInstallPlan, formatPlanHuman } from '../src/plan.js';
 import {
   STATE_FILENAME,
@@ -37,86 +36,6 @@ function homeEnv(homeDir, extra = {}) {
     USERPROFILE: homeDir,
     CI: extra.CI ?? '',
   };
-}
-
-function createMockIo(env) {
-  let stdout = '';
-  let stderr = '';
-  return {
-    stdout: { write: (s) => { stdout += s; } },
-    stderr: { write: (s) => { stderr += s; } },
-    env,
-    getStdout: () => stdout,
-    getStderr: () => stderr,
-  };
-}
-
-function createTerminalIo(input, options = {}) {
-  const stdin = new PassThrough();
-  stdin.isTTY = options.tty ?? false;
-  stdin.isRaw = false;
-  const rawModes = [];
-  stdin.setRawMode = (enabled) => {
-    rawModes.push(enabled);
-    stdin.isRaw = enabled;
-  };
-
-  const stdout = new PassThrough();
-  stdout.isTTY = options.tty ?? false;
-  stdout.columns = options.columns ?? 100;
-  stdout.rows = 30;
-  stdout.getColorDepth = () => 24;
-
-  const stderr = new PassThrough();
-  let out = '';
-  let err = '';
-  stdout.setEncoding('utf8');
-  stderr.setEncoding('utf8');
-  stdout.on('data', (chunk) => {
-    out += chunk;
-    options.onStdout?.(chunk, out, stdin);
-  });
-  stderr.on('data', (chunk) => {
-    err += chunk;
-  });
-
-  if (!options.manualInput) queueMicrotask(() => stdin.end((!stdin.isTTY || options.forceNoColor || options.colorDepth === 1 || options.env?.CI) ? commandLines(input) : input));
-
-  const env = { ...(options.env ?? process.env), CI: options.env?.CI ?? '' };
-  delete env.NO_COLOR;
-  if (options.tty && (!env.TERM || env.TERM === 'dumb')) {
-    env.TERM = 'xterm-256color';
-  }
-
-  return {
-    stdin,
-    stdout,
-    stderr,
-    env,
-    getStdout: () => out,
-    getStderr: () => err,
-    getRawModes: () => rawModes,
-  };
-}
-
-function plantSkill(destDir, skillId = 'sigmawrite') {
-  fs.mkdirSync(path.dirname(destDir), { recursive: true });
-  fs.cpSync(path.join(ROOT, skillId), destDir, { recursive: true });
-}
-
-function skillBytes(destDir) {
-  const files = {};
-  const walk = (dir, prefix = '') => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name === '.sigma-backup.json') continue;
-      const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full, rel);
-      else files[rel] = fs.readFileSync(full);
-    }
-  };
-  walk(destDir);
-  return files;
 }
 
 function snapshotTree(root) {
@@ -248,7 +167,7 @@ test('global destination grouping defaults to ~/.agents/skills and keeps host-sp
   }
 });
 
-test('global paths reject traversal, roots, UNC, escapes, collisions, and overlaps', () => {
+test('global paths reject traversal, roots, UNC, and escapes', () => {
   const homeDir = sandboxHome();
   try {
     const ok = resolveGlobalSkillPath(homeDir, '.agents/skills', 'sigmawrite');
@@ -258,22 +177,6 @@ test('global paths reject traversal, roots, UNC, escapes, collisions, and overla
     assert.throws(() => resolveGlobalSkillPath(homeDir, '/', 'sigmawrite'), /root|invalid destination/i);
     assert.throws(() => resolveGlobalSkillPath(homeDir, path.parse(homeDir).root, 'sigmawrite'), /root|invalid destination/i);
     assert.throws(() => resolveGlobalSkillPath(homeDir, '//server/share/skills', 'sigmawrite'), /UNC|invalid destination|escape/i);
-
-    const collisions = findDestinationConflicts({
-      projectRoot: homeDir,
-      skillIds: ['sigmawrite'],
-      selectedRoots: ['.agents/skills', '.agents/skills'],
-      isOwned: () => false,
-    });
-    assert.match(collisions[0], /duplicate/i);
-
-    const overlap = findDestinationConflicts({
-      projectRoot: homeDir,
-      skillIds: ['sigmawrite'],
-      selectedRoots: ['.agents/skills', '.agents/skills/sigmawrite'],
-      isOwned: () => false,
-    });
-    assert.match(overlap[0], /overlap/i);
   } finally {
     fs.rmSync(homeDir, { recursive: true, force: true });
   }
@@ -613,25 +516,6 @@ test('createInstallPlan global confirmation lists overwrite and backup actions',
     assert.match(human, /Overwrite:/);
     assert.match(human, /Backup:/);
     assert.match(human, /--global and --yes/);
-  } finally {
-    fs.rmSync(homeDir, { recursive: true, force: true });
-  }
-});
-
-test('interactive Global Installation still requires the warning when run through the installer seam', async () => {
-  const homeDir = sandboxHome();
-  try {
-    const io = createTerminalIo('g\x1b', { env: homeEnv(homeDir) });
-    const code = await runProjectInstaller({
-      catalog: getCatalog(ROOT),
-      packageRoot: ROOT,
-      projectRoot: homeDir,
-      io,
-      options: { static: true, noColor: true },
-    });
-    assert.equal(code, 0);
-    assert.match(io.getStdout(), /Global Installation warning/i);
-    assert.ok(!fs.existsSync(path.join(homeDir, '.agents', 'skills', 'sigmareview')));
   } finally {
     fs.rmSync(homeDir, { recursive: true, force: true });
   }

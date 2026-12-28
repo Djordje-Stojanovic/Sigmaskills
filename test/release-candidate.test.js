@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync, execSync, spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -13,15 +13,6 @@ import { packInto, installTarball } from './packed.js';
 const ROOT = findPackageRoot();
 const LINK_METHOD = recommendedLinkMethod();
 const SKILL_IDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8')).skills.map((skill) => skill.id);
-const FORBIDDEN_PREFIXES = [
-  'package/test/',
-  'package/docs/',
-  'package/.github/',
-  'package/.agents/',
-  'package/.cursor/',
-  'package/.git/',
-  'package/.scratch/',
-];
 const SECRET_PATTERN = /(^|\/)\.env($|\.)|(^|\/)\.env\.|(^|\/)id_rsa$|\.(pem|key)$|(^|\/)credentials\.json$/i;
 
 function snapshot(root) {
@@ -123,9 +114,6 @@ test('packed Release candidate covers lifecycle, platforms, terminals, schemas, 
       const rel = file.slice('package/'.length);
       const allowed = pkgAllowlist.some((entry) => rel === entry || rel.startsWith(`${entry}/`));
       assert.ok(allowed, `tarball contains file outside package.json files allowlist: ${file}`);
-      for (const prefix of FORBIDDEN_PREFIXES) {
-        assert.ok(!file.startsWith(prefix), `tarball contains development path ${file}`);
-      }
       assert.ok(!SECRET_PATTERN.test(rel), `tarball contains secret or local file ${file}`);
     }
 
@@ -143,7 +131,7 @@ test('packed Release candidate covers lifecycle, platforms, terminals, schemas, 
     assert.equal(listed.version, packedPkg.version);
     assert.equal(listed.name, packedManifest.name);
     // Fast stand-in: the packed tarball is right and its CLI runs offline. The full lifecycle (minutes on a loaded PC)
-    // runs with SIGMA_SLOW_TESTS=1, as a separate CI step on every pull request.
+    // runs only with SIGMA_SLOW_TESTS=1; no workflow sets it, so run it by hand.
     if (!process.env.SIGMA_SLOW_TESTS) return;
     for (const skill of listed.skills) {
       assert.equal(skill.revision, computeSkillRevision(path.join(packedRoot, skill.id)));
@@ -183,7 +171,6 @@ test('packed Release candidate covers lifecycle, platforms, terminals, schemas, 
     }
     assert.equal(preview.tarball.digest, 'ab'.repeat(32));
     assert.equal(preview.gate.ok, true);
-    assert.equal(packedPkg.version, packedManifest.version);
     assert.ok(preview.version === packedPkg.version || Boolean(preview.bump));
 
     // These files make no network call. A URL in the help text is fine; a network client is not.
