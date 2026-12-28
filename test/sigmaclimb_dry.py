@@ -1,6 +1,7 @@
 """Dry self-test of the sigmaclimb template: made-up run folders, the real scripts, no target.
 Run: python3 test/sigmaclimb_dry.py   (test/sigmaclimb.test.js runs it under npm test)"""
 import csv, importlib.util, json, os, shlex, shutil, socket, subprocess, sys, tempfile, time, unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 TEMPLATE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sigmaclimb", "assets", "project-template")
@@ -364,5 +365,20 @@ class Climb(unittest.TestCase):
         self.assertIn("NOT LOCKED", r.stderr)
 
 
+def run_one(test):
+    result = unittest.TestResult()
+    test.run(result)
+    return test, result
+
+
 if __name__ == "__main__":
-    unittest.main(warnings="ignore")
+    if len(sys.argv) > 1:  # name one test to run it alone
+        unittest.main(warnings="ignore")
+    # Each test has its own project folder and waits on child processes, so they run side by side.
+    with ThreadPoolExecutor(4) as pool:
+        done = list(pool.map(run_one, unittest.defaultTestLoader.loadTestsFromTestCase(Climb)))
+    bad = [(test, trace) for test, r in done for _, trace in r.failures + r.errors]
+    for test, trace in bad:
+        print(f"FAIL {test.id()}\n{trace}", file=sys.stderr)
+    print(f"Ran {sum(r.testsRun for _, r in done)} tests, {len(bad)} failed", file=sys.stderr)
+    sys.exit(1 if bad or not done else 0)
