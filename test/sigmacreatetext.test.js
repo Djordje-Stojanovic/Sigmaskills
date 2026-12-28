@@ -3,7 +3,7 @@ import { execFile, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import test from 'node:test';
+import test, { describe } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -147,6 +147,8 @@ test('sigmacreatetext: probe only marker names and request plain T3 replies', ()
 });
 
 const psFlags = ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File'];
+// The shells run at once too: this file only waits on child processes here.
+describe('round runners', { concurrency: true }, () => {
 for (const [shell, flags, ext] of [['bash', [], 'sh'], ['powershell', psFlags, 'ps1'], ['pwsh', psFlags, 'ps1']]) {
   test(`sigmacreatetext: ${shell} passes quoted arguments and reads only the round status`, async (t) => {
     const py = findPython();
@@ -168,10 +170,11 @@ for (const [shell, flags, ext] of [['bash', [], 'sh'], ['powershell', psFlags, '
       const [status, output] = await new Promise((done) => {
         execFile(shell, [...flags, path.join(SCRIPTS_DIR, 'createtext_round.' + ext), tmp], {
           encoding: 'utf8', timeout: 45000,
-          env: { ...process.env, CREATETEXT_HARNESS: py + ' "fake cli.py" "thread $id"', CREATETEXT_PROMPT_VIA: 'stdin', id: 'expanded', REPLY },
+          env: { ...process.env, CREATETEXT_HARNESS: py + ' -S "fake cli.py" "thread $id"', CREATETEXT_PROMPT_VIA: 'stdin', id: 'expanded', REPLY },
         }, (err, stdout, stderr) => done([err ? err.code : 0, stdout + stderr])).stdin.end();
       });
       assert.equal(status, code, REPLY + output);
     }));
   });
 }
+});

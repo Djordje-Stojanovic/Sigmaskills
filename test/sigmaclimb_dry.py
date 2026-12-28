@@ -375,7 +375,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:  # name one test to run it alone
         unittest.main(warnings="ignore")
     # Each test has its own project folder and waits on child processes, so they run side by side.
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(8) as pool:
         done = list(pool.map(run_one, unittest.defaultTestLoader.loadTestsFromTestCase(Climb)))
     bad = [(test, trace) for test, r in done for _, trace in r.failures + r.errors]
     for test, trace in bad:

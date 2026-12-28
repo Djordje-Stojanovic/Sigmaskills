@@ -17,7 +17,7 @@ function pack(id, repo, ref, ids, extra = {}) {
 }
 
 function setup(box, packs) {
-  const file = path.join(box.root, 'packs.json');
+  const file = path.join(fs.mkdtempSync(path.join(box.root, 'packs-')), 'packs.json');
   fs.writeFileSync(file, `${JSON.stringify({ schemaVersion: 1, packs }, null, 2)}\n`);
   return file;
 }
@@ -108,40 +108,46 @@ test('packs-update: a skill under a narrower sibling source of the same pack sta
     const entry = pack('plugins', 'acme/plugins', old, ['alpha']);
     entry.sources.push({ ...entry.sources[0], path: 'skills/security/skills', licenses: ['LICENSE'], skills: [{ id: 'sec', description: 'Sec.' }] });
     const file = setup(box, [entry]);
-    assert.match((await runScript(box, file)).find((line) => line.startsWith('plugins')), /PASS/);
+    // Five independent cases: start them all, then check each.
+    const run = runScript(box, file);
+    const slashed = pack('plugins', 'acme/plugins', old, ['alpha']);
+    slashed.sources[0].path = 'skills/';
+    slashed.sources.push({ ...slashed.sources[0], path: 'skills/security/skills/', skills: [{ id: 'sec', description: 'Sec.' }] });
+    const slashFile = setup(box, [slashed]);
+    const slashRun = runScript(box, slashFile);
+    const other = createRemote(box.remotes, 'acme/other', { lone: 'Lone.' }, 'skills/security/skills');
+    const mixed = pack('plugins', 'acme/plugins', old, ['alpha', 'sec']);
+    mixed.sources.push({ type: 'git', repo: 'acme/other', path: 'skills/security/skills', ref: headSha(other), skills: [{ id: 'lone', description: 'Lone.' }] });
+    const mixedFile = setup(box, [mixed]);
+    const mixedRun = runScript(box, mixedFile);
+    const twin = pack('plugins', 'acme/plugins', old, ['alpha']);
+    twin.sources.push({ ...twin.sources[0], licenses: ['LICENSE'], skills: [{ id: 'sec', description: 'Sec.' }] });
+    const twinFile = setup(box, [twin]);
+    const twinRun = runScript(box, twinFile);
+    const licensed = pack('plugins', 'acme/plugins', old, ['alpha'], { licenses: ['LICENSE'] });
+    licensed.sources.push({ ...licensed.sources[0], path: 'skills/security/skills', skills: [{ id: 'sec', description: 'Sec.' }] });
+    const licensedFile = setup(box, [licensed]);
+    const licensedRun = runScript(box, licensedFile);
+    assert.match((await run).find((line) => line.startsWith('plugins')), /PASS/);
     const [broad, narrow] = read(file)[0].sources;
     assert.deepEqual(broad.skills.map((skill) => skill.id), ['alpha', 'beta']);
     assert.deepEqual(narrow.skills.map((skill) => skill.id), ['sec', 'sec-two']);
 
     // A trailing slash on either path changes nothing.
-    const slashed = pack('plugins', 'acme/plugins', old, ['alpha']);
-    slashed.sources[0].path = 'skills/';
-    slashed.sources.push({ ...slashed.sources[0], path: 'skills/security/skills/', skills: [{ id: 'sec', description: 'Sec.' }] });
-    const slashFile = setup(box, [slashed]);
-    await runScript(box, slashFile);
+    await slashRun;
     assert.deepEqual(read(slashFile)[0].sources.map((source) => source.skills.map((skill) => skill.id)), [['alpha', 'beta'], ['sec', 'sec-two']]);
 
     // Another repo whose path only looks nested takes nothing away.
-    const other = createRemote(box.remotes, 'acme/other', { lone: 'Lone.' }, 'skills/security/skills');
-    const mixed = pack('plugins', 'acme/plugins', old, ['alpha', 'sec']);
-    mixed.sources.push({ type: 'git', repo: 'acme/other', path: 'skills/security/skills', ref: headSha(other), skills: [{ id: 'lone', description: 'Lone.' }] });
-    const mixedFile = setup(box, [mixed]);
-    await runScript(box, mixedFile);
+    await mixedRun;
     assert.deepEqual(read(mixedFile)[0].sources[0].skills.map((skill) => skill.id), ['alpha', 'beta', 'sec', 'sec-two']);
 
     // Two sources on the same repo and path: a new skill goes to the first one only.
-    const twin = pack('plugins', 'acme/plugins', old, ['alpha']);
-    twin.sources.push({ ...twin.sources[0], licenses: ['LICENSE'], skills: [{ id: 'sec', description: 'Sec.' }] });
-    const twinFile = setup(box, [twin]);
-    await runScript(box, twinFile);
+    await twinRun;
     const ids = read(twinFile)[0].sources.flatMap((source) => source.skills.map((skill) => skill.id));
     assert.equal(new Set(ids).size, ids.length, `no id listed twice: ${ids}`);
 
     // A broad source with `licenses` is staged flat; its nested sibling still keeps its skills.
-    const licensed = pack('plugins', 'acme/plugins', old, ['alpha'], { licenses: ['LICENSE'] });
-    licensed.sources.push({ ...licensed.sources[0], path: 'skills/security/skills', skills: [{ id: 'sec', description: 'Sec.' }] });
-    const licensedFile = setup(box, [licensed]);
-    await runScript(box, licensedFile);
+    await licensedRun;
     assert.deepEqual(read(licensedFile)[0].sources.map((source) => source.skills.map((skill) => skill.id)), [['alpha', 'beta'], ['sec', 'sec-two']]);
   } finally {
     box.cleanup();
