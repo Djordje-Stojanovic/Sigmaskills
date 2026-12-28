@@ -40,7 +40,7 @@ if (process.platform === 'win32') {
 }
 // Packing takes several seconds and few files need it, so it runs beside the tests; test/packed.js waits for `packed`.
 env.SIGMA_TEST_PACK_DIR = packDir;
-const packing = run('npm pack --silent --pack-destination "' + packDir + '"', [], { shell: true }).then(async ({ status, stdout }) => {
+const packing = run('npm pack --silent --pack-destination "' + packDir + '"', [], { shell: true, ...left() }).then(async ({ status, stdout }) => {
   const tarball = status === 0 ? stdout.trim().split(/\r?\n/).pop().trim() : '';
   const unpacked = tarball && (await run('tar', ['-xzf', tarball], { cwd: packDir })).status === 0;
   writeFileSync(join(packDir, 'packed.tmp'), unpacked ? tarball : ''); // empty: each test file packs for itself
