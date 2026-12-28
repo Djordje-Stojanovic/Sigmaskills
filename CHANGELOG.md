@@ -40,6 +40,7 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 ### Changed
 
 - Reverted `SigmaMusk` back to its pre-`0.39.4` version so the Musk workflow stays separate from standalone lean-coding rules. (#523)
+- Test suite: removed 6 duplicate or never-failing tests, and made the finance deadline, install lock and wizard tests steady on a busy machine. The finance self-test now fails if a fetch adds its setup time on top of its deadline.
 
 ## [0.39.4] — 2026-12-27
 

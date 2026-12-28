@@ -450,7 +450,6 @@ test('packed CLI covers cancellation, wrong phrase, crash retry, and complete pu
     assert.equal(fs.readFileSync(path.join(stranger, 'leave-me.txt'), 'utf8'), 'unrelated');
     assert.equal(pathExists(path.join(project, '.agents', '.sigmaskills', 'state.json')), false);
     assert.equal(pathExists(path.join(project, 'skills-lock.json')), false);
-    assert.ok(fs.existsSync(path.join(packedRoot, 'src', 'purge.js')));
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

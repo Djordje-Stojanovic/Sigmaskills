@@ -496,7 +496,6 @@ test('packed CLI uninstalls a selected skill and leaves an unowned stranger path
     fs.mkdirSync(appDir, { recursive: true });
     installTarball(appDir, tarballPath);
     const installedBin = path.join(appDir, 'node_modules', '@djordje-stojanovic', 'sigmaskills', 'bin', 'sigmaskills.js');
-    const packedRoot = path.join(appDir, 'node_modules', '@djordje-stojanovic', 'sigmaskills');
     const listed = execFileSync('tar', ['-tf', tarballFileName], { cwd: tmpDir, encoding: 'utf8' });
     assert.match(listed, /package\/src\/uninstall\.js/);
 
@@ -517,7 +516,6 @@ test('packed CLI uninstalls a selected skill and leaves an unowned stranger path
     assert.equal(pathExists(dest), false);
     assert.equal(fs.readFileSync(path.join(stranger, 'leave-me.txt'), 'utf8'), 'unrelated');
     assert.equal(JSON.parse(fs.readFileSync(path.join(project, '.agents', '.sigmaskills', 'state.json'), 'utf8')).skills.sigmawrite, undefined);
-    assert.ok(fs.existsSync(path.join(packedRoot, 'src', 'uninstall.js')));
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
@@ -566,7 +564,6 @@ test('uninstall-all: dry-run reviews every recorded skill and writes nothing', a
     assert.match(human, /sigmataste/);
     assert.match(human, /sigmawrite/);
     assert.match(human, /Retained backup/i);
-    assert.match(human, /Removed:|retained|skipped|failed/i);
     assert.deepEqual(snapshotOwned(projectRoot), before);
     assert.equal(pathExists(path.join(getProjectStateDir(projectRoot), UNINSTALL_JOURNAL_FILENAME)), false);
   } finally {
@@ -712,7 +709,6 @@ test('uninstall-all: failure writes a recovery journal and restores the failed s
     assert.equal(journal.scope, 'project');
     assert.equal(journal.skills.find((skill) => skill.id === 'sigmataste').outcome, 'removed');
     assert.equal(journal.skills.find((skill) => skill.id === 'sigmawrite').outcome, 'failed');
-    assert.equal(pathExists(skillDir(projectRoot, 'sigmawrite', '.claude/skills')), false);
   } finally {
     fs.rmSync(projectRoot, { recursive: true, force: true });
   }

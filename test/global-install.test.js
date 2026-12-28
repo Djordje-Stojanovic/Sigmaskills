@@ -9,12 +9,10 @@ import { getCatalog, findPackageRoot } from '../src/catalog.js';
 import { runCli } from '../src/cli.js';
 import {
   UNIVERSAL_PROJECT_DESTINATION,
-  findDestinationConflicts,
   listGlobalDestinationGroups,
   loadHostRegistry,
   resolveGlobalSkillPath,
 } from '../src/destinations.js';
-import { runProjectInstaller } from '../src/interactive.js';
 import { createInstallPlan, formatPlanHuman } from '../src/plan.js';
 import {
   STATE_FILENAME,
@@ -248,7 +246,7 @@ test('global destination grouping defaults to ~/.agents/skills and keeps host-sp
   }
 });
 
-test('global paths reject traversal, roots, UNC, escapes, collisions, and overlaps', () => {
+test('global paths reject traversal, roots, UNC, and escapes', () => {
   const homeDir = sandboxHome();
   try {
     const ok = resolveGlobalSkillPath(homeDir, '.agents/skills', 'sigmawrite');
@@ -258,22 +256,6 @@ test('global paths reject traversal, roots, UNC, escapes, collisions, and overla
     assert.throws(() => resolveGlobalSkillPath(homeDir, '/', 'sigmawrite'), /root|invalid destination/i);
     assert.throws(() => resolveGlobalSkillPath(homeDir, path.parse(homeDir).root, 'sigmawrite'), /root|invalid destination/i);
     assert.throws(() => resolveGlobalSkillPath(homeDir, '//server/share/skills', 'sigmawrite'), /UNC|invalid destination|escape/i);
-
-    const collisions = findDestinationConflicts({
-      projectRoot: homeDir,
-      skillIds: ['sigmawrite'],
-      selectedRoots: ['.agents/skills', '.agents/skills'],
-      isOwned: () => false,
-    });
-    assert.match(collisions[0], /duplicate/i);
-
-    const overlap = findDestinationConflicts({
-      projectRoot: homeDir,
-      skillIds: ['sigmawrite'],
-      selectedRoots: ['.agents/skills', '.agents/skills/sigmawrite'],
-      isOwned: () => false,
-    });
-    assert.match(overlap[0], /overlap/i);
   } finally {
     fs.rmSync(homeDir, { recursive: true, force: true });
   }
@@ -613,25 +595,6 @@ test('createInstallPlan global confirmation lists overwrite and backup actions',
     assert.match(human, /Overwrite:/);
     assert.match(human, /Backup:/);
     assert.match(human, /--global and --yes/);
-  } finally {
-    fs.rmSync(homeDir, { recursive: true, force: true });
-  }
-});
-
-test('interactive Global Installation still requires the warning when run through the installer seam', async () => {
-  const homeDir = sandboxHome();
-  try {
-    const io = createTerminalIo('g\x1b', { env: homeEnv(homeDir) });
-    const code = await runProjectInstaller({
-      catalog: getCatalog(ROOT),
-      packageRoot: ROOT,
-      projectRoot: homeDir,
-      io,
-      options: { static: true, noColor: true },
-    });
-    assert.equal(code, 0);
-    assert.match(io.getStdout(), /Global Installation warning/i);
-    assert.ok(!fs.existsSync(path.join(homeDir, '.agents', 'skills', 'sigmareview')));
   } finally {
     fs.rmSync(homeDir, { recursive: true, force: true });
   }

@@ -113,9 +113,7 @@ test('wizard: Sigma plus Local in a fresh folder installs each name once', async
     const localIndex = orderPacks(packs.packs).findIndex((pack) => pack.id === 'local');
     assert.ok(localIndex > 0);
     const keys = ['1', ...Array(localIndex).fill(DOWN), ' ', ENTER, ENTER, ENTER];
-    keys.forEach((chunk, index) => {
-      setTimeout(() => (index === keys.length - 1 ? stdin.end(chunk) : stdin.write(chunk)), 200 * (index + 1));
-    });
+    queueMicrotask(() => stdin.end(keys.join('')));
     const code = await runCli(['--project', box.project], { stdin, stdout, stderr, env: { ...box.env, TERM: 'xterm-256color' } });
     assert.equal(code, 0);
     const text = out.replace(/\x1b\[[0-9;?]*[A-Za-z]/g, '');

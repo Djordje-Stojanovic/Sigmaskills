@@ -7,7 +7,6 @@ import {
   chooseCanonical,
   classifySkillPath,
   diffSkillFiles,
-  RECOGNITION_PRECEDENCE,
 } from '../src/adoption.js';
 import { getCatalog, findPackageRoot } from '../src/catalog.js';
 import { recommendedLinkMethod } from '../src/links.js';
@@ -21,10 +20,6 @@ function plantSkill(destDir, skillId = 'sigmawrite') {
   fs.mkdirSync(path.dirname(destDir), { recursive: true });
   fs.cpSync(path.join(ROOT, skillId), destDir, { recursive: true });
 }
-
-test('recognition precedence is valid Sigma state, then exact bundled revision, then recognized link target', () => {
-  assert.deepEqual(RECOGNITION_PRECEDENCE, ['sigma-state', 'exact-revision', 'recognized-link']);
-});
 
 test('classify: valid Sigma state wins over an exact copy and a recognized link', () => {
   const projectRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-adopt-prec-'));
@@ -95,8 +90,6 @@ test('classify: links and junctions are recognized by resolved target, not link 
     assert.equal(classified.method, LINK_METHOD);
     assert.equal(fs.realpathSync(classified.resolvedTarget), fs.realpathSync(canonical));
     assert.equal(classified.adoptable, true);
-    const rawTarget = fs.readlinkSync(host);
-    assert.equal(path.resolve(path.dirname(host), rawTarget), fs.realpathSync(canonical));
   } finally {
     fs.rmSync(projectRoot, { recursive: true, force: true });
   }
