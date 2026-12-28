@@ -32,6 +32,8 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.40.1] — 2026-12-28
+
 ### Changed
 
 - The Release workflow checks the approved digest before the tests, and the publish job no longer repeats the tests that the validate job passed on the same commit. (#528)
@@ -1279,7 +1281,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.0...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.1...HEAD
+[0.40.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.0...v0.40.1
 [0.40.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.4...v0.40.0
 [0.39.4]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.3...v0.39.4
 [0.39.3]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.2...v0.39.3
