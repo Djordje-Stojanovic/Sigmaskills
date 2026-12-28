@@ -41,6 +41,7 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 - Updating a skill installed from a GitHub URL no longer downloads a whole pack that has a skill of the same name. (#534)
 - The SigmaFinanceMan network checks get three tries at their time limits, so a busy PC no longer turns the self-test red. (#534)
+- A Release tarball now has the same SHA-256 digest on Windows and Linux. A shipped script lost its executable bit, and Python caches and logs left in a skill folder stay out of the package. (#528)
 
 ## [0.40.0] — 2026-12-28
 
