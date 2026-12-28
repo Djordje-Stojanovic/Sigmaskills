@@ -737,7 +737,7 @@ def check_command(root: Path, cmd: str, scripts: dict, targets: list):
     m = re.match(r"^(?:npm|pnpm|yarn|bun)\s+(?:run\s+|run-script\s+)?([\w:.-]+)", cmd)
     builtin = {"install", "i", "add", "ci", "init", "create", "dlx", "x", "exec", "link", "publish", "remove", "update",
                "upgrade", "outdated", "audit", "pack", "version", "login", "whoami", "global", "config", "cache"}
-    if m and (" run" in cmd[:9] or m.group(1) not in builtin):
+    if m and not m.group(1).startswith("-") and (" run" in cmd[:9] or m.group(1) not in builtin):
         name = m.group(1)
         return (name in scripts, f"package.json has {'a' if name in scripts else 'no'} script '{name}'")
     m = re.match(r"^(?:make|just)\s+([\w.-]+)", cmd)

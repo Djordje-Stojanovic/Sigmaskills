@@ -115,6 +115,22 @@ test('wizard: a pack from outside installs, and the review names the download', 
   }
 });
 
+test('wizard: the full-slots dialog counts what the pack holds', async () => {
+  const box = createSandbox();
+  try {
+    createRemote(box.remotes, 'acme/skills', { alpha: 'Alpha skill.', beta: 'Beta skill.' });
+    writeUserConfig(box.home, { packs: [{ ...ACME_PACK, limit: { max: 1 } }] });
+    const packageRoot = findPackageRoot();
+    const packs = loadPackCatalog({ catalog: getCatalog(packageRoot), packageRoot, homeDir: box.home, env: box.env });
+    const acmeIndex = orderPacks(packs.packs).findIndex((pack) => pack.id === ACME_PACK.id);
+    // Open Acme, pick alpha, then pick beta; Ctrl+C closes the dialog and then the wizard.
+    const { io } = await wizard(box, `${DOWN.repeat(acmeIndex)}\x1b[C${DOWN} ${DOWN} \x03\x03`);
+    assert.match(io.text(), /esc keep all 1/);
+  } finally {
+    box.cleanup();
+  }
+});
+
 test('wizard: open a pack, pick single skills, and filter', async () => {
   const box = createSandbox();
   try {

@@ -942,15 +942,16 @@ def archive_contents(look, members, fmt):
                 except Exception:
                     nb = None
                 if nb is not None and len(nb) <= INNER_NEST_MAX:
-                    used += len(nb)
+                    budget = [used + len(nb)]
                     n_in = 0
-                    for iname, isize, itext in nested_items(nb, name, 1, [used]):
+                    for iname, isize, itext in nested_items(nb, name, 1, budget):
                         tree.add(f"{name}!/{iname}", isize, itext)
                         n_in += 1
                         if itext is not None and len(itext) <= SMALL_NOTE and not P.is_manifest(iname):
                             small[f"{name}!/{iname}"] = itext
                         if itext is not None and (P.is_manifest(iname) or iname.lower().endswith((".csv", ".tsv", ".json", ".jsonl", ".ndjson", ".yaml", ".yml", ".toml", ".xml", ".properties", ".ini", ".cfg", ".txt", ".md"))):
                             texts[f"{name}!/{iname}"] = itext
+                    used = budget[0]   # what the nested archive inflated counts against the same total
                     opened.append(f"{name} ({n_in} inner files)")
             want = read and not m["enc"] and (P.is_text_name(name) or P.is_manifest(name) or 0 < size <= SMALL_ANY) and size <= max(INNER_TEXT_MAX, INNER_TABLE_MAX if name.lower().endswith((".csv", ".tsv", ".json", ".jsonl", ".ndjson")) else 0)
             if want and used + size <= INNER_TOTAL_MAX and time.time() - t0 < 60:

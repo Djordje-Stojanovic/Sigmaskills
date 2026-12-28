@@ -100,6 +100,10 @@ try:
     assert wu["items"][0]["kind"] == "page" and seen_calls[-1][1]["thinking"] == {"type": "disabled"}, wu
     assert seen_calls[-1][1]["tools"] == [{"type": "deepseek_read_url"}]
 
+    _core.post_json = lambda url, *a, **k: _core.Resp(200, _json.dumps({"results": ds_doc["results"][1:]}), url)
+    nx = rd.read_x("no posts here")
+    assert nx["items"] == [] and nx["dropped"] == 1, nx
+
     def _fake_401(url, payload, headers=None, timeout=30):
         return _core.Resp(401, url=url, note="unauthorized")
     _core.post_json = _fake_401

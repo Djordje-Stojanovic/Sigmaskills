@@ -129,9 +129,13 @@ export function ponytailOff(root) {
 
   const ignore = readText(f.gitignore);
   if (ignore !== null) {
-    const rest = ignore.split(/\r?\n/).filter((line) => line !== GITIGNORE_LINE).join('\n');
+    // Each line keeps its own ending, so a CRLF file stays CRLF.
+    const lines = ignore.split(/(?<=\n)/);
+    const kept = lines.filter((line) => line.replace(/\r?\n$/, '') !== GITIGNORE_LINE);
+    if (kept.length === lines.length) return;
+    const rest = kept.join('');
     if (rest.trim() === '') fs.rmSync(f.gitignore, { force: true });
-    else write(f.gitignore, rest.endsWith('\n') ? rest : `${rest}\n`);
+    else write(f.gitignore, rest);
   }
 }
 

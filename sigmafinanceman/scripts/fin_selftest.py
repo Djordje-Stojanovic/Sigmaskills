@@ -118,6 +118,10 @@ def assets(out):
     ok &= check("Bond yield to maturity gives back the price", abs(A.bond_price(100, 0.05, 10, bd["ytm"]) - 95) < 1e-6)
     fd = A.fund(history_fixture(), history_fixture(), 0.001)
     ok &= check("Fund that matches its benchmark: no tracking difference", abs(fd["diff"]) < 1e-12 and fd["te"] < 1e-12)
+    ok &= check("Dividend: an unknown --set name stops the run", "no input named g" in (stop_text(lambda: A.dividend(f, f["history"], {"g": 0.02})) or ""))
+    disc = {"founders": [{"name": "F", "shares": 1e6}], "safes": [{"name": "S", "amount": 1e5, "discount": 0.2}],
+            "rounds": [{"name": "A", "pre_money": 4e6, "amount": 1e6}]}
+    ok &= check("Discount-only SAFE is not described as capped", "cap of" not in A.venture_report(disc, A.venture(disc))["steps"][1])
     reps = [("dividend", A.dividend_report(f, r)), ("venture", A.venture_report(deal, v)), ("purchase", A.purchase_report(gp, pr)),
             ("property", A.property_report({"price": 300000, "rent_monthly": 1500, "mortgage_rate": 0.06}, pm)),
             ("asset", A.no_yield_report("TEST", history_fixture(), "fixture", ny)), ("collectible", A.collectible_report(cd, co)),
@@ -415,6 +419,8 @@ def company_fixes(out, lo):
         {"name": "Needs", "amount": 1100, "bucket": "needs"}, {"name": "ETF", "amount": 200, "bucket": "savings"}]})
     ok &= check("Budget: 1,000 in, 1,100 needs, 200 ETF, 3,000 fund: cash is gone in month 10 (was 5,400 after a year)",
                 bd["path"][10] == 0 and bd["gap_month"] == 11 and bd["path"][12] == -600)
+    no_fund = RP.budget_report(F.budget({"net_income_monthly": 1000, "lines": [{"name": "Needs", "amount": 500, "bucket": "needs"}]}))
+    ok &= check("Budget without an emergency fund keeps the hero line", "covers 0.0 months" in no_fund["hero"]["line"])
     # the report bridge draws every non-zero step (including minority when present); the workbook follows the horizon and audit compares cells
     a_mi = {**a, "minority": {"value": 30.0, "source": ""}}
     rep = RP.dcf_report(f, a_mi, F.dcf(a_mi), F.dcf_grid(a_mi))

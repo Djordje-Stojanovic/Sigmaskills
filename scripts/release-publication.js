@@ -118,7 +118,7 @@ export function evaluatePublicationGate({
   if (workflow && workflow.ok === false) errors.push(...(workflow.errors || ['release workflow failed inspection']));
   if (!npmPackage?.exists) {
     errors.push(
-      'Reserve the npm name `sigmaskills` at https://www.npmjs.com/package/sigmaskills, then configure a trusted publisher for workflow `release.yml` and GitHub Environment `release`.',
+      `Reserve the npm name \`${RELEASE_PACKAGE_NAME}\` at https://www.npmjs.com/package/${RELEASE_PACKAGE_NAME}, then configure a trusted publisher for workflow \`release.yml\` and GitHub Environment \`release\`.`,
     );
   }
   if (trustedPublisher === false) errors.push(TRUSTED_PUBLISHER_SETUP);

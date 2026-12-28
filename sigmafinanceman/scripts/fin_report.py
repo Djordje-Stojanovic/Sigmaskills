@@ -372,7 +372,7 @@ def budget_report(b):
             "hero": {"value": hero_val, "label": "left over each month" if left >= 0 else "monthly shortfall",
                      "tone": "gain" if left >= 0 else "loss",
                      "line": f"Needs {F.pct(b['share']['needs'], 0)}, wants {F.pct(b['share']['wants'], 0)}, savings {F.pct(b['share']['savings'], 0)} "
-                             f"of net pay; the emergency fund covers {b['emergency_months']:.1f} months of needs." if b["emergency_months"] else ""},
+                             f"of net pay" + (f"; the emergency fund covers {b['emergency_months']:.1f} months of needs." if b["emergency_months"] is not None else ".")},
             "kpis": [("Needs", F.money(b["totals"]["needs"])), ("Wants", F.money(b["totals"]["wants"])), ("Savings", F.money(b["totals"]["savings"])),
                      ("Cash added per month", hero_val), ("Cash in 12 months", f"{F.money(b['path'][-1])} {cur}"),
                      ("Cash runs out", f"month {b['gap_month']}" if b["gap_month"] is not None else "not within 12 months")],

@@ -32,7 +32,7 @@ FAMILY = (
 CHINA_META = {"bilibili", "weibo", "zhihu", "baidu baike", "baidu", "douyin", "xiaohongshu", "xinhua"}
 SECOND_LEVEL = {"com", "co", "org", "net", "gov", "edu", "ac"}
 LANG_NAMES = {"english": "en", "chinese": "zh", "mandarin": "zh", "serbian": "sr", "german": "de", "russian": "ru", "japanese": "ja"}
-TRACKING = re.compile(r"^(utm_|fbclid|gclid|ref$|ref_src|si$|feature$|share|spm$|from$|s$|t$)", re.I)
+TRACKING = re.compile(r"^(utm_|fbclid|gclid|ref$|ref_src|si$|feature$|share|spm$|from$|s$)", re.I)
 URL = re.compile(r"https?://[^\s|)>\]]+")
 
 
@@ -57,8 +57,9 @@ def key_of(url):
     """One page = one key: no scheme, www, fragment, tracking or trailing slash; a Reddit thread, YouTube video and X post by id."""
     u = urlsplit(url.strip().rstrip(".,;"))
     host, path = host_of(url), u.path.rstrip("/") or "/"
-    query = sorted((k, v) for k, v in parse_qsl(u.query) if not TRACKING.match(k))
     meta = meta_of(url)
+    # `t` names the thread on many forums; only on these sites is it tracking or a timestamp
+    query = sorted((k, v) for k, v in parse_qsl(u.query) if not (TRACKING.match(k) or k == "t" and meta in ("x", "youtube", "bilibili")))
     if meta == "reddit" and (m := re.search(r"/comments/(\w+)", path)):
         return f"reddit/comments/{m[1]}"
     if meta == "youtube":
