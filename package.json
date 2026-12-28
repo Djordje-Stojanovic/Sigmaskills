@@ -52,7 +52,10 @@
     "sigmaask",
     "README.md",
     "LICENSE",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "!**/__pycache__",
+    "!**/.pytest_cache",
+    "!**/*.log"
   ],
   "repository": {
     "type": "git",
