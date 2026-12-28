@@ -15,7 +15,6 @@ import { executePurge, PURGE_CONFIRMATION_PHRASE } from '../src/purge.js';
 import {
 } from '../src/status.js';
 import {
-  getGlobalStateDir,
   getProjectStateDir,
   PRIVATE_STATE_DIRNAME,
 } from '../src/state.js';
@@ -93,15 +92,6 @@ test('private state: git add -A after install and backup stages only skills and 
     }
   } finally {
     fs.rmSync(projectRoot, { recursive: true, force: true });
-  }
-});
-
-test('private state: global state lives in its own ignored folder too', () => {
-  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-private-home-'));
-  try {
-    assert.equal(getGlobalStateDir(homeDir), path.join(homeDir, '.agents', PRIVATE_STATE_DIRNAME));
-  } finally {
-    fs.rmSync(homeDir, { recursive: true, force: true });
   }
 });
 

@@ -6,7 +6,6 @@ import { UNIVERSAL_PROJECT_DESTINATION } from './destinations.js';
 import { inspectManagedPath, pathExists, recommendedLinkMethod } from './links.js';
 import { computeSkillRevisionAndHashes } from './revision.js';
 
-export const RECOGNITION_PRECEDENCE = ['sigma-state', 'exact-revision', 'recognized-link'];
 export const BASELINES_FILENAME = 'skill-baselines.json';
 
 function hashRealDirectory(dirPath) {

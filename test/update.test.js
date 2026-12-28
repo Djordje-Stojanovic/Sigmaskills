@@ -652,7 +652,6 @@ test('update: unknown schema, missing bundled revision, and unsafe drift do not 
 
     fs.writeFileSync(statePath, `${JSON.stringify(state, null, 2)}\n`);
     const skillMd = path.join(skillDir(projectRoot, 'sigmawrite'), 'SKILL.md');
-    fs.writeFileSync(skillMd, fs.readFileSync(skillMd, 'utf8').replace('<sigmaskills-custom>', '<sigmaskills-custom>'), 'utf8');
     fs.writeFileSync(skillMd, `${fs.readFileSync(skillMd, 'utf8')}\n<sigmaskills-custom>\n`, 'utf8');
     const beforeDrift = snapshotTree(projectRoot);
     const driftIo = createMockIo();

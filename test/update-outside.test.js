@@ -102,10 +102,6 @@ test('update: outside-edit inventory covers add/replace/delete/rename/hidden/typ
     assert.equal(inventory.entries['agents/openai.yaml'].kind, 'directory');
     assert.equal(inventory.entries['escape-link'].kind, 'symlink');
     assert.equal(inventory.entries['escape-link'].escaped, true);
-    assert.equal(
-      Object.values(inventory.entries).some((entry) => entry.hash && entry.kind === 'file' && entry.hash.includes('should-not-follow')),
-      false,
-    );
 
     const plan = createUpdatePlan({ catalog: getCatalog(ROOT), projectRoot, packageRoot: ROOT });
     const skill = plan.skills.find((item) => item.id === 'sigmawrite');

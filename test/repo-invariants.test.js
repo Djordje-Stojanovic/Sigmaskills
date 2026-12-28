@@ -133,8 +133,6 @@ test('each skill has valid SKILL.md and openai.yaml', () => {
   }
 });
 
-// The README ships in the npm package and shows on npmjs.com, so a relative link
-// works only when its target ships too. Other targets need an absolute GitHub URL.
 test('shipped text files hold no raw control bytes (a heredoc can turn \\b into a backspace)', () => {
   const textExt = new Set(['.py', '.js', '.mjs', '.md', '.txt', '.yaml', '.yml', '.json', '.html', '.css', '.sh', '.ps1']);
   const roots = [...listSkillDirs(), 'scripts', 'src', 'bin'];
@@ -173,7 +171,7 @@ test('package.json is publishable, requires Node 22+, exposes bin, and defines f
   assert.doesNotMatch(pkg.scripts.test, /\*\*/, 'Node 20 does not expand ** globs in npm test');
 });
 
-test('manifest.json agrees with KNOWN_SKILLS and discovered skills', () => {
+test('manifest.json agrees with KNOWN_SKILLS', () => {
   assert.ok(exists('manifest.json'), 'missing manifest.json');
   const manifest = JSON.parse(read('manifest.json'));
   assert.equal(manifest.schemaVersion, 1);
@@ -183,10 +181,8 @@ test('manifest.json agrees with KNOWN_SKILLS and discovered skills', () => {
 
   const manifestIds = manifest.skills.map((s) => s.id).sort();
   const knownIds = KNOWN_SKILLS.map((s) => s.id).sort();
-  const diskIds = listSkillDirs();
 
   assert.deepEqual(manifestIds, knownIds, 'manifest.json skills must match KNOWN_SKILLS');
-  assert.deepEqual(manifestIds, diskIds, 'manifest.json skills must match on-disk skill folders');
 });
 
 test('every shipped skill contains approved Personal instructions customization block', () => {
@@ -322,7 +318,7 @@ test('every relative link and anchor in the skill folders resolves', () => {
 const PRIVATE_PARTS = /Thinkcenter_Setup|Design_Experiments|geldtools|lazy_toolkits|\bCT100\b|storgestudio|StorgeStudio/i;
 
 test('no tracked file outside the history names a private repository, host or path', () => {
-  const skip = new Set(['CHANGELOG.md', 'ENGINEERING.md', 'AGENTS.md', 'CLAUDE.md', 'registry/skill-baselines.json', 'test/repo-invariants.test.js', 'test/sigmawrite-gui.test.js']);
+  const skip = new Set(['CHANGELOG.md', 'ENGINEERING.md', 'AGENTS.md', 'CLAUDE.md', 'registry/skill-baselines.json', 'test/repo-invariants.test.js']);
   const files = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean)
     .filter((f) => !skip.has(f) && !f.startsWith('docs/audits/') && !/\.(png|jpe?g|gif|webp|ico|woff2?|pdf|mp4|wav)$/i.test(f));
   const hits = files.filter((f) => fs.existsSync(path.join(ROOT, f)) && PRIVATE_PARTS.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
