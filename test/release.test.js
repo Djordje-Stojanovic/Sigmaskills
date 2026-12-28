@@ -24,6 +24,8 @@ import {
   lastReleasedVersion,
   planIdempotentPublish,
   runReleaseCli,
+  runTrustedPublish,
+  runTrustedValidate,
 } from '../scripts/release.js';
 import { defaultGit, defaultProbes } from '../scripts/release-probes.js';
 import { createGitTag } from '../scripts/release-util.js';
@@ -321,6 +323,52 @@ test('release confirmation: a mismatched expected digest does not dispatch', () 
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('trusted steps: a wrong digest or a closed gate stops before the tests; publish checks both and leaves the tests to validate', async () => {
+  const dir = tmpTree(readyIdentities);
+  try {
+    const ran = [];
+    const digest = 'aa'.repeat(32);
+    const env = { EXPECTED_COMMIT: 'deadbeef', EXPECTED_VERSION: '0.2.0', EXPECTED_DIGEST: digest };
+    const probes = {
+      npmPackage: { exists: true, versions: {} },
+      githubRelease: null,
+      environment: { name: RELEASE_ENVIRONMENT, protected: true },
+      trustedPublisher: true,
+    };
+    const options = {
+      rootDir: dir,
+      catalog,
+      git: { revParse: () => 'deadbeef', tagCommit: () => null },
+      pack: () => ({ digest, integrity: 'sha512-x', contents: ['package/package.json'], filename: 'x.tgz' }),
+      workflow: inspectedWorkflow,
+      probes,
+      publishers: { publishNpm: () => ran.push('publish') },
+    };
+    const tested = { ...options, runTests: () => ran.push('tests') };
+    const wrong = { ...env, EXPECTED_DIGEST: 'bb'.repeat(32) };
+    const open = { ...probes, environment: { name: RELEASE_ENVIRONMENT, protected: false } };
+    await assert.rejects(runTrustedValidate(wrong, tested), /does not match approved digest/);
+    await assert.rejects(runTrustedValidate(env, { ...tested, probes: open }), /protection rules/);
+    await assert.rejects(runTrustedPublish(wrong, options), /does not match approved digest/);
+    await assert.rejects(runTrustedPublish(env, { ...options, probes: open }), /protection rules/);
+    assert.deepEqual(ran, []);
+
+    await assert.rejects(runTrustedValidate(env, { ...tested, runTests: () => { throw new Error('tests failed'); } }), /tests failed/);
+    await runTrustedValidate(env, tested);
+    assert.deepEqual(ran, ['tests']);
+    await runTrustedPublish(env, options); // the fixture has no `npm test`, so running it here would throw
+    assert.deepEqual(ran, ['tests', 'publish']);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('release workflow inspection: publish must need validate, the job that runs the tests', () => {
+  const yaml = fs.readFileSync(path.join(ROOT, '.github', 'workflows', RELEASE_WORKFLOW_FILE), 'utf8');
+  assert.equal(inspectReleaseWorkflow(yaml).ok, true);
+  assert.match(inspectReleaseWorkflow(yaml.replace('    needs: validate\n', '')).errors.join('\n'), /must need the validate job/);
 });
 
 test('publication gate: missing reservation, publisher, environment, protection, or conflicts fail closed with setup guidance', () => {

@@ -40,6 +40,7 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 ### Changed
 
 - Reverted `SigmaMusk` back to its pre-`0.39.4` version so the Musk workflow stays separate from standalone lean-coding rules. (#523)
+- The Release workflow checks the approved digest before the tests, and the publish job no longer repeats the tests that the validate job passed on the same commit. (#528)
 
 ## [0.39.4] — 2026-12-27
 

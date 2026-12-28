@@ -364,8 +364,6 @@ export async function runTrustedValidate(env, options = {}) {
   const expectedDigest = env.EXPECTED_DIGEST;
   const git = options.git || defaultGit(rootDir);
   verifyApprovedCommit({ git, expectedCommit, expectedVersion, rootDir });
-  if (options.runTests) await options.runTests();
-  else execNpm(['test'], { cwd: rootDir, stdio: 'inherit' });
   const tarball = options.pack ? options.pack() : defaultPack(rootDir);
   if (tarball.digest !== expectedDigest) {
     throw codedError(`rebuilt tarball sha256:${tarball.digest} does not match approved digest sha256:${expectedDigest}`, 'digest-mismatch');
@@ -384,6 +382,9 @@ export async function runTrustedValidate(env, options = {}) {
     throw codedError(`prepared version ${result.version} is not the approved version ${expectedVersion}`, 'version-mismatch');
   }
   if (!result.gate?.ok) throw codedError(result.gate.errors[0], 'setup-incomplete');
+  // Last, because it is the slow step: a wrong digest or a closed gate stops the run before it.
+  if (options.runTests) await options.runTests();
+  else execNpm(['test'], { cwd: rootDir, stdio: 'inherit' });
   return result;
 }
 
@@ -416,7 +417,9 @@ function publishWithTools(preview, recovery, rootDir) {
 }
 
 export async function runTrustedPublish(env, options = {}) {
-  const preview = await runTrustedValidate(env, options);
+  // release.yml starts this job only after its validate job passed the tests on the same commit (`needs: validate`).
+  // Everything else is checked again here, on the tarball that is published.
+  const preview = await runTrustedValidate(env, { runTests: () => {}, ...options });
   const recovery = preview.recovery;
   if (!recovery.ok) throw codedError(recovery.errors[0], 'conflict');
   runPublishers(options.publishers || {}, recovery, preview);
