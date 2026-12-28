@@ -1,5 +1,5 @@
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
 import { availableParallelism, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -22,6 +22,13 @@ const packDir = mkdtempSync(join(tmpdir(), 'sigma-test-pack-'));
 const started = Date.now();
 const BUDGET = 180; // owner limit for the default run, packing included; slow sets go behind SIGMA_SLOW_TESTS=1
 const fast = !process.env.SIGMA_SLOW_TESTS;
+const run = (command, args, options) => new Promise((done) => {
+  const child = spawn(command, args, { cwd: root, stdio: ['ignore', 'pipe', 'inherit'], ...options });
+  let stdout = '';
+  child.stdout?.on('data', (data) => { stdout += data; });
+  child.on('error', () => done({ status: 1, stdout }));
+  child.on('close', (status) => done({ status, stdout }));
+});
 const left = () => (fast ? { timeout: Math.max(1000, BUDGET * 1000 - (Date.now() - started)) } : {});
 // No __pycache__: a Python test writing one races the tests that hash the same skill tree.
 const env = { ...process.env, PYTHONDONTWRITEBYTECODE: '1', ...(process.env.SIGMA_SLOW_TESTS ? {} : { FINMAN_NO_SOFFICE: '1' }) };
@@ -31,22 +38,25 @@ if (process.platform === 'win32') {
   const key = Object.keys(env).find((name) => name.toLowerCase() === 'path');
   if (core && key) env[key] = `${join(core, '..', '..', 'bin')};${env[key]}`;
 }
-const pack = spawnSync('npm pack --silent --pack-destination "' + packDir + '"', { cwd: root, shell: true, encoding: 'utf8', ...left() });
-const tarball = pack.status === 0 ? pack.stdout.trim().split(/\r?\n/).pop().trim() : '';
-if (tarball && spawnSync('tar', ['-xzf', tarball], { cwd: packDir }).status === 0) {
-  env.SIGMA_TEST_TARBALL = join(packDir, tarball);
-  env.SIGMA_TEST_PACKAGE = join(packDir, 'package');
-}
+// Packing takes several seconds and few files need it, so it runs beside the tests; test/packed.js waits for `packed`.
+env.SIGMA_TEST_PACK_DIR = packDir;
+const packing = run('npm pack --silent --pack-destination "' + packDir + '"', [], { shell: true }).then(async ({ status, stdout }) => {
+  const tarball = status === 0 ? stdout.trim().split(/\r?\n/).pop().trim() : '';
+  const unpacked = tarball && (await run('tar', ['-xzf', tarball], { cwd: packDir })).status === 0;
+  writeFileSync(join(packDir, 'packed.tmp'), unpacked ? tarball : ''); // empty: each test file packs for itself
+  renameSync(join(packDir, 'packed.tmp'), join(packDir, 'packed'));
+});
 
 env.SIGMA_TEST_TIMING = join(packDir, 'timing.json');
 // Most tests wait on child processes, so run more files at once than there are cores.
 const concurrency = String(Math.max(8, availableParallelism() * 2));
 // Hard limits in the default run: a test that awaits past 60 s fails; a blocking one, like a hang, ends at the run's kill.
 // shortcut: on Windows the kill reaches only the runner, not test files it started; add a tree kill if one ever lingers.
-const result = spawnSync(process.execPath, ['--test', '--test-concurrency', concurrency, ...(fast ? ['--test-timeout', '60000'] : []),
+const result = await run(process.execPath, ['--test', '--test-concurrency', concurrency, ...(fast ? ['--test-timeout', '60000'] : []),
   '--test-reporter', 'spec', '--test-reporter-destination', 'stdout',
   '--test-reporter', pathToFileURL(join(root, 'scripts', 'test-timing.js')).href, '--test-reporter-destination', join(packDir, 'timing.log'),
-  ...files], { cwd: root, stdio: 'inherit', env, ...left() });
+  ...files], { stdio: 'inherit', env, ...left() });
+await packing;
 const timing = existsSync(env.SIGMA_TEST_TIMING) ? JSON.parse(readFileSync(env.SIGMA_TEST_TIMING, 'utf8')) : {};
 const seconds = (Date.now() - started) / 1000;
 console.log(`npm test took ${seconds.toFixed(0)} s (budget ${BUDGET} s)`);

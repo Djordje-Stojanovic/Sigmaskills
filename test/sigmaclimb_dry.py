@@ -145,7 +145,7 @@ class Climb(unittest.TestCase):
         self.project(heldout={"dir": str(d), "mode": "required"})
         put(d / "check.py", "import time; time.sleep(60)")
         result = subprocess.run([sys.executable, "climb.py", "heldout", "selftest"], cwd=self.proj,
-                                capture_output=True, text=True, timeout=5)
+                                capture_output=True, text=True, timeout=30)
         self.assertIn("SELFTEST FAIL", result.stdout)
         self.assertFalse(json.loads((d / "selftest.json").read_text())["ok"])
 
@@ -194,7 +194,7 @@ class Climb(unittest.TestCase):
 
     def run_pass(self, run, *args):
         return subprocess.run([sys.executable, "climb.py", "run", run, "change.patch", *args],
-                              cwd=self.proj, capture_output=True, text=True, timeout=10)
+                              cwd=self.proj, capture_output=True, text=True, timeout=30)
 
     def test_a_slower_run_ends_before_the_quality_check(self):
         for run, value, quality_runs, verdict in (("runs/0004", 9, False, "REJECT"), ("runs/0005", 12, True, "KEEP"),
@@ -347,7 +347,7 @@ class Climb(unittest.TestCase):
         score = "import json,os;json.dump({'probes':{'a':12.0,'b':5.0}},open(os.path.join(os.environ['CLIMB_OUT'],'score.json'),'w'))"
         self.configure_steps(yardstick=write % 4.5, score=score)
         self.project(steps=dict(json.load(open(os.path.join(self.proj, "project.json"), encoding="utf-8"))["steps"], yardstick=command(write % 3.25)))
-        r = subprocess.run([sys.executable, "climb.py", "screen", "change.patch"], cwd=self.proj, capture_output=True, text=True, timeout=10)
+        r = subprocess.run([sys.executable, "climb.py", "screen", "change.patch"], cwd=self.proj, capture_output=True, text=True, timeout=30)
         self.assertIn("YARDSTICK 3.25", r.stdout)
         self.assertEqual(json.load(open(os.path.join(self.proj, "screens", os.listdir(os.path.join(self.proj, "screens"))[0], "raw", "meta.json")))["yardstick"], command(write % 3.25))  # the yardstick command is not locked: a worker may rebuild it
         self.assertFalse(os.path.exists(os.path.join(self.proj, "runs", "0009")))

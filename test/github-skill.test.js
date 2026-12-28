@@ -393,6 +393,8 @@ test('CLI non-interactive flags, scope guards, source conflict protection, updat
     assert.equal(await runCli(['update', '--project', project, '--yes'], upd.io), 0, upd.stderr());
     assert.match(fs.readFileSync(path.join(project, '.agents', 'skills', 'reframe', 'SKILL.md'), 'utf8'), /v2/);
 
+    assert.equal(fs.existsSync(path.join(home, '.sigmaskills', 'cache')), false, 'a skill from a URL never downloads the pack that has a skill of that name');
+
     // Uninstall removes it cleanly
     const uninst = makeCliIo(env, mockFetch);
     assert.equal(await runCli(['uninstall', '--skill', 'reframe', '--project', project, '--yes'], uninst.io), 0, uninst.stderr());

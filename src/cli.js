@@ -583,7 +583,7 @@ async function runCliCommand(args, io) {
           }
           const failedIds = new Set(packEntries.map((entry) => entry.id));
           const remainingIds = wanted.filter((id) => !failedIds.has(id));
-          await fetcher.warm(remainingIds.map((id) => getPacks().skills.get(id)?.source).filter(Boolean));
+          await fetcher.warm(remainingIds.filter((id) => !urlSkills.has(id)).map((id) => getPacks().skills.get(id)?.source).filter(Boolean));
           if (remainingIds.length > 0) {
             packEntries.push(...updatePackSkills({
               ...stateParams(), packCatalog: getPacks(), urlSkills, skillIds: remainingIds, fetcher, dryRun, force: opts.force, version: catalog.manifest.version,
