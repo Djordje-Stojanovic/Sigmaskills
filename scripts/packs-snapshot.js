@@ -18,6 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseSkillFrontmatter } from '../src/catalog.js';
 import { findSkillDirs } from '../src/pack-source.js';
+import { ascii, shortDescription } from './pack-text.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -320,12 +321,6 @@ const PACKS = [
   },
 ];
 
-function shortDescription(text) {
-  const flat = String(text).replace(/\s+/g, ' ').trim();
-  const first = flat.split(/(?<=[.!?])\s/)[0];
-  return (first.length > 150 ? `${first.slice(0, 147).trimEnd()}...` : first);
-}
-
 function readDescription(dir) {
   const md = fs.readFileSync(path.join(dir, 'SKILL.md'), 'utf8');
   // parseSkillFrontmatter reads `description: >-` as the bare marker, so a folded or literal block is read here first.
@@ -398,7 +393,5 @@ for (const pack of out.packs) {
     });
   }
 }
-// The file stays plain ASCII (non-ASCII as \uXXXX), as the hand-curated packs were pasted in.
-const ascii = (text) => text.replace(/[\u0080-￿]/g, (ch) => `\\u${ch.charCodeAt(0).toString(16).padStart(4, '0')}`);
 fs.writeFileSync(file, `${ascii(JSON.stringify(out, null, 2))}\n`);
 console.log(out.packs.map((pack) => `${pack.id}: ${(pack.sources || []).reduce((n, s) => n + (s.skills?.length || 0), 0)}`).join('\n'));

@@ -104,20 +104,26 @@ def total(ws, row, c1, c2, double=False):
         cell.border = Border(top=THIN, bottom=DOUBLE if double else None)
 
 
+PCT_KEYS = {"growth_y1", "ebit_margin", "tax_rate", "terminal_g", "rf", "erp", "kd", "rate", "fees", "sweep", "premium", "payout",
+            "interest_rate"}
+
+
+def input_fmt(k):
+    """The number format of one input key."""
+    return "pct" if "pct" in k or k in PCT_KEYS else "x" if k in ("entry_multiple", "exit_multiple", "leverage") else "num2" if k == "beta" \
+        else "ps" if k == "price" else "num1" if k in ("dso", "dio", "dpo") else "int" if k == "years" else \
+        "0.000" if k.startswith("years_to") else "money"
+
+
 def inputs_sheet(book, a, name="Inputs"):
     """Every assumption as a blue input with its source; returns {key: absolute ref}."""
     ws = book.sheet(name, (24, 16, 90))
     title(ws, 1, "Inputs", "Blue = typed input. Change a value here and every sheet moves.")
     header(ws, 3, ["Input", "Value", "Source"])
     refs = {}
-    pcts = {"growth_y1", "ebit_margin", "tax_rate", "da_pct", "capex_pct_y0", "ppe_pct", "nwc_pct", "rf", "erp", "kd", "terminal_g", "premium",
-            "rate", "fees", "sweep", "cogs_pct", "opex_pct", "interest_rate", "payout"}
     for i, (k, v) in enumerate(a.items(), start=4):
-        fmt = "pct" if k in pcts else "x" if k in ("entry_multiple", "exit_multiple", "leverage") else "num2" if k == "beta" else \
-            "ps" if k == "price" else "num1" if k in ("dso", "dio", "dpo") else "int" if k == "years" else \
-            "0.000" if k.startswith("years_to") else "money"
         put(ws, f"A{i}", F.LABELS.get(k, k))
-        put(ws, f"B{i}", v["value"], "input", fmt, comment="Source: " + v["source"])
+        put(ws, f"B{i}", v["value"], "input", input_fmt(k), comment="Source: " + v["source"])
         put(ws, f"C{i}", v["source"], "muted")
         refs[k] = f"{name}!$B${i}"
     ws.freeze_panes = "B4"
@@ -130,10 +136,7 @@ def links(ws, refs, keys, row, label_col="A", val_col="B"):
     for i, k in enumerate(keys):
         r = row + i
         put(ws, f"{label_col}{r}", F.LABELS.get(k, k))
-        put(ws, f"{val_col}{r}", "=" + refs[k], "link", "pct" if "pct" in k or k in ("growth_y1", "ebit_margin", "tax_rate", "terminal_g", "rf", "erp", "kd",
-                                                                                     "rate", "fees", "sweep", "premium", "payout", "cogs_pct", "opex_pct", "interest_rate")
-            else "x" if k in ("entry_multiple", "exit_multiple", "leverage") else "num2" if k == "beta" else "ps" if k == "price"
-            else "num1" if k in ("dso", "dio", "dpo") else "int" if k == "years" else "0.000" if k.startswith("years_to") else "money")
+        put(ws, f"{val_col}{r}", "=" + refs[k], "link", input_fmt(k))
         out[k] = f"${val_col}${r}"
     return out
 

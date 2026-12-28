@@ -7,19 +7,20 @@ import base64
 import hashlib
 import io
 import json
+import math
 import mmap
 import os
 import pickletools
 import re
 import shutil
 import struct
-import tempfile
 import zipfile
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
 import dl_core as core
+from dl_cls import leb as varint
 import dl_prof as P
 import dl_util as U
 
@@ -202,7 +203,7 @@ def openssl_certs(look, certs):
     out = []
     for kind, data in certs[:8]:
         tmp = look.path_for("_cert.tmp")
-        tmp.write_bytes(data if isinstance(data, bytes) else b"")
+        tmp.write_bytes(data)
         r, txt, _ = look.run_text([sx, "x509", "-in", str(tmp), "-noout", "-subject", "-issuer", "-dates", "-text", "-inform", "PEM" if kind == "pem" else "DER"])
         tmp.unlink(missing_ok=True)
         if r is None or r.returncode != 0:
@@ -318,10 +319,10 @@ def model_gguf(look):
         return
     kv = g["kv"]
     arch = kv.get("general.architecture", "?")
-    params = sum(U_prod(d) for _, d, _ in g["tensors"])
+    params = sum(math.prod(d) for _, d, _ in g["tensors"])
     types = Counter()
     for _, d, tt in g["tensors"]:
-        types[GGML_TYPES.get(tt, str(tt))] += U_prod(d)
+        types[GGML_TYPES.get(tt, str(tt))] += math.prod(d)
     dom = types.most_common(1)[0][0] if types else "?"
     ft = kv.get("general.file_type")
     label = GGUF_FILE_TYPES.get(ft, None) if isinstance(ft, int) else None
@@ -350,13 +351,6 @@ def model_gguf(look):
     look.step("GGUF header and tensor table", "stdlib")
 
 
-def U_prod(dims):
-    p = 1
-    for d in dims:
-        p *= d
-    return p
-
-
 def model_safetensors(look):
     with open(look.path, "rb") as f:
         n = struct.unpack("<Q", f.read(8))[0]
@@ -365,7 +359,7 @@ def model_safetensors(look):
     dts, params, last = Counter(), 0, 0
     names = list(hdr)
     for k, v in hdr.items():
-        sz = U_prod(v.get("shape", []))
+        sz = math.prod(v.get("shape", []))
         params += sz
         dts[v.get("dtype", "?")] += sz
         last = max(last, v.get("data_offsets", [0, 0])[1])
@@ -385,24 +379,13 @@ def model_safetensors(look):
         look.flag("TRUNCATED", "file", f"the header needs {core.human(expected)}, the file has {core.human(look.size)}", "the download was cut short")
     prefixes = Counter(k.split(".")[0] for k in names)
     look.line("Top tensor groups: " + ", ".join(f"{k} ({v})" for k, v in prefixes.most_common(6)), 60)
-    rows = [f"{k} {hdr[k].get('dtype', '?')} {'x'.join(str(d) for d in hdr[k].get('shape', [])) or 'scalar'} ({U_prod(hdr[k].get('shape', []))})" for k in names[:60]]
+    rows = [f"{k} {hdr[k].get('dtype', '?')} {'x'.join(str(d) for d in hdr[k].get('shape', [])) or 'scalar'} ({math.prod(hdr[k].get('shape', []))})" for k in names[:60]]
     look.line("Tensors (name dtype shape (elements)): " + "; ".join(rows) + (f"; +{len(names) - 60} more in model.json" if len(names) > 60 else "") + ".", 75)
     look.write_text("model.json", json.dumps({"metadata": meta, "tensors": {k: hdr[k] for k in names[:2000]}}, indent=1), "tensor names, dtypes and shapes (first 2000)", "json", value=2, inline=False)
     look.step("safetensors header", "stdlib")
 
 
 # --- ONNX: a minimal protobuf reader (field walk over an mmap; initializer bytes are never copied)
-def varint(b, i):
-    r = s = 0
-    while True:
-        x = b[i]
-        i += 1
-        r |= (x & 0x7F) << s
-        if not x & 0x80:
-            return r, i
-        s += 7
-
-
 def pb(b, start, end):
     """Yield (field, wiretype, value|(a, z)) over b[start:end]. Length-delimited fields give (a, z) offsets, not bytes."""
     i = start
@@ -470,7 +453,7 @@ def parse_onnx(path):
                                     dt = hv
                                 elif h == 14 and hw == 0 and hv == 1:
                                     info["external"] = True
-                            n = U_prod(dims) if dims else 1
+                            n = math.prod(dims)
                             info["params"] += n
                             info["dtypes"][ONNX_DTYPES.get(dt, str(dt))] += n
                         elif g in (11, 12) and gw == 2:
@@ -503,7 +486,7 @@ def model_onnx(look):
     except (ValueError, IndexError, OSError) as e:
         look.flag("CORRUPT", "protobuf", f"ONNX unreadable: {e}", "not a valid ONNX file or truncated")
         return
-    ins = [x for x in i["inputs"] if x[0] not in ()][:6]
+    ins = i["inputs"][:6]
     look.headline = f"ONNX model, {i['nodes']} nodes, {human_params(i['params'])} weights, {i['producer'] or 'unknown producer'}"
     look.dims = f"{human_params(i['params'])} weights"
     look.fact("parameters", i["params"])
@@ -528,10 +511,7 @@ def model_hdf5(look):
             def visit(name, obj):
                 nonlocal params
                 if isinstance(obj, h5.Dataset):
-                    n = 1
-                    for d in obj.shape:
-                        n *= d
-                    params += n
+                    params += math.prod(obj.shape)
                     if len(rows) < 400:
                         rows.append(f"{name}: {obj.shape} {obj.dtype}")
             f.visititems(visit)
@@ -867,7 +847,7 @@ def epub_extras(look):
         enc = z.read("META-INF/encryption.xml").decode("utf-8", "replace")
         if re.search(r"EncryptionMethod[^>]*Algorithm=\"(?!http://www.idpf.org/2008/embedding|http://ns.adobe.com/pdf/enc)", enc):
             look.flag("DRM", "META-INF/encryption.xml", "content is encrypted", "the text cannot be read without the license")
-    if "rendition:layout\">pre-paginated" in opf or 'rendition:layout">pre-paginated' in opf:
+    if 'rendition:layout">pre-paginated' in opf:
         look.flag("FIXED-LAYOUT", "package", "pre-paginated book", "pages are pictures or fixed boxes; text order may differ from reading order")
     look.mapline("Chapters (words):\n" + "\n".join(f"  {i + 1}. {c[0]} ({c[1]})" for i, c in enumerate(chapters[:30])) + (f"\n  ... {len(chapters) - 30} more" if len(chapters) > 30 else ""), 60)
     look.write_text("chapters.md", "\n\n".join(f"## {i + 1}. {c[0]} ({c[1]} words)\n{' '.join(re.split(r'(?<=[.!?]) ', c[2])[:3])[:500]}" for i, c in enumerate(chapters)), "each chapter with its first sentences", value=6)

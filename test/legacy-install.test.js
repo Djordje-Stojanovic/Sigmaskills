@@ -6,7 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { exportSkillTree } from '../src/backup.js';
 import { getCatalog, findPackageRoot } from '../src/catalog.js';
-import { CUSTOM_BLOCK_END, CUSTOM_BLOCK_START, extractCustomContent, injectRawCustomContent } from '../src/customization.js';
+import { CUSTOM_BLOCK_END, CUSTOM_BLOCK_START, injectRawCustomContent, validateCustomizationBlock } from '../src/customization.js';
 import { createInstallPlan, formatPlanHuman } from '../src/plan.js';
 import { loadProjectLock, PROJECT_LOCK_FILENAME } from '../src/project-lock.js';
 import { getProjectStateDir, loadProjectState, STATE_FILENAME } from '../src/state.js';
@@ -196,7 +196,7 @@ test('install: pre-marker extra content is not guessed into the customization bl
 
     const installed = fs.readFileSync(skillMd, 'utf8');
     assert.ok(!installed.includes('User note that must not be guessed'));
-    assert.equal(extractCustomContent(installed, 'sigmawrite').trim(), '');
+    assert.equal(validateCustomizationBlock(installed, 'sigmawrite').customContent.trim(), '');
   } finally {
     fs.rmSync(projectRoot, { recursive: true, force: true });
   }
@@ -219,7 +219,7 @@ test('install: valid customization is preserved on replace; malformed markers st
       packageRoot: ROOT,
       adoptUnverified: 'replace',
     });
-    assert.equal(extractCustomContent(fs.readFileSync(skillMd, 'utf8'), 'sigmawrite'), 'Always prefer tables.\n');
+    assert.equal(validateCustomizationBlock(fs.readFileSync(skillMd, 'utf8'), 'sigmawrite').customContent, 'Always prefer tables.\n');
 
     fs.writeFileSync(skillMd, official.replace('<sigmaskills-custom>', '<sigmaskills-custom>\n<sigmaskills-custom>'), 'utf8');
     assert.throws(

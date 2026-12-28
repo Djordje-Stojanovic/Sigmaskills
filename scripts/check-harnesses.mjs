@@ -64,21 +64,14 @@ function parseIsoDate(str) {
 function runVersionCommand(cmd) {
   const trimmed = String(cmd || '').trim();
   if (!trimmed) return { installed: false, output: '' };
-  const res = process.platform === 'win32'
-    ? spawnSync(trimmed, {
-      encoding: 'utf8',
-      timeout: 5000,
-      shell: true,
-      stdio: ['ignore', 'pipe', 'pipe'],
-    })
-    : (() => {
-      const [bin, ...args] = trimmed.split(/\s+/);
-      return spawnSync(bin, args, {
-        encoding: 'utf8',
-        timeout: 5000,
-        stdio: ['ignore', 'pipe', 'pipe'],
-      });
-    })();
+  const windows = process.platform === 'win32';
+  const [bin, ...args] = windows ? [trimmed] : trimmed.split(/\s+/);
+  const res = spawnSync(bin, args, {
+    encoding: 'utf8',
+    timeout: 5000,
+    shell: windows,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
   if (res.error || res.status !== 0) {
     return { installed: false, output: (res.stderr || res.stdout || '').trim().split(/\r?\n/)[0] || '' };
   }

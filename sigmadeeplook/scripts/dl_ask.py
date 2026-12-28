@@ -187,11 +187,7 @@ def json_sets(doc):
     walk(doc, "", "", {})
     out = []
     for shape, (recs, pos) in sets.items():
-        cols = []
-        for r in recs:
-            for k in r:
-                if k not in cols:
-                    cols.append(k)
+        cols = list(dict.fromkeys(k for r in recs for k in r))
         out.append(Table(f"JSON records {shape}", cols, [[r.get(c, "") for c in cols] for r in recs], pos, "the JSON file", "record"))
     return out
 
@@ -374,11 +370,7 @@ def read_jsonl(src, budget):
                 break
     if stream is not None:
         stream.close()
-    cols = {}
-    for r in recs:
-        for k in r:
-            cols.setdefault(k, None)
-    cols = list(cols)
+    cols = list(dict.fromkeys(k for r in recs for k in r))
     return Table("JSON Lines records", cols, [[r.get(c, "") for c in cols] for r in recs], pos, "the file", "line", total)
 
 
@@ -852,8 +844,6 @@ def answer(t, pq, q, vals, keys=None):
             group = gi
             break
     for i, vs in by_col.items():
-        if i == group and len(vs) < 1:
-            continue
         keep = [k for k in keep if str(t.rows[k][i] if i < len(t.rows[k]) else "").strip().lower() in vs]
         filt.append(f"{t.cols[i]} = " + " or ".join(repr(v) for v in sorted(vs)))
     fcols = set(by_col)

@@ -1,14 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { copySkillTree, getBackupRoot } from './backup.js';
-import { resolveHomeDir } from './destinations.js';
+import { copyTreeNoFollow, getBackupRoot } from './backup.js';
 import { createSkillLink, inspectManagedPath, pathExists, removeManagedPath } from './links.js';
 import { assertPathInside, isPathInside } from './paths.js';
 import { inspectProjectLock, PROJECT_LOCK_FILENAME } from './project-lock.js';
 import {
   STATE_FILENAME,
-  getGlobalStateDir,
-  getProjectStateDir,
   removeEmptyStateDir,
   migrateStateForCommand,
   loadGlobalState,
@@ -16,7 +13,15 @@ import {
 } from './state.js';
 import { importPersonal } from './personal.js';
 import { acquireConcurrencyLock } from './transaction.js';
-import { createUninstallPlan, UNINSTALL_JOURNAL_FILENAME } from './uninstall.js';
+import {
+  codedError,
+  createUninstallPlan,
+  deletionOrder,
+  posix,
+  resolveRoot,
+  resolveStateDir,
+  UNINSTALL_JOURNAL_FILENAME,
+} from './uninstall.js';
 
 export const PURGE_SCHEMA_VERSION = 1;
 export const PURGE_JOURNAL_FILENAME = 'purge-journal.json';
@@ -30,42 +35,12 @@ const PRIVATE_STAGING = [
 ];
 const HARD_STOP = new Set(['unowned', 'wrong-target', 'broken-link', 'copy-disagreement', 'stale-state']);
 
-function codedError(message, code) {
-  const err = new Error(message);
-  err.code = code;
-  return err;
-}
-
-function resolveRoot(options) {
-  const scope = options.scope || 'project';
-  if (scope === 'global') return path.resolve(options.homeDir || resolveHomeDir(options.env || process.env));
-  return path.resolve(options.projectRoot || process.cwd());
-}
-
-function resolveStateDir(scope, root, customStateDir) {
-  return scope === 'global'
-    ? getGlobalStateDir(root, customStateDir)
-    : getProjectStateDir(root, customStateDir);
-}
-
-function posix(value) {
-  return String(value || '').replace(/\\/g, '/');
-}
-
 function relativeToRoot(root, absolutePath) {
   const rel = path.relative(root, absolutePath);
   if (!rel || !isPathInside(root, absolutePath)) {
     return posix(path.basename(absolutePath));
   }
   return posix(rel);
-}
-
-function deletionOrder(destinations) {
-  const links = destinations.filter((dest) => dest.method && dest.method !== 'copy');
-  const hostCopies = destinations.filter((dest) => dest.method === 'copy' && dest.kind !== 'canonical');
-  const canonical = destinations.filter((dest) => dest.kind === 'canonical');
-  const rest = destinations.filter((dest) => !links.includes(dest) && !hostCopies.includes(dest) && !canonical.includes(dest));
-  return [...links, ...hostCopies, ...rest, ...canonical];
 }
 
 function readJsonIfPresent(file) {
@@ -100,7 +75,7 @@ function relocate(source, dest) {
     fs.unlinkSync(source);
     return;
   }
-  copySkillTree(source, dest);
+  copyTreeNoFollow(source, dest);
   removeManagedPath(source);
 }
 
@@ -433,10 +408,6 @@ export function executePurge(options = {}) {
         if (typeof options.afterQuarantineItem === 'function') options.afterQuarantineItem(item);
       }
       writeJournal('quarantined');
-      persistJson(path.join(quarantineDir, PURGE_JOURNAL_FILENAME), journalPayload(plan, {
-        status: 'quarantined',
-        quarantineDir: posix(relativeToRoot(root, quarantineDir)),
-      }));
       phase = 'cleanup';
       if (typeof options.afterQuarantine === 'function') options.afterQuarantine(quarantineDir);
     } catch (err) {
@@ -466,18 +437,10 @@ export function executePurge(options = {}) {
   }
 }
 
-/**
- * @param {object} result
- * @returns {string}
- */
 export function formatPurgeJson(result) {
   return `${JSON.stringify(result, null, 2)}\n`;
 }
 
-/**
- * @param {object} result
- * @returns {string}
- */
 export function formatPurgeHuman(result) {
   const lines = [
     `SigmaSkills Purge ${result.dryRun ? 'Preview' : 'Result'}`,

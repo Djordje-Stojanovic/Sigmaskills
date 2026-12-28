@@ -111,10 +111,9 @@ class H(BaseHTTPRequestHandler):
         if p in ("/", "/index.html"):
             return self.send(200, open(os.path.join(HERE, "index.html"), "rb").read(), "text/html; charset=utf-8")
         if p == "/api/config":
-            groups = {g: {"label": v.get("label", g), "prompt": v.get("prompt", ""), "retired": bool(v.get("retired"))} for g, v in c["groups"].items()}
             return self.send(200, {"title": c.get("title", "Arena"), "question": c.get("question", "Which one is better?"),
                                    "metrics": [{"id": m["id"], "label": m.get("label", m["id"]), "hint": m.get("hint", "")} for m in c["metrics"]],
-                                   "groups": groups, "items": len(c["items"]), "players": len({i["player"] for i in c["items"]})})
+                                   "items": len(c["items"]), "players": len({i["player"] for i in c["items"]})})
         if p == "/api/next":
             with LOCK:
                 ps = arena.picks()
@@ -127,7 +126,7 @@ class H(BaseHTTPRequestHandler):
             L, R = (a, b) if n["left"] == a["id"] else (b, a)
             g = a.get("group")
             gv = c["groups"].get(g, {})
-            return self.send(200, {"token": uuid.uuid4().hex[:10], "left": public_item(L, k[L["id"]]), "right": public_item(R, k[R["id"]]),
+            return self.send(200, {"left": public_item(L, k[L["id"]]), "right": public_item(R, k[R["id"]]),
                                    "group": {"id": g, "label": gv.get("label", g or ""), "prompt": gv.get("prompt", ""), "refs": public_refs(g, gv)},
                                    "repeat": bool(n.get("repeat_of")), "repeat_of": n.get("repeat_of"), "why": n["why"], "picks": len(ps)})
         if p == "/api/grid":

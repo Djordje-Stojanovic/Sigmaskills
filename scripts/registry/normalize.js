@@ -1,5 +1,3 @@
-'use strict';
-
 /**
  * normalize.js — turn parsed upstream host records into the canonical,
  * versioned, attributed registry snapshot consumed by the installer.

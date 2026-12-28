@@ -206,7 +206,7 @@ function financeRemote(box) {
   }, 'plugins');
 }
 
-test('financial-services: skills, agents and commands become skills; a command with a skill of the same name folds into it', (t) => {
+test('financial-services: skills, agents and commands become skills; a command with a skill of the same name folds into it', async (t) => {
   const box = createSandbox();
   try {
     const sha = financeRemote(box);
@@ -214,7 +214,9 @@ test('financial-services: skills, agents and commands become skills; a command w
     fs.mkdirSync(repoRoot, { recursive: true });
     const fetcher = createSourceFetcher({ env: box.env });
     t.after(() => fetcher.close());
-    const fetched = fetcher.fetch({ type: 'git', repo: 'acme/fin', ref: sha, path: 'plugins' });
+    const source = { type: 'git', repo: 'acme/fin', ref: sha, path: 'plugins' };
+    await fetcher.warm([source]);
+    const fetched = fetcher.fetch(source);
     const out = path.join(box.root, 'out');
     const list = buildTransform('financial-services', {
       repoRoot: path.dirname(fetched.root), sourcePath: 'plugins', outDir: out, revision: sha, skills: [],

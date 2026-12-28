@@ -36,8 +36,6 @@ def encoding_info(name):
     script = WINDOWS_PAGES.get(page) or DOS_PAGES.get(page)
     if m and page in WINDOWS_PAGES and page >= 1250:
         shown = f"windows-{page}"
-    elif low in ISO:
-        shown = f"{low}"
     else:
         shown = low
     bits = []

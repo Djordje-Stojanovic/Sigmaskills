@@ -1,7 +1,7 @@
 import { importPersonal } from './personal.js';
 import fs from 'node:fs';
 import path from 'node:path';
-import { commitSkillBackup, copySkillTree, exportSkillTree, getBackupRoot, pruneOlderBackups } from './backup.js';
+import { commitSkillBackup, copyTreeNoFollow, exportSkillTree, getBackupRoot, pruneOlderBackups } from './backup.js';
 import { resolveHomeDir } from './destinations.js';
 import { createSkillLink, gitTracked, inspectManagedPath, pathExists, removeManagedPath } from './links.js';
 import { FOREIGN_LOCK_NOTICE, isForeignProjectLock, loadProjectLock, removeProjectLockSkill, saveProjectLock } from './project-lock.js';
@@ -18,7 +18,7 @@ import {
   migrateStateForCommand,
 } from './state.js';
 import { collectStatus } from './status.js';
-import { acquireConcurrencyLock } from './transaction.js';
+import { acquireConcurrencyLock, cleanupStaging } from './transaction.js';
 
 export const UNINSTALL_SCHEMA_VERSION = 1;
 export const UNINSTALL_JOURNAL_FILENAME = 'uninstall-journal.json';
@@ -32,31 +32,31 @@ const CHANGED_KINDS = new Set([
   'copy-disagreement',
 ]);
 
-function codedError(message, code) {
+export function codedError(message, code) {
   const err = new Error(message);
   err.code = code;
   return err;
 }
 
-function resolveRoot(options) {
+export function resolveRoot(options) {
   const scope = options.scope || 'project';
   if (scope === 'global') return path.resolve(options.homeDir || resolveHomeDir(options.env || process.env));
   return path.resolve(options.projectRoot || process.cwd());
 }
 
-function resolveStateDir(scope, root, customStateDir) {
+export function resolveStateDir(scope, root, customStateDir) {
   return scope === 'global'
     ? getGlobalStateDir(root, customStateDir)
     : getProjectStateDir(root, customStateDir);
 }
 
-function loadState(scope, root, customStateDir) {
+export function loadState(scope, root, customStateDir) {
   return scope === 'global'
     ? loadGlobalState(root, customStateDir)
     : loadProjectState(root, customStateDir);
 }
 
-function posix(value) {
+export function posix(value) {
   return String(value || '').replace(/\\/g, '/');
 }
 
@@ -72,7 +72,7 @@ function choicesFor(reviewKind) {
   return reviewKind === 'clean' ? ['keep', 'remove'] : ['backup', 'delete', 'export', 'keep'];
 }
 
-function deletionOrder(destinations) {
+export function deletionOrder(destinations) {
   const links = destinations.filter((dest) => dest.method && dest.method !== 'copy');
   const hostCopies = destinations.filter((dest) => dest.method === 'copy' && dest.kind !== 'canonical');
   const canonical = destinations.filter((dest) => dest.kind === 'canonical');
@@ -188,10 +188,6 @@ function classifyUninstallSkill(options, skillId) {
 function resolveChoice(skill, options) {
   if (skill.reviewKind === 'clean') return options.clean || null;
   return options.changed || null;
-}
-
-function actionName(choice) {
-  return choice || 'remove';
 }
 
 function plannedOutcome(skill) {
@@ -331,7 +327,7 @@ function restoreStaged(root, staged) {
         }
       } else if (item.kind === 'tree' && !pathExists(item.absolutePath) && pathExists(item.staged)) {
         fs.mkdirSync(path.dirname(item.absolutePath), { recursive: true });
-        copySkillTree(item.staged, item.absolutePath);
+        copyTreeNoFollow(item.staged, item.absolutePath);
       }
     } catch {
       // Rollback continues for remaining leaves.
@@ -351,21 +347,12 @@ function applyOneUninstall(options, skill) {
   const staged = [];
   let backupDir = null;
 
-  const cleanupStaging = () => {
-    try {
-      if (pathExists(stagingDir)) fs.rmSync(stagingDir, { recursive: true, force: true });
-      if (pathExists(stagingParent) && fs.readdirSync(stagingParent).length === 0) {
-        fs.rmSync(stagingParent, { recursive: true, force: true });
-      }
-    } catch {
-      // Staging cleanup is best-effort.
-    }
-  };
+  const removeStaging = () => cleanupStaging({ stagingDir, stagingParent });
 
   try {
     const live = classifyUninstallSkill(options, skill.id);
     if (skill.choice === 'keep') {
-      return { action: 'keep', backupDir: null, staged, cleanupStaging };
+      return { action: 'keep', backupDir: null, staged, cleanupStaging: removeStaging };
     }
     const hard = live.blockedReasons.filter((reason) => (
       reason === 'wrong-target'
@@ -396,7 +383,7 @@ function applyOneUninstall(options, skill) {
         continue;
       }
       const stagedPath = path.join(stagingDir, dest.relativeDestination.replace(/[\\/]/g, '__'));
-      copySkillTree(dest.absolutePath, stagedPath);
+      copyTreeNoFollow(dest.absolutePath, stagedPath);
       staged.push({
         kind: 'tree',
         absolutePath: dest.absolutePath,
@@ -458,7 +445,7 @@ function applyOneUninstall(options, skill) {
     }
 
     if (typeof options.afterStage === 'function') options.afterStage(stagingDir);
-    return { action: actionName(skill.choice), backupDir, staged, cleanupStaging };
+    return { action: skill.choice, backupDir, staged, cleanupStaging: removeStaging };
   } catch (err) {
     restoreStaged(root, staged);
     if (backupDir && pathExists(backupDir) && skill.choice === 'backup') {
@@ -468,7 +455,7 @@ function applyOneUninstall(options, skill) {
         // Drop the unused snapshot so the retained backup stays the latest.
       }
     }
-    cleanupStaging();
+    removeStaging();
     throw err;
   }
 }
@@ -560,7 +547,7 @@ export function executeUninstall(options = {}) {
         } catch (err) {
           restoreStaged(root, applied.staged || []);
           persist(root, priorState, customStateDir);
-          if (typeof applied.cleanupStaging === 'function') applied.cleanupStaging();
+          applied.cleanupStaging();
           throw err;
         }
         if (skill.choice === 'backup' && applied.backupDir) {
@@ -571,7 +558,7 @@ export function executeUninstall(options = {}) {
           });
           skill.lastBackup = path.relative(stateDir, applied.backupDir).replace(/\\/g, '/');
         }
-        if (typeof applied.cleanupStaging === 'function') applied.cleanupStaging();
+        applied.cleanupStaging();
         skill.outcome = 'removed';
         skill.stateChange = stateChangeFor(skill);
         writeAllJournal('in-progress');
@@ -610,18 +597,10 @@ export function executeUninstall(options = {}) {
   }
 }
 
-/**
- * @param {object} result
- * @returns {string}
- */
 export function formatUninstallJson(result) {
   return `${JSON.stringify(result, null, 2)}\n`;
 }
 
-/**
- * @param {object} result
- * @returns {string}
- */
 export function formatUninstallHuman(result) {
   const lines = [
     `SigmaSkills Uninstall ${result.dryRun ? 'Preview' : 'Result'}`,

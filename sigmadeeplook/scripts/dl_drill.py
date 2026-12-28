@@ -4,7 +4,6 @@ Each one prints its answer and ends with its own cost: `-- ~N tokens`. They read
 file, never write outside the look folder and never use the network. A flag that does not fit the file type says so and names the
 flags that do.
 """
-import json
 import re
 import sqlite3
 from pathlib import Path
@@ -206,7 +205,7 @@ def run(o, path, out, lj):
     HANDLERS.update(dl_drill_ext.HANDLERS)
     order = ("ask", "grep", "lines", "sql", "table", "page", "sheet", "func", "member", "speaker", "at")
     for k in order:
-        v = getattr(o, k, None) if k != "at" else (o.at if getattr(o, "at", None) is not None else None)
+        v = getattr(o, k, None)
         if v is not None and v is not False:
             if k == "ask":
                 import dl_ask
