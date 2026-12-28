@@ -5,7 +5,8 @@ import { PassThrough } from 'node:stream';
 import test from 'node:test';
 import { runCli } from '../src/cli.js';
 import { buildPackRows, orderPacks, previewFrame, windowRows } from '../src/wizard.js';
-import { getCatalog } from '../src/catalog.js';
+import { loadPackCatalog } from '../src/packs.js';
+import { findPackageRoot, getCatalog } from '../src/catalog.js';
 import {
   ACME_PACK, createMockIo, createRemote, createSandbox, writeUserConfig,
 } from './pack-fixtures.js';
@@ -98,8 +99,11 @@ test('wizard: a pack from outside installs, and the review names the download', 
   try {
     createRemote(box.remotes, 'acme/skills', { alpha: 'Alpha skill.', beta: 'Beta skill.' });
     writeUserConfig(box.home, { packs: [ACME_PACK] });
-    // Acme is the 30th pack: twenty-nine built-in packs come first (Local hides with no folder set), the one-skill sources after it.
-    const { code, io } = await wizard(box, `${DOWN.repeat(29)} ${ENTER}${ENTER}${ENTER}`);
+    const packageRoot = findPackageRoot();
+    const packs = loadPackCatalog({ catalog: getCatalog(packageRoot), packageRoot, homeDir: box.home, env: box.env });
+    const acmeIndex = orderPacks(packs.packs).findIndex((pack) => pack.id === ACME_PACK.id);
+    assert.ok(acmeIndex > 0);
+    const { code, io } = await wizard(box, `${DOWN.repeat(acmeIndex)} ${ENTER}${ENTER}${ENTER}`);
     assert.equal(code, 0, io.err());
     assert.ok(io.frames().some((frame) => /Downloads\s+acme\/skills/.test(frame)));
     assert.match(io.text(), /2 skills installed/);

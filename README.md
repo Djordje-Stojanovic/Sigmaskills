@@ -153,6 +153,8 @@ A pack is a group of skills from one or more sources, downloaded at its pinned v
 | Claude Plugins | `claude-plugins` | Engineering | 59 | The skills of Anthropic's official Claude Code plugins | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) @ `c976f69` |
 | Trading Skills | `trading` | Finance | 81 | Market breadth, screeners, earnings, options, backtests, trade plans | [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) @ `314ee8b` |
 | Frontend | `frontend` | Design | 1 | Builds UI using your own past design feedback and checks four widths | [adamholter/frontend-skill](https://github.com/adamholter/frontend-skill) @ `196f27e` |
+| Blender by arjun988 | `blender-arjun` | Media | 16 | Animation, lighting, materials and art direction | [arjun988/blender-skills](https://github.com/arjun988/blender-skills) @ `a681018` |
+| Blender by el4cteo | `blender-el4cteo` | Media | 28 | Modeling, rendering and export | [el4cteo/blender-skills](https://github.com/el4cteo/blender-skills) @ `d26a132` |
 | Nano Coding | `nano-coding` | Engineering | 1 | Standalone lean-coding skill: flat layouts, minimal code | [NVlabs/nanolize](https://github.com/NVlabs/nanolize/tree/main/nano-skill) @ `ea6433f` |
 
 `local` is a folder of your own skills (`SIGMA_LOCAL_SKILLS_DIR` or `~/.sigmaskills/packs.json`). When two packs ship the same skill name, the earlier pack in this table keeps it. `npx @djordje-stojanovic/sigmaskills packs` prints every pack with its skills.
