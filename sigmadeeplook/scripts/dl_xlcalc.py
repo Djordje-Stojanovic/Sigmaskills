@@ -401,7 +401,7 @@ def match(x, op, val):
 
 
 def f_round(x, n=0):
-    x, n = num(x), int(num(n))
+    x, n = num(x), max(int(num(n)), -16)   # -16 already rounds every x below 1e15 to 0
     if not abs(x) < 1e15:
         return x
     d = Decimal(f"{x:.15g}")   # Excel rounds the 15 digits it shows, ties away from zero

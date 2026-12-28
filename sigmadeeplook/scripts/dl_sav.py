@@ -146,7 +146,8 @@ class Sav:
                 raise ValueError(f"unknown record type {t} at {self.p}")
         try:   # record 7/20 names the encoding, but it comes after the dictionary text: read the file again with it
             enc = codecs.lookup(self.ext.get(20, b"").decode("ascii", "replace").strip("\0 ")).name
-        except LookupError:
+            b" ".decode(enc)   # a codec that is no text encoding (hex, utf-16) is not used
+        except (LookupError, ValueError):
             enc = self.enc
         if enc != self.enc:
             self.__init__(self.raw, enc)

@@ -226,7 +226,9 @@ sav += struct.pack("<6i", 2, 8, 1, 0, 0, 0) + b"CITY    " + struct.pack("<i", 5)
 sav += struct.pack("<4i", 7, 20, 1, 12) + b"windows-1252" + struct.pack("<2i", 999, 0) + "Köln".encode("cp1252").ljust(8)
 s = dl_sav.Sav(sav).parse()
 assert s.vars[0]["label"] == "Größe" and list(s.cases()) == [("Köln",)], (s.vars, list(s.cases()))
-assert [dl_xlcalc.f_round(x, n) for x, n in ((100000.5, 0), (-100000.5, 0), (2.675, 2), (1234, -2))] == [100001, -100001, 2.68, 1200]
+assert [dl_xlcalc.f_round(x, n) for x, n in ((100000.5, 0), (-100000.5, 0), (2.675, 2), (1234, -2), (5, -10**9))] == [100001, -100001, 2.68, 1200, 0]
+for name in (b"windows\x001252", b"hex".ljust(12), b"utf-16".ljust(12)):   # an unusable encoding name keeps UTF-8
+    assert dl_sav.Sav(sav.replace(b"windows-1252", name)).parse().enc == "utf-8", name
 
 # --- regressions: pickle streams, pptx order, CSV rejects, recurrences, quoted SQL names ---
 import datetime as dt  # noqa: E402
