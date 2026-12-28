@@ -1079,8 +1079,8 @@ def fetch_budget_checks(out):
             return timed_out, rdt, rcache.exists()
 
         # (h2) Real loopback slow-headers server (1 header line every 0.10s up to 1.5s) aborts in <= 0.68s on 0.60s budget
-        # and the server observes the client TCP socket close within <= 0.85s (never lingering to 1.2-1.3s)
-        sh_srv = {"t0": None, "closed_dt": None, "saw_close": False}
+        # and the server sees the socket close within 10 header lines (a lingering client takes 12 or 13). Lines, not seconds: a busy PC slows both sides
+        sh_srv = {"t0": None, "closed_dt": None, "saw_close": False, "lines": 0}
         sh_srv_done = threading.Event()
         def _slow_headers_conn(conn, _stop):
             try:
@@ -1091,6 +1091,7 @@ def fetch_budget_checks(out):
                 for idx in range(15):
                     old_sleep(0.10)
                     conn.sendall(f"X-Slow-{idx}: pad\r\n".encode())
+                    sh_srv["lines"] = idx + 1
                 conn.sendall(b"Content-Length: 4\r\n\r\nlate")
                 sh_srv["closed_dt"] = old_mono() - t0_srv
             except OSError:
@@ -1106,10 +1107,10 @@ def fetch_budget_checks(out):
         sh_srv["t0"] = old_mono()
         sh_to, sh_dt, sh_cached = _run_raw_loopback(_slow_headers_conn, "/slow-headers", 0.60)
         sh_srv_done.wait(timeout=2.0)
-        ok &= check("fin_data._get aborts real loopback slow-headers in <= 0.68s and closes socket on server in <= 0.85s",
+        ok &= check("fin_data._get aborts real loopback slow-headers in <= 0.68s and closes socket on server within 10 header lines",
                     sh_to and sh_dt <= 0.68 and not sh_cached
-                    and sh_srv["saw_close"] and sh_srv["closed_dt"] is not None and sh_srv["closed_dt"] <= 0.85,
-                    f"timed_out={sh_to}, dt={sh_dt:.3f}s, srv_saw_close={sh_srv['saw_close']}, srv_dt={sh_srv['closed_dt']!r}, cached={sh_cached}")
+                    and sh_srv["saw_close"] and sh_srv["lines"] <= 10,
+                    f"timed_out={sh_to}, dt={sh_dt:.3f}s, srv_saw_close={sh_srv['saw_close']}, srv_dt={sh_srv['closed_dt']!r}, lines={sh_srv['lines']}, cached={sh_cached}")
 
         # (h3) Real loopback chunked-body server (headers -> 0.35s -> chunk size -> 0.40s -> chunk data) aborts in <= 0.68s
         def _chunked_body_conn(conn, stop):

@@ -32,6 +32,13 @@ function git(cwd, ...args) {
   return execFileSync('git', [...GIT, ...args], { cwd, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' }).trim();
 }
 
+/** What `git init` and `git config` leave, without starting git: the suite makes over 50 of these repos. */
+function initRepo(dir) {
+  for (const sub of ['objects', 'refs']) fs.mkdirSync(path.join(dir, '.git', sub), { recursive: true });
+  fs.writeFileSync(path.join(dir, '.git', 'HEAD'), 'ref: refs/heads/main\n');
+  fs.writeFileSync(path.join(dir, '.git', 'config'), '[core]\n\trepositoryformatversion = 0\n\tbare = false\n[uploadpack]\n\tallowAnySHA1InWant = true\n');
+}
+
 /**
  * Create a local git repo at <remotes>/<owner>/<name> with skills under `skillsPath`.
  * `skills` maps skill id to the body text of its SKILL.md.
@@ -39,8 +46,7 @@ function git(cwd, ...args) {
 export function createRemote(remotes, repo, skills, skillsPath = 'skills') {
   const dir = path.join(remotes, ...repo.split('/'));
   fs.mkdirSync(dir, { recursive: true });
-  git(dir, 'init', '-q');
-  git(dir, 'config', 'uploadpack.allowAnySHA1InWant', 'true');
+  initRepo(dir);
   writeSkills(dir, skills, skillsPath);
   git(dir, 'add', '-A');
   git(dir, 'commit', '-q', '-m', 'init');
@@ -80,8 +86,7 @@ export function headSha(dir) {
 export function createEmptyRemote(remotes, repo) {
   const dir = path.join(remotes, ...repo.split('/'));
   fs.mkdirSync(dir, { recursive: true });
-  git(dir, 'init', '-q');
-  git(dir, 'config', 'uploadpack.allowAnySHA1InWant', 'true');
+  initRepo(dir);
   return dir;
 }
 

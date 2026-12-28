@@ -227,3 +227,14 @@ test('catalog: every skill a release ever shipped is in the pack or on the retir
   const known = new Set([...manifest.skills.map((skill) => skill.id), ...manifest.retired]);
   assert.deepEqual(shipped.filter((id) => !known.has(id)), []);
 });
+
+test('getCatalog hashes the running package once, and a caller cannot change what the next one gets', (t) => {
+  const rootDir = path.resolve(import.meta.dirname, '..');
+  const first = getCatalog(rootDir);
+  const reads = t.mock.method(fs, 'readFileSync');
+  const second = getCatalog(rootDir);
+  assert.equal(reads.mock.callCount(), 0);
+  assert.deepEqual(second, first);
+  second.skills[0].revision = 'changed';
+  assert.deepEqual(getCatalog(rootDir), first);
+});

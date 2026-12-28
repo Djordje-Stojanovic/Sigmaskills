@@ -137,7 +137,7 @@ function describeSource(source) {
 function planFetch(url, dest, source) {
   const ref = source.ref || 'HEAD';
   const steps = [
-    { args: ['init', '-q', dest] },
+    { args: ['init', '-q', '--template=', dest] },
     { args: ['-C', dest, 'remote', 'add', 'origin', url] },
   ];
   if (source.path) steps.push({ args: ['-C', dest, 'sparse-checkout', 'set', '--cone', source.path] });

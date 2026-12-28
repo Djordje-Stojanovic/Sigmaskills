@@ -25,6 +25,12 @@ const fast = !process.env.SIGMA_SLOW_TESTS;
 const left = () => (fast ? { timeout: Math.max(1000, BUDGET * 1000 - (Date.now() - started)) } : {});
 // No __pycache__: a Python test writing one races the tests that hash the same skill tree.
 const env = { ...process.env, PYTHONDONTWRITEBYTECODE: '1', ...(process.env.SIGMA_SLOW_TESTS ? {} : { FINMAN_NO_SOFFICE: '1' }) };
+// Git for Windows puts a wrapper on PATH that starts the real git: two slow process starts for each git call.
+if (process.platform === 'win32') {
+  const core = spawnSync('git', ['--exec-path'], { encoding: 'utf8' }).stdout?.trim();
+  const key = Object.keys(env).find((name) => name.toLowerCase() === 'path');
+  if (core && key) env[key] = `${join(core, '..', '..', 'bin')};${env[key]}`;
+}
 const pack = spawnSync('npm pack --silent --pack-destination "' + packDir + '"', { cwd: root, shell: true, encoding: 'utf8', ...left() });
 const tarball = pack.status === 0 ? pack.stdout.trim().split(/\r?\n/).pop().trim() : '';
 if (tarball && spawnSync('tar', ['-xzf', tarball], { cwd: packDir }).status === 0) {
