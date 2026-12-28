@@ -560,13 +560,14 @@ function recordedCopyDestinations(entry) {
  * @param {string} skillId
  * @param {string} destinationPath
  * @param {string} [customStateDir]
+ * @param {{ scope?: string, state?: object }} [options] `state`: the already loaded state, for a caller that asks many times
  * @returns {boolean}
  */
 export function isDestinationOwned(projectRoot, skillId, destinationPath, customStateDir, options = {}) {
   const scope = options.scope || 'project';
-  const state = scope === 'global'
+  const state = options.state || (scope === 'global'
     ? loadGlobalState(projectRoot, customStateDir)
-    : loadProjectState(projectRoot, customStateDir);
+    : loadProjectState(projectRoot, customStateDir));
   const entry = state.skills?.[skillId];
   if (!entry) {
     return false;

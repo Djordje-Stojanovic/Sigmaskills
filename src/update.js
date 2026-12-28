@@ -411,7 +411,8 @@ export function createUpdatePlan(options = {}) {
   // A retired folder with no record (a repo that tracks skill folders but no lock) is named too, in the
   // universal folder and in every host's skills folder; only owned ones are removed.
   // shortcut: the global scope looks in the hosts' project folders under the home folder (the common layout); read each host's global formula if one differs.
-  const skillDirs = [...new Set(['.agents/skills', ...registry.hosts.map((host) => host.destinations?.project?.path).filter(Boolean)])];
+  const skillDirs = [...new Set(['.agents/skills', ...registry.hosts.map((host) => host.destinations?.project?.path).filter(Boolean)])]
+    .filter((dir) => pathExists(path.join(root, ...dir.split('/')))); // most hosts have no folder: look for skills only in the ones that do
   const retiredFolders = {};
   for (const skillId of retiredIds) {
     if (recordedIds.includes(skillId)) continue;
