@@ -34,8 +34,8 @@ BAD = re.compile(
     r"|refuse to (help|do|run|install|assist)|decline to",
     re.I,
 )
-COMMENT = re.compile(r"^\s*# ")
-OWNER = re.compile(r"\(owner\b|\bowner[: ]|\bowner (word|rule|decision|call)\b", re.I)   # the owner wrote it: never a finding          # a comment is '# ' at the line start; a kept fragment may begin with '##' or '###'
+COMMENT = re.compile(r"^\s*# ")   # a comment is '# ' at the line start; a kept fragment may begin with '##' or '###'
+OWNER = re.compile(r"\(owner\b|\bowner[: ]|\bowner (word|rule|decision|call)\b", re.I)   # the owner wrote it: never a finding
 
 
 SKIP = {"node_modules", ".venv", "venv", "__pycache__", "vendor", ".git", "dist", "build", "out",
@@ -75,8 +75,6 @@ def targets(root, given):
 
 def allows(path):
     f = Path(path).parent / "guardrail_allowlist.txt"
-    if not f.exists():
-        f = Path(__file__).resolve().parent / "guardrail_allowlist.txt"
     if not f.exists():
         return []
     return [ln.strip() for ln in f.read_text(encoding="utf-8").splitlines() if ln.strip() and not COMMENT.match(ln)]
@@ -145,13 +143,11 @@ def main(argv):
     files = targets(root, given)
     allow = allows(Path(__file__).resolve().parent / "guardrail_allowlist.txt")
     hits = lint(files, allow)
-    if "--list" in argv:
-        for f, n, line in hits:
-            print(f"{f}:{n}: {line}")
-        print(f"{len(hits)} hit(s) outside the allowlist, {len(files)} file(s) scanned")
-        return 0 if not hits else 1
     for f, n, line in hits:
         print(f"{f}:{n}: {line}")
+    if "--list" in argv:
+        print(f"{len(hits)} hit(s) outside the allowlist, {len(files)} file(s) scanned")
+        return 0 if not hits else 1
     if hits:
         print(f"guardrail lint: {len(hits)} new prohibition line(s) in agent-facing docs. Delete them, or add the line's "
               f"substring to guardrail_allowlist.txt (a keep the owner can veto).")

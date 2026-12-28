@@ -59,6 +59,6 @@ def run(out, sha, n=None, from_k=None, remaining=False, detail=False):
     if start >= len(stream):
         return "-- end of the stream: nothing more in this look" + drill_note(lj) + "\n", 0
     chunks, nxt = W.window(stream, start, max(1, want - W.OVERHEAD), detail)   # the recap and the footer are part of the requested size
-    text = W.render_window(chunks, start, detail) + W.footer(stream, start, nxt, 0, detail=detail)
+    text = W.render_window(chunks, start, detail) + W.footer(stream, start, nxt, detail=detail)
     core.save_cursor(out, max(pos, nxt), lj.get("sha256", sha))
     return text, 0

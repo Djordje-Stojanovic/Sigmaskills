@@ -760,8 +760,6 @@ def counts(look, pairs, pri=94, title="Counts"):
 
 # ---------------------------------------------------------------- text structure
 HEAD_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
-SETEXT_RE = re.compile(r"^(=+|-+)\s*$")
-LIST_RE = re.compile(r"^\s*([-*+]|\d+[.)])\s+\S")
 TASK_RE = re.compile(r"^\s*[-*+]\s+\[( |x|X)\]")
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)[^)]*\)|https?://[^\s)>\]]+")
 # `key=12`, `key = 12 ms`, `key: 12` (a colon needs a space or quote after it, so `File.java:88` is not a pair); a unit only when it
@@ -785,7 +783,7 @@ def text_profile(look, text, pri=90, kind="Text"):
     for i, ln in enumerate(lines, 1):
         s = ln.strip()
         if rst:
-            if LIST_RE.match(ln):
+            if dl_textx.LISTITEM_RE.match(ln):
                 lists += 1
             continue
         if s.startswith("```") or s.startswith("~~~"):
@@ -798,9 +796,9 @@ def text_profile(look, text, pri=90, kind="Text"):
         m = HEAD_RE.match(ln)
         if m and m.group(2):
             heads.append([len(m.group(1)), m.group(2).strip(), i])
-        elif i > 1 and SETEXT_RE.match(ln) and lines[i - 2].strip() and not HEAD_RE.match(lines[i - 2]) and not LIST_RE.match(lines[i - 2]) and len(s) >= 3:
+        elif i > 1 and dl_textx.SETEXT_RE.match(ln) and lines[i - 2].strip() and not HEAD_RE.match(lines[i - 2]) and not dl_textx.LISTITEM_RE.match(lines[i - 2]) and len(s) >= 3:
             heads.append([1 if s[0] == "=" else 2, lines[i - 2].strip(), i - 1])
-        if LIST_RE.match(ln):
+        if dl_textx.LISTITEM_RE.match(ln):
             lists += 1
         t = TASK_RE.match(ln)
         if t:
@@ -897,7 +895,7 @@ def kv_numbers(look, lines, pri=60, max_keys=40, title="Numbers on key lines"):
                     b[2], b[4] = x, i
                 if x > b[3]:
                     b[3], b[5] = x, i
-    good = sorted(((k, u, a) for (k, u), a in acc.items() if a[0] >= 1), key=lambda t: (-t[2][0], t[0]))[:max_keys]
+    good = sorted(((k, u, a) for (k, u), a in acc.items()), key=lambda t: (-t[2][0], t[0]))[:max_keys]
     if not good:
         return {}
     rows = [f"{k}{(' (' + u + ')') if u else ''}: {fmt(a[0])}x, min {fmt(a[2])} (line {a[5]}), max {fmt(a[3])} (line {a[6]}), sum {fmt(a[1])}, mean {fmt(a[1] / a[0])}, first line {a[4]}" for k, u, a in good]
@@ -959,7 +957,6 @@ class Tree:
         self.tests, self.test_files = 0, set()
         self.env, self.consts, self.sql_tables = Counter(), {}, Counter()
         self.defs = self.classes = 0
-        self.longest_line = (0, "")
 
     def add(self, name, size, text=None):
         lines = None
@@ -1045,10 +1042,9 @@ def walk_stats(v):
     arrays = []
     leaves = []
     stack = [(v, "", 0)]
-    maxd = nest = 0
+    nest = 0
     while stack:
         x, path, d = stack.pop()
-        maxd = max(maxd, d)
         if isinstance(x, (dict, list)):
             nest = max(nest, d + 1)   # levels of objects and arrays: the top-level container is level 1
         if isinstance(x, dict):
@@ -1069,7 +1065,6 @@ def walk_stats(v):
             st["null" if x is None else "booleans" if isinstance(x, bool) else "numbers" if isinstance(x, (int, float)) else "strings" if isinstance(x, str) else "other values"] += 1
             if len(leaves) < 20000:
                 leaves.append((path or "(value)", x))
-    st["max depth"] = maxd
     st["nest depth"] = nest
     return st, arrays, leaves
 

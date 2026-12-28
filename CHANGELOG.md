@@ -43,6 +43,7 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 - Reverted `SigmaMusk` back to its pre-`0.39.4` version so the Musk workflow stays separate from standalone lean-coding rules. (#523)
 - Test suite: removed 6 duplicate or never-failing tests, and made the finance deadline, install lock and wizard tests steady on a busy machine. The finance self-test now fails if a fetch adds its setup time on top of its deadline.
 - A new `sigmaloop` loop file tells the run to delete, after merge, only the captures it made and can make again. The loop file, the owner's words, scorers, scripts, references, source footage, the accepted build and anything an issue or doc names stay; if unsure, the run keeps the file and says so.
+- Removed dead and duplicate code in the installer, the maintainer scripts and the skill scripts. `sigmadeeplook` loses `look.py selftest`: its fixtures left the repository earlier, so it could not run. The other commands stay the same.
 
 ## [0.39.4] — 2026-12-27
 

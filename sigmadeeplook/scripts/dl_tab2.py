@@ -10,6 +10,7 @@ import time
 
 import dl_core as core
 import dl_data as D
+from dl_varmeta import SAS_MAGIC
 
 
 def _rows_of_columns(cols_iter):
@@ -177,9 +178,6 @@ def look_stata(look):
     import dl_varmeta   # fix round 15: formats and value labels for --ask "format of variable X"
     dl_varmeta.attach(look, dl_varmeta.stata_meta(r, vl, val, dl), labels=False)
     look.step("Stata header, labels and rows", "pandas")
-
-
-SAS_MAGIC = bytes.fromhex("000000000000000000000000c2ea8160b31411cfbd92080009c7318c181f1011")
 
 
 def sas_header(head):

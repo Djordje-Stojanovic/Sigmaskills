@@ -17,7 +17,7 @@ import { runInstall } from './install-run.js';
 import { executeUninstall } from './uninstall.js';
 import { loadGlobalState, loadProjectState } from './state.js';
 import { formatSummary } from './report.js';
-import { isSearchChar } from './destination-items.js';
+import { isSearchChar, windowRows } from './destination-items.js';
 import { CATEGORIES } from './packs.js';
 
 /**
@@ -27,17 +27,11 @@ import { CATEGORIES } from './packs.js';
  * back to the line-by-line installer.
  */
 
+export { windowRows };
+
 const RESET = '\x1b[0m';
 const STEPS = ['What', 'Where', 'Review'];
 const TITLES = ['Pick packs to install', 'Pick where they go', 'Review and confirm'];
-
-/** Which rows scroll into view. Pure, so tests can check it. */
-export function windowRows(total, cursor, limit) {
-  if (total <= limit) return { start: 0, end: total };
-  let start = Math.max(0, cursor - Math.floor(limit / 2));
-  if (start + limit > total) start = total - limit;
-  return { start, end: start + limit };
-}
 
 /**
  * The packs the wizard shows: every multi-skill pack as itself, in registry order, under Packs,
@@ -521,9 +515,10 @@ export async function runWizard(params) {
   }
 
   /** The full SKILL.md of one skill: the bundled file, or the pack's pinned source (fetched once, then cached). */
-  function skillText(skill) {
+  async function skillText(skill) {
     if (skill.kind !== 'external') return fs.readFileSync(path.join(packageRoot, skill.id, 'SKILL.md'), 'utf8');
     previewFetcher ||= createSourceFetcher({ env });
+    await previewFetcher.warm([skill.source]);
     const dir = findSkillDirs(previewFetcher.fetch(skill.source).root).get(skill.id);
     if (!dir) throw new Error(`the source has no skill named ${skill.id}`);
     return fs.readFileSync(path.join(dir, 'SKILL.md'), 'utf8');
@@ -551,7 +546,7 @@ export async function runWizard(params) {
       paint();
       if (text === null) {
         try {
-          text = skillText(skill);
+          text = await skillText(skill);
         } catch (err) {
           text = `Could not load the text of ${skill.id}: ${String(err.message || err).split('\n')[0]}\n\nA pack skill needs the network the first time. Close with esc and try again.`;
         }

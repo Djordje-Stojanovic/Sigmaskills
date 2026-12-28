@@ -15,21 +15,17 @@ import argparse, pathlib, random, sys
 
 PRESETS = dict(A="Lab Report", B="Investor Letter", C="Magazine Long-Read", D="Narrative Non-fiction",
                E="Playful Explainer", F="Brutalist Data Zine")
-pymupdf = None
 
 
 def need_pymupdf():
-    global pymupdf
-    if pymupdf is None:
+    try:
+        import pymupdf as m
+    except ImportError:
         try:
-            import pymupdf as m
+            import fitz as m
         except ImportError:
-            try:
-                import fitz as m
-            except ImportError:
-                raise SystemExit("needs pymupdf: pip install pymupdf")
-        pymupdf = m
-    return pymupdf
+            raise SystemExit("needs pymupdf: pip install pymupdf")
+    return m
 
 
 def spread_of(p, n, first_left=False):

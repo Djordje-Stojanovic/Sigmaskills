@@ -9,7 +9,6 @@ import marshal
 import plistlib
 import struct
 import tarfile
-import time
 
 import dl_core as core
 import dl_util as U
@@ -262,13 +261,7 @@ def look_midi(look):
     m = parse_midi(raw)
     div = m["division"]
     tempo = m["tempos"][0][1] if m["tempos"] else 500000
-    secs = None
-    if not div & 0x8000:
-        secs, last_t, last_us, tempos = 0.0, 0, 500000, sorted(m["tempos"])
-        for t, us in tempos:
-            secs += (t - last_t) / div * last_us / 1e6
-            last_t, last_us = t, us
-        secs += (m["ticks"] - last_t) / div * last_us / 1e6
+    secs = midi_seconds(m["ticks"], div, m["tempos"])
     notes = sum(t["notes"] for t in m["tracks"])
     look.headline = f"Standard MIDI file: format {m['format']}, {len(m['tracks'])} tracks, {notes} notes" + (f", {secs:.1f} s" if secs is not None else "")
     look.fact("tracks", len(m["tracks"]))
@@ -467,7 +460,7 @@ def _text_runs(m, np):
 
 def _describe_int(col, width, prefix):
     vals = np_unique_small(col)
-    d = col.astype("int64") if width < 8 else col
+    d = col.astype("int64")
     inc = ""
     if len(d) > 1:
         dd = d[1:] - d[:-1]
@@ -560,8 +553,8 @@ def type_fields(m, s, np):
             if (col == 0).all():
                 fields.append((o, 2, "zero padding"))
             else:
-                vc = np.bincount(col.astype("int64"))[: 1 << 16] if col.max() < 1 << 16 else None
-                top = ", ".join(f"{k}:{int(vc[k])}" for k in np.argsort(-vc)[:6] if vc[k]) if (nd <= 12 and vc is not None) else ""
+                vc = np.bincount(col.astype("int64"))
+                top = ", ".join(f"{k}:{int(vc[k])}" for k in np.argsort(-vc)[:6] if vc[k]) if nd <= 12 else ""
                 fields.append((o, 2, f"uint16 {int(col.min())}..{int(col.max())}, {nd} distinct" + (f" (value:count {top})" if top else "")))
             o += 2
         else:

@@ -18,6 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkSource } from '../src/pack-discovery.js';
 import { createSourceFetcher } from '../src/pack-source.js';
+import { ascii } from './pack-text.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -93,7 +94,6 @@ try {
 }
 
 if (moves.length > 0 && !dryRun) {
-  const ascii = (text) => text.replace(/[\u0080-￿]/g, (ch) => `\\u${ch.charCodeAt(0).toString(16).padStart(4, '0')}`);
   const snapshot = path.join(ROOT, 'scripts', 'packs-snapshot.js');
   let snapshotText = fileFlag === -1 ? fs.readFileSync(snapshot, 'utf8') : '';
   for (const { source, revision, skills } of moves) {

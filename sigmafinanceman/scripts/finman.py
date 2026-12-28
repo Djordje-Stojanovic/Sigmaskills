@@ -140,11 +140,6 @@ def run_company(kind, f, args, peers=None, cache=None):
     raise SystemExit(f"unknown model: {kind}")
 
 
-def live(x, value, source):
-    """An input the user left out, filled from a live source."""
-    return x if x is not None else {"value": value, "source": source}
-
-
 def run_asset(cmd, args):
     """One model for an asset class that has no SEC filings. Returns (report, file stem)."""
     import fin_assets as A
@@ -196,7 +191,7 @@ def run_asset(cmd, args):
         cpi, url = D.fred("CPIAUCSL")
         ratio = D.history(args.peers) if args.peers else None
         r = A.no_yield(h, cpi, o, ratio)
-        return A.no_yield_report(args.target, h, f"FRED CPIAUCSL to {cpi[-1][0]}", r, args.peers or None, o), args.target.lower()
+        return A.no_yield_report(args.target, h, f"FRED CPIAUCSL to {cpi[-1][0]}", r, args.peers or None), args.target.lower()
     if cmd == "fund":
         if not args.peers or "fee" not in o:
             raise SystemExit("fund needs --peers BENCHMARK and --set fee=0.0003 (the expense ratio from the fact sheet)")

@@ -14,17 +14,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { buildTransform } from '../src/pack-transform.js';
+import { shortDescription } from './pack-text.js';
 
 const [kind, repoRoot, sourcePath = '', repo = ''] = process.argv.slice(2);
 if (!kind || !repoRoot) {
   console.error('usage: node scripts/pack-list.js <transform> <repo checkout> <source path> [repo name]');
   process.exit(1);
-}
-
-function shortDescription(text) {
-  const flat = String(text).replace(/\s+/g, ' ').trim();
-  const first = flat.split(/(?<=[.!?])\s/)[0];
-  return first.length > 150 ? `${first.slice(0, 147).trimEnd()}...` : first;
 }
 
 const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigmaskills-list-'));

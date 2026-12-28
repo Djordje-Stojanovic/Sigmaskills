@@ -123,17 +123,7 @@ def _pcx(raw, x, y, bottom):
     if not ((bpp == 8 and planes in (1, 3)) or (bpp * planes <= 8 and bpp in (1, 2, 4, 8))) or bpl * planes > 1 << 20:
         raise ValueError("PCX variant needs Pillow")
     need = bpl * planes * (y + 1)
-    data, pos, end = bytearray(), 128, len(raw) - (769 if i["has_vga_palette"] else 0)
-    while pos < end and len(data) < need:
-        b = raw[pos]
-        pos += 1
-        if b >= 0xC0:
-            if pos >= end:
-                break
-            data += raw[pos:pos + 1] * (b & 0x3F)
-            pos += 1
-        else:
-            data.append(b)
+    data = L.pcx_rle(raw, i, need)
     if len(data) < need:
         raise ValueError("the pixel data is cut short before this row")
     row = data[bpl * planes * y:bpl * planes * (y + 1)]

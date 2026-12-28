@@ -112,60 +112,33 @@ function sigmaLookingMigration(params) {
   const baseline = findBaseline(hashed, bundledBaselines);
   const customization = live.customization;
 
+  let kind;
+  let confidence = 'high';
   if ((owned || live.sigmaLooking) && customization?.status === 'malformed') {
-    return classified({
-      kind: 'malformed-custom',
-      migratable: true,
-      confidence: owned ? 'high' : 'low',
-      revision: hashed?.revision,
-      files: hashed?.files,
-      diff: vsUpstream,
-      customization,
-      ...extra,
-    });
+    kind = 'malformed-custom';
+    if (!owned) confidence = 'low';
+  } else if (baseline) {
+    kind = 'legacy';
+  } else if (owned) {
+    kind = 'changed';
+  } else if (live.sigmaLooking) {
+    kind = 'unverified';
+    confidence = 'low';
+  } else {
+    return null;
   }
 
-  if (baseline) {
-    return classified({
-      kind: 'legacy',
-      migratable: true,
-      confidence: 'high',
-      revision: hashed.revision,
-      files: hashed.files,
-      baselineRevision: baseline.revision,
-      diff: vsUpstream,
-      customization,
-      ...extra,
-    });
-  }
-
-  if (owned) {
-    return classified({
-      kind: 'changed',
-      migratable: true,
-      confidence: 'high',
-      revision: hashed?.revision,
-      files: hashed?.files,
-      diff: vsUpstream,
-      customization,
-      ...extra,
-    });
-  }
-
-  if (live.sigmaLooking) {
-    return classified({
-      kind: 'unverified',
-      migratable: true,
-      confidence: 'low',
-      revision: hashed?.revision,
-      files: hashed?.files,
-      diff: vsUpstream,
-      customization,
-      ...extra,
-    });
-  }
-
-  return null;
+  return classified({
+    kind,
+    migratable: true,
+    confidence,
+    revision: hashed?.revision,
+    files: hashed?.files,
+    ...(kind === 'legacy' && { baselineRevision: baseline.revision }),
+    diff: vsUpstream,
+    customization,
+    ...extra,
+  });
 }
 
 function classified(fields) {
@@ -238,22 +211,13 @@ export function classifySkillPath(params) {
       });
     }
 
-    const migrated = sigmaLookingMigration({
+    return sigmaLookingMigration({
       hashed,
       live,
       bundledFiles,
       bundledBaselines,
       owned: true,
       extra: { revision: hashed?.revision || sigmaRevision },
-    });
-    return migrated || classified({
-      kind: 'changed',
-      migratable: true,
-      confidence: 'high',
-      revision: hashed?.revision || sigmaRevision,
-      files: hashed?.files,
-      diff: diffSkillFiles(bundledFiles, hashed?.files || {}),
-      customization: live.customization,
     });
   }
 

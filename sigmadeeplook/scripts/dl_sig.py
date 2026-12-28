@@ -570,13 +570,6 @@ def sound_events_channels(look, chans, sr, bursts=True):
     tone_events_channels(look, chans, sr)
 
 
-def pcm16_to_floats(raw):
-    """Little-endian 16-bit PCM bytes -> array('f') in -1..1 (pure Python; numpy callers use frombuffer instead)."""
-    a = array.array("h")
-    a.frombytes(raw[:len(raw) // 2 * 2])
-    return array.array("f", (v / 32768.0 for v in a))
-
-
 def decode_ffmpeg(look, cap_s=1800, sr=8000, channels=1, stream=None):
     """The first `cap_s` seconds of the file's audio (stream number `stream` among the audio streams, default the first) as 16-bit samples at `sr`:
     -> (floats, sr), or ([floats of channel 1, channel 2, ...], sr) when `channels` is above 1, or None. Needs ffmpeg."""
@@ -595,11 +588,10 @@ def decode_ffmpeg(look, cap_s=1800, sr=8000, channels=1, stream=None):
         if channels == 1:
             return a.astype(np.float32) / 32768.0, sr
         return [a[k::channels].astype(np.float32) / 32768.0 for k in range(channels)], sr
-    if channels == 1:
-        return pcm16_to_floats(raw), sr
     a = array.array("h")
     a.frombytes(raw)
-    return [array.array("f", (v / 32768.0 for v in a[k::channels])) for k in range(channels)], sr
+    got = [array.array("f", (v / 32768.0 for v in a[k::channels])) for k in range(channels)]
+    return (got[0] if channels == 1 else got), sr
 
 
 def bursts_of_file(look, dur=None, cap_s=1800):

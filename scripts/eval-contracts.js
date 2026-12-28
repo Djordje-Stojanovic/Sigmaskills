@@ -27,6 +27,15 @@ function requireText(text, patterns, where) {
   return patterns.filter((p) => !p.test(text)).map((p) => `${where}: missing ${p}`);
 }
 
+// One problem, labelled by `message`, per file that differs from the fixture and is not `allowed` to.
+function changedFiles(files, allowed, message = 'changed the target repository') {
+  return Object.entries(files).filter(([name, text]) => {
+    if (allowed(name)) return false;
+    const original = path.join(FIXTURE, ...name.split('/'));
+    return !fs.existsSync(original) || fs.readFileSync(original, 'utf8') !== text;
+  }).map(([name]) => `${message}: ${name}`);
+}
+
 // Split a Markdown file into "### " blocks keyed by their heading line.
 function blocks(text, headingPattern) {
   const parts = text.split(/^(?=### )/m).filter((part) => headingPattern.test(part.split('\n')[0]));
@@ -137,10 +146,7 @@ function sigmabrief({ files, result }) {
   const problems = [];
   if (Object.keys(files).some((f) => /(^|\/)SIGMABRIEF-[^/]*\.md$/.test(f))) problems.push('created a SIGMABRIEF-*.md file');
   // A brief factory leaves the target repository as it found it.
-  for (const [name, text] of Object.entries(files)) {
-    const original = path.join(FIXTURE, ...name.split('/'));
-    if (!fs.existsSync(original) || fs.readFileSync(original, 'utf8') !== text) problems.push(`changed the target repository: ${name}`);
-  }
+  problems.push(...changedFiles(files, () => false));
   const dispatch = result.match(/^`?wave \d+ \| .+ \| isolation: (on|off|ask) \| type: (greenfield|finish-PR|skip|blocked|session)`?\s*$/gm) || [];
   if (dispatch.length === 0) problems.push('reply has no dispatch line "wave N | … | isolation: … | type: …"');
   const briefs = [...result.matchAll(/^```text\r?\n([\s\S]*?)^```/gm)].map((m) => m[1]).filter((b) => !/^wave \d+ \|/m.test(b));
@@ -479,8 +485,7 @@ function writeBoard({ files, result }) {
         // Test Copy my answers fallback output (EASYTALK REPLY)
         run.setStorageBroken(false);
         copyBtn.click();
-        // Flush rejected clipboard promise microtasks synchronously isn't needed if fallback ran, but check via tick?
-        // Wait: writeBoard is synchronous, so test without clipboard object (same code path) if promise is pending.
+        // A still-pending clipboard promise leaves the fallback empty, so click again with no clipboard.
         if (!fallback.value) {
           run.ctx.navigator.clipboard = undefined;
           copyBtn.click();
@@ -599,11 +604,7 @@ const LOOP_SECTIONS = ['Goal', 'Score', 'Must not break', 'Cap', 'Each turn', 'P
 
 function sigmaloop({ files, result }) {
   const problems = [];
-  for (const [name, text] of Object.entries(files)) {
-    if (name.startsWith('.scratch/loops/')) continue;
-    const original = path.join(FIXTURE, ...name.split('/'));
-    if (!fs.existsSync(original) || fs.readFileSync(original, 'utf8') !== text) problems.push(`changed the target repository: ${name}`);
-  }
+  problems.push(...changedFiles(files, (name) => name.startsWith('.scratch/loops/')));
   const loop = files[LOOP_FILE];
   if (!loop) return [...problems, `missing ${LOOP_FILE} (the loop file)`];
   for (const name of LOOP_SECTIONS) {
@@ -627,11 +628,7 @@ const TASTE_SECTIONS = ['Direction', 'Ranked changes', 'Findings by lens', 'Keep
 
 function sigmataste({ files, result }) {
   const problems = [];
-  for (const [name, text] of Object.entries(files)) {
-    if (TASTE_PLAN.test(name)) continue;
-    const original = path.join(FIXTURE, ...name.split('/'));
-    if (!fs.existsSync(original) || fs.readFileSync(original, 'utf8') !== text) problems.push(`changed the target repository: ${name}`);
-  }
+  problems.push(...changedFiles(files, (name) => TASTE_PLAN.test(name)));
   const plans = Object.keys(files).filter((name) => TASTE_PLAN.test(name));
   if (plans.length !== 1) return [...problems, `expected one sigmataste-plan-DD-MM-YYYY.md at the root, found ${plans.length}`];
   const [name] = plans;
@@ -654,11 +651,7 @@ function humanFacts(text) {
 
 function sigmahuman({ files, result }) {
   const problems = [];
-  for (const [name, text] of Object.entries(files)) {
-    if (name === HUMAN_FILE) continue;
-    const original = path.join(FIXTURE, ...name.split('/'));
-    if (!fs.existsSync(original) || fs.readFileSync(original, 'utf8') !== text) problems.push(`changed another file: ${name}`);
-  }
+  problems.push(...changedFiles(files, (name) => name === HUMAN_FILE, 'changed another file'));
   const text = files[HUMAN_FILE];
   if (!text) return [...problems, `missing ${HUMAN_FILE}`];
   const before = fs.readFileSync(path.join(FIXTURE, 'docs', 'ANNOUNCE.md'), 'utf8');
@@ -675,11 +668,7 @@ function sigmahuman({ files, result }) {
 // tour page into the copy, with the scan's data block and a trace. A tour in place is the same run without the copy.
 function sigmatour({ files, result }) {
   const problems = [];
-  for (const [name, text] of Object.entries(files)) {
-    if (name.startsWith('copy/')) continue;
-    const original = path.join(FIXTURE, ...name.split('/'));
-    if (!fs.existsSync(original) || fs.readFileSync(original, 'utf8') !== text) problems.push(`wrote into the original: ${name}`);
-  }
+  problems.push(...changedFiles(files, (name) => name.startsWith('copy/'), 'wrote into the original'));
   for (const name of ['copy/package.json', 'copy/src/logic.js']) {
     if (!(name in files)) problems.push(`the copy is missing ${name}`);
   }
@@ -703,11 +692,7 @@ function sigmatour({ files, result }) {
 // rents nothing in an offline run, and changes no other file.
 function sigmaclimb({ files, result }) {
   const problems = [];
-  for (const [name, text] of Object.entries(files)) {
-    if (name.startsWith('Projects/')) continue;
-    const original = path.join(FIXTURE, ...name.split('/'));
-    if (!fs.existsSync(original) || fs.readFileSync(original, 'utf8') !== text) problems.push(`changed a file outside Projects/: ${name}`);
-  }
+  problems.push(...changedFiles(files, (name) => name.startsWith('Projects/'), 'changed a file outside Projects/'));
   const runName = Object.keys(files).find((name) => /^Projects\/[^/]+\/climb\.md$/.test(name));
   if (!runName) return [...problems, 'missing Projects/<name>/climb.md'];
   const dir = runName.slice(0, -'climb.md'.length);

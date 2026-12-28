@@ -184,7 +184,6 @@ export class TerminalRenderer {
       !this.stdout.isTTY,
     );
     this.dynamic = Boolean(this.stdout.isTTY && !this.static && !this.noColor);
-    this.cursorHidden = false;
     this.paint = null;
     this.altScreen = false;
     this.cleaned = false;
@@ -236,7 +235,6 @@ export class TerminalRenderer {
   start() {
     if (this.dynamic) {
       this.stdout.write(`${ENTER_ALT_SCREEN}${HIDE_CURSOR}`);
-      this.cursorHidden = true;
       this.altScreen = true;
     }
   }
@@ -252,12 +250,6 @@ export class TerminalRenderer {
     if (this.altScreen) {
       this.stdout.write(`${LEAVE_ALT_SCREEN}${RESET}${SHOW_CURSOR}`);
       this.altScreen = false;
-      this.cursorHidden = false;
-      return;
-    }
-    if (this.cursorHidden) {
-      this.stdout.write(`${RESET}${SHOW_CURSOR}`);
-      this.cursorHidden = false;
     }
   }
 

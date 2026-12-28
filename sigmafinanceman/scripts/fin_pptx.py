@@ -57,13 +57,10 @@ def _title(slide, text, sub=None):
 def _style_chart(chart, legend=True, fmt="money", currency=None):
     chart.font.name, chart.font.size = FONT, Pt(12)
     chart.has_title = False   # the slide title names the chart
-    try:
-        chart.value_axis.tick_labels.number_format = _numfmt(fmt, currency)
-        chart.value_axis.tick_labels.number_format_is_linked = False
-        chart.value_axis.has_major_gridlines = True
-        chart.value_axis.major_gridlines.format.line.color.rgb = RGB["rule"]
-    except (AttributeError, ValueError):
-        pass
+    chart.value_axis.tick_labels.number_format = _numfmt(fmt, currency)
+    chart.value_axis.tick_labels.number_format_is_linked = False
+    chart.value_axis.has_major_gridlines = True
+    chart.value_axis.major_gridlines.format.line.color.rgb = RGB["rule"]
     chart.has_legend = legend
     if legend:
         chart.legend.position = XL_LEGEND_POSITION.TOP
@@ -103,10 +100,7 @@ def chart_slide(prs, c):
         cd.add_series("value", vis)
         ch = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_STACKED, x, y, w, h, cd).chart
         _style_chart(ch, False, fmt)
-        try:
-            ch.category_axis.tick_labels.font.size = Pt(10)
-        except (AttributeError, ValueError):
-            pass
+        ch.category_axis.tick_labels.font.size = Pt(10)
         ch.plots[0].gap_width = 60
         ch.series[0].format.fill.background()
         ch.series[0].format.line.fill.background()

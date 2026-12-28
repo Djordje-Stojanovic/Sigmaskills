@@ -65,27 +65,18 @@ export class KeyInput {
   push(key) {
     const waiter = this.waiters.shift();
     if (waiter) {
-      clearTimeout(waiter.timer);
-      waiter.resolve(key);
+      waiter(key);
     } else {
       this.queue.push(key);
     }
   }
 
-  next(timeoutMs) {
+  next() {
     if (this.queue.length > 0) return Promise.resolve(this.queue.shift());
     if (this.ended) return Promise.resolve({ name: 'eof' });
 
     return new Promise((resolve) => {
-      const waiter = { resolve, timer: null };
-      if (timeoutMs !== undefined) {
-        waiter.timer = setTimeout(() => {
-          const index = this.waiters.indexOf(waiter);
-          if (index !== -1) this.waiters.splice(index, 1);
-          resolve(null);
-        }, timeoutMs);
-      }
-      this.waiters.push(waiter);
+      this.waiters.push(resolve);
     });
   }
 
@@ -106,8 +97,7 @@ export class KeyInput {
     this.stdin.removeListener('error', this.onError);
     process.removeListener('SIGINT', this.onSigint);
     for (const waiter of this.waiters.splice(0)) {
-      clearTimeout(waiter.timer);
-      waiter.resolve({ name: 'eof' });
+      waiter({ name: 'eof' });
     }
     if (this.changedRawMode) {
       try {

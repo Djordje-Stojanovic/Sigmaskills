@@ -133,14 +133,6 @@ def assets(out):
     return ok
 
 
-def raises(fn):
-    try:
-        fn()
-    except SystemExit:
-        return True
-    return False
-
-
 def asset_review_cases():
     """The counterexamples from the release reviews for the non-company models: each failed before its fix."""
     import fin_assets as A
@@ -159,9 +151,9 @@ def asset_review_cases():
     v = A.venture({"founders": [{"name": "F", "shares": 10e6}], "safes": [{"name": "S", "amount": 1e6, "cap": 20e6, "type": "post"}],
                    "rounds": [{"name": "A", "pre_money": 5e6, "amount": 1e6}], "exits": [10e6]})
     ok &= check("Cap-only SAFE above the round's cap price converts at the round price: 2.5m shares", near(v["holders"]["S"]["shares"], 2.5e6, 1))
-    ok &= check("SAFE terms with no solution stop the run ($1.2m capped at $1m)", raises(lambda: A.venture(
+    ok &= check("SAFE terms with no solution stop the run ($1.2m capped at $1m)", stop_text(lambda: A.venture(
         {"founders": [{"name": "F", "shares": 1e6}], "safes": [{"name": "S", "amount": 1.2e6, "cap": 1e6, "type": "post"}],
-         "rounds": [{"name": "A", "pre_money": 5e6, "amount": 1e6}]})))
+         "rounds": [{"name": "A", "pre_money": 5e6, "amount": 1e6}]})) is not None)
     # the startup proof: no grants, so the free pool takes nothing; founders get 132.676m at 250m
     deal = {"founders": [{"name": "Founder A", "shares": 4.5e6}, {"name": "Founder B", "shares": 4.5e6}], "pool": 1e6,
             "safes": [{"name": "Angel SAFE", "amount": 750000, "cap": 8e6, "discount": 0.2, "type": "post"}],
@@ -809,7 +801,9 @@ def fetch_budget_checks(out):
             self._payload = payload
             self.headers = headers or {}
         def read(self, n=-1):
-            return self._payload if n is None or n < 0 else self._payload[:n]
+            end = len(self._payload) if n is None or n < 0 else n
+            chunk, self._payload = self._payload[:end], self._payload[end:]
+            return chunk
         def __enter__(self):
             return self
         def __exit__(self, *a):

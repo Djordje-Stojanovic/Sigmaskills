@@ -174,7 +174,6 @@ def look_3d(look):
                 look.flag("NOT-WATERTIGHT", "mesh", f"{stats['open_edges']} open edges", "volume, centre of mass and 3D-printing results are not meaningful")
         look.write_text("model.json", json.dumps({**stats, **extra}, indent=1), "mesh statistics", "json")
         render_views(look, tris)
-    look.ask_human("What do you need from this model: a check, a fix, a conversion, or pictures?", "Is the unit metres, millimetres or inches?")
 
 
 def validate_gltf(look, js, bufs):
@@ -305,8 +304,7 @@ VIEWS = [("front", 0, 0), ("right", 90, 0), ("back", 180, 0), ("left", 270, 0), 
 
 
 def render_views(look, tris):
-    """Six fixed views with a software painter's algorithm. Needs Pillow; numpy makes it fast."""
-    Image = None
+    """Six fixed views with a software painter's algorithm. Needs Pillow."""
     pil = look.mod("PIL")
     if not pil:
         look.skip("pictures of the model", "Pillow not importable" if not look.no_tools else "disabled by --no-tools", "PIL")
@@ -316,7 +314,6 @@ def render_views(look, tris):
         step = len(tris) // MAX_TRIS_RENDER + 1
         tris = tris[::step]
         look.flag("SAMPLED", "render", f"every {step}th triangle", "the render shows a sample of a very dense mesh")
-    np = look.mod("numpy")
     S = 640
     allv = [v for t in tris for v in t]
     cx = [(min(v[i] for v in allv) + max(v[i] for v in allv)) / 2 for i in range(3)]
