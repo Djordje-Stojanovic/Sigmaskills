@@ -165,6 +165,8 @@ A **pack** is a named group of skills. `--preset <pack>` installs all of it, and
 | `claude-plugins` | `claude-plugins-official`, `anthropic-plugins` |
 | `trading` | `claude-trading-skills`, `tradermonty` |
 | `frontend` | `adamholter`, `frontend-skill` |
+| `blender-arjun` | `arjun988` |
+| `blender-el4cteo` | `el4cteo` |
 | `nano-coding` | `nano`, `nanolize` |
 | `local` | `own` |
 | `core` | the global default: every Sigma skill and the whole Matt Pocock, tstack, Anatomy, Design Kit, Motion Kit, Engineering Kit and Frontend packs. `install --global --yes` with no pack, skill or `--all` installs it |

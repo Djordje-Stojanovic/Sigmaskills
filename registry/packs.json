@@ -4966,6 +4966,244 @@
       ]
     },
     {
+      "id": "blender-arjun",
+      "title": "Blender by arjun988",
+      "blurb": "16 selected Blender skills for animation, lighting, materials and art direction.",
+      "category": "Media",
+      "aliases": [
+        "arjun988"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "repo": "arjun988/blender-skills",
+          "path": ".claude/skills",
+          "ref": "a681018a9acf664e9e0d3a23f4581aa7e774fae0",
+          "licenses": [
+            "LICENSE"
+          ],
+          "skills": [
+            {
+              "id": "animation",
+              "description": "Game-ready animation in Blender including walk/run/idle cycles, combat, mechanical animation, camera animation, constraints, Graph Editor, and NLA..."
+            },
+            {
+              "id": "camera-cinematography",
+              "description": "Cinematic camera work in Blender including framing, lenses, composition, camera animation, and shot language beyond basic rendering setup via MCP."
+            },
+            {
+              "id": "character-artist",
+              "description": "AAA character modeling for human anatomy, stylization, facial topology, clothing, hair, and animation-ready meshes."
+            },
+            {
+              "id": "cloth-sim",
+              "description": "Garment blockout, cloth simulation, pin groups, and bake to shape keys or caches for characters and props in Blender via MCP."
+            },
+            {
+              "id": "compositing",
+              "description": "Blender compositor workflows for beauty stacks, render passes, color grade, glare, and delivery outputs via MCP."
+            },
+            {
+              "id": "dark-gritty-mood",
+              "description": "Dark, grim, gritty, rusty, abandoned, decayed, industrial, lonely, and melancholic mood direction for Blender."
+            },
+            {
+              "id": "hair-groom",
+              "description": "Hair and fur grooming in Blender using curves, particle hair, geometry nodes, and game hair-card workflows."
+            },
+            {
+              "id": "historical-worlds",
+              "description": "Historical and period world art direction for Blender including Western, pirate, samurai/ninja, Viking, ancient Egypt/Greece/Rome, Victorian, moder..."
+            },
+            {
+              "id": "lighting",
+              "description": "Cinematic and game lighting in Blender including three-point lighting, HDRI, horror lighting, volumetrics, rim lighting, and mood-driven illumination."
+            },
+            {
+              "id": "materials",
+              "description": "Blender PBR and stylized material creation for metal, wood, concrete, fabric, glass, dirt, rust, and procedural shaders."
+            },
+            {
+              "id": "physics-sim",
+              "description": "Rigid body, soft body, and destruction setups in Blender including constraints, cell fracture debris, and baked caches via MCP."
+            },
+            {
+              "id": "pixel-art-style",
+              "description": "Pixel-art and texel-constrained art direction for Blender assets destined for pixel rendering, low-res textures, or HD-2D-adjacent pixel reads."
+            },
+            {
+              "id": "qa-review",
+              "description": "Production QA gate for Blender assets using viewport screenshots, validation checklists, naming audits, and ship/no-ship verdicts via MCP."
+            },
+            {
+              "id": "realistic-style",
+              "description": "Photorealistic AAA art direction for Blender including photogrammetry cleanup, real-world scale, high-poly workflows, PBR accuracy, and scan optimi..."
+            },
+            {
+              "id": "rigging",
+              "description": "Production rigging in Blender with armatures, IK/FK, constraints, weight painting, mechanical rigs, facial rigs, and drivers."
+            },
+            {
+              "id": "vfx-fx",
+              "description": "Cinematic and game VFX in Blender including smoke, fire, particles, trails, and Geometry Nodes FX setups via MCP."
+            }
+          ],
+          "only": [
+            "animation",
+            "camera-cinematography",
+            "character-artist",
+            "cloth-sim",
+            "compositing",
+            "dark-gritty-mood",
+            "hair-groom",
+            "historical-worlds",
+            "lighting",
+            "materials",
+            "physics-sim",
+            "pixel-art-style",
+            "qa-review",
+            "realistic-style",
+            "rigging",
+            "vfx-fx"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blender-el4cteo",
+      "title": "Blender by el4cteo",
+      "blurb": "Blender workflows for modeling, rigging, rendering, optimization and export.",
+      "category": "Media",
+      "aliases": [
+        "el4cteo"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "repo": "el4cteo/blender-skills",
+          "path": "skills",
+          "ref": "d26a1324ab74b5e1b952b1f7d5e776231d3aae8e",
+          "licenses": [
+            "LICENSE"
+          ],
+          "skills": [
+            {
+              "id": "blender-addon-development",
+              "description": "Write or debug a Blender add-on or extension with an operator, panel, bpy.props, preferences or modal tools."
+            },
+            {
+              "id": "blender-animation",
+              "description": "Animate Blender objects and rigs with keyframes, F-curves, action slots and NLA clips."
+            },
+            {
+              "id": "blender-asset-qa",
+              "description": "Inspect a Blender mesh for z-fighting, floating parts, flipped normals, holes, UV defects, skin weights and missing textures."
+            },
+            {
+              "id": "blender-camera-framing",
+              "description": "Fit a new Blender camera or check shot framing across animation frames."
+            },
+            {
+              "id": "blender-character-rigging",
+              "description": "Build and fit Blender armatures, Rigify metarigs and game skeletons."
+            },
+            {
+              "id": "blender-clothing",
+              "description": "Make Blender clothing follow a character through poses and body morphs."
+            },
+            {
+              "id": "blender-compositing",
+              "description": "Finish a Blender render in the compositor."
+            },
+            {
+              "id": "blender-core",
+              "description": "Run bpy in Blender 5.2 LTS or 5.3 via MCP or headless CLI."
+            },
+            {
+              "id": "blender-environment-kits",
+              "description": "Build Blender terrain from noise or a heightmap, scatter trees and rocks by slope and height, export biome masks, or check modular wall and floor k..."
+            },
+            {
+              "id": "blender-export-pipelines",
+              "description": "Export assets to Unity, Unreal, Roblox, Godot or the web in FBX, glTF/GLB and USD."
+            },
+            {
+              "id": "blender-facial-shapekeys",
+              "description": "Set up Blender shape keys and facial rigs."
+            },
+            {
+              "id": "blender-game-optimization",
+              "description": "Reduce triangle count, draw calls and texture memory for Blender game assets."
+            },
+            {
+              "id": "blender-gaussian-splats",
+              "description": "Inspect and import 3D Gaussian splat scans from PLY or SPZ in Blender."
+            },
+            {
+              "id": "blender-geometry-nodes",
+              "description": "Build or debug Blender Geometry Nodes tools, procedural modifiers, fields and attributes."
+            },
+            {
+              "id": "blender-hair-grooming",
+              "description": "Groom hair, fur or a beard on a Blender surface."
+            },
+            {
+              "id": "blender-hardsurface-modeling",
+              "description": "Model hard-surface props, furniture, vehicles and mechanical parts in Blender."
+            },
+            {
+              "id": "blender-lighting-lookdev",
+              "description": "Set up Blender studio lighting, HDRI environments, three-point rigs, product backdrops and looping turntables."
+            },
+            {
+              "id": "blender-pbr-materials",
+              "description": "Build and texture Blender PBR materials."
+            },
+            {
+              "id": "blender-pipeline-automation",
+              "description": "Batch convert a folder of FBX, GLB, OBJ, USD or .blend files in headless Blender."
+            },
+            {
+              "id": "blender-rendering",
+              "description": "Render stills, animation frames or previews in Blender Cycles, EEVEE or Workbench."
+            },
+            {
+              "id": "blender-retopology-uv",
+              "description": "Retopologize a Blender sculpt or scan, unwrap UVs, pack islands, set texel density in px/m or prepare a lightmap."
+            },
+            {
+              "id": "blender-scene-setup",
+              "description": "Organize a Blender scene by units, naming conventions, origins and collections."
+            },
+            {
+              "id": "blender-sculpting",
+              "description": "Sculpt organic forms and creatures in Blender."
+            },
+            {
+              "id": "blender-simulation",
+              "description": "Simulate Blender cloth draping, rigid body collisions, soft fabric, hair dynamics, fluids or smoke."
+            },
+            {
+              "id": "blender-stylized-npr",
+              "description": "Create anime, cartoon or cel shading in Blender."
+            },
+            {
+              "id": "blender-texture-baking",
+              "description": "Bake a normal map, AO, curvature, thickness, ID or PBR texture set in Blender Cycles."
+            },
+            {
+              "id": "blender-video-editing",
+              "description": "Edit rendered shots, footage, music, titles and crossfades into an MP4 or image sequence in Blender's VSE."
+            },
+            {
+              "id": "blender-weather-fx",
+              "description": "Light a Blender sky for dawn, golden hour, sunset or a moonlit night with stars."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "local",
       "title": "Local",
       "blurb": "A folder of your own skills on this machine.",

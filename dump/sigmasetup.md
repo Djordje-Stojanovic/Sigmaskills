@@ -120,6 +120,26 @@ Source: [Djordje-Stojanovic/baoyu-skills](https://github.com/Djordje-Stojanovic/
 
 ---
 
+# File: references/packs/blender-arjun.md
+
+# Blender by arjun988
+
+Install the optional 16-skill selection from [arjun988/blender-skills](https://github.com/arjun988/blender-skills) with `sigmaskills install --pack blender-arjun --project .`. The installer copies the MIT license with each skill. It leaves Blender and MCP setup to the project.
+
+Animation, lighting, materials and art direction. Use a Blender MCP connection for interactive workflows. Other specialists mentioned upstream may be outside this selection.
+
+---
+
+# File: references/packs/blender-el4cteo.md
+
+# Blender by el4cteo
+
+Install the optional 28-skill selection from [el4cteo/blender-skills](https://github.com/el4cteo/blender-skills) with `sigmaskills install --pack blender-el4cteo --project .`. The installer copies the MIT license with each skill. It leaves Blender and MCP setup to the project.
+
+Modeling, rendering and export. Start with `blender-core` for headless Blender or an existing MCP connection.
+
+---
+
 # File: references/packs/caveman.md
 
 # Caveman pack setup

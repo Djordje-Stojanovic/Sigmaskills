@@ -20,11 +20,11 @@ function load(box, extra) {
   return loadPackCatalog({ catalog, packageRoot, homeDir: box.home, env: box.env });
 }
 
-test('packs: the registry lists the bundled Sigma pack and the forty-two outside packs', () => {
+test('packs: the registry lists the bundled Sigma pack and the forty-four outside packs', () => {
   const box = createSandbox();
   try {
     const packs = load(box);
-    assert.deepEqual(packs.packs.map((pack) => pack.id), ['sigma', 'mattpocock', 'threejs', 'hyperframes', 'minimax-h3', 'anthropic', 'design-md', 'last30days', 'financial-services', 'tstack', 'superpowers', 'impeccable', 'security-audit', 'anatomy', 'diagram-design', 'taste-skill', 'ponytail', 'anthropic-engineering', 'agent-skills', 'caveman', 'claude-red', 'dev-browser', 'emil-kowalski', 'marketingskills', 'linkedin', 'i-have-adhd', 'baoyu', 'gamedev', 'monorepo-doctor', 'design-kit', 'motion-kit', 'engineering-kit', 'threejs-graphics', 'threejs-games', 'pstack', 'karpathy', 'comfyui-nodes', 'claude-plugins', 'trading', 'frontend', 'nano-coding', 'local']);
+    assert.deepEqual(packs.packs.map((pack) => pack.id), ['sigma', 'mattpocock', 'threejs', 'hyperframes', 'minimax-h3', 'anthropic', 'design-md', 'last30days', 'financial-services', 'tstack', 'superpowers', 'impeccable', 'security-audit', 'anatomy', 'diagram-design', 'taste-skill', 'ponytail', 'anthropic-engineering', 'agent-skills', 'caveman', 'claude-red', 'dev-browser', 'emil-kowalski', 'marketingskills', 'linkedin', 'i-have-adhd', 'baoyu', 'gamedev', 'monorepo-doctor', 'design-kit', 'motion-kit', 'engineering-kit', 'threejs-graphics', 'threejs-games', 'pstack', 'karpathy', 'comfyui-nodes', 'claude-plugins', 'trading', 'frontend', 'nano-coding', 'blender-arjun', 'blender-el4cteo', 'local']);
     const sigma = findPack(packs, 'sigma');
     assert.equal(sigma.skills.length, catalog.skills.length);
     assert.ok(sigma.skills.every((skill) => skill.kind === 'bundled'));
@@ -39,6 +39,8 @@ test('packs: the registry lists the bundled Sigma pack and the forty-two outside
     assert.equal(findPack(packs, 'ponytail').skills.length, 7);
     for (const id of ['impeccable', 'security-audit', 'anatomy', 'diagram-design', 'taste-skill', 'frontend', 'nano-coding']) assert.equal(findPack(packs, id).skills.length, 1, id);
     assert.equal(findPack(packs, 'anatomy').skills[0].source.rootSkill, 'anatomy');
+    assert.equal(findPack(packs, 'arjun988').skills.length, 16);
+    assert.equal(findPack(packs, 'el4cteo').skills.length, 28);
     assert.equal(findPack(packs, 'nano').id, 'nano-coding');
     assert.deepEqual(findPack(packs, 'nano-coding').skills.map((skill) => skill.id), ['nano-coding']);
     assert.equal(findPack(packs, 'obra').id, 'superpowers');

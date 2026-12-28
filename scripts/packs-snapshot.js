@@ -286,6 +286,31 @@ const PACKS = [
     sources: [{ repo: 'NVlabs/nanolize', clone: 'nanolize', path: 'nano-skill', rootSkill: 'nano-coding', ref: 'ea6433f3a0481e274e93792c0ca027e27c7577f1', licenses: ['LICENSE'] }],
   },
   {
+    id: 'blender-arjun',
+    title: 'Blender by arjun988',
+    blurb: '16 selected Blender skills for animation, lighting, materials and art direction.',
+    category: 'Media',
+    aliases: ['arjun988'],
+    sources: [{
+      repo: 'arjun988/blender-skills', clone: 'arjun988', path: '.claude/skills',
+      ref: 'a681018a9acf664e9e0d3a23f4581aa7e774fae0', licenses: ['LICENSE'],
+      only: ['animation', 'camera-cinematography', 'character-artist', 'cloth-sim', 'compositing',
+        'dark-gritty-mood', 'hair-groom', 'historical-worlds', 'lighting', 'materials', 'physics-sim',
+        'pixel-art-style', 'qa-review', 'realistic-style', 'rigging', 'vfx-fx'],
+    }],
+  },
+  {
+    id: 'blender-el4cteo',
+    title: 'Blender by el4cteo',
+    blurb: 'Blender workflows for modeling, rigging, rendering, optimization and export.',
+    category: 'Media',
+    aliases: ['el4cteo'],
+    sources: [{
+      repo: 'el4cteo/blender-skills', clone: 'el4cteo', path: 'skills',
+      ref: 'd26a1324ab74b5e1b952b1f7d5e776231d3aae8e', licenses: ['LICENSE'],
+    }],
+  },
+  {
     id: 'local',
     title: 'Local',
     blurb: 'A folder of your own skills on this machine.',

@@ -34,6 +34,7 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ### Added
 
+- Optional Blender packs from arjun988 (16 selected skills) and el4cteo (28 skills). (#525)
 - `nano-coding` pack (`NVlabs/nanolize` `nano-skill/`), pinned to `ea6433f`, installable per project via `--pack nano-coding` / `install nano-coding`. (#523)
 
 ### Changed
