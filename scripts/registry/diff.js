@@ -1,5 +1,3 @@
-'use strict';
-
 /**
  * diff.js — normalized semantic diff between two attributed host registries,
  * with a safe/review classification. Description-only changes and safe

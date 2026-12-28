@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { execFileSync, execSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -11,7 +10,6 @@ import { runCli } from '../src/cli.js';
 import {
   UNIVERSAL_PROJECT_DESTINATION,
   listGlobalDestinationGroups,
-  listProjectDestinationGroups,
   loadHostRegistry,
 } from '../src/destinations.js';
 import { pathExists, recommendedLinkMethod } from '../src/links.js';
@@ -25,53 +23,17 @@ import {
 import { getProjectStateDir } from '../src/state.js';
 import { executeProjectInstall } from '../src/transaction.js';
 import { UNINSTALL_JOURNAL_FILENAME } from '../src/uninstall.js';
-import { packInto, installTarball } from './packed.js';
+import { installWrite, readState, skillDir } from './install-fixtures.js';
+import { createMockIo } from './pack-fixtures.js';
 
 const ROOT = findPackageRoot();
 const LINK_METHOD = recommendedLinkMethod();
-
-function createMockIo(env, extra = {}) {
-  let stdout = '';
-  let stderr = '';
-  return {
-    stdout: { write: (s) => { stdout += s; } },
-    stderr: { write: (s) => { stderr += s; } },
-    stdin: extra.stdin,
-    env,
-    getStdout: () => stdout,
-    getStderr: () => stderr,
-  };
-}
 
 function ttyStdin(line) {
   const stdin = new PassThrough();
   stdin.isTTY = true;
   setImmediate(() => stdin.end(`${line}\n`));
   return stdin;
-}
-
-function installWrite(projectRoot, skillId, extra = {}) {
-  return executeProjectInstall({
-    catalog: getCatalog(ROOT),
-    skillId,
-    projectRoot,
-    packageRoot: ROOT,
-    destinationGroups: listProjectDestinationGroups({
-      registry: loadHostRegistry(ROOT),
-      projectRoot,
-      env: {},
-    }),
-    selectedRoots: extra.selectedRoots || [UNIVERSAL_PROJECT_DESTINATION],
-    method: extra.method,
-  });
-}
-
-function skillDir(root, skillId, relativeRoot = UNIVERSAL_PROJECT_DESTINATION) {
-  return path.join(root, ...relativeRoot.split('/'), skillId);
-}
-
-function readState(root) {
-  return JSON.parse(fs.readFileSync(path.join(root, '.agents', '.sigmaskills', 'state.json'), 'utf8'));
 }
 
 function readLock(root) {
@@ -166,12 +128,12 @@ test('purge: cancellation and the wrong phrase write nothing', async () => {
     installWrite(projectRoot, 'sigmawrite');
     const dest = skillDir(projectRoot, 'sigmawrite');
 
-    const cancelIo = createMockIo({ ...process.env, CI: '' }, { stdin: ttyStdin('') });
+    const cancelIo = { ...createMockIo({ ...process.env, CI: '' }), stdin: ttyStdin('') };
     assert.equal(await runCli(['purge', '--project', projectRoot], cancelIo), 1);
     assert.match(cancelIo.getStderr(), /cancel/i);
     assert.equal(pathExists(dest), true);
 
-    const wrongIo = createMockIo({ ...process.env, CI: '' }, { stdin: ttyStdin('purge please') });
+    const wrongIo = { ...createMockIo({ ...process.env, CI: '' }), stdin: ttyStdin('purge please') };
     assert.equal(await runCli(['purge', '--project', projectRoot], wrongIo), 1);
     assert.match(wrongIo.getStderr(), /phrase|confirm/i);
     assert.equal(pathExists(dest), true);
@@ -374,90 +336,3 @@ test('purge: crash during quarantine restores live trees; crash after quarantine
     fs.rmSync(projectRoot, { recursive: true, force: true });
   }
 });
-
-test('packed CLI covers cancellation, wrong phrase, crash retry, and complete purge', () => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-pack-purge-'));
-  try {
-    const tarballFileName = packInto(tmpDir);
-    const tarballPath = path.join(tmpDir, tarballFileName);
-    const appDir = path.join(tmpDir, 'test-app');
-    fs.mkdirSync(appDir, { recursive: true });
-    installTarball(appDir, tarballPath);
-    const installedBin = path.join(appDir, 'node_modules', '@djordje-stojanovic', 'sigmaskills', 'bin', 'sigmaskills.js');
-    const packedRoot = path.join(appDir, 'node_modules', '@djordje-stojanovic', 'sigmaskills');
-    const listed = execFileSync('tar', ['-tf', tarballFileName], { cwd: tmpDir, encoding: 'utf8' });
-    assert.match(listed, /package\/src\/purge\.js/);
-
-    const project = path.join(tmpDir, 'proj');
-    execFileSync('node', [installedBin, 'install', 'sigmawrite', '--project', project], {
-      cwd: appDir,
-      encoding: 'utf8',
-    });
-    const dest = path.join(project, '.agents', 'skills', 'sigmawrite');
-    const stranger = path.join(project, '.claude', 'skills', 'sigmawrite');
-    fs.mkdirSync(stranger, { recursive: true });
-    fs.writeFileSync(path.join(stranger, 'leave-me.txt'), 'unrelated', 'utf8');
-
-    try {
-      execFileSync('node', [installedBin, 'purge', '--confirm-purge=', '--project', project], {
-        cwd: appDir,
-        encoding: 'utf8',
-      });
-      assert.fail('expected packed cancellation');
-    } catch (err) {
-      assert.match(String(err.stderr || err.message), /cancel/i);
-    }
-    assert.equal(pathExists(dest), true);
-
-    try {
-      execFileSync(
-        'node',
-        [installedBin, 'purge', '--confirm-purge', 'wrong phrase', '--project', project],
-        { cwd: appDir, encoding: 'utf8' },
-      );
-      assert.fail('expected packed wrong phrase');
-    } catch (err) {
-      assert.match(String(err.stderr || err.message), /phrase|confirm/i);
-    }
-    assert.equal(pathExists(dest), true);
-
-    const packedPurge = pathToFileURLSafe(path.join(packedRoot, 'src', 'purge.js'));
-    const packedCatalog = pathToFileURLSafe(path.join(packedRoot, 'src', 'catalog.js'));
-    execFileSync(process.execPath, ['--input-type=module', '-e', `
-      import { getCatalog } from ${JSON.stringify(packedCatalog)};
-      import { executePurge, PURGE_CONFIRMATION_PHRASE } from ${JSON.stringify(packedPurge)};
-      const packageRoot = ${JSON.stringify(packedRoot)};
-      try {
-        executePurge({
-          catalog: getCatalog(packageRoot),
-          projectRoot: ${JSON.stringify(project)},
-          packageRoot,
-          confirmPurge: PURGE_CONFIRMATION_PHRASE,
-          afterQuarantine: () => { throw new Error('packed crash point'); },
-        });
-      } catch (err) {
-        if (!String(err.message).includes('packed crash point')) throw err;
-      }
-    `], { cwd: appDir, encoding: 'utf8' });
-    assert.equal(pathExists(path.join(project, '.agents', '.sigmaskills', PURGE_QUARANTINE_DIRNAME)), true);
-
-    execFileSync(
-      'node',
-      [installedBin, 'purge', '--confirm-purge', PURGE_CONFIRMATION_PHRASE, '--project', project],
-      { cwd: appDir, encoding: 'utf8' },
-    );
-    assert.equal(pathExists(dest), false);
-    assert.equal(fs.readFileSync(path.join(stranger, 'leave-me.txt'), 'utf8'), 'unrelated');
-    assert.equal(pathExists(path.join(project, '.agents', '.sigmaskills', 'state.json')), false);
-    assert.equal(pathExists(path.join(project, 'skills-lock.json')), false);
-    assert.ok(fs.existsSync(path.join(packedRoot, 'src', 'purge.js')));
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
-  }
-});
-
-function pathToFileURLSafe(filePath) {
-  const abs = path.resolve(filePath);
-  const posixPath = abs.replace(/\\/g, '/');
-  return posixPath.startsWith('/') ? `file://${posixPath}` : `file:///${posixPath}`;
-}

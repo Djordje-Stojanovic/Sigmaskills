@@ -1,5 +1,3 @@
-'use strict';
-
 /**
  * sync.js — deterministic registry synchronization command.
  *
@@ -35,10 +33,10 @@ const FIXTURE_PATH = path.join(ROOT, 'test', 'fixtures', 'vercel-skills', 'src',
 const PIN_PATH = path.join(REGISTRY_DIR, 'source.json');
 const SNAPSHOT_PATH = path.join(REGISTRY_DIR, 'agent-hosts.json');
 
-const REVISION_PATTERN = /^[0-9a-f]{40}$/;
+export const REVISION_PATTERN = /^[0-9a-f]{40}$/;
 const SHA256_PATTERN = /^[0-9a-f]{64}$/;
 
-function sha256(text) {
+export function sha256(text) {
   return crypto.createHash('sha256').update(text, 'utf8').digest('hex');
 }
 

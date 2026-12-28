@@ -10,6 +10,8 @@ import struct
 import zipfile
 from xml.sax.saxutils import escape
 
+from dl_xl import cell_name
+
 ERRORS = {0x00: "#NULL!", 0x07: "#DIV/0!", 0x0F: "#VALUE!", 0x17: "#REF!", 0x1D: "#NAME?", 0x24: "#NUM!", 0x2A: "#N/A", 0x2B: "#GETTING_DATA"}
 REC_CELLS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}
 MAX_CELLS = 5_000_000
@@ -132,14 +134,6 @@ def read_cells(data, sst):
     return cells, formulas
 
 
-def col_letters(c):
-    s, n = "", c + 1
-    while n:
-        n, k = divmod(n - 1, 26)
-        s = chr(65 + k) + s
-    return s
-
-
 def _num(x):
     return repr(int(x)) if x == int(x) and abs(x) < 1e15 else repr(x)
 
@@ -152,7 +146,7 @@ def sheet_xml(cells):
     for r in sorted(rows):
         out.append(f'<row r="{r + 1}">')
         for c, (kind, val) in sorted(rows[r]):
-            ref = f"{col_letters(c)}{r + 1}"
+            ref = cell_name(r, c)
             f = "<f></f>" if kind.endswith("f") and len(kind) == 2 else ""
             k = kind[0]
             if k == "n":

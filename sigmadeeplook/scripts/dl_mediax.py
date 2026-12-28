@@ -12,6 +12,7 @@ import statistics
 from pathlib import Path
 
 import dl_core as core
+import dl_mmeta
 import dl_util as U
 
 
@@ -19,7 +20,6 @@ import dl_util as U
 def stream_tones(look, probe, always=False):
     """One line with the strongest steady frequency (and the tone bursts) of EVERY audio stream, each named by its container id (PID, track id or
     stream number): a file with two audio tracks carries two different sounds. Prints for a file with 2 or more audio streams, or when a stream is tonal."""
-    import dl_mmeta
     import dl_sig
     streams = [x for x in (probe or {}).get("streams", []) if x.get("codec_type") == "audio"]
     if not streams or not look.tool("ffmpeg"):
@@ -56,25 +56,18 @@ def runs(events, gap=1.5):
     return [tuple(r) for r in out]
 
 
-def _secs(x):
-    try:
-        return float(x)
-    except (TypeError, ValueError):
-        return None
-
-
 def video_clock(probe):
     """The clocks of a video file from the full ffprobe JSON -> {"container": start of the container, "first_frame": start of the first video stream, both in
     container seconds; "offset": first_frame - container; "streams": [(index, kind, start)]}. ffmpeg's own times (black, frozen and silent spans) count from the
     container start, so a span at 0.0 s there starts `offset` seconds before the first video frame. A start that ffprobe does not give is 0."""
     fmt = (probe or {}).get("format") or {}
     streams = (probe or {}).get("streams") or []
-    starts = [(s.get("index"), s.get("codec_type"), _secs(s.get("start_time"))) for s in streams]
-    cs = _secs(fmt.get("start_time"))
+    starts = [(s.get("index"), s.get("codec_type"), dl_mmeta.secs(s.get("start_time"))) for s in streams]
+    cs = dl_mmeta.secs(fmt.get("start_time"))
     if cs is None:
         cs = min([t for _, _, t in starts if t is not None] or [0.0])
     v = next((s for s in streams if s.get("codec_type") == "video" and not (s.get("disposition") or {}).get("attached_pic")), None)
-    vs = _secs(v.get("start_time")) if v else None
+    vs = dl_mmeta.secs(v.get("start_time")) if v else None
     ff = vs if vs is not None else cs
     return {"container": cs, "first_frame": ff, "offset": ff - cs, "streams": [(i, k, t if t is not None else 0.0) for i, k, t in starts]}
 
@@ -267,8 +260,6 @@ def faces_row(look):
     import dl_models
     if not dl_models.have_model("yunet"):
         look.skip("faces in the frames (YuNet)", "the YuNet face model is not on this machine" if not look.no_tools else "disabled by --no-tools", "yunet")
-        return False
-    return True
 
 
 def quiet_models():

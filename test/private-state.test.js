@@ -5,44 +5,17 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { getCatalog, findPackageRoot } from '../src/catalog.js';
-import {
-  UNIVERSAL_PROJECT_DESTINATION,
-  listProjectDestinationGroups,
-  loadHostRegistry,
-} from '../src/destinations.js';
 import { pathExists } from '../src/links.js';
 import { executePurge, PURGE_CONFIRMATION_PHRASE } from '../src/purge.js';
 import {
-} from '../src/status.js';
-import {
-  getGlobalStateDir,
   getProjectStateDir,
   PRIVATE_STATE_DIRNAME,
 } from '../src/state.js';
-import { executeProjectInstall } from '../src/transaction.js';
 import { executeUninstall } from '../src/uninstall.js';
 import { executeUpdate } from '../src/update.js';
+import { installWrite, skillDir } from './install-fixtures.js';
 
 const ROOT = findPackageRoot();
-
-function installWrite(projectRoot, skillId) {
-  return executeProjectInstall({
-    catalog: getCatalog(ROOT),
-    skillId,
-    projectRoot,
-    packageRoot: ROOT,
-    destinationGroups: listProjectDestinationGroups({
-      registry: loadHostRegistry(ROOT),
-      projectRoot,
-      env: {},
-    }),
-    selectedRoots: [UNIVERSAL_PROJECT_DESTINATION],
-  });
-}
-
-function skillDir(root, skillId) {
-  return path.join(root, ...UNIVERSAL_PROJECT_DESTINATION.split('/'), skillId);
-}
 
 function forceBackup(projectRoot, skillId, text) {
   fs.writeFileSync(path.join(skillDir(projectRoot, skillId), 'local-keep.txt'), text, 'utf8');
@@ -93,15 +66,6 @@ test('private state: git add -A after install and backup stages only skills and 
     }
   } finally {
     fs.rmSync(projectRoot, { recursive: true, force: true });
-  }
-});
-
-test('private state: global state lives in its own ignored folder too', () => {
-  const homeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-private-home-'));
-  try {
-    assert.equal(getGlobalStateDir(homeDir), path.join(homeDir, '.agents', PRIVATE_STATE_DIRNAME));
-  } finally {
-    fs.rmSync(homeDir, { recursive: true, force: true });
   }
 });
 

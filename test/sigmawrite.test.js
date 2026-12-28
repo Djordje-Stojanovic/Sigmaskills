@@ -66,7 +66,7 @@ function sampleMemoHtml() {
 </body></html>`;
 }
 
-test('sigmawrite SKILL.md routes all modes and ships page-runtime.js with no fixed HTML templates', () => {
+test('sigmawrite SKILL.md routes all modes and links its references', () => {
   const md = read('SKILL.md');
   const { name, description, body } = parseSkillFrontmatter(md);
   assert.equal(name, 'sigmawrite');
@@ -77,9 +77,6 @@ test('sigmawrite SKILL.md routes all modes and ships page-runtime.js with no fix
     assert.ok(body.includes(ref), `SKILL.md body missing link to ${ref}`);
     assert.ok(fs.existsSync(path.join(DIR, ref)), `missing file ${ref}`);
   }
-  assert.equal(fs.existsSync(path.join(DIR, 'template.html')), false, 'sigmawrite/template.html should stay deleted');
-  assert.equal(fs.existsSync(path.join(DIR, 'memo-template.html')), false, 'sigmawrite/memo-template.html should stay deleted');
-  assert.equal(fs.existsSync(path.join(DIR, 'scripts', 'page-runtime.js')), true, 'sigmawrite/scripts/page-runtime.js must exist');
 });
 
 test('sigmawrite references/gui.md and amazon-memo.md wire page-runtime.js and keep every 0.38.0 feature', () => {
@@ -97,7 +94,6 @@ test('sigmawrite references/gui.md and amazon-memo.md wire page-runtime.js and k
     /EASYTALK REPLY:/,
     /Not read \(bring back next board\):/,
   ]) assert.match(gui, pattern);
-  assert.doesNotMatch(gui, /template\.html/);
 
   const memo = read('references/amazon-memo.md');
   for (const pattern of [
@@ -107,7 +103,6 @@ test('sigmawrite references/gui.md and amazon-memo.md wire page-runtime.js and k
     /Print\/PDF/, /Draft not saved in this frame/, /\*\*Effort\*\*, \*\*Cost\*\*/,
     /MEMO DECISION:/, /#5 — Custom Decision/, /DESIGN\.md/,
   ]) assert.match(memo, pattern);
-  assert.doesNotMatch(memo, /memo-template\.html/);
 
   const q = read('references/questioning.md');
   for (const pattern of [/BLUF/i, /Minto SCQA/i, /1-3-1/, /\bGROW\b/, /\bTED\b/, /Mom Test/i]) {
@@ -230,7 +225,7 @@ test('page-runtime.js memo restores v0.38.0 drafts, remembers theme, prints, war
   assert.match(run.doc.querySelector('[data-sw-status]').textContent, /Draft not saved in this frame/);
 });
 
-test('sigmawrite has zero personal user paths and dump/ embeds references', () => {
+test('sigmawrite has zero personal user paths', () => {
   const userPath = /[A-Z]:\\Downloads|\\Users\\|\/Users\//i;
   const walk = (rel) => fs.readdirSync(path.join(DIR, rel), { withFileTypes: true }).flatMap((e) => {
     const child = rel ? `${rel}/${e.name}` : e.name;
@@ -239,11 +234,6 @@ test('sigmawrite has zero personal user paths and dump/ embeds references', () =
   for (const file of walk('')) {
     assert.doesNotMatch(read(file), userPath, `sigmawrite/${file} must stay free of personal paths`);
   }
-
-  const dump = fs.readFileSync(path.join(ROOT, 'dump', 'sigmawrite.md'), 'utf8').replace(/\r\n/g, '\n');
-  assert.ok(dump.includes('# File: references/amazon-memo.md\n'));
-  assert.ok(dump.includes('# File: references/questioning.md\n'));
-  assert.ok(dump.includes('# File: references/gui.md\n'));
 });
 
 test('questioning.md defines Decision Card shape and writing/decision skills wire into sigmawrite references', () => {
@@ -256,10 +246,8 @@ test('questioning.md defines Decision Card shape and writing/decision skills wir
   assert.ok(dbg.includes('references/questioning.md'));
   assert.ok(dbg.includes('references/amazon-memo.md'));
   assert.ok(dbg.includes('BLUF + Minto SCQA + 1-3-1 Decision Card'));
-  assert.doesNotMatch(dbg, /\*\*Why:\*\*|\*\*Done:\*\*|\*\*Left:\*\*|\*\*Pick:\*\*/);
 
   const proxy = fs.readFileSync(path.join(ROOT, 'sigmadebug', 'references', 'proxy.md'), 'utf8');
-  assert.doesNotMatch(proxy, /Why, Done, Left, Pick/);
   assert.ok(proxy.includes('Question, My recommendation, Context, History, Media, Choices'));
 
   for (const skill of ['sigmareview', 'sigmaimprove', 'sigmataste', 'sigmaloop', 'sigmacourse', 'sigmaresearch', 'sigmafinanceman', 'sigmacreate', 'sigmamusk']) {

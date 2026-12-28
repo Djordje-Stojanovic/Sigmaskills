@@ -66,6 +66,7 @@ test('sigmaask: the scan finds hosts, installs, retired skills, duplicates and s
     assert.match(out, /^project copies shadow global ones: 1 \(grill-me\)/m);
     assert.match(out, /^other skills \(in no pack\): 1: my-own-skill/m);
 
+    assert.match(run(home, home), /^duplicate: sigmareview ×2 /m); // run from the home folder
     const ask = run(home, project, 'pptx', 'slides');
     assert.match(ask, /^ {2}pptx \[anthropic\] .*\| not installed$/m);
     assert.match(ask, /install: npx @djordje-stojanovic\/sigmaskills install <id> --global --yes/);

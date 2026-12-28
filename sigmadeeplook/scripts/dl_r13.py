@@ -16,17 +16,12 @@ from collections import Counter
 from pathlib import Path
 
 import dl_textx
+from dl_prof import short_id
 
 READ_CAP = 8 << 20
-TABLE_WORDS = re.compile(r"(?i)\b(?:column|field|row|record|cell|sheet|table)s?\b")
 
 
 QUOTED = re.compile(r"'[^'\n]{1,80}'|\"[^\"\n]{1,80}\"|\u201c[^\u201d\n]{1,80}\u201d|\u2018[^\u2019\n]{1,80}\u2019")
-
-
-def sid(v, n=60):
-    from dl_prof import short_id
-    return short_id(v, n, 200)
 
 
 # ---------------------------------------------------------------- link and anchor definitions
@@ -78,7 +73,7 @@ def defs(lines, fam):
 
 
 def span(ds):
-    return f"{len(ds):,}; first '{sid(ds[0][1])}' (line {ds[0][0]}), last '{sid(ds[-1][1])}' (line {ds[-1][0]})"
+    return f"{len(ds):,}; first '{short_id(ds[0][1], 60, 200)}' (line {ds[0][0]}), last '{short_id(ds[-1][1], 60, 200)}' (line {ds[-1][0]})"
 
 
 def anchor_line(look, lines, pri):
@@ -112,7 +107,7 @@ def anchor_answer(q, lj):
     """`--ask "the last explicit target"` (also first, and how many): over every line of the file, with the same reader as the step 1 line."""
     import dl_wordcount
     bare = QUOTED.sub(" ", q)   # what the question puts in quotes is a sample or a word to count, not a noun of the question
-    if not NOUN.search(bare) or not (FIRST.search(q) or LAST.search(q) or COUNTQ.search(q)) or TABLE_WORDS.search(bare) or dl_wordcount.parse(q):
+    if not NOUN.search(bare) or not (FIRST.search(q) or LAST.search(q) or COUNTQ.search(q)) or dl_wordcount.TABLE_WORDS.search(bare) or dl_wordcount.parse(q):
         return None
     if Path(lj.get("file") or "").suffix.lower() not in EXT:
         return None
@@ -322,6 +317,6 @@ def gpkg_line(rows):
     note = {"features": " (feature layers)", "attributes": " (attribute tables)"}
     counts = ", ".join(f"{k or '(none)'} {v}{note.get(k, '')}" for k, v in kinds.most_common())
     if len(rows) <= 25:
-        listing = "; ".join(f"{n} {t}" + (f" '{sid(i, 30)}'" if i and i != n else "") for n, t, i in rows)
+        listing = "; ".join(f"{n} {t}" + (f" '{short_id(i, 30, 200)}'" if i and i != n else "") for n, t, i in rows)
         return f"GeoPackage contents (gpkg_contents, {len(rows)} rows; table_name data_type, 'identifier' when it differs): {listing}. Rows per data_type: {counts}."
     return f"GeoPackage contents (gpkg_contents, {len(rows):,} rows): rows per data_type: {counts}."

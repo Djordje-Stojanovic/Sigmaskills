@@ -1,5 +1,3 @@
-'use strict';
-
 /**
  * Guarded Agent Host registry pull-request automation.
  *
@@ -12,12 +10,13 @@
  * blocked for owner review.
  */
 
-import crypto from 'node:crypto';
 import { parseAgents } from './parse.js';
 import { buildSnapshot, normalizeHost } from './normalize.js';
 import { validateSnapshot } from './validate.js';
 import { diffSnapshots } from './diff.js';
 import { bumpSemver, CHECKOUT_ACTION_PIN, SETUP_NODE_ACTION_PIN } from '../release.js';
+import { jobPermissions, parsePerms } from '../release-publication.js';
+import { REVISION_PATTERN, sha256 } from './sync.js';
 
 export const REGISTRY_SYNC_WORKFLOW_FILE = 'registry-sync.yml';
 export const GENERATED_BRANCH_PREFIX = 'registry/sync-';
@@ -27,16 +26,11 @@ export const REGISTRY_ALLOWLIST = Object.freeze([
   'test/fixtures/vercel-skills/src/agents.ts',
 ]);
 
-const REVISION_PATTERN = /^[0-9a-f]{40}$/;
 const BLOCKED_MUTATIONS = Object.freeze({
   closeUnrelatedIssues: false,
   closeUnrelatedPullRequests: false,
   deleteUnrelatedBranches: false,
 });
-
-function sha256(text) {
-  return crypto.createHash('sha256').update(text, 'utf8').digest('hex');
-}
 
 function posixPath(file) {
   return String(file || '').replace(/\\/g, '/');
@@ -213,14 +207,13 @@ export function planGeneratedBranchCleanup({ dryRun = true, branches = [], prote
   const protectedSet = new Set(protectedRefs);
   const wouldDelete = [];
   const refused = [];
-  for (const branch of branches) {
-    const name = branch.name;
+  // A branch both local and on origin is listed twice; it is deleted once.
+  for (const name of new Set(branches.map((branch) => branch.name))) {
     if (protectedSet.has(name)) {
       refused.push({ name, reason: 'protected' });
       continue;
     }
-    const generated = branch.generated === true || name.startsWith(GENERATED_BRANCH_PREFIX);
-    if (!generated || !name.startsWith(GENERATED_BRANCH_PREFIX)) {
+    if (!name.startsWith(GENERATED_BRANCH_PREFIX)) {
       refused.push({ name, reason: 'not-generated' });
       continue;
     }
@@ -371,23 +364,13 @@ export function inspectRegistrySyncWorkflow(yaml) {
     errors.push('workflow default permissions must be empty');
   }
 
-  const parsePerms = (block) => {
-    const perms = {};
-    for (const line of String(block || '').split(/\n/)) {
-      const match = line.match(/^\s+([a-z-]+):\s+(\w+)\s*$/);
-      if (match) perms[match[1]] = match[2];
-    }
-    return perms;
-  };
-  const generateMatch = text.match(/generate:[\s\S]*?permissions:\s*\n((?:\s{6,}[^\n]+\n)+)/);
-  const generate = { permissions: parsePerms(generateMatch ? generateMatch[1] : '') };
+  const generate = { permissions: jobPermissions(text, 'generate') };
   if (generate.permissions.contents !== 'write') errors.push('generate job must use contents: write');
   if (generate.permissions['pull-requests'] !== 'write') errors.push('generate job must use pull-requests: write');
   if (generate.permissions.issues) errors.push('generate job must not receive issues write');
   if (generate.permissions['id-token']) errors.push('generate job must not receive id-token');
 
-  const autoMergeMatch = text.match(/auto-merge:[\s\S]*?permissions:\s*\n((?:\s{6,}[^\n]+\n)+)/);
-  const autoMerge = { permissions: parsePerms(autoMergeMatch ? autoMergeMatch[1] : '') };
+  const autoMerge = { permissions: jobPermissions(text, 'auto-merge') };
   if (autoMerge.permissions.contents !== 'write') errors.push('auto-merge job must use contents: write');
   if (autoMerge.permissions['pull-requests'] !== 'write') errors.push('auto-merge job must use pull-requests: write');
   if (autoMerge.permissions['id-token'] !== 'write') errors.push('auto-merge job must use id-token: write');
@@ -423,13 +406,11 @@ export async function executeRegistryAutoMerge(args, io = {}) {
   }
 
   const expectedHead = args.expectedHead;
-  const currentDefaultSha = io.currentDefaultSha ? await io.currentDefaultSha() : expectedHead;
-  const concurrentRun = io.hasConcurrentRun ? await io.hasConcurrentRun() : false;
-  const fromTrustedWorkflow = io.fromTrustedWorkflow ? await io.fromTrustedWorkflow() : false;
-  const defaultBranchProtected = io.defaultBranchProtected ? await io.defaultBranchProtected() : false;
-  const classification = io.classification
-    ? await io.classification()
-    : { autoEligible: false, blockedReasons: ['missing classification'] };
+  const currentDefaultSha = await io.currentDefaultSha();
+  const concurrentRun = await io.hasConcurrentRun();
+  const fromTrustedWorkflow = await io.fromTrustedWorkflow();
+  const defaultBranchProtected = await io.defaultBranchProtected();
+  const classification = await io.classification();
 
   const authorization = evaluateAutoAuthorization({
     origin: pr.origin,
@@ -461,9 +442,7 @@ export async function executeRegistryAutoMerge(args, io = {}) {
   if (args.dryRun !== false) return { ...result, bump: 'patch' };
 
   const mergedPr = await io.mergePullRequest(pr);
-  const verified = io.verifyMerge
-    ? await io.verifyMerge(mergedPr)
-    : { ok: Boolean(mergedPr && mergedPr.merged) };
+  const verified = await io.verifyMerge(mergedPr);
   if (!verified || verified.ok === false) {
     return {
       ...result,
@@ -486,18 +465,12 @@ export async function executeRegistryAutoMerge(args, io = {}) {
     };
   }
   try {
-    const publishedState = io.reconcilePublishedState
-      ? await io.reconcilePublishedState()
-      : { packageVersion: '0.0.0', npmVersions: [], githubVersions: [] };
+    const publishedState = await io.reconcilePublishedState();
     const version = calculateRegistryPatchVersion(publishedState);
-    const identities = io.commitPatchIdentities
-      ? await io.commitPatchIdentities({ version })
-      : { commit: verified.sha, version };
+    const identities = await io.commitPatchIdentities({ version });
     const published = await io.trustedPatchRelease({
       version,
       commit: identities.commit,
-      bump: 'patch',
-      usesTrustedPatchPrimitive: true,
     });
     if (!published || published.ok === false) {
       return {
@@ -511,9 +484,7 @@ export async function executeRegistryAutoMerge(args, io = {}) {
         recovery: published?.recovery,
       };
     }
-    const publication = io.verifyPublication
-      ? await io.verifyPublication(published)
-      : { ok: true };
+    const publication = await io.verifyPublication(published);
     if (!publication.ok) {
       return {
         ...result,
@@ -571,19 +542,6 @@ export async function executeRegistryAutomation(args, io = {}) {
     previousPin,
   });
 
-  const authorization = evaluateAutoAuthorization({
-    origin: 'same-repo',
-    headRef: `${GENERATED_BRANCH_PREFIX}${(upstreamRevision || '').slice(0, 12)}`,
-    headSha: args.dryRun ? expectedHead : null,
-    expectedGeneratedSha: args.dryRun ? expectedHead : null,
-    expectedHeadSha: expectedHead,
-    currentDefaultSha: currentHeadSha,
-    files: plan.files || [],
-    checkConclusion: args.dryRun ? 'success' : 'pending',
-    concurrentRun,
-    classification: plan.classification || { autoEligible: false, blockedReasons: plan.errors || [] },
-  });
-
   const body = formatRegistryPrBody({
     ...plan,
     upstreamRevision,
@@ -594,7 +552,6 @@ export async function executeRegistryAutomation(args, io = {}) {
     ...plan,
     dryRun: args.dryRun !== false,
     body,
-    autoAuthorization: authorization,
     actions: {
       merge: false,
       publishNpm: false,

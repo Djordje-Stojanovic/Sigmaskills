@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { diffSkillFiles } from './adoption.js';
 import { walkLiveFiles } from './backup.js';
 import { findPackageRoot } from './catalog.js';
 import { isPathInside } from './paths.js';
@@ -12,15 +13,13 @@ import {
 } from './customization.js';
 import {
   UNIVERSAL_PROJECT_DESTINATION,
-  listGlobalDestinationGroups,
-  listProjectDestinationGroups,
-  loadHostRegistry,
   resolveGlobalSkillPath,
   resolveSkillPath,
 } from './destinations.js';
 import { pathExists, recommendedLinkMethod } from './links.js';
+import { destinationGroupsFor } from './plan.js';
 import { inspectProjectLock } from './project-lock.js';
-import { loadGlobalState, loadProjectState } from './state.js';
+import { loadGlobalState, loadProjectState, recordedCopyDestinations } from './state.js';
 
 export const STATUS_SCHEMA_VERSION = 1;
 
@@ -30,23 +29,12 @@ function samePath(a, b) {
   return process.platform === 'win32' ? left.toLowerCase() === right.toLowerCase() : left === right;
 }
 
-function recordedDestinations(entry) {
-  const destinations = [];
-  if (entry?.destination) destinations.push(entry.destination);
-  if (Array.isArray(entry?.copies)) {
-    for (const copy of entry.copies) {
-      if (copy?.destination) destinations.push(copy.destination);
-    }
-  }
-  return [...new Set(destinations.map((value) => String(value).replace(/\\/g, '/')))];
-}
-
 function copyRecord(entry, relativeDestination) {
   const copies = Array.isArray(entry?.copies) ? entry.copies : [];
   return copies.find((copy) => String(copy?.destination || '').replace(/\\/g, '/') === relativeDestination) || null;
 }
 
-function relativeRootOf(relativeDestination, skillId) {
+export function relativeRootOf(relativeDestination, skillId) {
   const posix = String(relativeDestination || '').replace(/\\/g, '/');
   const suffix = `/${skillId}`;
   if (posix.endsWith(suffix)) return posix.slice(0, -suffix.length);
@@ -111,16 +99,7 @@ function classifyLiveTree({ liveFiles, bundledFiles, skillId, skillMarkdown, bun
     else if (markdown.hasCustomContent) classifications.push('valid-customization');
   }
 
-  const added = [];
-  const replaced = [];
-  const deleted = [];
-  for (const file of Object.keys(officialFiles).sort()) {
-    if (!(file in bundledFiles)) added.push(file);
-    else if (officialFiles[file] !== bundledFiles[file]) replaced.push(file);
-  }
-  for (const file of Object.keys(bundledFiles).sort()) {
-    if (!(file in officialFiles)) deleted.push(file);
-  }
+  const { added, replaced, deleted } = diffSkillFiles(officialFiles, bundledFiles);
 
   if (added.some((file) => !isPackagedResource(file))) classifications.push('outside-addition');
   if (added.some((file) => isPackagedResource(file))) classifications.push('extra-resource');
@@ -156,13 +135,9 @@ function inspectLink(destPath, ownedAbsPaths, expectedTarget, root) {
   const resolved = path.resolve(path.dirname(destPath), raw);
   const ownedHit = ownedAbsPaths.some((owned) => samePath(owned, resolved));
   if (!ownedHit) {
-    if (!isPathInside(root, resolved)) {
-      return { method, wrongTarget: true, target: resolved };
-    }
-    if (!pathExists(resolved)) {
-      return { method, broken: true, target: resolved };
-    }
-    return { method, wrongTarget: true, target: resolved };
+    return isPathInside(root, resolved) && !pathExists(resolved)
+      ? { method, broken: true, target: resolved }
+      : { method, wrongTarget: true, target: resolved };
   }
   if (!pathExists(resolved)) {
     return { method, broken: true, target: resolved };
@@ -195,16 +170,6 @@ function installedRelease(state, lock) {
   return lock.release || null;
 }
 
-function destinationGroupsFor(options, root, scope) {
-  const packageRoot = options.packageRoot || findPackageRoot();
-  const registry = options.registry || loadHostRegistry(packageRoot);
-  const env = options.env || process.env;
-  if (scope === 'global') {
-    return listGlobalDestinationGroups({ registry, homeDir: root, env });
-  }
-  return listProjectDestinationGroups({ registry, projectRoot: root, env });
-}
-
 /**
  * Read-only Project or Global Installation status. Never writes, never fetches.
  *
@@ -233,7 +198,7 @@ export function collectStatus(options = {}) {
     const catalogSkill = catalog.skills.find((item) => item.id === skillId);
     const bundledFiles = catalogSkill?.files || {};
     const entry = state.skills?.[skillId];
-    const recorded = recordedDestinations(entry);
+    const recorded = recordedCopyDestinations(entry);
     const ownedAbs = recorded.map((rel) => path.resolve(root, ...rel.split('/')));
     const canonicalRel = recorded.find((rel) => rel.replace(/\\/g, '/').startsWith(`${UNIVERSAL_PROJECT_DESTINATION}/`))
       || `${UNIVERSAL_PROJECT_DESTINATION}/${skillId}`;
@@ -392,22 +357,10 @@ export function collectStatus(options = {}) {
   };
 }
 
-/**
- * Format status as versioned JSON.
- *
- * @param {object} report
- * @returns {string}
- */
 export function formatStatusJson(report) {
   return JSON.stringify(report, null, 2);
 }
 
-/**
- * Format status for a terminal.
- *
- * @param {object} report
- * @returns {string}
- */
 export function formatStatusHuman(report) {
   const scopeLabel = report.scope === 'global' ? 'Global Installation' : 'Project Installation';
   const lines = [

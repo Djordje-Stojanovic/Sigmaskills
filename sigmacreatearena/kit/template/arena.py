@@ -18,10 +18,11 @@ AXIS = {"a": 1.0, "b": 0.0, "same": 0.5}
 
 
 def load(name, default=None):
+    """`default` only for a missing file: a corrupt one raises, so no later save() overwrites it."""
     try:
         with open(os.path.join(HERE, name), encoding="utf-8") as f:
             return json.load(f)
-    except Exception:
+    except FileNotFoundError:
         return default
 
 

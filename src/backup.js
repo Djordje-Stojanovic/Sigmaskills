@@ -133,10 +133,6 @@ function followTopLink(dir) {
   }
 }
 
-export function copySkillTree(sourceDir, destDir) {
-  copyTreeNoFollow(sourceDir, destDir);
-}
-
 function treeSizeBytes(dir, inventory) {
   let total = 0;
   for (const [rel, entry] of Object.entries(inventory.entries || {})) {
@@ -267,7 +263,7 @@ export function verifyBackupIntegrity(params) {
   };
 }
 
-function copyTreeNoFollow(sourceDir, destDir) {
+export function copyTreeNoFollow(sourceDir, destDir) {
   fs.mkdirSync(destDir, { recursive: true });
   const inventory = inventorySkillTree(sourceDir);
   const keys = Object.keys(inventory.entries).sort((a, b) => {
@@ -381,16 +377,6 @@ export function plannedExportDir(exportRoot, skillId) {
 }
 
 /**
- * @param {string} exportRoot
- * @param {string} skillId
- * @returns {string}
- */
-export function collisionSafeExportDir(exportRoot, skillId) {
-  fs.mkdirSync(exportRoot, { recursive: true });
-  return plannedExportDir(exportRoot, skillId);
-}
-
-/**
  * Export a complete skill tree to a planned destination.
  * Partial output is removed on failure. Existing collision targets are left untouched.
  *
@@ -400,7 +386,7 @@ export function collisionSafeExportDir(exportRoot, skillId) {
 export function exportSkillTree(params) {
   const { exportRoot, skillId, dest: plannedDest, refuseCollision = false, copyFn } = params;
   const sourceDir = followTopLink(params.sourceDir);
-  const dest = plannedDest || collisionSafeExportDir(exportRoot, skillId);
+  const dest = plannedDest || plannedExportDir(exportRoot, skillId);
   if (!pathExists(sourceDir)) {
     throw new Error(`failed to export '${skillId}' to '${dest}': missing source tree`);
   }

@@ -20,6 +20,7 @@ from pathlib import Path
 import dl_core as core
 import dl_prof as P
 import dl_mediax
+import dl_mmeta
 import dl_pixel
 
 ASR_CAP_S = 900          # non-deep speech-to-text stops after 15 minutes of audio
@@ -46,11 +47,7 @@ def ffprobe(look, path=None):
 
 
 def fps_of(s):
-    try:
-        a, b = s.get("r_frame_rate", "0/1").split("/")
-        return float(a) / float(b) if float(b) else 0.0
-    except (ValueError, ZeroDivisionError):
-        return 0.0
+    return dl_mmeta.fraction(s.get("r_frame_rate", "0/1")) or 0.0
 
 
 def duration_of(j):
@@ -279,12 +276,6 @@ def transcribe_sample(look, dur):
 
 import dl_lex as LEX
 
-NUMW = LEX.cached("numw", ("en",))   # the English lists, kept under their old names; every function below takes the speech language
-UNIT = LEX.cached("units", ("en",))
-RATIO = LEX.cached("ratio", ("en",))
-TURN = LEX.cached("turn", ("en",))
-
-
 def claim_score(t, lang=None):
     """How much a sentence states a checkable number: digits and number words, units, and a bonus for a ratio or a gap. The word lists follow
     the speech language (English, German, Serbian/Croatian: dl_lex.py); English always counts."""
@@ -381,7 +372,6 @@ def write_transcript(look, segs, lang, dur, sampled=None):
     srt = "\n\n".join(f"{i}\n{ts(s['start'])} --> {ts(s['end'])}\n{s['text']}" for i, s in enumerate(segs, 1))
     look.write_text("transcript.srt", srt, "transcript with times (SRT)" if not sampled else "speech samples with times (SRT)", inline=False)
     import dl_asr
-    import dl_mmeta
     marked = dl_asr.report(look, segs, core.mmss) if words else {}
     if marked:   # every text people read shows the uncertain names as Name(?); words.json and the SRT keep the raw output
         segs = [dict(s, text=marked[i]) if i in marked else s for i, s in enumerate(segs)]
@@ -444,8 +434,6 @@ def mp4_facts(path):
                     body = pos + hdr
                     if typ in (b"moov", b"trak", b"mdia", b"minf", b"stbl"):
                         walk(body, pos + ln, depth + 1, ctx if typ != b"trak" else {})
-                        if typ == b"trak" and ctx is not None:
-                            pass
                     elif typ == b"mvhd":
                         f.seek(body)
                         v = f.read(1)[0]
@@ -522,6 +510,13 @@ def look_video(look):
         facts = mp4_facts(look.path) if look.subtype == "mp4" else {}
         return video_bare(look, facts)
     dur = duration_of(ffp)
+    if not vs:   # only subtitle, data or attached-picture streams
+        look.fact("duration", round(dur, 2))
+        look.fact("audio_streams", 0)
+        look.fact("subtitle_streams", len(sub))
+        look.flag("NO-STREAMS", "container", "ffprobe found no video or audio stream", "nothing to play")
+        look.line(f"Container without video or audio: {dur:.1f} s, {len(streams)} stream(s) ({', '.join(s.get('codec_name', '?') for s in streams)}), {len(sub)} subtitle stream(s).", 35)
+        return None
     v = vs[0]
     look.fact("duration", round(dur, 2))
     look.fact("width", v.get("width"))
@@ -543,7 +538,6 @@ def look_video(look):
     look.write_text("probe.json", json.dumps(ffp, indent=1), "ffprobe facts (streams, codecs, sizes)", "json")
     mj = None
     try:
-        import dl_mmeta
         mj = dl_mmeta.media_meta(look)
     except Exception as e:
         look.fail("container and stream metadata", "ffprobe", e)
@@ -591,9 +585,6 @@ def look_video(look):
         dl_mediax.audio_adapters(look, look.out / "audio.wav" if (look.out / "audio.wav").exists() else None, words, dur)
     if dur > 180:
         look.line(f"Long video: the sheet has a tile per {dur / look.reader['cols'] / look.reader['rows']:.0f} s; `--mode sweep` ({math.ceil(dur / 180)} pages) covers every part, `--at T --len S` zooms.")
-    look.ask_human("Is the black or silent stretch in Flags intended (a designed card) or a defect?",
-                   "Which sound, voice or motion judgements need a human listening or watching (this look cannot hear or judge taste)?",
-                   "Which moments or claims should be checked on a zoom window?")
     return None
 
 
@@ -623,7 +614,6 @@ def video_bare(look, facts=None):
     why = "disabled by --no-tools" if look.no_tools else "ffmpeg / ffprobe not found"
     for step in ("codec, frame rate and stream details", "black, frozen and silent stretches, loudness", "subtitle text", "words with times", "contact sheets (pictures)"):
         look.skip(step, why, "ffmpeg")
-    look.ask_human("Can ffmpeg be installed so the picture and sound can be checked?")
 
 
 def extract_subtitles(look):
@@ -914,7 +904,6 @@ def look_audio(look, ffp=None):
     look.write_text("probe.json", json.dumps(ffp, indent=1), "ffprobe facts", "json")
     mj = None
     try:
-        import dl_mmeta
         mj = dl_mmeta.media_meta(look)
     except Exception as e:
         look.fail("container and stream metadata", "ffprobe", e)
@@ -968,8 +957,6 @@ def look_audio(look, ffp=None):
     dl_mediax.chapters_line(look, ffp)
     dl_mediax.audio_adapters(look, look.out / "audio.wav" if (look.out / "audio.wav").exists() else None, words, dur)
     look.skip("stems and notes (source separation, pitch tracking)", "not built: demucs and basic-pitch are not part of this version", None, "")
-    look.ask_human("What language is it, and how many speakers?", "Is the tempo half or double what was found (music)?",
-                   "Judgements of taste, voice quality or mix need a human listening: this look cannot hear.")
 
 
 def music_facts(look, dur):
@@ -1104,7 +1091,6 @@ def look_image(look):
             look.flag("DECOMPRESSION-BOMB?", "header", f"{wh[0]}x{wh[1]} = {wh[0] * wh[1] / 1e6:.0f} megapixels", "the header claims a huge picture; it was not decoded")
         for step, tool in (("pixels: normalised picture, tiles, frames", "PIL"), ("EXIF details", "PIL"), ("text in the picture (OCR)", "tesseract")):
             look.skip(step, why, tool)
-        look.ask_human("Can Pillow be installed (pip install pillow) so the picture can be resized for the model?")
         return
     from PIL import Image, ImageOps
     px = (wh[0] * wh[1]) if wh else 0
@@ -1159,8 +1145,6 @@ def look_image(look):
         look.flag("IMAGE-ERROR", "decode", f"{type(e).__name__}: {e}"[:120], "the file is damaged or in an unsupported variant")
         return
     ocr_image(look)
-    look.ask_human("Is the orientation right, and are any numbers or names in the picture going to be quoted (they must be checked by a person)?",
-                   "May the EXIF details (device, time, location) be shared?" if look.facts.get("exif_private") else "What do you need to know about the picture?")
 
 
 GPS_TAG = 34853

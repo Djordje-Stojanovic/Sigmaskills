@@ -582,7 +582,7 @@ def _prune(node, depth):
     if k:
         out["k"] = k
     tops = sorted(node["top"], reverse=True)[:TREE_FILES]
-    if tops and depth <= TREE_DEPTH:
+    if tops:
         out["t"] = [[n, c, lg] for c, n, lg in tops if c]
     return out
 
@@ -737,7 +737,7 @@ def check_command(root: Path, cmd: str, scripts: dict, targets: list):
     m = re.match(r"^(?:npm|pnpm|yarn|bun)\s+(?:run\s+|run-script\s+)?([\w:.-]+)", cmd)
     builtin = {"install", "i", "add", "ci", "init", "create", "dlx", "x", "exec", "link", "publish", "remove", "update",
                "upgrade", "outdated", "audit", "pack", "version", "login", "whoami", "global", "config", "cache"}
-    if m and (" run" in cmd[:9] or m.group(1) not in builtin):
+    if m and not m.group(1).startswith("-") and (" run" in cmd[:9] or m.group(1) not in builtin):
         name = m.group(1)
         return (name in scripts, f"package.json has {'a' if name in scripts else 'no'} script '{name}'")
     m = re.match(r"^(?:make|just)\s+([\w.-]+)", cmd)
@@ -785,7 +785,7 @@ def readme_vs_repo(root: Path, files, entries) -> dict:
     docs = "\n".join(docs_text)
     out["env_used"] = len(env_used)
     out["env_hidden"] = [{"name": v, "used_in": p} for v, p in sorted(env_used.items()) if v not in docs][:40]
-    out["env_documented"] = out["env_used"] - len([1 for v in env_used if v not in docs])
+    out["env_documented"] = sum(v in docs for v in env_used)
     scripts, targets = entries["package_scripts"], entries["make_targets"]
     seen = set()
     for cmd in _commands(readme):

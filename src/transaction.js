@@ -3,7 +3,7 @@ import { acquireFileLock } from './concurrency-lock.js';
 import path from 'node:path';
 import { findPackageRoot, validateSkill } from './catalog.js';
 import { injectRawCustomContent, replaceDescriptionEntry } from './customization.js';
-import { commitSkillBackup, copySkillTree, exportSkillTree, getBackupRoot, pruneOlderBackups } from './backup.js';
+import { commitSkillBackup, copyTreeNoFollow, exportSkillTree, getBackupRoot, pruneOlderBackups } from './backup.js';
 import { createInstallPlan } from './plan.js';
 import { isForeignProjectLock, loadProjectLock, saveProjectLock, updateProjectLockSkill, PROJECT_LOCK_FILENAME } from './project-lock.js';
 import { resolveHomeDir } from './destinations.js';
@@ -135,8 +135,7 @@ function snapshotInstallState(tx) {
   tx.stateDirForBackups = stateDir;
 }
 
-function cleanupStaging(tx) {
-  const { stagingDir, stagingParent } = tx;
+export function cleanupStaging({ stagingDir, stagingParent }) {
   try {
     if (fs.existsSync(stagingDir)) {
       fs.rmSync(stagingDir, { recursive: true, force: true });
@@ -156,14 +155,7 @@ function rollbackInstall(tx) {
     for (const entry of tx.committed.splice(0).reverse()) {
       if (entry.adopted) continue;
       try {
-        if (entry.backupDir && pathExists(entry.backupDir)) {
-          if (pathExists(entry.destDir)) {
-            removeManagedPath(entry.destDir);
-          }
-          fs.renameSync(entry.backupDir, entry.destDir);
-        } else if (pathExists(entry.destDir)) {
-          removeManagedPath(entry.destDir);
-        }
+        restoreBackup(entry.destDir, entry.backupDir);
       } catch {
         // Per-destination rollback is best-effort
       }
@@ -354,7 +346,7 @@ function prepareDestination(tx, destDir) {
     } catch (err) {
       if (err.code !== 'EXDEV') throw err;
       // Overlay file systems (containers) refuse to rename a folder from a lower layer: copy it, then delete it.
-      copySkillTree(destDir, backupDir);
+      copyTreeNoFollow(destDir, backupDir);
       removeManagedPath(destDir);
     }
   }
@@ -712,9 +704,6 @@ export function executeProjectInstall(params) {
     } catch (err) {
       rollbackInstall(tx);
       throw err;
-    } finally {
-      cleanupStaging(tx);
-      tx.releaseLock();
     }
   } finally {
     tx.releaseLock();

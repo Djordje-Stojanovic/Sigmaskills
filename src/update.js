@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { diffSkillFiles } from './adoption.js';
 import { findPackageRoot } from './catalog.js';
 import {
   applyProposedRepair,
@@ -20,7 +21,6 @@ import { gitTracked, pathExists } from './links.js';
 import { inspectProjectLock, isForeignProjectLock, loadProjectLock, removeProjectLockSkill, saveProjectLock } from './project-lock.js';
 import { createUninstallPlan, executeUninstall } from './uninstall.js';
 import {
-  STATE_SCHEMA_VERSION,
   getGlobalStateDir,
   getProjectStateDir,
   loadGlobalState,
@@ -29,7 +29,7 @@ import {
   saveGlobalState,
   saveProjectState,
 } from './state.js';
-import { collectStatus } from './status.js';
+import { collectStatus, relativeRootOf } from './status.js';
 import { executeProjectInstall } from './transaction.js';
 import { commitSkillBackup, exportSkillTree, walkLiveFiles } from './backup.js';
 import { recordedCopyFolders, restorePersonalWrites, syncPersonalBlocks } from './personal.js';
@@ -63,27 +63,6 @@ function mapsEqual(left, right) {
   return true;
 }
 
-function fileDiff(fromFiles, toFiles) {
-  const added = [];
-  const replaced = [];
-  const deleted = [];
-  for (const file of Object.keys(toFiles || {}).sort()) {
-    if (!(file in (fromFiles || {}))) added.push(file);
-    else if (fromFiles[file] !== toFiles[file]) replaced.push(file);
-  }
-  for (const file of Object.keys(fromFiles || {}).sort()) {
-    if (!(file in (toFiles || {}))) deleted.push(file);
-  }
-  return { added, replaced, deleted };
-}
-
-function relativeRootOf(relativeDestination, skillId) {
-  const posix = String(relativeDestination || '').replace(/\\/g, '/');
-  const suffix = `/${skillId}`;
-  if (posix.endsWith(suffix)) return posix.slice(0, -suffix.length);
-  return posix.split('/').slice(0, -1).join('/') || UNIVERSAL_PROJECT_DESTINATION;
-}
-
 function detectRenames(deleted, added, fromFiles, toFiles) {
   const unusedAdded = new Set(added);
   const renames = [];
@@ -102,17 +81,6 @@ function detectTypeChanges(baseFiles, inventory) {
   for (const [rel, entry] of Object.entries(inventory.entries || {})) {
     if (baseFiles[rel] && entry.kind !== 'file') {
       changes.push({ path: rel, from: 'file', to: entry.kind });
-    }
-  }
-  for (const rel of Object.keys(baseFiles || {})) {
-    if (!inventory.entries[rel] && !Object.keys(inventory.entries).some((key) => key.startsWith(`${rel}/`))) {
-      continue;
-    }
-    const entry = inventory.entries[rel];
-    if (entry && entry.kind === 'directory' && baseFiles[rel]) {
-      if (!changes.some((change) => change.path === rel)) {
-        changes.push({ path: rel, from: 'file', to: 'directory' });
-      }
     }
   }
   return changes;
@@ -158,21 +126,10 @@ function readChangelog(packageRoot, installed, running) {
   }).map((section) => section.trim()).join('\n\n');
 }
 
-function assertSupportedSchema(state, label) {
-  if (typeof state?.schemaVersion === 'number' && state.schemaVersion > STATE_SCHEMA_VERSION) {
-    throw new Error(
-      `unsupported ${label} schemaVersion ${state.schemaVersion}; this installer supports ${STATE_SCHEMA_VERSION}`,
-    );
-  }
-}
-
 function loadScopeState(options, root, scope) {
-  if (scope === 'global') {
-    return loadGlobalState(root, options.customStateDir);
-  }
-  const state = loadProjectState(root, options.customStateDir);
-  assertSupportedSchema(state, 'project state');
-  return state;
+  return scope === 'global'
+    ? loadGlobalState(root, options.customStateDir)
+    : loadProjectState(root, options.customStateDir);
 }
 
 function canonicalCopy(entry, skillId) {
@@ -264,14 +221,11 @@ function compareSkill(options) {
   const customKind = customizationKind(liveMarkdown, skillId);
   const statusKinds = (statusSkill?.destinations || []).flatMap((dest) => dest.classifications || []);
   const unsafeKinds = [...new Set(statusKinds.filter((kind) => UNSAFE_KINDS.has(kind)))];
-  const missingBundled = !catalogSkill;
   const markerProblem = customKind === 'malformed';
 
   let comparison = 'no-op';
   let changeKind = 'none';
-  if (missingBundled) {
-    comparison = 'missing-bundled';
-  } else if (unsafeKinds.length) {
+  if (unsafeKinds.length) {
     comparison = 'unsafe';
   } else if (markerProblem) {
     comparison = 'malformed-markers';
@@ -291,17 +245,13 @@ function compareSkill(options) {
     comparison = 'customization-only';
   }
 
-  const blocked = comparison === 'unsafe' || comparison === 'missing-bundled';
+  const blocked = comparison === 'unsafe';
   const needsMarkerResolution = comparison === 'malformed-markers';
   const needsResolution = changeKind === 'local-only' || changeKind === 'concurrent'
     || (needsMarkerResolution && hasOutsideDrift);
-  const diff = fileDiff(officialLive, upstreamFiles);
-  const liveOnlyFiles = {};
-  for (const [rel, entry] of Object.entries(inventory.entries || {})) {
-    if (entry.kind === 'file') liveOnlyFiles[rel] = entry.hash;
-  }
-  const vsLiveBase = fileDiff(baseHashes, liveOnlyFiles);
-  const renames = detectRenames(vsLiveBase.deleted, vsLiveBase.added, baseHashes, liveOnlyFiles);
+  const diff = diffSkillFiles(upstreamFiles, officialLive);
+  const vsLiveBase = diffSkillFiles(liveFiles, baseHashes);
+  const renames = detectRenames(vsLiveBase.deleted, vsLiveBase.added, baseHashes, liveFiles);
   const renamedFrom = new Set(renames.map((item) => item.from));
   const renamedTo = new Set(renames.map((item) => item.to));
   const typeChanges = detectTypeChanges(baseHashes, inventory);
@@ -349,7 +299,7 @@ function compareSkill(options) {
       : undefined,
     hasOutsideDrift,
     blockedReasons: blocked
-      ? (missingBundled ? ['missing bundled Skill Revision'] : unsafeKinds)
+      ? unsafeKinds
       : (needsMarkerResolution ? [diagnosis.error || 'malformed customization markers'] : []),
     diff,
     effects,
@@ -636,23 +586,17 @@ function runUpdate(options, updated) {
   const outsideEdit = options.outsideEdit || null;
   const malformedMarkers = options.malformedMarkers || null;
 
-  const selectedBlocked = selected.filter((skill) => skill.blocked);
-  if (selectedBlocked.length > 0) {
-    const reasons = selectedBlocked.map((skill) => `${skill.id}: ${skill.blockedReasons.join(', ')}`).join('; ');
-    throw new Error(`unsafe drift or missing revision stopped update without mutation: ${reasons}`);
-  }
-  if (!options.dryRun && requested.length === 0 && plan.blocked.length > 0) {
-    const reasons = plan.blocked.map((skill) => `${skill.id}: ${skill.blockedReasons.join(', ')}`).join('; ');
+  // A real full update is stopped by any skill in the plan, not only the selected ones.
+  const wholePlan = !options.dryRun && requested.length === 0;
+  const blocked = wholePlan ? plan.blocked : selected.filter((skill) => skill.blocked);
+  if (blocked.length > 0) {
+    const reasons = blocked.map((skill) => `${skill.id}: ${skill.blockedReasons.join(', ')}`).join('; ');
     throw new Error(`unsafe drift or missing revision stopped update without mutation: ${reasons}`);
   }
 
-  const selectedMalformed = selected.filter((skill) => skill.needsMarkerResolution);
-  if (!options.dryRun && selectedMalformed.length > 0 && !malformedMarkers) {
-    const ids = selectedMalformed.map((skill) => `${skill.id} (${skill.markerShape || 'malformed'})`).join(', ');
-    throw new Error(`malformed customization markers need --malformed-markers skip, repair, or replace: ${ids}`);
-  }
-  if (!options.dryRun && requested.length === 0 && (plan.needsMarkerResolution || []).length > 0 && !malformedMarkers) {
-    const ids = plan.needsMarkerResolution.map((skill) => `${skill.id} (${skill.markerShape || 'malformed'})`).join(', ');
+  const malformed = wholePlan ? plan.needsMarkerResolution : selected.filter((skill) => skill.needsMarkerResolution);
+  if (!options.dryRun && malformed.length > 0 && !malformedMarkers) {
+    const ids = malformed.map((skill) => `${skill.id} (${skill.markerShape || 'malformed'})`).join(', ');
     throw new Error(`malformed customization markers need --malformed-markers skip, repair, or replace: ${ids}`);
   }
 
@@ -674,6 +618,32 @@ function runUpdate(options, updated) {
 
   if (options.dryRun) return result;
 
+  const replaceSkill = (skill, installOptions = options) => {
+    const executed = executeProjectInstall(installOptionsFor(
+      skill,
+      installOptions,
+      options.scope === 'global' ? 'global' : 'project',
+    ));
+    const backupDir = (executed.plan?.destinations || []).find((dest) => dest.privateBackup)?.privateBackup;
+    result.results.push({
+      id: skill.id,
+      success: executed.success,
+      revision: executed.plan?.sourceRevision,
+      action: 'replace',
+      backupIntegrity: backupDir ? { ok: true, path: backupDir } : { ok: true },
+    });
+  };
+  const exportOwner = (skill) => {
+    if (skill.exportCollision) throw new Error(`export collision at '${skill.exportPath}'`);
+    return exportSkillTree({
+      sourceDir: ownerAbsPath(skill, options),
+      exportRoot: path.dirname(skill.exportPath),
+      skillId: skill.id,
+      dest: skill.exportPath,
+      refuseCollision: true,
+    });
+  };
+
   const updatableComparisons = new Set(['upstream-only', 'upstream-and-customization', 'local-only', 'concurrent']);
   for (const skill of selected) {
     if (skill.needsMarkerResolution) {
@@ -689,32 +659,11 @@ function runUpdate(options, updated) {
           throw new Error(`malformed markers combined with outside edits need --outside-edit skip, export, or replace: ${skill.id}`);
         }
         if (skill.hasOutsideDrift && outsideEdit === 'replace') {
-          const executed = executeProjectInstall(installOptionsFor(
-            skill,
-            { ...options, malformedMarkers: 'replace' },
-            options.scope === 'global' ? 'global' : 'project',
-          ));
-          const backupDir = (executed.plan?.destinations || []).find((dest) => dest.privateBackup)?.privateBackup;
-          result.results.push({
-            id: skill.id,
-            success: executed.success,
-            revision: executed.plan?.sourceRevision,
-            action: 'replace',
-            backupIntegrity: backupDir ? { ok: true, path: backupDir } : { ok: true },
-          });
+          replaceSkill(skill, { ...options, malformedMarkers: 'replace' });
           continue;
         }
         const backupDir = applyCanonicalRepair(skill, options);
-        if (skill.hasOutsideDrift && outsideEdit === 'export') {
-          if (skill.exportCollision) throw new Error(`export collision at '${skill.exportPath}'`);
-          exportSkillTree({
-            sourceDir: ownerAbsPath(skill, options),
-            exportRoot: path.dirname(skill.exportPath),
-            skillId: skill.id,
-            dest: skill.exportPath,
-            refuseCollision: true,
-          });
-        }
+        if (skill.hasOutsideDrift && outsideEdit === 'export') exportOwner(skill);
         result.results.push({ id: skill.id, success: true, action: 'repair', backupIntegrity: { ok: true, path: backupDir } });
         continue;
       }
@@ -723,32 +672,11 @@ function runUpdate(options, updated) {
           throw new Error(`malformed markers combined with outside edits need --outside-edit skip, export, or replace: ${skill.id}`);
         }
         if (skill.hasOutsideDrift && (outsideEdit === 'skip' || outsideEdit === 'export')) {
-          if (outsideEdit === 'export') {
-            if (skill.exportCollision) throw new Error(`export collision at '${skill.exportPath}'`);
-            exportSkillTree({
-              sourceDir: ownerAbsPath(skill, options),
-              exportRoot: path.dirname(skill.exportPath),
-              skillId: skill.id,
-              dest: skill.exportPath,
-              refuseCollision: true,
-            });
-          }
+          if (outsideEdit === 'export') exportOwner(skill);
           result.results.push({ id: skill.id, success: true, action: outsideEdit });
           continue;
         }
-        const executed = executeProjectInstall(installOptionsFor(
-          skill,
-          options,
-          options.scope === 'global' ? 'global' : 'project',
-        ));
-        const backupDir = (executed.plan?.destinations || []).find((dest) => dest.privateBackup)?.privateBackup;
-        result.results.push({
-          id: skill.id,
-          success: executed.success,
-          revision: executed.plan?.sourceRevision,
-          action: 'replace',
-          backupIntegrity: backupDir ? { ok: true, path: backupDir } : { ok: true },
-        });
+        replaceSkill(skill);
         continue;
       }
     }
@@ -757,33 +685,12 @@ function runUpdate(options, updated) {
       continue;
     }
     if (skill.needsResolution && outsideEdit === 'export') {
-      if (skill.exportCollision) {
-        throw new Error(`export collision at '${skill.exportPath}'`);
-      }
-      const exported = exportSkillTree({
-        sourceDir: ownerAbsPath(skill, options),
-        exportRoot: path.dirname(skill.exportPath),
-        skillId: skill.id,
-        dest: skill.exportPath,
-        refuseCollision: true,
-      });
+      const exported = exportOwner(skill);
       result.results.push({ id: skill.id, success: true, action: 'export', exportPath: exported });
       continue;
     }
     if (!updatableComparisons.has(skill.comparison)) continue;
-    const executed = executeProjectInstall(installOptionsFor(
-      skill,
-      options,
-      options.scope === 'global' ? 'global' : 'project',
-    ));
-    const backupDir = (executed.plan?.destinations || []).find((dest) => dest.privateBackup)?.privateBackup;
-    result.results.push({
-      id: skill.id,
-      success: executed.success,
-      revision: executed.plan?.sourceRevision,
-      action: 'replace',
-      backupIntegrity: backupDir ? { ok: true, path: backupDir } : { ok: true },
-    });
+    replaceSkill(skill);
   }
 
   const personalWrites = syncRecordedPersonal(options, plan, result.results);
@@ -855,27 +762,19 @@ function retireSkills(options, ids, folders = {}) {
   });
 }
 
-/**
- * @param {object} plan
- * @returns {string}
- */
 export function formatUpdateJson({ retiredFolders, ...plan }) { // retiredFolders is internal: the JSON schema stays as it was
-  const payload = JSON.parse(JSON.stringify({
+  const strip = (skills) => (skills || []).map(({ rawCustom, copies, ...skill }) => skill);
+  return JSON.stringify({
     ...plan,
-    skills: (plan.skills || []).map(({ rawCustom, copies, ...skill }) => skill),
-    changed: (plan.changed || []).map(({ rawCustom, copies, ...skill }) => skill),
-    unchanged: (plan.unchanged || []).map(({ rawCustom, copies, ...skill }) => skill),
-    blocked: (plan.blocked || []).map(({ rawCustom, copies, ...skill }) => skill),
-    needsResolution: (plan.needsResolution || []).map(({ rawCustom, copies, ...skill }) => skill),
-    needsMarkerResolution: (plan.needsMarkerResolution || []).map(({ rawCustom, copies, ...skill }) => skill),
-  }));
-  return JSON.stringify(payload, null, 2);
+    skills: strip(plan.skills),
+    changed: strip(plan.changed),
+    unchanged: strip(plan.unchanged),
+    blocked: strip(plan.blocked),
+    needsResolution: strip(plan.needsResolution),
+    needsMarkerResolution: strip(plan.needsMarkerResolution),
+  }, null, 2);
 }
 
-/**
- * @param {object} plan
- * @returns {string}
- */
 export function formatUpdateHuman(plan) {
   const scopeLabel = plan.scope === 'global' ? 'Global Installation' : 'Project Installation';
   const runningRelation = { older: 'newer', newer: 'older' }[plan.release?.relation] || plan.release?.relation || 'unknown';

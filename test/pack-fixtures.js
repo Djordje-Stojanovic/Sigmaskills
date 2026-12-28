@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { runCli } from '../src/cli.js';
 
 /** A sandbox: a project folder, a fake home, a folder of local git "remotes", and an env that points at them. */
 export function createSandbox() {
@@ -28,7 +29,7 @@ export function createSandbox() {
 
 const GIT = ['-c', 'user.email=test@example.com', '-c', 'user.name=Test', '-c', 'commit.gpgsign=false'];
 
-function git(cwd, ...args) {
+export function git(cwd, ...args) {
   return execFileSync('git', [...GIT, ...args], { cwd, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' }).trim();
 }
 
@@ -120,5 +121,14 @@ export function createMockIo(env) {
     stderr: { write: (text) => { stderr += text; } },
     getStdout: () => stdout,
     getStderr: () => stderr,
+  };
+}
+
+/** Run the CLI in the sandbox's project, without colour. */
+export function runner(box) {
+  return async (args) => {
+    const io = createMockIo(box.env);
+    const code = await runCli([...args, '--project', box.project, '--no-color'], io);
+    return { code, out: io.getStdout(), err: io.getStderr() };
   };
 }

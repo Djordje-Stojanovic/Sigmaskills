@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
-import crypto from 'node:crypto';
-import { execFileSync, execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -8,11 +7,7 @@ import test from 'node:test';
 import { getCatalog, findPackageRoot } from '../src/catalog.js';
 import { runCli } from '../src/cli.js';
 import { extractRawCustomContent, injectRawCustomContent } from '../src/customization.js';
-import {
-  UNIVERSAL_PROJECT_DESTINATION,
-  listProjectDestinationGroups,
-  loadHostRegistry,
-} from '../src/destinations.js';
+import { UNIVERSAL_PROJECT_DESTINATION } from '../src/destinations.js';
 import { pathExists } from '../src/links.js';
 import { computeSkillRevisionAndHashes } from '../src/revision.js';
 import { executeProjectInstall } from '../src/transaction.js';
@@ -22,99 +17,10 @@ import {
   formatUpdateHuman,
   executeUpdate,
 } from '../src/update.js';
-import { packInto, installTarball } from './packed.js';
+import { ageOfficial, installWrite, refreshRecordedHashes, skillDir, snapshotTree } from './install-fixtures.js';
+import { createMockIo } from './pack-fixtures.js';
 
 const ROOT = findPackageRoot();
-
-function createMockIo(env) {
-  let stdout = '';
-  let stderr = '';
-  return {
-    stdout: { write: (s) => { stdout += s; } },
-    stderr: { write: (s) => { stderr += s; } },
-    env,
-    getStdout: () => stdout,
-    getStderr: () => stderr,
-  };
-}
-
-function hostGroups(projectRoot) {
-  return listProjectDestinationGroups({
-    registry: loadHostRegistry(ROOT),
-    projectRoot,
-    env: {},
-  });
-}
-
-function installWrite(projectRoot, skillId, options = {}) {
-  return executeProjectInstall({
-    catalog: getCatalog(ROOT),
-    skillId,
-    projectRoot,
-    packageRoot: ROOT,
-    destinationGroups: hostGroups(projectRoot),
-    selectedRoots: options.selectedRoots || [UNIVERSAL_PROJECT_DESTINATION],
-    method: options.method,
-  });
-}
-
-function snapshotTree(root) {
-  const files = {};
-  if (!pathExists(root)) return files;
-  const walk = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      const rel = path.relative(root, full).replace(/\\/g, '/');
-      const stat = fs.lstatSync(full);
-      if (stat.isDirectory() && !stat.isSymbolicLink()) walk(full);
-      else if (stat.isSymbolicLink()) files[rel] = `link:${fs.readlinkSync(full)}`;
-      else files[rel] = crypto.createHash('sha256').update(fs.readFileSync(full)).digest('hex');
-    }
-  };
-  walk(root);
-  return files;
-}
-
-function skillDir(root, skillId) {
-  return path.join(root, '.agents', 'skills', skillId);
-}
-
-function refreshRecordedHashes(root, skillId, options = {}) {
-  const dest = skillDir(root, skillId);
-  const hashes = computeSkillRevisionAndHashes(dest);
-  const statePath = path.join(root, '.agents', '.sigmaskills', 'state.json');
-  const state = JSON.parse(fs.readFileSync(statePath, 'utf8'));
-  const entry = state.skills[skillId];
-  entry.baseHashes = hashes.files;
-  entry.revision = hashes.revision;
-  if (options.release) entry.release = options.release;
-  if (Array.isArray(entry.copies)) {
-    for (const copy of entry.copies) {
-      if (copy.baseHashes) copy.baseHashes = hashes.files;
-    }
-  }
-  fs.writeFileSync(statePath, `${JSON.stringify(state, null, 2)}\n`);
-  const lockPath = path.join(root, 'skills-lock.json');
-  if (fs.existsSync(lockPath)) {
-    const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
-    if (lock.skills?.[skillId]) lock.skills[skillId].revision = hashes.revision;
-    if (options.release) lock.release = options.release;
-    fs.writeFileSync(lockPath, `${JSON.stringify(lock, null, 2)}\n`);
-  }
-  return hashes;
-}
-
-function ageOfficial(root, skillId, release = '0.0.9') {
-  const dest = skillDir(root, skillId);
-  const skillMd = path.join(dest, 'SKILL.md');
-  const original = fs.readFileSync(skillMd, 'utf8');
-  fs.writeFileSync(
-    skillMd,
-    original.replace('## Personal instructions', '<!-- sigma-older -->\n\n## Personal instructions'),
-    'utf8',
-  );
-  return refreshRecordedHashes(root, skillId, { release });
-}
 
 test('update: no-op when installed Release matches the running CLI', async () => {
   const projectRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-update-noop-'));
@@ -652,7 +558,6 @@ test('update: unknown schema, missing bundled revision, and unsafe drift do not 
 
     fs.writeFileSync(statePath, `${JSON.stringify(state, null, 2)}\n`);
     const skillMd = path.join(skillDir(projectRoot, 'sigmawrite'), 'SKILL.md');
-    fs.writeFileSync(skillMd, fs.readFileSync(skillMd, 'utf8').replace('<sigmaskills-custom>', '<sigmaskills-custom>'), 'utf8');
     fs.writeFileSync(skillMd, `${fs.readFileSync(skillMd, 'utf8')}\n<sigmaskills-custom>\n`, 'utf8');
     const beforeDrift = snapshotTree(projectRoot);
     const driftIo = createMockIo();
@@ -755,95 +660,6 @@ test('cli: update --check exits 0 when current, 1 with one line per stale skill,
     assert.deepEqual(snapshotTree(projectRoot), before);
   } finally {
     fs.rmSync(projectRoot, { recursive: true, force: true });
-  }
-});
-
-test('packed CLI updates Project and Global Installation while preserving customization', () => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-pack-update-'));
-  try {
-    const tarballFileName = packInto(tmpDir);
-    const tarballPath = path.join(tmpDir, tarballFileName);
-    const appDir = path.join(tmpDir, 'test-app');
-    fs.mkdirSync(appDir, { recursive: true });
-    installTarball(appDir, tarballPath);
-    const installedBin = path.join(appDir, 'node_modules', '@djordje-stojanovic', 'sigmaskills', 'bin', 'sigmaskills.js');
-
-    const project = path.join(tmpDir, 'proj');
-    execFileSync('node', [installedBin, 'install', 'sigmawrite', '--project', project], {
-      cwd: appDir,
-      encoding: 'utf8',
-    });
-    const dest = path.join(project, '.agents', 'skills', 'sigmawrite');
-    const skillMd = path.join(dest, 'SKILL.md');
-    const older = fs.readFileSync(skillMd, 'utf8').replace(
-      '## Personal instructions',
-      '<!-- sigma-older -->\n\n## Personal instructions',
-    );
-    fs.writeFileSync(skillMd, older, 'utf8');
-    const hashes = computeSkillRevisionAndHashes(dest);
-    const statePath = path.join(project, '.agents', '.sigmaskills', 'state.json');
-    const state = JSON.parse(fs.readFileSync(statePath, 'utf8'));
-    state.skills.sigmawrite.baseHashes = hashes.files;
-    state.skills.sigmawrite.revision = hashes.revision;
-    state.skills.sigmawrite.release = '0.0.9';
-    fs.writeFileSync(statePath, `${JSON.stringify(state, null, 2)}\n`);
-    const raw = 'packed-custom <tag>\n';
-    fs.writeFileSync(skillMd, injectRawCustomContent(fs.readFileSync(skillMd, 'utf8'), raw, 'sigmawrite'), 'utf8');
-
-    const updated = execFileSync(
-      'node',
-      [installedBin, 'update', '--yes', '--json', '--project', project],
-      { cwd: appDir, encoding: 'utf8' },
-    );
-    const parsed = JSON.parse(updated);
-    assert.equal(parsed.command, 'update');
-    assert.ok(parsed.selected.includes('sigmawrite'));
-    const after = fs.readFileSync(skillMd, 'utf8');
-    assert.equal(extractRawCustomContent(after, 'sigmawrite'), raw);
-    assert.equal(after.includes('<!-- sigma-older -->'), false);
-
-    const homeDir = path.join(tmpDir, 'home');
-    fs.mkdirSync(homeDir, { recursive: true });
-    execFileSync(
-      'node',
-      [installedBin, 'install', 'sigmataste', '--global', '--yes'],
-      {
-        cwd: appDir,
-        encoding: 'utf8',
-        env: { ...process.env, HOME: homeDir, USERPROFILE: homeDir },
-      },
-    );
-    const globalDest = path.join(homeDir, '.agents', 'skills', 'sigmataste');
-    const globalMd = path.join(globalDest, 'SKILL.md');
-    fs.writeFileSync(
-      globalMd,
-      fs.readFileSync(globalMd, 'utf8').replace(
-        '## Personal instructions',
-        '<!-- sigma-older -->\n\n## Personal instructions',
-      ),
-      'utf8',
-    );
-    const globalHashes = computeSkillRevisionAndHashes(globalDest);
-    const globalStatePath = path.join(homeDir, '.agents', '.sigmaskills', 'state.json');
-    const globalState = JSON.parse(fs.readFileSync(globalStatePath, 'utf8'));
-    globalState.skills.sigmataste.baseHashes = globalHashes.files;
-    globalState.skills.sigmataste.revision = globalHashes.revision;
-    fs.writeFileSync(globalStatePath, `${JSON.stringify(globalState, null, 2)}\n`);
-    execFileSync(
-      'node',
-      [installedBin, 'update', '--global', '--yes'],
-      {
-        cwd: appDir,
-        encoding: 'utf8',
-        env: { ...process.env, HOME: homeDir, USERPROFILE: homeDir },
-      },
-    );
-    assert.equal(
-      fs.readFileSync(globalMd, 'utf8').includes('<!-- sigma-older -->'),
-      false,
-    );
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
 

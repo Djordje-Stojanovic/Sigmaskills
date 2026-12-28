@@ -2,10 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it as test } from 'node:test';
-import { runCli } from '../src/cli.js';
 import { moveDirectorySync } from '../src/pack-install.js';
 import {
-  ACME_PACK, commitAll, commitFiles, createEmptyRemote, createMockIo, createRemote, createSandbox, writeSkills, writeUserConfig,
+  ACME_PACK, commitAll, commitFiles, createEmptyRemote, createRemote, createSandbox, runner, writeSkills, writeUserConfig,
 } from './pack-fixtures.js';
 
 // Each test owns its sandbox and waits on child processes, so the file's tests run at once (the suite budget).
@@ -15,12 +14,7 @@ function setup() {
   const box = createSandbox();
   const remote = createRemote(box.remotes, 'acme/skills', { alpha: 'Alpha skill.', beta: 'Beta skill.' });
   writeUserConfig(box.home, { packs: [ACME_PACK] });
-  const run = async (args) => {
-    const io = createMockIo(box.env);
-    const code = await runCli([...args, '--project', box.project, '--no-color'], io);
-    return { code, out: io.getStdout(), err: io.getStderr() };
-  };
-  return { box, remote, run };
+  return { box, remote, run: runner(box) };
 }
 
 const alpha = (box, ...rest) => path.join(box.project, '.agents', 'skills', 'alpha', ...rest);
@@ -206,11 +200,7 @@ test('pack install: a skill at the repo root installs as one folder, without dot
         sources: [{ type: 'git', repo: 'acme/rooty', path: '', rootSkill: 'rooty', skills: [{ id: 'rooty', description: 'Root skill.' }] }],
       }],
     });
-    const run = async (args) => {
-      const io = createMockIo(box.env);
-      const code = await runCli([...args, '--project', box.project, '--no-color'], io);
-      return { code, out: io.getStdout(), err: io.getStderr() };
-    };
+    const run = runner(box);
     const { code, out, err } = await run(['install', '--preset', 'rooty', '--agent', 'claude']);
     assert.equal(code, 0, err + out);
     const dir = path.join(box.project, '.agents', 'skills', 'rooty');

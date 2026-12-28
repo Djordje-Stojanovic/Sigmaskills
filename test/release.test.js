@@ -337,7 +337,7 @@ test('publication gate: missing reservation, publisher, environment, protection,
     trustedPublisher: true,
   });
   assert.equal(reservation.ok, false);
-  assert.match(reservation.errors.join('\n'), /Reserve the npm name `sigmaskills`/);
+  assert.match(reservation.errors.join('\n'), /Reserve the npm name `@djordje-stojanovic\/sigmaskills`/);
 
   const publisher = evaluatePublicationGate({
     expected,

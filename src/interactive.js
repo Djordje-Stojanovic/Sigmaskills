@@ -538,7 +538,7 @@ export async function runProjectInstaller(params) {
         if (['installed', 'updated', 'current'].includes(entry.status)) {
           installedCount += 1;
           for (const dest of entry.destinations || []) {
-            renderer.line(`Installed ${entry.id} (${entry.id}) to ${dest.destination}${dest.method ? ` [${dest.method}]` : ''}`);
+            renderer.line(`Installed ${plans.find((plan) => plan.skill === entry.id)?.title || entry.id} (${entry.id}) to ${dest.destination}${dest.method ? ` [${dest.method}]` : ''}`);
           }
         } else {
           renderer.line(`Skipped ${entry.id}: ${entry.note || entry.status}`);

@@ -160,8 +160,8 @@ function financialServices({ repoRoot, sourcePath, outDir }) {
   walkPlugins(path.join(repoRoot, sourcePath), found);
   const written = new Map();
   const claim = (id, suffix) => {
-    let name = id;
-    if (written.has(name)) name = `${id}-${suffix}`;
+    let name = written.has(id) ? `${id}-${suffix}` : id;
+    for (let n = 2; written.has(name); n += 1) name = `${id}-${suffix}-${n}`;
     return name;
   };
 

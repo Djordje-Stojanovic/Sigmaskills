@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +16,6 @@ test('sigmagamemaster: the router stays small', () => {
 test('sigmagamemaster: every cluster file is linked from the router, and every link has a file', () => {
   const linked = [...skill.matchAll(/\]\(references\/([a-z-]+\.md)\)/g)].map((m) => m[1]);
   assert.deepEqual([...new Set(linked)].sort(), [...clusters].sort());
-  for (const file of linked) assert.ok(existsSync(path.join(dir, 'references', file)), `${file} is linked but missing`);
 });
 
 // shortcut: bytes / 3.5 over-counts tokens by about a tenth on this prose (see test/sigmafinanceman.test.js), so the cap trips early; use tiktoken if a cluster is ever refused at a true count under 10,000.

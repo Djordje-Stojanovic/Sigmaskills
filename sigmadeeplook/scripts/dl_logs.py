@@ -318,12 +318,12 @@ def look_log(look):
     day0 = datetime.fromtimestamp(first, tz=timezone.utc).date()
     quiet = [c for c in clusters if c.get("level") not in BAD and c.get("level") != "WARN"]
     top = quiet[:5]
-    rows = [f"{c['count']:,}x [{c.get('level', '-')}] {Drain_t(c)[:110]}" for c in top]
+    rows = [f"{c['count']:,}x [{c.get('level', '-')}] {U.Drain.template(c)[:110]}" for c in top]
     look.line(f"{len(clusters)} message templates; most frequent:\n" + "\n".join("  " + x for x in rows), 80, "templates")
     loud = [c for c in clusters if c.get("level") in BAD or c.get("level") == "WARN"]
     if loud:
         def trow(c):
-            tpl = Drain_t(c)[:110]
+            tpl = U.Drain.template(c)[:110]
             ex = "" if "<*>" not in tpl else f"; e.g. {c['example'][:70]}"
             when = clock(c["t0"], day0) + (f" to {clock(c['t1'], day0)}" if c["t1"] > c["t0"] else "") if "t0" in c else ""
             return f"{c['count']:,}x [{c.get('level')}] {tpl} | {when} | lines {c['first']}-{c['last']}{ex}"
@@ -339,7 +339,7 @@ def look_log(look):
         if burst:
             c0 = burst["cluster"]
             look.flag("ERROR-BURST", clock(burst["start"], day0),
-                      f"{burst['n']}x [{c0.get('level')}] {Drain_t(c0)[:90]}, {clock(burst['start'], day0)} to {clock(burst['end'], day0)} ({burst['end'] - burst['start']:.0f} s), "
+                      f"{burst['n']}x [{c0.get('level')}] {U.Drain.template(c0)[:90]}, {clock(burst['start'], day0)} to {clock(burst['end'], day0)} ({burst['end'] - burst['start']:.0f} s), "
                       f"lines {burst['line']}-{burst['last_line']}; its usual rate is {burst['usual']:.1f} per minute",
                       "an incident: the start time is the anchor, read what came just before it")
             look.fact("error_burst_start", fmt_ts(burst["start"]))
@@ -376,7 +376,7 @@ def look_log(look):
     if r["backwards"]:
         ln, a, b = r["backwards"][0]
         look.flag("TIME-BACKWARDS", f"line {ln}", f"{len(r['backwards'])}+ time(s): {fmt_ts(a)} then {fmt_ts(b)}", "two sources merged or a clock jump: do not trust the order")
-    if r["first_cont"] == 1 or (r["first_cont"] and r["first_cont"] <= 3):
+    if r["first_cont"] and r["first_cont"] <= 3:
         look.flag("ROTATED-MID-TRACE", f"line {r['first_cont']}", "the file starts inside a stack trace", "log rotated mid-incident: the beginning is in the previous file")
     if r["partial"]:
         look.flag("PARTIAL", "scan", f"stopped at line {r['lines']}", "counts are lower bounds; the time cap was reached")
@@ -393,7 +393,7 @@ def look_log(look):
     w = csv.writer(buf)
     w.writerow(["count", "level", "first_line", "last_line", "template"])
     for c in clusters[:5000]:
-        w.writerow([c["count"], c.get("level", ""), c["first"], c["last"], Drain_t(c)])
+        w.writerow([c["count"], c.get("level", ""), c["first"], c["last"], U.Drain.template(c)])
     look.write_text("templates.csv", buf.getvalue(), "every message template: count, level, first and last line", value=4)
     errs = [c for c in clusters if c.get("level") in BAD][:40]
     if errs:
@@ -438,10 +438,6 @@ def error_burst(recs, bad, log_span, window=60.0):
             if best is None or score > best[0]:
                 best = (score, dict(cluster=c, n=n, start=pts[a][0], end=pts[b][0], line=min(x[1] for x in pts[a:b + 1]), last_line=max(x[1] for x in pts[a:b + 1]), usual=usual))
     return best[1] if best else None
-
-
-def Drain_t(c):
-    return U.Drain.template(c)
 
 
 # ================================================================= subtitles
