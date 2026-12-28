@@ -42,6 +42,7 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 - SigmaCollab looks at the running sessions before each request, waits after a refusal (412: until a session ends or 15 minutes; 503: 30 minutes for that card) and lists how often each card started. It releases a `[?]` runtime only when its own request made it.
 - Reverted `SigmaMusk` back to its pre-`0.39.4` version so the Musk workflow stays separate from standalone lean-coding rules. (#523)
 - Test suite: removed 6 duplicate or never-failing tests, and made the finance deadline, install lock and wizard tests steady on a busy machine. The finance self-test now fails if a fetch adds its setup time on top of its deadline.
+- A new `sigmaloop` loop file tells the run to delete, after merge, only the captures it made and can make again. The loop file, the owner's words, scorers, scripts, references, source footage, the accepted build and anything an issue or doc names stay; if unsure, the run keeps the file and says so.
 
 ## [0.39.4] — 2026-12-27
 

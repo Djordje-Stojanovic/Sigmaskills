@@ -329,7 +329,7 @@ Re-read this file and <state path>. Copy a new owner message verbatim to <words 
 <One branch, one PR; squash merge | stop at a ready PR.> Never skip hooks. Commits end with <trailer>. Update <docs, changelog, tracker>.
 
 ## Finish
-Run the full gate and fix what fails. If an edit cancelled the verdict, get the recheck on that build. Print Done, land what passed. Leave no process, worktree or rented machine. Report the score; what is unmet, weak or unchecked, and why; owner steps, each tried once.
+Run the full gate and fix what fails. If an edit cancelled the verdict, get the recheck on that build. Print Done, land what passed. Leave no process, worktree or rented machine. After merge, delete only <remakeable captures>. Report the score; what is unmet, weak or unchecked, and why; owner steps, each tried once.
 ```
 
 ## Rules for the file
@@ -337,6 +337,7 @@ Run the full gate and fix what fails. If an edit cancelled the verdict, get the 
 - **The wrong-result test.** Would the last bad result, or the laziest one, pass every Score line? Then add the number or the question that fails it. Closed tickets, green tests and the builder's own look are never the score.
 - **Look** is for work that is seen or heard, and for work no number or command can judge. Each question names one visible thing: "Is the view ahead clear of posts?", not "Is it realistic?". Name every view, so nobody picks the flattering ones. No reference yet: finding the real thing, with its source, is the first item of Priority. Work that has none says "reference: none" and is judged by the questions alone. Where no second session can start, or the owner forbids one, he is the critic and the score reads "not judged" until he looks.
 - **Done** prints what was recorded: the gate's last line, the verdict file, the number. It runs every turn, so it never runs the gate. It shows those records, not a summary the builder wrote; each says PASS or FAIL and names its build. A result from an older build counts only when nothing it depends on changed since.
+- **Remakeable captures**, in Finish: write "captures this run made and can make again; keep this file, the owner's words, scorers, scripts, references, source footage, the accepted build and anything an issue or doc names; if unsure, keep it and say so". Name their folder if you know it.
 - Goal and Priority name results. A step belongs in the file only when the owner ordered it or a past run failed without it.
 - Every number comes from an answer or the repo; a `<30>` style default is a recommendation.
 
