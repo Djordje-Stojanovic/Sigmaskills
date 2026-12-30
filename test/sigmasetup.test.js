@@ -115,6 +115,19 @@ test('sigmasetup has a setup guide for every installer pack and every Sigma skil
   }
 });
 
+test('sigmasetup offers local principles and goals even on repeat runs, without assuming consent', () => {
+  const skill = fs.readFileSync(join(root, 'sigmasetup', 'SKILL.md'), 'utf8');
+  const section = skill.split(/\r?\n## Project principles and goals\b/)[1]?.split(/\r?\n## /)[0] ?? '';
+  assert.match(skill, /^3\. .*Project principles and goals.*without a recommendation/m);
+  assert.match(section, /every run/i);
+  assert.match(section, /no default/i);
+  assert.match(section, /own words|free text/i);
+  assert.match(section, /skip.*unanswered/i);
+  assert.match(section, /explicit confirmation/i);
+  for (const file of ['PRINCIPLES.md', 'GOALS.md', 'AGENTS.md']) assert.ok(section.includes(file), file);
+  assert.match(section, /outside .*How we work/i);
+});
+
 test('sigmasetup asks where the review board is and stores it in docs/agents/issue-tracker.md, with a placeholder address', () => {
   const skill = fs.readFileSync(join(root, 'sigmasetup', 'SKILL.md'), 'utf8');
   const section = skill.split('\n## Review board\n')[1]?.split('\n## ')[0] ?? '';
@@ -170,7 +183,8 @@ test('house files: check finds drift, apply syncs copies and sections in one go,
   fs.writeFileSync(join(masters, 'docs', 'HOW.md'), 'how\n');
   fs.writeFileSync(join(masters, 'AGENTS.md'), '# Master\n\n## How we work\n\n- Rule one.\n- Rule two.\n\n## Other\n\nmaster only\n');
   fs.writeFileSync(join(repo, 'ENGINEERING.md'), '# Engineering\n\nold\n');
-  const agents = '# Repo\r\n\r\nOwn intro.\r\n\r\n## How we work\r\n\r\n- Rule one.\r\n- Repo rule.\r\n\r\n## Build\r\n\r\nnpm test\r\n';
+  const intro = '# Repo\r\n\r\n[Principles](PRINCIPLES.md) and [goals](GOALS.md)\r\n\r\n';
+  const agents = intro + '## How we work\r\n\r\n- Rule one.\r\n- Repo rule.\r\n\r\n## Build\r\n\r\nnpm test\r\n';
   fs.writeFileSync(join(repo, 'AGENTS.md'), agents);
 
   const block = '## Personal instructions\n\n<sigmaskills-custom>\n- house: x\ncopy: ENGINEERING.md\ncopy: docs/HOW.md -> docs/HOW_WE_WORK.md\nsection: AGENTS.md#How we work\nseed: T.md -> CLAUDE.md\n</sigmaskills-custom>\n';
@@ -187,7 +201,7 @@ test('house files: check finds drift, apply syncs copies and sections in one go,
   assert.equal(fs.readFileSync(join(repo, 'ENGINEERING.md'), 'utf8'), fs.readFileSync(join(masters, 'ENGINEERING.md'), 'utf8'));
   assert.equal(fs.readFileSync(join(repo, 'docs', 'HOW_WE_WORK.md'), 'utf8'), 'how\n');
   const merged = fs.readFileSync(join(repo, 'AGENTS.md'), 'utf8');
-  assert.equal(merged, '# Repo\r\n\r\nOwn intro.\r\n\r\n## How we work\r\n\r\n- Rule one.\r\n- Rule two.\r\n\r\n- Repo rule.\r\n\r\n## Build\r\n\r\nnpm test\r\n', 'only the section changes, in the repo file\'s line endings');
+  assert.equal(merged, intro + '## How we work\r\n\r\n- Rule one.\r\n- Rule two.\r\n\r\n- Repo rule.\r\n\r\n## Build\r\n\r\nnpm test\r\n', 'sync preserves local links and line endings');
   assert.ok(plan(repo, masters, config.map).slice(0, 3).every((r) => r.state === 'current'), 'a second check is clean');
   assert.equal(plan(repo, masters, config.map, true)[2].state, 'drift', '--exact drops the repo-only line');
 

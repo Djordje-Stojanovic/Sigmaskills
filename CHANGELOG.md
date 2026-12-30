@@ -32,6 +32,10 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Added
+
+- `/sigmasetup` now asks on every run whether to work through project principles, measurable goals, or both. You can answer in your own words or skip. Only approved changes go into the repo. (#548)
+
 ## [0.40.3] — 2026-12-30
 
 ### Changed
