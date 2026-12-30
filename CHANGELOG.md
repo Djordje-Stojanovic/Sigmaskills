@@ -32,6 +32,8 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.42.0] — 2026-12-30
+
 ### Added
 
 - `/sigmaplan quick` writes a brief in chat. `/sigmaplan` prepares one issue. `/sigmaplan deep` keeps the spec, requirements and dependent tasks in that issue. (#550)
@@ -1313,7 +1315,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.41.0...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.42.0...HEAD
+[0.42.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.41.0...v0.42.0
 [0.41.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.3...v0.41.0
 [0.40.3]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.2...v0.40.3
 [0.40.2]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.1...v0.40.2
