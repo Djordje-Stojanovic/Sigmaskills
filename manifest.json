@@ -123,6 +123,11 @@
       "id": "sigmaask",
       "title": "SigmaAsk",
       "needsReferences": true
+    },
+    {
+      "id": "sigmaplan",
+      "title": "SigmaPlan",
+      "needsReferences": false
     }
   ],
   "retired": [

@@ -55,7 +55,8 @@ Each skill has one job. Say its name to start it.
 | `sigmaask` | Tells you which skill to use and what comes next. It looks at what is installed on your machine first, and knows every pack. | Node.js 22 |
 | `sigmareview` | Finds and proves what is wrong in a repo (bugs, security, slow paths) and publishes one review PR. Never changes your code. | `gh` to push and open the PR |
 | `sigmaimprove` | Compares a product with the top 1-3 in its field and keeps one living issue of ideas per category. Never edits the product. | |
-| `sigmaship` | Ships one GitHub issue with checkable acceptance criteria: test-first PR, self-review (a reviewer only on request), merge, clean up. | `gh` with push rights |
+| `sigmaplan` | Turns an idea into a brief in chat (`quick`), one issue, or a spec and dependent tasks in that issue (`deep`). Stops before implementation. | Tracker access to publish |
+| `sigmaship` | Ships one ready GitHub issue. Verifies the combined result against each requirement, reviews its own PR, merges and cleans up. An independent reviewer joins only on request. | `gh` with push rights |
 | `sigmadebug` | Lists every open question, grills one topic at a time, plans each fix and ships it in a background agent. | |
 | `sigmacorrect` | Turns a correction you gave twice into a type, a check or a test that fails on the real mistake; docs last. | |
 | `sigmamusk` | Works on your problem the way Musk would. Say what is on your mind (stuck, planning, bloated); it finds the real problem, asks what matters, deletes first. | |
@@ -87,6 +88,9 @@ Use your host's skill syntax: `$sigmareview` in Codex, `/sigmareview` in Claude 
 
 ```text
 $sigmareview https://github.com/owner/repo
+$sigmaplan quick Turn our discussion into a prompt for the next agent
+$sigmaplan Plan offline reading and keep saved bookmarks working
+$sigmaplan deep Add offline search and sync to that same issue
 $sigmaship https://github.com/owner/repo/issues/42
 $sigmaloop Write briefs for all open issues
 $sigmamusk Why does our test suite take 20 minutes?

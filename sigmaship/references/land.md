@@ -9,8 +9,8 @@ Closes #<issue>
 Spec: <link or "in the issue"> · Map: <parent issue or "none">
 
 ## Acceptance
-- [ ] <criterion 1> — evidence: <test name / command>
-- [ ] <criterion 2> — evidence: …
+- [ ] <requirement ID if present> <criterion> — <check on integrated result> → <observed result or gap>
+- [ ] <behavior to preserve, if applicable> — <baseline> → <observed result or gap>
 
 ## Blast radius
 Safe because: <one sentence> — proof: <command> → <output> (or `unproven`)

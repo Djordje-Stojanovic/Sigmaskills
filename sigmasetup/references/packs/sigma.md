@@ -20,6 +20,10 @@ Needs: push rights or a fork, `gh`. Reads the agent docs, README, contribution r
 
 Needs: `gh` and a named tracker. It uses labels only when they exist and never creates them. Setup: the tracker file above.
 
+### sigmaplan
+
+Works standalone. Quick mode needs only chat. For one published plan, use the project's issue tracker. Deep mode keeps the spec and tasks in that issue. Offer tracker setup only when the user wants to publish.
+
 ### sigmaship
 
 Needs: an issue with acceptance criteria, git worktrees, `gh` with merge rights, the repo's test, type-check and lint commands. Optional: the `t3` CLI for a named reviewer model. Companions: `/to-spec`, `/to-tickets`, `/grilling`, `/tdd`. Setup: write the deploy command and the docs-sync step into `AGENTS.md`, so the land step has real commands; apply the merge habit above.

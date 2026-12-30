@@ -1,0 +1,10 @@
+interface:
+  display_name: SigmaPlan
+  short_description: Turn an idea into a brief or one actionable issue
+  default_prompt: Use $sigmaplan to plan this change with observable acceptance checks.
+policy:
+  products:
+  - chatgpt
+  - codex
+  - atlas
+  allow_implicit_invocation: true

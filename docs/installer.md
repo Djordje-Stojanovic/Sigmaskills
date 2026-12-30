@@ -470,6 +470,7 @@ Every [GitHub Release](https://github.com/Djordje-Stojanovic/Sigmaskills/release
 ```text
 $skill-installer install sigmareview from https://github.com/Djordje-Stojanovic/Sigmaskills
 $skill-installer install sigmaimprove from https://github.com/Djordje-Stojanovic/Sigmaskills
+$skill-installer install sigmaplan from https://github.com/Djordje-Stojanovic/Sigmaskills
 $skill-installer install sigmaship from https://github.com/Djordje-Stojanovic/Sigmaskills
 $skill-installer install sigmafreedom from https://github.com/Djordje-Stojanovic/Sigmaskills
 $skill-installer install sigmaloop from https://github.com/Djordje-Stojanovic/Sigmaskills
@@ -505,6 +506,7 @@ git clone https://github.com/Djordje-Stojanovic/Sigmaskills.git
 mkdir -p ~/.agents/skills
 cp -R Sigmaskills/sigmareview ~/.agents/skills/sigmareview
 cp -R Sigmaskills/sigmaimprove ~/.agents/skills/sigmaimprove
+cp -R Sigmaskills/sigmaplan ~/.agents/skills/sigmaplan
 cp -R Sigmaskills/sigmaship ~/.agents/skills/sigmaship
 cp -R Sigmaskills/sigmafreedom ~/.agents/skills/sigmafreedom
 cp -R Sigmaskills/sigmaloop ~/.agents/skills/sigmaloop
@@ -536,6 +538,7 @@ git clone https://github.com/Djordje-Stojanovic/Sigmaskills.git
 New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills" | Out-Null
 Copy-Item -Recurse Sigmaskills\sigmareview   "$HOME\.agents\skills\sigmareview"
 Copy-Item -Recurse Sigmaskills\sigmaimprove  "$HOME\.agents\skills\sigmaimprove"
+Copy-Item -Recurse Sigmaskills\sigmaplan     "$HOME\.agents\skills\sigmaplan"
 Copy-Item -Recurse Sigmaskills\sigmaship     "$HOME\.agents\skills\sigmaship"
 Copy-Item -Recurse Sigmaskills\sigmafreedom  "$HOME\.agents\skills\sigmafreedom"
 Copy-Item -Recurse Sigmaskills\sigmaloop     "$HOME\.agents\skills\sigmaloop"

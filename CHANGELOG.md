@@ -32,6 +32,11 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Added
+
+- `/sigmaplan quick` writes a brief in chat. `/sigmaplan` prepares one issue. `/sigmaplan deep` keeps the spec, requirements and dependent tasks in that issue. (#550)
+- `/sigmaship` can split independent work when allowed. One lead checks each requirement on the combined build and reports any missing evidence before release. (#550)
+
 ## [0.41.0] — 2026-12-30
 
 ### Added
