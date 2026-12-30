@@ -38,7 +38,7 @@ body:
       description: Tick-box list of observable results that mean this is finished.
       placeholder: |
         - [ ] README Run section states SigmaBrief is user-triggered only
-        - [ ] Install snippets still match npx skills add / Codex / manual copy
+        - [ ] Install snippets still match Sigma Installer / Codex / manual copy
         - [ ] A cold reader can install and invoke without guessing
     validations:
       required: true

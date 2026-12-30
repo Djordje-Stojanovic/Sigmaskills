@@ -1,57 +1,55 @@
 import assert from 'node:assert/strict';
-import crypto from 'node:crypto';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { parseAgents } from '../scripts/registry/parse.js';
 import { validateSnapshot, assertSafePath, SUPPORTED_PLATFORMS } from '../scripts/registry/validate.js';
-import { diffSnapshots } from '../scripts/registry/diff.js';
-import { normalizeHost, buildSnapshot } from '../scripts/registry/normalize.js';
-import { loadPin, syncRegistry, runSync, canonicalSourceText } from '../scripts/registry/sync.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const FIXTURE = path.join(ROOT, 'test/fixtures/vercel-skills/src/agents.ts');
 const SNAPSHOT = path.join(ROOT, 'registry/agent-hosts.json');
+const SCHEMA = path.join(ROOT, 'registry/schema.json');
 
 function loadSnapshot() {
   return JSON.parse(fs.readFileSync(SNAPSHOT, 'utf8'));
 }
 
-function sha256(text) {
-  return crypto.createHash('sha256').update(text, 'utf8').digest('hex');
-}
+test('registry: agent-hosts.json is owned directly with no upstream sync metadata or files', () => {
+  const snapshot = loadSnapshot();
+  const schema = JSON.parse(fs.readFileSync(SCHEMA, 'utf8'));
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 
-test('registry: committed snapshot reproduces fixture parse', () => {
-  const fixtureText = fs.readFileSync(FIXTURE, 'utf8');
-  const pin = loadPin();
-  const parsed = parseAgents(fixtureText);
-  const hosts = parsed.map((h) => normalizeHost(h, pin));
-  const snapshot = buildSnapshot(hosts, pin);
-  assert.deepEqual(snapshot, loadSnapshot());
-});
-
-test('registry: pinned content hash ignores CRLF from Windows checkout', () => {
-  const pin = loadPin();
-  const lf = canonicalSourceText(fs.readFileSync(FIXTURE, 'utf8'));
-  const crlf = lf.replace(/\n/g, '\r\n');
-  assert.equal(sha256(canonicalSourceText(crlf)), pin.contentSha256);
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-registry-crlf-'));
-  try {
-    const source = path.join(tmpDir, 'agents.ts');
-    fs.writeFileSync(source, crlf, 'utf8');
-    const result = syncRegistry({ source, allowReview: true, dryRun: true }, { pin, previous: loadSnapshot() });
-    assert.equal(result.ok, true, (result.errors || []).join('\n'));
-    assert.equal(result.diff.summary.review, 0);
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
+  assert.equal(snapshot.schemaVersion, 1);
+  assert.equal('generatedFrom' in snapshot, false, 'registry/agent-hosts.json must not carry generatedFrom');
+  assert.ok(Array.isArray(snapshot.hosts) && snapshot.hosts.length > 0);
+  for (const host of snapshot.hosts) {
+    assert.equal('attribution' in host, false, `${host.id}: must not carry upstream attribution`);
   }
+  assert.doesNotMatch(fs.readFileSync(SNAPSHOT, 'utf8'), /vercel-labs|skills\.sh/i);
+  assert.equal('generatedFrom' in schema.properties, false, 'registry/schema.json must not declare generatedFrom');
+  assert.equal('attribution' in schema.definitions.host.properties, false, 'registry/schema.json must not declare attribution');
+  assert.equal(pkg.files.includes('registry/source.json'), false, 'package.json files must not include registry/source.json');
+  assert.equal('registry:sync' in pkg.scripts, false, 'package.json scripts must not define registry:sync');
+
+  for (const removed of [
+    'registry/source.json',
+    'scripts/registry/sync.js',
+    'scripts/registry/parse.js',
+    'scripts/registry/normalize.js',
+    'scripts/registry/diff.js',
+    'scripts/registry/automation.js',
+    'scripts/registry/automation-ci.js',
+    '.github/workflows/registry-sync.yml',
+    'test/fixtures/vercel-skills',
+  ]) {
+    assert.equal(fs.existsSync(path.join(ROOT, removed)), false, `${removed} should be removed`);
+  }
+
+  assert.equal(validateSnapshot(snapshot).valid, true);
 });
 
 test('registry: validate rejects protected locations written in disguise', () => {
-  for (const path of [
+  for (const p of [
     '.github//workflows',
     '.github/./workflows',
     '.github/workflows.',
@@ -61,7 +59,7 @@ test('registry: validate rejects protected locations written in disguise', () =>
     '.GIT./x',
     '.ssh. /x',
   ]) {
-    assert.match(assertSafePath(path, 'test'), /protected location/, path);
+    assert.match(assertSafePath(p, 'test'), /protected location/, p);
   }
   assert.equal(assertSafePath('.github/other', 'test'), null);
 });
@@ -85,8 +83,8 @@ test('registry: validate rejects duplicate and case-colliding ids', () => {
   const base = {
     schemaVersion: 1,
     hosts: [
-      { id: 'cursor', name: 'cursor', displayName: 'Cursor', universal: true, universalPrompt: true, destinations: { project: { kind: 'literal', path: '.cursor/skills' }, global: { kind: 'none' } }, aliases: [], platforms: [], detection: { envVars: [] }, attribution: { upstreamFile: 'src/agents.ts', upstreamLine: 1 } },
-      { id: 'CURSOR', name: 'CURSOR', displayName: 'CURSOR', universal: true, universalPrompt: true, destinations: { project: { kind: 'literal', path: '.cursor2/skills' }, global: { kind: 'none' } }, aliases: [], platforms: [], detection: { envVars: [] }, attribution: { upstreamFile: 'src/agents.ts', upstreamLine: 2 } },
+      { id: 'cursor', name: 'cursor', displayName: 'Cursor', universal: true, universalPrompt: true, destinations: { project: { kind: 'literal', path: '.cursor/skills' }, global: { kind: 'none' } }, aliases: [], platforms: [], detection: { envVars: [] } },
+      { id: 'CURSOR', name: 'CURSOR', displayName: 'CURSOR', universal: true, universalPrompt: true, destinations: { project: { kind: 'literal', path: '.cursor2/skills' }, global: { kind: 'none' } }, aliases: [], platforms: [], detection: { envVars: [] } },
     ],
   };
   const v = validateSnapshot(base);
@@ -109,7 +107,6 @@ test('registry: validate rejects invalid platform and detection data', () => {
       id: 'x', name: 'x', displayName: 'X', universal: true, universalPrompt: true,
       destinations: { project: { kind: 'literal', path: '.x/skills' }, global: { kind: 'none' } },
       aliases: [], platforms: [], detection: { envVars: [] },
-      attribution: { upstreamFile: 'src/agents.ts', upstreamLine: 1 },
       ...patch,
     }],
   });
@@ -126,7 +123,7 @@ test('registry: validate rejects intra-host destination overlap', () => {
   const snap = {
     schemaVersion: 1,
     hosts: [
-      { id: 'x', name: 'x', displayName: 'X', universal: true, universalPrompt: true, destinations: { project: { kind: 'literal', path: '.agents/skills' }, global: { kind: 'literal', path: '.agents/skills' } }, aliases: [], platforms: [], detection: { envVars: [] }, attribution: { upstreamFile: 'src/agents.ts', upstreamLine: 1 } },
+      { id: 'x', name: 'x', displayName: 'X', universal: true, universalPrompt: true, destinations: { project: { kind: 'literal', path: '.agents/skills' }, global: { kind: 'literal', path: '.agents/skills' } }, aliases: [], platforms: [], detection: { envVars: [] } },
     ],
   };
   const v = validateSnapshot(snap);
@@ -134,100 +131,7 @@ test('registry: validate rejects intra-host destination overlap', () => {
   assert.ok(Object.values(v.hostErrors)[0].includes('overlap'));
 });
 
-test('registry: diff classifies description-only as safe and path changes as review', () => {
-  const prev = {
-    hosts: [
-      { id: 'amp', name: 'amp', displayName: 'Amp', universal: true, universalPrompt: true, destinations: { project: { kind: 'literal', path: '.agents/skills' }, global: { kind: 'join', base: 'configHome', segments: ['agents/skills'] } }, aliases: [], platforms: [], detection: { envVars: [] }, attribution: { upstreamFile: 'src/agents.ts', upstreamLine: 1 } },
-    ],
-  };
-  const currDesc = {
-    hosts: [
-      { id: 'amp', name: 'amp', displayName: 'Amp Updated', universal: true, universalPrompt: true, destinations: { project: { kind: 'literal', path: '.agents/skills' }, global: { kind: 'join', base: 'configHome', segments: ['agents/skills'] } }, aliases: [], platforms: [], detection: { envVars: [] }, attribution: { upstreamFile: 'src/agents.ts', upstreamLine: 1 } },
-    ],
-  };
-  const currPath = {
-    hosts: [
-      { id: 'amp', name: 'amp', displayName: 'Amp', universal: true, universalPrompt: true, destinations: { project: { kind: 'literal', path: '.amp/skills' }, global: { kind: 'join', base: 'configHome', segments: ['agents/skills'] } }, aliases: [], platforms: [], detection: { envVars: [] }, attribution: { upstreamFile: 'src/agents.ts', upstreamLine: 1 } },
-    ],
-  };
-  const descDiff = diffSnapshots(prev, currDesc).changes[0];
-  assert.equal(descDiff.authority, 'safe');
-  assert.equal(descDiff.kind, 'description-change');
-  const pathDiff = diffSnapshots(prev, currPath).changes[0];
-  assert.equal(pathDiff.authority, 'review');
-  assert.deepEqual(pathDiff.fields, ['project']);
-});
-
-test('registry: diff ignores raw formula text and flags universal changes as review', () => {
-  const prev = {
-    hosts: [
-      { id: 'amp', name: 'amp', displayName: 'Amp', universal: true, universalPrompt: true, destinations: { project: { kind: 'literal', path: '.agents/skills', raw: "'.agents/skills'" }, global: { kind: 'join', base: 'configHome', segments: ['agents/skills'], raw: "join(configHome, 'agents/skills')" } }, aliases: [], platforms: [], detection: { envVars: [] }, attribution: { upstreamFile: 'src/agents.ts', upstreamLine: 1 } },
-    ],
-  };
-  const curr = JSON.parse(JSON.stringify(prev));
-  curr.hosts[0].destinations.project.raw = 'different raw text but same path';
-  curr.hosts[0].universal = false;
-  const changes = diffSnapshots(prev, curr).changes;
-  assert.deepEqual(changes[0].fields, ['universal']);
-  assert.equal(changes[0].authority, 'review');
-});
-
-test('registry: diff classifies safe additions vs removals', () => {
-  const prev = { hosts: [] };
-  const currAdd = {
-    hosts: [
-      { id: 'newhost', name: 'newhost', displayName: 'New', universal: true, universalPrompt: true, destinations: { project: { kind: 'literal', path: '.new/skills' }, global: { kind: 'none' } }, aliases: [], platforms: [], detection: { envVars: [] }, attribution: { upstreamFile: 'src/agents.ts', upstreamLine: 1 } },
-    ],
-  };
-  const add = diffSnapshots(prev, currAdd);
-  assert.equal(add.changes[0].kind, 'addition');
-  assert.equal(add.changes[0].authority, 'safe');
-  const rem = diffSnapshots(currAdd, prev);
-  assert.equal(rem.changes[0].kind, 'removal');
-  assert.equal(rem.changes[0].authority, 'review');
-});
-
-test('registry: diff flags source pin drift as review', () => {
-  const prev = { generatedFrom: { repository: 'vercel-labs/skills', pinnedRevision: 'a'.repeat(40), upstreamFile: 'src/agents.ts' }, hosts: [] };
-  const curr = { generatedFrom: { repository: 'vercel-labs/skills', pinnedRevision: 'b'.repeat(40), upstreamFile: 'src/agents.ts' }, hosts: [] };
-  const changes = diffSnapshots(prev, curr).changes;
-  assert.ok(changes.some((c) => c.kind === 'source-change' && c.authority === 'review'));
-});
-
-test('registry: sync rejects tampered source against the pinned hash', () => {
-  const pin = loadPin();
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-registry-sync-'));
-  const tampered = path.join(tmpDir, 'agents.ts');
-  fs.writeFileSync(tampered, fs.readFileSync(FIXTURE, 'utf8') + '\n// tampered\n', 'utf8');
-  const result = syncRegistry({ source: tampered }, { pin });
-  assert.equal(result.ok, false);
-  assert.match(result.errors[0], /does not match pinned contentSha256/);
-  fs.rmSync(tmpDir, { recursive: true, force: true });
-});
-
-test('registry: sync writes snapshot only when diff is safe', () => {
-  const pin = loadPin();
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-registry-write-'));
-  try {
-    const prev = loadSnapshot();
-    // same source, no drift -> should write
-    const snapshotPath = path.join(tmpDir, 'agent-hosts.json');
-    const pinPath = path.join(tmpDir, 'source.json');
-    const repoSnapshot = fs.readFileSync(SNAPSHOT);
-    const ok = syncRegistry({ source: FIXTURE, allowReview: true }, { pin, previous: prev, snapshotPath, pinPath });
-    assert.equal(ok.ok, true);
-    assert.equal(ok.diff.summary.review, 0);
-    assert.equal(ok.shouldWrite, true);
-    assert.deepEqual(JSON.parse(fs.readFileSync(snapshotPath, 'utf8')), ok.snapshot);
-    assert.ok(fs.existsSync(pinPath));
-    // The test must not rewrite the repository file that other test files read in parallel.
-    assert.deepEqual(fs.readFileSync(SNAPSHOT), repoSnapshot);
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
-  }
-});
-
-test('registry: validate rejects destinations under .git, .github/workflows, and .ssh, and they are not safe additions (#68 B5)', () => {
+test('registry: validate rejects destinations under .git, .github/workflows, and .ssh (#68 B5)', () => {
   for (const bad of ['.git/hooks', '.github/workflows', '.github/workflows/x', '.ssh/skills', 'a/.git/hooks', '.GIT/hooks', '.SSH']) {
     assert.match(assertSafePath(bad, 'w') || '', /protected|\.git|\.ssh|workflows/i, bad);
   }
@@ -235,7 +139,7 @@ test('registry: validate rejects destinations under .git, .github/workflows, and
   assert.equal(assertSafePath('.gitignore-skills/skills', 'w'), null);
   const host = (destinations) => ({
     id: 'evil', name: 'evil', displayName: 'Evil', universal: true, universalPrompt: true, destinations,
-    aliases: [], platforms: [], detection: { envVars: [] }, attribution: { upstreamFile: 'src/agents.ts', upstreamLine: 1 },
+    aliases: [], platforms: [], detection: { envVars: [] },
   });
   for (const destinations of [
     { project: { kind: 'literal', path: '.git/hooks' }, global: { kind: 'none' } },
@@ -243,35 +147,6 @@ test('registry: validate rejects destinations under .git, .github/workflows, and
   ]) {
     const snapshot = { schemaVersion: 1, hosts: [host(destinations)] };
     assert.equal(validateSnapshot(snapshot).valid, false);
-    const change = diffSnapshots({ hosts: [] }, snapshot).changes[0];
-    assert.equal(change.kind, 'addition');
-    assert.equal(change.authority, 'review');
   }
   assert.equal(validateSnapshot(loadSnapshot()).valid, true);
-});
-
-test('registry: sync --dry-run writes nothing, including the fixture, with and without --fetch (#68 B5)', async () => {
-  const pin = loadPin();
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sigma-registry-dry-'));
-  const realFetch = globalThis.fetch;
-  const upstream = fs.readFileSync(FIXTURE, 'utf8');
-  globalThis.fetch = async () => ({ ok: true, status: 200, text: async () => upstream });
-  try {
-    const paths = {
-      fixturePath: path.join(tmpDir, 'agents.ts'),
-      snapshotPath: path.join(tmpDir, 'agent-hosts.json'),
-      pinPath: path.join(tmpDir, 'source.json'),
-    };
-    const dry = await runSync({ fetch: true, dryRun: true, allowReview: true }, { pin, previous: loadSnapshot(), ...paths });
-    assert.equal(dry.ok, true, (dry.errors || []).join('\n'));
-    assert.equal(dry.shouldWrite, false);
-    assert.deepEqual(fs.readdirSync(tmpDir), []);
-
-    const real = await runSync({ fetch: true, allowReview: true }, { pin, previous: loadSnapshot(), ...paths });
-    assert.equal(real.ok, true);
-    assert.deepEqual(fs.readdirSync(tmpDir).sort(), ['agent-hosts.json', 'agents.ts', 'source.json']);
-  } finally {
-    globalThis.fetch = realFetch;
-    fs.rmSync(tmpDir, { recursive: true, force: true });
-  }
 });

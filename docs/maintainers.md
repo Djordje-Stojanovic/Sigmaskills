@@ -10,12 +10,12 @@ Sigmaskills/
 ├── CONTEXT.md                Project words (Skill Pack, Agent Host, …)
 ├── README.md · CHANGELOG.md · LICENSE · package.json · manifest.json
 ├── bin/ · src/               The user CLI (Sigma Installer)
-├── scripts/                  Test runner, skill evals, release, and registry automation (not published)
+├── scripts/                  Test runner, skill evals, and release automation (not published)
 ├── registry/                 Agent Host registry and Release baselines
 ├── docs/                     Guides, decision records, audits
 │   └── agents/               Issue tracker, triage, and domain notes for agents
 ├── test/                     npm test
-├── .github/                  Issue forms · PR template · Release and Registry sync workflows
+├── .github/                  Issue forms · PR template · Release workflow
 ├── .agents/skills/           Vendored dev skills for people who work here (not shipped)
 ├── skills-lock.json          Pins those dev skills; see below
 └── sigma*/                   One folder per skill: SKILL.md · agents/, plus the references/, scripts/, assets/ or templates it needs
@@ -27,7 +27,7 @@ Each top-level folder with a `SKILL.md` is one installable skill. The folder nam
 
 `.agents/skills/` holds 25 dev skills vendored from `mattpocock/skills`. They help maintainers and agents work in this repository. They are not part of the Skill Pack, and the npm package does not ship them.
 
-`skills-lock.json` pins them. It also does a second job: `npx skills add Djordje-Stojanovic/Sigmaskills --all` (the `vercel-labs/skills` CLI) skips skills that the lock lists. Without the lock, that command would offer these 25 dev skills to users. Do not delete the lock or remove entries from it.
+`skills-lock.json` pins those vendored dev skills for local development in this repository. Do not delete the lock or remove entries from it.
 
 ## Tests
 
@@ -43,7 +43,7 @@ They cover the installer, the package contents, and the repository itself: the s
 
 To run the skills themselves on a small fixture game, use `node scripts/eval-skills.js [skill...]`. It calls Claude Code, costs money, and stays out of `npm test`. The [skill evals guide](evals.md) has the method and the latest results.
 
-No GitHub workflow runs tests (owner 2026-11-08: the failure mails). Run `npm test` locally before every merge; `package.json` requires Node.js 22 or newer (`engines.node`). Only the Release and Registry sync workflows remain, both started by hand.
+No GitHub workflow runs tests (owner 2026-11-08: the failure mails). Run `npm test` locally before every merge; `package.json` requires Node.js 22 or newer (`engines.node`). Only the Release workflow remains, started by hand.
 
 The land step of a pull request ends with the global install line in AGENTS.md (**Merging**): it installs `main` on the PC, the dev box and the Spark.
 
@@ -61,9 +61,8 @@ If one is missing, `npm test` fails on purpose.
 
 ### Registry scripts
 
-- `npm run registry:sync` rebuilds `registry/agent-hosts.json` from the pinned `vercel-labs/skills` revision. Flags: `--fetch` (download the pinned revision), `--dry-run`, `--allow-review` (write even when the diff needs owner review).
-- The test fixture `test/fixtures/vercel-skills/src/agents.ts` is a local edit (one upstream host removed), so its hash no longer matches the pin in `registry/source.json`. `--fetch` fails that check until the owner moves the pin.
-- `npm run registry:validate` checks the snapshot against `registry/schema.json` and the safety rules. `npm test` runs the same checks.
+- `registry/agent-hosts.json` is owned directly in this repository; edit it directly when adding or updating an Agent Host.
+- `npm run registry:validate` checks `registry/agent-hosts.json` against `registry/schema.json` and the safety rules. `npm test` runs the same checks.
 - `npm run harnesses:sync` copies `registry/harnesses.md` into every skill that starts agents; `npm run harnesses:check` (add `-- --live` to compare locally installed CLI versions) verifies all 8 first-class harnesses in `registry/harnesses.json`, synced-copy parity, freshness (60-day window), cross-doc coverage, and public safety on demand with no cron jobs.
 
 ### Packs and screenshots
@@ -73,12 +72,11 @@ If one is missing, `npm test` fails on purpose.
 
 ## Releases
 
-Releases run from a repository checkout, never from the published package. The npm package ships only the user CLI. Release and registry automation live in `scripts/`.
+Releases run from a repository checkout, never from the published package. The npm package ships only the user CLI. Release automation lives in `scripts/`.
 
 Before step 1, bring the inputs up to date. Nothing does this on a schedule, so no pull requests wait between Releases:
 
-- **Agent Host registry:** run `gh workflow run registry-sync.yml` (no inputs needed). If upstream changed the agent list, it opens a registry pull request. Review it, and merge it once `npm test` is green.
-- **Action pins:** compare the `actions/checkout` and `actions/setup-node` SHAs in `.github/workflows/*.yml` with their latest releases (`gh api repos/actions/checkout/releases/latest`). To bump, change the SHA and the `# vX.Y.Z` comment in both workflows and the matching `CHECKOUT_ACTION_PIN` or `SETUP_NODE_ACTION_PIN` in `scripts/release-publication.js`. The tests check that they agree.
+- **Action pins:** compare the `actions/checkout` and `actions/setup-node` SHAs in `.github/workflows/release.yml` with their latest releases (`gh api repos/actions/checkout/releases/latest`). To bump, change the SHA and the `# vX.Y.Z` comment in `.github/workflows/release.yml` and the matching `CHECKOUT_ACTION_PIN` or `SETUP_NODE_ACTION_PIN` in `scripts/release-publication.js`. The tests check that they agree.
 
 1. `npm run release -- --dry-run` previews the next Release.
 2. `npm run release -- --write-identities` writes the version identities. Commit them and merge.
@@ -119,39 +117,3 @@ The trusted `release.yml` workflow then checks everything again on its own:
 After a publish, read `npm view @djordje-stojanovic/sigmaskills dist-tags`: a green run proves nothing. npm can hold the version as staged until the package owner releases it on npmjs.com, and a second run then fails with `E409 Cannot publish over previously staged version`.
 
 Publishing fails closed, with setup guidance, when the npm name is not reserved, the trusted publisher or environment protection is missing, or a version, tag, or GitHub Release conflicts. A matching npm provenance or an existing GitHub Release at the same commit is skipped. It is never overwritten or duplicated.
-
-## Agent Host registry automation
-
-The `registry-sync.yml` workflow keeps `registry/agent-hosts.json` in step with the pinned `vercel-labs/skills` revision. It runs on demand, as the first step of a Release, not on a schedule. Both dispatch inputs are optional: the default head is the dispatched commit, and the default upstream revision is the latest upstream commit that changed the agent list.
-
-### What it may change
-
-- It fetches one pinned `vercel-labs/skills` revision as data.
-- It runs converter code only from the exact default-branch SHA in `EXPECTED_HEAD`.
-- Generated changes are limited to `registry/agent-hosts.json`, `registry/source.json`, and `test/fixtures/vercel-skills/src/agents.ts`.
-- New hosts must pass safe-root, traversal, collision, overlap, control-character, and platform checks.
-- It cannot change skills, CLI behavior, unrelated issues or pull requests, human branches, or major or minor Releases. It never overwrites an existing npm version.
-
-### When it may merge and publish
-
-A generated pull request auto-merges only when all of these hold:
-
-- it comes from the trusted workflow;
-- its diff exactly matches the allowlist;
-- its head SHA is the validated one;
-- `main` is current and protected;
-- all required checks pass.
-
-Validated host additions and description-only edits can then publish a patch Release. They use the same idempotent, trusted publication step as owner Releases. Changes to a path, ID, alias, detection rule, platform, membership, removal, unknown field, or any failed validation stay blocked for owner review.
-
-`main` is not protected today, so auto-merge never runs. The owner reviews and merges every registry sync pull request by hand, like any other pull request. Turn auto-merge on only after `main` has branch protection with required checks.
-
-### Versions and branches
-
-Version calculation serializes concurrent runs. It reconciles npm and GitHub before the patch. The generated branch is deleted only after a verified merge and matching npm and GitHub results.
-
-If a generated branch is left over from an earlier run, the workflow replaces it. If a matching generated pull request is already open, the workflow reuses it instead of failing the push.
-
-### Setup
-
-Configure an npm trusted publisher for `registry-sync.yml` in addition to `release.yml`.

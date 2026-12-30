@@ -42,7 +42,7 @@ $t = "$env:TEMP\sigmaskills-src"; Remove-Item $t -Recurse -Force -ErrorAction Si
 
 The first line needs a POSIX shell (macOS, Linux, Git Bash); the second is for Windows PowerShell. Skills you turn on in claude.ai also load in Claude Code 2.1.273 or later when you sign in with that account, but not with an API key or on Amazon Bedrock ([how](https://code.claude.com/docs/en/skills#how-synced-skills-behave)).
 
-Other routes: `npx skills add Djordje-Stojanovic/Sigmaskills --all -g -y` (the [skills](https://github.com/vercel-labs/skills) CLI), `$skill-installer install <id> from https://github.com/Djordje-Stojanovic/Sigmaskills` in Codex, or a manual copy of `<id>/` into `~/.agents/skills/` ([details](https://github.com/Djordje-Stojanovic/Sigmaskills/blob/main/docs/installer.md#other-install-methods)).
+Other routes: `$skill-installer install <id> from https://github.com/Djordje-Stojanovic/Sigmaskills` in Codex, or a manual copy of `<id>/` into `~/.agents/skills/` ([details](https://github.com/Djordje-Stojanovic/Sigmaskills/blob/main/docs/installer.md#other-install-methods)).
 
 No way to install skills (ChatGPT, Claude.ai or Gemini on the web)? Each skill is one copy-paste file in [`dump/`](https://github.com/Djordje-Stojanovic/Sigmaskills/tree/main/dump): paste it as the system prompt.
 
@@ -177,7 +177,7 @@ Codex also needs `codex plugin marketplace add DietrichGebert/ponytail` once per
 
 - [Installer guide](https://github.com/Djordje-Stojanovic/Sigmaskills/blob/main/docs/installer.md): every command, flag and install method
 - [CHANGELOG.md](CHANGELOG.md): what changed in each release
-- [Maintainer guide](https://github.com/Djordje-Stojanovic/Sigmaskills/blob/main/docs/maintainers.md): tests, releases and registry automation
+- [Maintainer guide](https://github.com/Djordje-Stojanovic/Sigmaskills/blob/main/docs/maintainers.md): tests, releases and host registry
 - [Skill evals](https://github.com/Djordje-Stojanovic/Sigmaskills/blob/main/docs/evals.md): how each skill's output is checked
 - [CONTEXT.md](https://github.com/Djordje-Stojanovic/Sigmaskills/blob/main/CONTEXT.md): the words this project uses
 - [Decision records](https://github.com/Djordje-Stojanovic/Sigmaskills/tree/main/docs/adr): why the installer works the way it does

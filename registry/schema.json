@@ -2,20 +2,9 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Agent Host Registry",
   "type": "object",
-  "required": ["schemaVersion", "generatedFrom", "hosts"],
+  "required": ["schemaVersion", "hosts"],
   "properties": {
     "schemaVersion": { "type": "integer", "enum": [1] },
-    "generatedFrom": {
-      "type": "object",
-      "required": ["repository", "pinnedRevision", "upstreamFile"],
-      "properties": {
-        "repository": { "type": "string" },
-        "pinnedRevision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
-        "upstreamFile": { "type": "string" },
-        "fetchedAt": { "type": "string" }
-      },
-      "additionalProperties": false
-    },
     "hosts": {
       "type": "array",
       "items": { "$ref": "#/definitions/host" }
@@ -25,7 +14,7 @@
   "definitions": {
     "host": {
       "type": "object",
-      "required": ["id", "name", "displayName", "universal", "universalPrompt", "destinations", "aliases", "platforms", "detection", "attribution"],
+      "required": ["id", "name", "displayName", "universal", "universalPrompt", "destinations", "aliases", "platforms", "detection"],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
         "name": { "type": "string", "minLength": 1 },
@@ -48,15 +37,6 @@
           "required": ["envVars"],
           "properties": {
             "envVars": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" } }
-          },
-          "additionalProperties": false
-        },
-        "attribution": {
-          "type": "object",
-          "required": ["upstreamFile", "upstreamLine"],
-          "properties": {
-            "upstreamFile": { "type": "string", "minLength": 1 },
-            "upstreamLine": { "type": "integer", "minimum": 1 }
           },
           "additionalProperties": false
         }

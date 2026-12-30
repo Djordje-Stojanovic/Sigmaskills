@@ -246,7 +246,7 @@ A `git` source can name a `ref` (a tag or a full commit SHA); it is then fetched
 
 ## Existing copies
 
-A skill folder can already exist, for example from `npx skills add`, the Codex installer, or a manual copy. The installer classifies it before it writes:
+A skill folder can already exist, for example from another installer, the Codex installer, or a manual copy. The installer classifies it before it writes:
 
 - **Current official copy or valid link:** the installer records it as managed. It does not rewrite the skill files.
 - **Untouched copy of an earlier Release:** it matches a baseline in `registry/skill-baselines.json`. It shows as `legacy` with high provenance. It upgrades with no flag, after a private backup. `--adopt-legacy skip|export` still overrides that.
@@ -464,50 +464,6 @@ Safety:
 These methods copy skills without the Sigma Installer. They have no `status`, `update`, `restore`, or `uninstall`. The Sigma Installer can adopt these copies later; see [Existing copies](#existing-copies).
 
 Every [GitHub Release](https://github.com/Djordje-Stojanovic/Sigmaskills/releases) has a matching git tag. Every Release from 0.2.0 on is also on npm, except 0.2.1. 0.1.0 and 0.2.1 are GitHub Releases only. A skill that is in the repository but not yet in a Release is available only from the repository source.
-
-### `npx skills`
-
-The cross-agent [skills](https://github.com/vercel-labs/skills) CLI detects Codex, Claude Code, Cursor, OpenCode, Pi, and many more hosts.
-
-```bash
-# Everything, all detected agents, global
-npx skills add Djordje-Stojanovic/Sigmaskills --all -g -y
-
-# One skill at a time
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmareview -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmaimprove -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmaship -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmafreedom -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmaloop -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmataste -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmatour -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmaclimb -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmamusk -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmavast -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmacollab -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmawrite -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmadebug -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmacorrect -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmacreate -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmacreatetext -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmacourse -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmafinanceman -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmagamemaster -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmasetup -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmaask -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmacreatearena -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmaresearch -g
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmadeeplook -g
-
-# Pin to specific hosts
-npx skills add Djordje-Stojanovic/Sigmaskills --skill sigmawrite -g -a cursor -a claude-code -a codex -a opencode -a pi
-
-# List what this repository ships, without installing
-npx skills add Djordje-Stojanovic/Sigmaskills --list
-
-# The full GitHub URL also works
-npx skills add https://github.com/Djordje-Stojanovic/Sigmaskills --skill sigmaloop -g
-```
 
 ### Codex
 

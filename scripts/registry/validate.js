@@ -1,5 +1,5 @@
 /**
- * validate.js — validate an attributed host registry against the schema
+ * validate.js — validate the host registry against the schema
  * contracts and safety rules. Rejects unsafe traversal, roots, control
  * characters, shell syntax, duplicate/case-colliding ids, invalid platform
  * data, and intra-host destination overlap (a host whose project and global
@@ -111,16 +111,6 @@ export function validateHost(host) {
     if (typeof envVar !== 'string' || !ENV_VAR_PATTERN.test(envVar)) {
       return `${host.id}: invalid detection env var ${JSON.stringify(envVar)}`;
     }
-  }
-  const attribution = host.attribution;
-  if (!attribution || typeof attribution !== 'object') {
-    return `${host.id}: attribution is missing`;
-  }
-  if (typeof attribution.upstreamFile !== 'string' || attribution.upstreamFile.length === 0) {
-    return `${host.id}: attribution.upstreamFile is missing`;
-  }
-  if (typeof attribution.upstreamLine !== 'number' || attribution.upstreamLine < 1) {
-    return `${host.id}: attribution.upstreamLine is invalid`;
   }
   return null;
 }

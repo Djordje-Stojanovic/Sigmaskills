@@ -1,10 +1,5 @@
 {
   "schemaVersion": 1,
-  "generatedFrom": {
-    "repository": "vercel-labs/skills",
-    "pinnedRevision": "cad8cda44e8944316354d115eaac8b4485a5b211",
-    "upstreamFile": "src/agents.ts"
-  },
   "hosts": [
     {
       "id": "adal",
@@ -31,10 +26,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 818
       }
     },
     {
@@ -62,10 +53,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 87
       }
     },
     {
@@ -93,10 +80,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 96
       }
     },
     {
@@ -124,10 +107,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 105
       }
     },
     {
@@ -155,10 +134,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 118
       }
     },
     {
@@ -186,10 +161,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 131
       }
     },
     {
@@ -217,10 +188,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 149
       }
     },
     {
@@ -248,10 +215,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 140
       }
     },
     {
@@ -279,10 +242,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 158
       }
     },
     {
@@ -310,10 +269,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 167
       }
     },
     {
@@ -342,10 +297,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 191
       }
     },
     {
@@ -373,10 +324,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 200
       }
     },
     {
@@ -404,10 +351,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 209
       }
     },
     {
@@ -435,10 +378,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 218
       }
     },
     {
@@ -466,10 +405,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 227
       }
     },
     {
@@ -498,10 +433,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 236
       }
     },
     {
@@ -529,10 +460,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 245
       }
     },
     {
@@ -560,10 +487,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 254
       }
     },
     {
@@ -591,10 +514,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 263
       }
     },
     {
@@ -622,10 +541,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 272
       }
     },
     {
@@ -653,10 +568,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 281
       }
     },
     {
@@ -684,10 +595,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 290
       }
     },
     {
@@ -715,10 +622,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 300
       }
     },
     {
@@ -746,10 +649,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 309
       }
     },
     {
@@ -777,10 +676,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 319
       }
     },
     {
@@ -804,10 +699,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 332
       }
     },
     {
@@ -835,10 +726,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 343
       }
     },
     {
@@ -866,10 +753,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 353
       }
     },
     {
@@ -897,10 +780,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 362
       }
     },
     {
@@ -928,10 +807,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 372
       }
     },
     {
@@ -959,10 +834,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 381
       }
     },
     {
@@ -990,10 +861,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 390
       }
     },
     {
@@ -1021,10 +888,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 399
       }
     },
     {
@@ -1052,10 +915,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 408
       }
     },
     {
@@ -1083,10 +942,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 444
       }
     },
     {
@@ -1114,10 +969,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 417
       }
     },
     {
@@ -1145,10 +996,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 426
       }
     },
     {
@@ -1176,10 +1023,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 435
       }
     },
     {
@@ -1207,10 +1050,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 453
       }
     },
     {
@@ -1241,10 +1080,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 464
       }
     },
     {
@@ -1272,10 +1107,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 473
       }
     },
     {
@@ -1303,10 +1134,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 482
       }
     },
     {
@@ -1334,10 +1161,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 491
       }
     },
     {
@@ -1365,10 +1188,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 500
       }
     },
     {
@@ -1396,10 +1215,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 509
       }
     },
     {
@@ -1427,10 +1242,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 519
       }
     },
     {
@@ -1458,10 +1269,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 528
       }
     },
     {
@@ -1489,10 +1296,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 537
       }
     },
     {
@@ -1520,10 +1323,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 546
       }
     },
     {
@@ -1551,10 +1350,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 555
       }
     },
     {
@@ -1582,10 +1377,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 790
       }
     },
     {
@@ -1613,10 +1404,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 582
       }
     },
     {
@@ -1686,10 +1473,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 178
       }
     },
     {
@@ -1717,10 +1500,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 564
       }
     },
     {
@@ -1748,10 +1527,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 573
       }
     },
     {
@@ -1779,10 +1554,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 591
       }
     },
     {
@@ -1810,10 +1581,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 799
       }
     },
     {
@@ -1841,10 +1608,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 603
       }
     },
     {
@@ -1868,10 +1631,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 808
       }
     },
     {
@@ -1899,10 +1658,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 612
       }
     },
     {
@@ -1930,10 +1685,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 621
       }
     },
     {
@@ -1961,10 +1712,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 630
       }
     },
     {
@@ -1992,10 +1739,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 649
       }
     },
     {
@@ -2023,10 +1766,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 639
       }
     },
     {
@@ -2054,10 +1793,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 667
       }
     },
     {
@@ -2085,10 +1820,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 658
       }
     },
     {
@@ -2116,10 +1847,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 676
       }
     },
     {
@@ -2147,10 +1874,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 686
       }
     },
     {
@@ -2178,10 +1901,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 695
       }
     },
     {
@@ -2209,10 +1928,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 704
       }
     },
     {
@@ -2240,10 +1955,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 713
       }
     },
     {
@@ -2271,10 +1982,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 722
       }
     },
     {
@@ -2302,10 +2009,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 827
       }
     },
     {
@@ -2333,10 +2036,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 731
       }
     },
     {
@@ -2364,10 +2063,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 740
       }
     },
     {
@@ -2395,10 +2090,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 763
       }
     },
     {
@@ -2426,10 +2117,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 749
       }
     },
     {
@@ -2457,10 +2144,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 772
       }
     },
     {
@@ -2488,10 +2171,6 @@
       "platforms": [],
       "detection": {
         "envVars": []
-      },
-      "attribution": {
-        "upstreamFile": "src/agents.ts",
-        "upstreamLine": 781
       }
     }
   ]

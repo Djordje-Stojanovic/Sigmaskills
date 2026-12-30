@@ -31,8 +31,7 @@ export function loadHostRegistry(packageRoot = findPackageRoot()) {
 }
 
 /**
- * Global skill folders the upstream registry gets wrong, proven by a live run. The snapshot is
- * rebuilt from `vercel-labs/skills`, so the fix lives here and survives `registry:sync`.
+ * Global skill folder overrides proven by a live run.
  * `agy` (Antigravity CLI 1.4.2) loads global skills from `~/.gemini/config/skills` only: a probe
  * skill in `~/.gemini/antigravity-cli/skills` and one in `~/.gemini/skills` were not listed,
  * the one in `~/.gemini/config/skills` was (P13.35, 2026-10-20).
@@ -42,8 +41,7 @@ export const HOST_GLOBAL_OVERRIDES = Object.freeze({
 });
 
 /**
- * First-class hosts not yet present in the pinned upstream `vercel-labs/skills` snapshot.
- * Added only when absent so upstream additions take over cleanly on `registry:sync`.
+ * First-class hosts merged into the loaded registry when not listed in `registry/agent-hosts.json`.
  */
 export const HOST_ADDITIONS = Object.freeze([
   Object.freeze({
@@ -59,7 +57,6 @@ export const HOST_ADDITIONS = Object.freeze([
     aliases: ['dsh'],
     platforms: [],
     detection: { envVars: ['DSH_HOME'] },
-    attribution: { upstreamFile: 'src/destinations.js', upstreamLine: 1 },
   }),
 ]);
 
