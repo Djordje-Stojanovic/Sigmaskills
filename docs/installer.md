@@ -318,7 +318,7 @@ To add SigmaPlan to an older global installation and refresh SigmaShip, run thes
 
 ```bash
 npx @djordje-stojanovic/sigmaskills@latest install sigmaplan --global --yes
-npx @djordje-stojanovic/sigmaskills@latest update --skill sigmaship --global
+npx @djordje-stojanovic/sigmaskills@latest update --skill sigmaship --global --yes
 ```
 
 `update` moves whole skills to the Release of the CLI you run. Preview first:
