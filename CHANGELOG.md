@@ -32,6 +32,8 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.41.0] — 2026-12-30
+
 ### Added
 
 - `/sigmasetup` now asks on every run whether to work through project principles, measurable goals, or both. You can answer in your own words or skip. Only approved changes go into the repo. (#548)
@@ -1302,7 +1304,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.3...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.41.0...HEAD
+[0.41.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.3...v0.41.0
 [0.40.3]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.2...v0.40.3
 [0.40.2]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.1...v0.40.2
 [0.40.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.0...v0.40.1
