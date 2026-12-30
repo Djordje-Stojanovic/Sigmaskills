@@ -25,14 +25,16 @@ The installer puts skills on the machine; a repo still needs its own setup (trac
 
 ## Project principles and goals
 
-On every run, even if both files exist, ask what the owner wants to work through. Offer examples that fit this repo, such as a tradeoff to settle, a result to measure, both, or skip. Offer to review or refine existing decisions. Give no default or preselection. Accept the owner's own words throughout, regardless of earlier choices. If they skip or leave this unanswered, change nothing for this option.
+On every run, even if both files exist, ask what the owner wants to work through. Suggest options that fit this repo, such as a tradeoff to settle, a result to measure, both, or skip. Offer to review or refine existing decisions. Give no default or preselection. Accept the owner's own words throughout, even beyond the suggestions. If they skip or leave this unanswered, change nothing for this option.
 
-Follow up only on what they chose, adapting to each answer.
+Follow up only on what they chose this time, adapting to each answer. Never invent numbers, priorities or decisions.
 
 - **Principles** (`PRINCIPLES.md`). When two priorities conflict, which wins here and why?
 - **Goals** (`GOALS.md`). What result matters and how will we measure it? Record the check and any measured baseline. Mark unknowns and ask before setting targets.
 
-Show the proposed text and links in step 3 for explicit confirmation. In step 4, after normal setup, create or update only what the owner approved. Keep these files local to the repo and out of house sync. Preserve all other decisions. If `AGENTS.md` exists after normal setup, link each approved document once outside the shared “How we work” section. Reuse existing links. Never create `AGENTS.md` for this option.
+After the follow-ups, show the proposed text and links for explicit confirmation before writing anything. In step 4, create or update only what the owner approved. Keep these files local to the repo and out of house sync. Preserve all other decisions.
+
+If `AGENTS.md` exists after normal setup, link each approved document once. Reuse existing links outside the shared section. Place new links before `## How we work` or under a separate level-two heading so an exact sync preserves them. Never create `AGENTS.md` for this option.
 
 Verify the approved text and links in step 5. For undo, list only the new files and links to remove and the previous text to restore for edits.
 

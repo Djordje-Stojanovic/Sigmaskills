@@ -125,7 +125,8 @@ test('sigmasetup offers local principles and goals even on repeat runs, without 
   assert.match(section, /skip.*unanswered/i);
   assert.match(section, /explicit confirmation/i);
   for (const file of ['PRINCIPLES.md', 'GOALS.md', 'AGENTS.md']) assert.ok(section.includes(file), file);
-  assert.match(section, /outside .*How we work/i);
+  assert.match(section, /never invent numbers, priorities or decisions/i);
+  assert.match(section, /before .*How we work/i);
 });
 
 test('sigmasetup asks where the review board is and stores it in docs/agents/issue-tracker.md, with a placeholder address', () => {
@@ -259,6 +260,15 @@ test('house files: a repo with no map gets no missing house file unasked, DESIGN
   assert.deepEqual(fs.readdirSync(repo), []);
   apply(repo, rows, ['ENGINEERING.md']);
   assert.deepEqual(fs.readdirSync(repo).filter((f) => !f.startsWith('.')), ['ENGINEERING.md'], 'only the file he said yes to');
+
+  // A freshly synced AGENTS.md ends with the shared section. Appending a link there would lose it on --exact.
+  const agents = join(repo, 'AGENTS.md');
+  const link = '[Goals](GOALS.md)\n\n';
+  apply(repo, plan(repo, masters, readConfig([]).map), ['AGENTS.md']);
+  fs.writeFileSync(agents, link + fs.readFileSync(agents, 'utf8'));
+  fs.writeFileSync(join(masters, 'AGENTS.md'), '## How we work\n\n- Updated rule.\n');
+  apply(repo, plan(repo, masters, readConfig([]).map, true));
+  assert.equal(fs.readFileSync(agents, 'utf8'), link + '## How we work\n\n- Updated rule.\n');
   fs.rmSync(tmp, { recursive: true, force: true });
 });
 
