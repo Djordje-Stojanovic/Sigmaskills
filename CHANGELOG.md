@@ -32,6 +32,8 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.40.3] — 2026-12-30
+
 ### Changed
 
 - `registry/agent-hosts.json` is now owned directly inside Sigmaskills: dropped `vercel-labs/skills` upstream sync metadata (`generatedFrom`, per-host `attribution`), `registry/source.json`, `.github/workflows/registry-sync.yml`, the `registry:sync` script and sync/automation helpers, and all `npx skills add` / `vercel-labs/skills` documentation links (`skills-lock.json` stays untouched for local vendored dev skills). (#545, #521, #537)
@@ -1296,7 +1298,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.2...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.3...HEAD
+[0.40.3]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.2...v0.40.3
 [0.40.2]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.1...v0.40.2
 [0.40.1]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.0...v0.40.1
 [0.40.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.39.4...v0.40.0
