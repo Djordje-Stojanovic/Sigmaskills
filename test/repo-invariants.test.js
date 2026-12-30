@@ -148,6 +148,8 @@ test('manifest.json and the skill folders agree with KNOWN_SKILLS', () => {
 
   assert.deepEqual(manifestIds, knownIds, 'manifest.json skills must match KNOWN_SKILLS');
   assert.deepEqual(listSkillDirs(), knownIds, 'skill folders drifted: update KNOWN_SKILLS in test/repo-invariants.test.js and README together');
+  const sigmaRow = read('README.md').split('\n').find((line) => line.startsWith('| Sigma | `sigma` |'));
+  assert.equal(sigmaRow?.split('|')[4]?.trim(), String(manifestIds.length), 'update the Sigma pack count in README.md');
 });
 
 test('every shipped skill contains approved Personal instructions customization block', () => {

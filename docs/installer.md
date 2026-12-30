@@ -314,6 +314,13 @@ It checks live per-file hashes and links. A valid Skill Customization (your pers
 
 ## update
 
+To add SigmaPlan to an older global installation and refresh SigmaShip, run these commands. If a project has its own copies, repeat them with `--project .` in place of `--global` from that project's root.
+
+```bash
+npx @djordje-stojanovic/sigmaskills@latest install sigmaplan --global --yes
+npx @djordje-stojanovic/sigmaskills@latest update --skill sigmaship --global
+```
+
 `update` moves whole skills to the Release of the CLI you run. Preview first:
 
 ```bash

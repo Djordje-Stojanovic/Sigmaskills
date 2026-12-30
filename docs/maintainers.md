@@ -53,7 +53,7 @@ Change these together in one pull request:
 
 - `KNOWN_SKILLS` in [`test/repo-invariants.test.js`](../test/repo-invariants.test.js);
 - `manifest.json` and the `files` list in `package.json`;
-- the README skills table and run examples;
+- the README skills table, Sigma pack count and run examples;
 - the per-skill install lines in [installer.md](installer.md#other-install-methods);
 - the CHANGELOG.
 
