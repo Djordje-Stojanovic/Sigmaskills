@@ -22,10 +22,10 @@ import { ascii, shortDescription } from './pack-text.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const HYPERFRAMES_COMMIT = '881a2e55f37e5dd7cb527e8d5f1089b4774704ea';
+const HYPERFRAMES_COMMIT = '9dd7dfd7f4d0064192bbf8950b463722376b0615';
 
 // Theo Browne's tstack (MIT) is pinned to one commit. To move it, clone that commit, change this line, and re-run.
-const TSTACK_COMMIT = '1b7c50ecfdd85154180fa0282a75a7f635ea451e';
+const TSTACK_COMMIT = 'b4260d887cf22bd26617cdf86847138577d46414';
 
 const PACKS = [
   {
@@ -42,7 +42,7 @@ const PACKS = [
     blurb: 'Skills for real engineers: grill, spec, TDD, triage, deep modules.',
     category: 'Engineering',
     aliases: ['matt', 'pocock'],
-    sources: [{ repo: 'mattpocock/skills', clone: 'matt', path: 'skills', ref: 'dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf' }],
+    sources: [{ repo: 'mattpocock/skills', clone: 'matt', path: 'skills', ref: '558baad362af1352fb24c7998d758ba15ed8d581' }],
   },
   {
     id: 'threejs',
@@ -50,7 +50,7 @@ const PACKS = [
     blurb: 'Geometry, materials, lighting, shaders, loaders, post-processing, R3F.',
     category: 'Media',
     aliases: ['three'],
-    sources: [{ repo: 'CloudAI-X/threejs-skills', clone: 'threejs-skills', path: 'skills', ref: '0e181866f095b5f06d005133876e926515390d95' }],
+    sources: [{ repo: 'CloudAI-X/threejs-skills', clone: 'threejs-skills', path: 'skills', ref: '9dd1234d3a3bbc23be6d0d46bce63c2962b940c6' }],
   },
   {
     id: 'hyperframes',
@@ -101,7 +101,7 @@ const PACKS = [
     blurb: "Paul Bakaus's design vocabulary for agents: one skill with commands to audit, polish, critique and restyle a frontend.",
     category: 'Design',
     aliases: ['pbakaus'],
-    sources: [{ repo: 'pbakaus/impeccable', clone: 'impeccable', path: 'plugin/skills', ref: 'b6f94b3a206a42612e5550ddeb96342cd05ec9ff' }],
+    sources: [{ repo: 'pbakaus/impeccable', clone: 'impeccable', path: 'plugin/skills', ref: '98b3a9d307d5e2477bac5fba66b557c8728bf3ad' }],
   },
   {
     id: 'security-audit',
@@ -109,7 +109,7 @@ const PACKS = [
     blurb: "Cloudflare's security audit skill: find vulnerabilities and verify each finding before it is reported.",
     category: 'Engineering',
     aliases: ['cloudflare', 'audit'],
-    sources: [{ repo: 'cloudflare/security-audit-skill', clone: 'security-audit-skill', path: 'skills', ref: 'b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6' }],
+    sources: [{ repo: 'cloudflare/security-audit-skill', clone: 'security-audit-skill', path: 'skills', ref: 'ff8913ca900023b4b50b7d0db54fb9c321d7d29f' }],
   },
   {
     id: 'anatomy',
@@ -126,7 +126,7 @@ const PACKS = [
     blurb: "Cathryn Lavery's editorial diagrams: architecture, flow, sequence and more as clean HTML and SVG.",
     category: 'Design',
     aliases: ['diagram', 'diagrams'],
-    sources: [{ repo: 'cathrynlavery/diagram-design', clone: 'diagram-design', path: 'skills', ref: 'd6783b4a0ea703f0b8f67df3c0295b6bd0fc49a8' }],
+    sources: [{ repo: 'cathrynlavery/diagram-design', clone: 'diagram-design', path: 'skills', ref: '023cd7ad047b234c92ce11c769406301f55d9db1' }],
   },
   {
     id: 'taste-skill',
@@ -134,7 +134,7 @@ const PACKS = [
     blurb: 'Art direction for coding agents: reference images, a visual brief and a browser check, so a page does not look generated.',
     category: 'Design',
     aliases: ['taste', 'leonxlnx'],
-    sources: [{ repo: 'Leonxlnx/taste-skill', clone: 'taste-skill', path: 'skills', ref: '952435f63acece7d2fcb4b4d3c1786c1c43603e0' }],
+    sources: [{ repo: 'Leonxlnx/taste-skill', clone: 'taste-skill', path: 'skills', ref: '033b4aa63209158a6a8dd90c8a20bc2e782efbca' }],
   },
   {
     id: 'ponytail',
@@ -142,7 +142,7 @@ const PACKS = [
     blurb: 'The lazy senior developer: the smallest change that fully works, plus audit, review, debt and gain reports.',
     category: 'Engineering',
     aliases: ['lazy'],
-    sources: [{ repo: 'DietrichGebert/ponytail', clone: 'ponytail', path: 'skills', ref: '5cc61361772831d090f2f4c37129580d3be692ff' }],
+    sources: [{ repo: 'DietrichGebert/ponytail', clone: 'ponytail', path: 'skills', ref: 'c01848810e995f356b91dfcf5d1d24fa8c5dda67' }],
   },
   // The owner's November 2026 list (#338). Each is pinned to one commit.
   {
@@ -151,7 +151,7 @@ const PACKS = [
     blurb: "Anthropic's engineering plugin as skills: architecture, code review, debugging, incidents, standups, system design, tech debt, testing.",
     category: 'Engineering',
     aliases: ['anthropic-eng'],
-    sources: [{ repo: 'anthropics/knowledge-work-plugins', clone: 'knowledge-work-plugins', path: 'engineering/skills', ref: 'ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25' }],
+    sources: [{ repo: 'anthropics/knowledge-work-plugins', clone: 'knowledge-work-plugins', path: 'engineering/skills', ref: 'cda82fc853026cda5cfac488ea6d931cf5c89859' }],
   },
   {
     id: 'agent-skills',
@@ -159,7 +159,7 @@ const PACKS = [
     blurb: "Addy Osmani's engineering workflow: spec, plan, build in small steps, test, review, harden and ship.",
     category: 'Engineering',
     aliases: ['addy', 'addyosmani'],
-    sources: [{ repo: 'addyosmani/agent-skills', clone: 'agent-skills', path: 'skills', ref: '57d90c8b288b6d87787e6451f24af6e095ef4488' }],
+    sources: [{ repo: 'addyosmani/agent-skills', clone: 'agent-skills', path: 'skills', ref: '702dac3bb2282d8c88c003acb15070e21331cd08' }],
   },
   {
     id: 'caveman',
@@ -173,7 +173,7 @@ const PACKS = [
       repo: 'JuliusBrussee/caveman',
       clone: 'caveman',
       path: 'skills',
-      ref: 'c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97',
+      ref: '95227c7c981aa64e97c2398cb3d704e2612fe4b7',
       only: ['caveman', 'caveman-commit', 'caveman-compress', 'caveman-explore', 'caveman-help', 'caveman-review', 'investigate-first',
         'lean-build', 'megacave', 'migration', 'safe-refactor', 'surgical-patch', 'ultracave', 'verify-and-stop'],
     }],
@@ -200,7 +200,7 @@ const PACKS = [
     blurb: 'Design engineering from the maker of Sonner: animation, gestures, Apple-style design, taste and UI reviews.',
     category: 'Design',
     aliases: ['emil'],
-    sources: [{ repo: 'emilkowalski/skills', clone: 'emil-skills', path: 'skills', ref: '8660acef2380863cd8a6f40febd208e4f396d0d2', skip: ['animation-performance'] }],
+    sources: [{ repo: 'emilkowalski/skills', clone: 'emil-skills', path: 'skills', ref: '3ee2f065beba5b627beba0217d79d17b9c2a8423', skip: ['animation-performance'] }],
   },
   {
     id: 'marketingskills',
@@ -208,7 +208,7 @@ const PACKS = [
     blurb: "Corey Haines's marketing skills: copy, SEO, CRO, ads, email, pricing, launches, analytics and more.",
     category: 'Marketing',
     aliases: ['corey', 'coreyhaines'],
-    sources: [{ repo: 'coreyhaines31/marketingskills', clone: 'marketingskills', path: 'skills', ref: '64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1' }],
+    sources: [{ repo: 'coreyhaines31/marketingskills', clone: 'marketingskills', path: 'skills', ref: '47035bbd89c1b472dc54c011189d234d68e9c234' }],
   },
   {
     id: 'linkedin',
@@ -216,7 +216,7 @@ const PACKS = [
     blurb: 'LinkedIn posts, comments, replies, hooks, profiles and analytics, each drafted for your approval.',
     category: 'Marketing',
     aliases: ['linkedin-skills'],
-    sources: [{ repo: 'sergebulaev/linkedin-skills', clone: 'linkedin-skills', path: 'skills', ref: '5fee38cb1736ff6e28d6cb2360fd04239622517f' }],
+    sources: [{ repo: 'sergebulaev/linkedin-skills', clone: 'linkedin-skills', path: 'skills', ref: '690673a8f3a35af334ce5b816dce40d533bad9fe' }],
   },
   {
     id: 'baoyu',
@@ -255,7 +255,7 @@ const PACKS = [
     category: 'Media',
     aliases: ['animation', 'motion'],
     sources: [
-      { repo: 'nolangz/pixel2motion', clone: 'pixel2motion', path: '', rootSkill: 'pixel2motion', ref: '79e1304f1e6f8bebcb89ea31ca014c4ff0964d4c' },
+      { repo: 'nolangz/pixel2motion', clone: 'pixel2motion', path: '', rootSkill: 'pixel2motion', ref: 'ac0077c429d44b415ad16fe8ab463f892d00d413' },
       { repo: 'JDhruv14/line-art-animation', clone: 'line-art-animation', path: '', rootSkill: 'line-art-animation', ref: 'f9be468823ce9efa763be038dca1a90077d2404e' },
     ],
   },
@@ -284,7 +284,7 @@ const PACKS = [
     blurb: "NVIDIA's standalone lean-coding skill: flat layouts, minimal code, zero single-caller ceremony.",
     category: 'Engineering',
     aliases: ['nano', 'nanolize'],
-    sources: [{ repo: 'NVlabs/nanolize', clone: 'nanolize', path: 'nano-skill', rootSkill: 'nano-coding', ref: 'ea6433f3a0481e274e93792c0ca027e27c7577f1', licenses: ['LICENSE'] }],
+    sources: [{ repo: 'NVlabs/nanolize', clone: 'nanolize', path: 'nano-skill', rootSkill: 'nano-coding', ref: '7ea403ba87a50bd7fc05b8196891621efb41ee37', licenses: ['LICENSE'] }],
   },
   {
     id: 'blender-arjun',
@@ -294,7 +294,7 @@ const PACKS = [
     aliases: ['arjun988'],
     sources: [{
       repo: 'arjun988/blender-skills', clone: 'arjun988', path: '.claude/skills',
-      ref: 'a681018a9acf664e9e0d3a23f4581aa7e774fae0', licenses: ['LICENSE'],
+      ref: '7867ac6d76b274f6b7fce65d53d996e4aed3ef2c', licenses: ['LICENSE'],
       only: ['animation', 'camera-cinematography', 'character-artist', 'cloth-sim', 'compositing',
         'dark-gritty-mood', 'hair-groom', 'historical-worlds', 'lighting', 'materials', 'physics-sim',
         'pixel-art-style', 'qa-review', 'realistic-style', 'rigging', 'vfx-fx'],

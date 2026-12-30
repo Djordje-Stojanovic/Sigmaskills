@@ -32,6 +32,11 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Changed
+
+- Updated pinned upstream packs in `registry/packs.json` and `scripts/packs-snapshot.js` to their latest passing commits, including `pstack` (`af458a9`, 60 skills), `mattpocock` (`558baad`, 39 skills: adds `ea`, drops `setup-pre-commit` and `chief-of-staff`), `tstack` (`b4260d8`, 9 skills), `threejs` (`9dd1234`, 18 skills), `taste-skill` (`033b4aa`, 2 skills), `trading` (`bb99b25`, 94 skills), and all other passing packs. (#542)
+- Added `pstack` to `CORE_PACKS` in `src/packs.js` so the global `core` preset installs and keeps `pstack` current alongside the other core packs. (#542)
+
 ## [0.40.1] — 2026-12-28
 
 ### Changed

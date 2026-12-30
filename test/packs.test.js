@@ -31,13 +31,14 @@ test('packs: the registry lists the bundled Sigma pack and the forty-four outsid
     assert.equal(findPack(packs, 'matt').id, 'mattpocock');
     assert.equal(findPack(packs, 'THREE').id, 'threejs');
     assert.ok(findPack(packs, 'mattpocock').skills.some((skill) => skill.id === 'tdd'));
-    assert.equal(findPack(packs, 'threejs').skills.length, 13);
+    assert.equal(findPack(packs, 'threejs').skills.length, 18);
     assert.ok(findPack(packs, 'hyperframes').skills.some((skill) => skill.id === 'hyperframes'));
     assert.ok(findPack(packs, 'hyperframes').skills.some((skill) => skill.id === 'cut-silences'), 'the student kit is part of the HyperFrames pack');
     // #273: the top-10 packs of October 2026, each pinned; anatomy is the one whose skill is the repo root
     assert.equal(findPack(packs, 'superpowers').skills.length, 15);
     assert.equal(findPack(packs, 'ponytail').skills.length, 7);
-    for (const id of ['impeccable', 'security-audit', 'anatomy', 'diagram-design', 'taste-skill', 'frontend', 'nano-coding']) assert.equal(findPack(packs, id).skills.length, 1, id);
+    for (const id of ['impeccable', 'security-audit', 'anatomy', 'diagram-design', 'frontend', 'nano-coding']) assert.equal(findPack(packs, id).skills.length, 1, id);
+    assert.equal(findPack(packs, 'taste-skill').skills.length, 2);
     assert.equal(findPack(packs, 'anatomy').skills[0].source.rootSkill, 'anatomy');
     assert.equal(findPack(packs, 'arjun988').skills.length, 16);
     assert.equal(findPack(packs, 'el4cteo').skills.length, 28);
@@ -63,7 +64,7 @@ test('packs: the registry lists the bundled Sigma pack and the forty-four outsid
     const plugins = findPack(packs, 'claude-plugins-official').skills.map((skill) => skill.id);
     assert.equal(plugins.length, 59);
     assert.ok(plugins.includes('telegram-access') && plugins.includes('claude-security') && !plugins.includes('access') && !plugins.includes('skill-creator'));
-    assert.equal(findPack(packs, 'tradermonty').skills.length, 81);
+    assert.equal(findPack(packs, 'tradermonty').skills.length, 94);
     assert.equal(findPack(packs, 'nope'), null);
   } finally {
     box.cleanup();
@@ -75,7 +76,7 @@ test('mattpocock pack: takes every skill in upstream skills/in-progress (#268)',
   try {
     const matt = findPack(load(box), 'mattpocock');
     const ids = matt.skills.map((skill) => skill.id);
-    for (const id of ['chief-of-staff', 'claude-handoff', 'loop-me', 'setup-ts-deep-modules', 'software-factory', 'writing-beats', 'writing-fragments', 'writing-shape']) {
+    for (const id of ['claude-handoff', 'ea', 'loop-me', 'setup-ts-deep-modules', 'software-factory', 'writing-beats', 'writing-fragments', 'writing-shape']) {
       assert.ok(ids.includes(id), `${id} is in the mattpocock pack`);
     }
   } finally {
@@ -166,8 +167,8 @@ test('packs: resolveSelection joins presets and skill ids and reports what it ca
     const sigma = packs.packs.find((pack) => pack.id === 'sigma').skills.map((skill) => skill.id);
     const matt = packs.packs.find((pack) => pack.id === 'mattpocock').skills.map((skill) => skill.id);
     const pack = (id) => packs.packs.find((p) => p.id === id).skills.map((skill) => skill.id);
-    assert.deepEqual(core.skills.map((skill) => skill.id), [...sigma, ...matt, ...['tstack', 'anatomy', 'design-kit', 'motion-kit', 'engineering-kit', 'frontend'].flatMap(pack)],
-      'core is every Sigma skill plus the Matt Pocock, tstack, Anatomy, Design Kit, Motion Kit, Engineering Kit and Frontend packs');
+    assert.deepEqual(core.skills.map((skill) => skill.id), [...sigma, ...matt, ...['tstack', 'anatomy', 'design-kit', 'motion-kit', 'engineering-kit', 'pstack', 'frontend'].flatMap(pack)],
+      'core is every Sigma skill plus the Matt Pocock, tstack, Anatomy, Design Kit, Motion Kit, Engineering Kit, pstack and Frontend packs');
   } finally {
     box.cleanup();
   }
@@ -180,7 +181,7 @@ test('packs: design-pack is impeccable, taste-skill and frontend in one flag, an
     const ids = (preset) => resolveSelection(packs, { presets: [preset] }).skills.map((skill) => skill.id);
     const pack = (id) => packs.packs.find((p) => p.id === id).skills.map((skill) => skill.id);
     assert.deepEqual(ids('design-pack'), [...pack('impeccable'), ...pack('taste-skill'), ...pack('frontend')]);
-    assert.equal(ids('design-pack').length, 3);
+    assert.equal(ids('design-pack').length, 4);
     assert.deepEqual(resolveSelection(packs, { presets: ['design'] }).wholeLimited.map((p) => p.id), ['design-md']);
   } finally {
     box.cleanup();

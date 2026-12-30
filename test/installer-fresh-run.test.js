@@ -36,7 +36,7 @@ test('hyperframes pack: the source is pinned to a commit and lists only skills u
   const heygen = pack.sources.find((source) => source.repo === 'heygen-com/hyperframes');
   assert.match(heygen.ref, /^[0-9a-f]{40}$/, 'a full commit');
   const ids = heygen.skills.map((skill) => skill.id).sort();
-  assert.deepEqual(ids, ['figma', 'hyperframes', 'hyperframes-cli', 'hyperframes-registry', 'media-use', 'remotion-to-hyperframes', 'reverse-any-video', 'slideshow', 'style-sampling']);
+  assert.deepEqual(ids, ['agent-wrapped', 'figma', 'hyperframes', 'hyperframes-cli', 'hyperframes-registry', 'media-use', 'remotion-to-hyperframes', 'reverse-any-video', 'slideshow', 'style-sampling']);
 });
 
 test('pack install: a source with a ref installs from that tag even after upstream moved a skill', async () => {

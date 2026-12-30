@@ -32,7 +32,7 @@ test('list --packs: prints every pack, and --json prints the same data', async (
     writeUserConfig(box.home, { packs: [ACME_PACK] });
     const human = await run(box, ['list', '--packs']);
     assert.equal(human.code, 0, human.err);
-    assert.match(human.out, /Matt Pocock\s+40 skills/);
+    assert.match(human.out, /Matt Pocock\s+39 skills/);
     assert.match(human.out, /--preset threejs/);
     assert.match(human.out, /Acme\s+2 skills/);
     assert.match(human.out, /Local.*not available/);
@@ -41,7 +41,7 @@ test('list --packs: prints every pack, and --json prints the same data', async (
     const json = await run(box, ['list', '--packs', '--json']);
     const parsed = JSON.parse(json.out);
     assert.equal(parsed.packs.find((pack) => pack.id === 'local').available, false);
-    assert.equal(parsed.packs.find((pack) => pack.id === 'hyperframes').skills.length, 20);
+    assert.equal(parsed.packs.find((pack) => pack.id === 'hyperframes').skills.length, 21);
   } finally {
     box.cleanup();
   }
@@ -231,13 +231,13 @@ test('packs: the command lists every pack with its skill count and source, like 
     writeUserConfig(box.home, { packs: [ACME_PACK] });
     const packs = await run(box, ['packs']);
     assert.equal(packs.code, 0, packs.err);
-    assert.match(packs.out, /Three\.js\s+13 skills/);
-    assert.match(packs.out, /source CloudAI-X\/threejs-skills@0e18186/);
+    assert.match(packs.out, /Three\.js\s+18 skills/);
+    assert.match(packs.out, /source CloudAI-X\/threejs-skills@9dd1234/);
     assert.match(packs.out, /source folder \$SIGMA_LOCAL_SKILLS_DIR/);
     assert.match(packs.out, /source acme\/skills@newest commit/);
     assert.equal(packs.out, (await run(box, ['list', '--packs'])).out);
     const json = JSON.parse((await run(box, ['packs', '--json'])).out);
-    assert.deepEqual(json.packs.find((pack) => pack.id === 'threejs').sources, ['CloudAI-X/threejs-skills@0e18186']);
+    assert.deepEqual(json.packs.find((pack) => pack.id === 'threejs').sources, ['CloudAI-X/threejs-skills@9dd1234']);
   } finally {
     box.cleanup();
   }
@@ -257,13 +257,14 @@ test('install: --pack puts one pack into one project, and may repeat', async () 
   }
 });
 
-test('install: --global --yes with no pack picks the core pack (Sigma + Matt Pocock + tstack)', async () => {
+test('install: --global --yes with no pack picks the core pack (Sigma + Matt Pocock + tstack + pstack + core kits)', async () => {
   const box = createSandbox();
   try {
-    // The sandbox has no network copy of Matt Pocock's repo, so the pack part fails; the run still shows which pack it chose.
+    // The sandbox has no network copy of Matt Pocock's or pstack's repos, so the pack part fails; the run still shows which packs it chose.
     const { code, out, err } = await run(box, ['install', '--global', '--yes']);
     assert.equal(code, 1);
     assert.match(out + err, /mattpocock\/skills/);
+    assert.match(out + err, /cursor\/plugins/);
     assert.ok(fs.existsSync(path.join(box.home, '.agents', 'skills', 'sigmawrite', 'SKILL.md')), 'the Sigma skills install first');
     assert.doesNotMatch(out + err, /missing required skill name/);
   } finally {

@@ -26,15 +26,11 @@
           "type": "git",
           "repo": "mattpocock/skills",
           "path": "skills",
-          "ref": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+          "ref": "558baad362af1352fb24c7998d758ba15ed8d581",
           "skills": [
             {
               "id": "ask-matt",
               "description": "Ask which skill or flow fits your situation."
-            },
-            {
-              "id": "chief-of-staff",
-              "description": "Pursue a long-running goal in a single session by co-ordinating subagents."
             },
             {
               "id": "claude-handoff",
@@ -55,6 +51,10 @@
             {
               "id": "domain-modeling",
               "description": "Build and sharpen a project's domain model."
+            },
+            {
+              "id": "ea",
+              "description": "Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context."
             },
             {
               "id": "git-guardrails-claude-code",
@@ -123,10 +123,6 @@
             {
               "id": "setup-matt-pocock-skills",
               "description": "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout."
-            },
-            {
-              "id": "setup-pre-commit",
-              "description": "Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo."
             },
             {
               "id": "setup-ts-deep-modules",
@@ -205,7 +201,7 @@
           "type": "git",
           "repo": "CloudAI-X/threejs-skills",
           "path": "skills",
-          "ref": "0e181866f095b5f06d005133876e926515390d95",
+          "ref": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
           "skills": [
             {
               "id": "threejs-animation",
@@ -214,6 +210,14 @@
             {
               "id": "threejs-asset-pipeline",
               "description": "Shrinking glTF assets for three.js with gltf-transform: inspect, validate and optimize commands, Draco, meshopt and quantization, KTX2, WebP and AV..."
+            },
+            {
+              "id": "threejs-audio",
+              "description": "Sound in three.js: background music, positional 3D audio with falloff and direction, the browser autoplay rule, overlapping effects, filters, fades..."
+            },
+            {
+              "id": "threejs-exporters",
+              "description": "Saving three.js content to files in the browser: glTF and GLB, STL for 3D printing, USDZ for iPhone AR, OBJ, PLY, HDR render targets and screenshot..."
             },
             {
               "id": "threejs-fundamentals",
@@ -226,6 +230,10 @@
             {
               "id": "threejs-interaction",
               "description": "Picking with raycasting, camera controls, transform gizmos, drag, hover and box selection for three.js, identical under WebGL and WebGPU."
+            },
+            {
+              "id": "threejs-labels",
+              "description": "Labels, tooltips and embedded HTML in three.js scenes: flat and 3D-transformed DOM overlays, canvas-text sprites, hiding labels behind objects, cli..."
             },
             {
               "id": "threejs-lighting",
@@ -244,6 +252,10 @@
               "description": "Measuring and optimizing three.js speed: render statistics, memory counters, fewer draw calls via merging, instancing, batching and LOD, fill rate,..."
             },
             {
+              "id": "threejs-physics",
+              "description": "Physics for three.js with Rapier: rigid bodies, colliders from meshes and models, fixed-step loops with interpolation, instanced bodies, forces, co..."
+            },
+            {
               "id": "threejs-postprocessing",
               "description": "Three.js post-processing: composer pass chains, built-in renderer effects, and the WebGPU/TSL node pipeline \u2014 bloom, depth of field, ambient occlus..."
             },
@@ -258,6 +270,10 @@
             {
               "id": "threejs-textures",
               "description": "Three.js textures: image loading, color spaces, UV channels and transforms, texture types from canvas to HDR and KTX2, render targets, texture memory."
+            },
+            {
+              "id": "threejs-webxr",
+              "description": "VR and AR in three.js with WebXR: session buttons, headset camera rigs, controllers and hands, pointing, grabbing, teleporting, AR surface placemen..."
             }
           ]
         }
@@ -276,8 +292,12 @@
           "type": "git",
           "repo": "heygen-com/hyperframes",
           "path": "skills",
-          "ref": "881a2e55f37e5dd7cb527e8d5f1089b4774704ea",
+          "ref": "9dd7dfd7f4d0064192bbf8950b463722376b0615",
           "skills": [
+            {
+              "id": "agent-wrapped",
+              "description": "Make a personal Wrapped video from local agent history, memories or supplied notes."
+            },
             {
               "id": "figma",
               "description": "Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames as reconstructed motion (frames read as states,..."
@@ -451,7 +471,7 @@
         {
           "type": "git",
           "repo": "anthropics/skills",
-          "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "ref": "719bc4d770751e89b8937629f83a2f87bcdef070",
           "path": "skills",
           "skills": [
             {
@@ -552,7 +572,7 @@
         {
           "type": "git",
           "repo": "VoltAgent/awesome-design-md",
-          "ref": "f263c872e7ca1d41581cfee762df0017ce9018cc",
+          "ref": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
           "path": "design-md",
           "transform": "design-md",
           "skills": [
@@ -1242,7 +1262,7 @@
         {
           "type": "git",
           "repo": "mvanhorn/last30days-skill",
-          "ref": "2f6d2437a734eb96b99efe5e6f6ae3c86ac461f7",
+          "ref": "9e8da8e096b8c15d1e93406d649b7ca80a78f94c",
           "path": "skills",
           "skills": [
             {
@@ -1782,7 +1802,7 @@
           "type": "git",
           "repo": "t3dotgg/tstack",
           "path": "skills",
-          "ref": "1b7c50ecfdd85154180fa0282a75a7f635ea451e",
+          "ref": "b4260d887cf22bd26617cdf86847138577d46414",
           "skills": [
             {
               "id": "babysit-pr",
@@ -1919,7 +1939,7 @@
           "type": "git",
           "repo": "pbakaus/impeccable",
           "path": "plugin/skills",
-          "ref": "b6f94b3a206a42612e5550ddeb96342cd05ec9ff",
+          "ref": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
           "skills": [
             {
               "id": "impeccable",
@@ -1943,7 +1963,7 @@
           "type": "git",
           "repo": "cloudflare/security-audit-skill",
           "path": "skills",
-          "ref": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
+          "ref": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
           "skills": [
             {
               "id": "security-audit",
@@ -1991,7 +2011,7 @@
           "type": "git",
           "repo": "cathrynlavery/diagram-design",
           "path": "skills",
-          "ref": "d6783b4a0ea703f0b8f67df3c0295b6bd0fc49a8",
+          "ref": "023cd7ad047b234c92ce11c769406301f55d9db1",
           "skills": [
             {
               "id": "diagram-design",
@@ -2015,8 +2035,12 @@
           "type": "git",
           "repo": "Leonxlnx/taste-skill",
           "path": "skills",
-          "ref": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+          "ref": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
           "skills": [
+            {
+              "id": "taste-copywriting",
+              "description": "Write or edit website and interface copy in ordinary language."
+            },
             {
               "id": "taste-skill",
               "description": "tasteskill 2.5.1, the anti-slop frontend skill."
@@ -2038,7 +2062,7 @@
           "type": "git",
           "repo": "DietrichGebert/ponytail",
           "path": "skills",
-          "ref": "5cc61361772831d090f2f4c37129580d3be692ff",
+          "ref": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
           "skills": [
             {
               "id": "ponytail",
@@ -2085,7 +2109,7 @@
           "type": "git",
           "repo": "anthropics/knowledge-work-plugins",
           "path": "engineering/skills",
-          "ref": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+          "ref": "cda82fc853026cda5cfac488ea6d931cf5c89859",
           "skills": [
             {
               "id": "architecture",
@@ -2141,7 +2165,7 @@
           "type": "git",
           "repo": "addyosmani/agent-skills",
           "path": "skills",
-          "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+          "ref": "702dac3bb2282d8c88c003acb15070e21331cd08",
           "skills": [
             {
               "id": "accessibility-engineering",
@@ -2260,7 +2284,7 @@
           "type": "git",
           "repo": "JuliusBrussee/caveman",
           "path": "skills",
-          "ref": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+          "ref": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
           "skills": [
             {
               "id": "caveman",
@@ -2710,12 +2734,8 @@
           "type": "git",
           "repo": "emilkowalski/skills",
           "path": "skills",
-          "ref": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+          "ref": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
           "skills": [
-            {
-              "id": "animate",
-              "description": "Build an animation from scratch, making the decisions in the order that determines whether it feels right \u2014 should it animate at all, what purpose,..."
-            },
             {
               "id": "animate-expo",
               "description": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right \u2014 should it animate, which thr..."
@@ -2749,10 +2769,6 @@
               "description": "Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software fe..."
             },
             {
-              "id": "find-animation-opportunities",
-              "description": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't."
-            },
-            {
               "id": "fix-layout-shift",
               "description": "Find and fix every layout shift in an app \u2014 content that jumps when fonts, images, or data arrive, buttons that move right before you click them, t..."
             },
@@ -2763,10 +2779,6 @@
             {
               "id": "improve-animations",
               "description": "Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans..."
-            },
-            {
-              "id": "interrupt-ui",
-              "description": "Make every animation interruptible \u2014 interrupt each one halfway, find the ones that jump, restart, ignore clicks, or block the page, and fix the ca..."
             },
             {
               "id": "learn-taste",
@@ -2781,12 +2793,8 @@
               "description": "Pick the library for a frontend task from a curated list \u2014 primitives, toasts, drawers, command menus, OTP, numbers, charts, virtualization, drag a..."
             },
             {
-              "id": "remove-animations",
-              "description": "Find the animations an interface doesn't need and remove them \u2014 motion on keyboard actions, high-frequency surfaces, functional data, and decoratio..."
-            },
-            {
-              "id": "review-animations",
-              "description": "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy."
+              "id": "ui-research",
+              "description": "Research a UI question before building \u2014 open the products, open-source components, and docs that solve it best, measure what they do (states, keyb..."
             },
             {
               "id": "write-swift",
@@ -2813,7 +2821,7 @@
           "type": "git",
           "repo": "coreyhaines31/marketingskills",
           "path": "skills",
-          "ref": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+          "ref": "47035bbd89c1b472dc54c011189d234d68e9c234",
           "skills": [
             {
               "id": "ab-testing",
@@ -3044,7 +3052,7 @@
           "type": "git",
           "repo": "sergebulaev/linkedin-skills",
           "path": "skills",
-          "ref": "5fee38cb1736ff6e28d6cb2360fd04239622517f",
+          "ref": "690673a8f3a35af334ce5b816dce40d533bad9fe",
           "skills": [
             {
               "id": "linkedin-comment-drafter",
@@ -3239,7 +3247,7 @@
           "type": "git",
           "repo": "gamedev-skills/awesome-gamedev-agent-skills",
           "path": "",
-          "ref": "88cd631ecabee53d1a5d0bdb3e05bfab095249a8",
+          "ref": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
           "licenses": [
             "LICENSE",
             "NOTICE"
@@ -3305,12 +3313,20 @@
               "description": "Plans and ships a game jam entry against a fixed deadline: reads the jam rules, scopes to the clock, keeps a cut list and checks the build before s..."
             },
             {
+              "id": "game-loop",
+              "description": "Builds a complete playable game from a short idea, or keeps playing and improving an existing game autonomously."
+            },
+            {
               "id": "game-performance-optimization",
               "description": "Finds and fixes game frame-rate problems by measurement in Godot, Unity, Unreal or Roblox: CPU- vs GPU-bound, then the biggest fix (draw calls, pooling, GC spikes)."
             },
             {
               "id": "game-ui-ux",
               "description": "Engine-neutral design rules for game HUDs and menus: anchors and containers, scaling, safe areas, gamepad focus, HUDs driven by events instead of p..."
+            },
+            {
+              "id": "game-visuals",
+              "description": "Turns everyday requests for a game's look into lighting, materials, particles and rendering choices."
             },
             {
               "id": "godot-2d-movement",
@@ -3567,6 +3583,10 @@
             {
               "id": "visual-novel",
               "description": "Builds visual novels and choice-driven stories in Ren'Py or any engine: routes and endings, save-anywhere, backlog, skip-read-only and typewriter t..."
+            },
+            {
+              "id": "web-game-playtest",
+              "description": "Playtests a browser game through real inputs and verifies the result with screenshots, game state and browser errors."
             }
           ]
         }
@@ -3658,7 +3678,7 @@
           "repo": "nolangz/pixel2motion",
           "path": "",
           "rootSkill": "pixel2motion",
-          "ref": "79e1304f1e6f8bebcb89ea31ca014c4ff0964d4c",
+          "ref": "ac0077c429d44b415ad16fe8ab463f892d00d413",
           "skills": [
             {
               "id": "pixel2motion",
@@ -3718,7 +3738,7 @@
           "type": "git",
           "repo": "scottstts/Threejs-Awesome-Graphics-Agent-Skills",
           "path": "skills",
-          "ref": "9384ecd3073733427b21748eb07d10b288142392",
+          "ref": "22ca89336f317d1de9b0ba43bd19076b70d47a66",
           "licenses": [
             "LICENSE"
           ],
@@ -3794,6 +3814,14 @@
             {
               "id": "threejs-reference-reading",
               "description": "Decode a visual reference into a physically coherent Three.js 3D build plan."
+            },
+            {
+              "id": "threejs-rendering-performance",
+              "description": "Measure and improve Three.js rendering performance."
+            },
+            {
+              "id": "threejs-scene-composition",
+              "description": "Compose readable Three.js spaces and sequences of views."
             },
             {
               "id": "threejs-screen-space-ambient-occlusion",
@@ -3916,7 +3944,7 @@
           "type": "git",
           "repo": "cursor/plugins",
           "path": "harness/pstack/claude-code/skills",
-          "ref": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab",
+          "ref": "af458a9b16b38f5777f6961c27cd628910380dfa",
           "licenses": [
             "harness/pstack/claude-code/LICENSE"
           ],
@@ -4207,7 +4235,7 @@
           "type": "git",
           "repo": "jtydhr88/comfyui-custom-node-skills",
           "path": "plugins/comfyui-custom-nodes/skills",
-          "ref": "afb2d781a41b4cf42307733c430ecfe5a4b6aac4",
+          "ref": "8b16cd8d92018f582594c17a670ea80d9e9e78a1",
           "licenses": [
             "LICENSE"
           ],
@@ -4266,7 +4294,7 @@
           "type": "git",
           "repo": "anthropics/claude-plugins-official",
           "path": "plugins",
-          "ref": "c976f697a0dd0ea98e9836908c6954f490674239",
+          "ref": "c9308d8f85c0dd11919e9c9620743e5246980241",
           "skills": [
             {
               "id": "agent-development",
@@ -4462,7 +4490,7 @@
           "type": "git",
           "repo": "anthropics/claude-plugins-official",
           "path": "plugins/claude-security/skills",
-          "ref": "c976f697a0dd0ea98e9836908c6954f490674239",
+          "ref": "c9308d8f85c0dd11919e9c9620743e5246980241",
           "licenses": [
             "plugins/claude-security/LICENSE",
             "plugins/claude-security/NOTICE.md"
@@ -4498,7 +4526,7 @@
           "type": "git",
           "repo": "anthropics/claude-plugins-official",
           "path": "external_plugins/discord/skills",
-          "ref": "c976f697a0dd0ea98e9836908c6954f490674239",
+          "ref": "c9308d8f85c0dd11919e9c9620743e5246980241",
           "licenses": [
             "external_plugins/discord/LICENSE"
           ],
@@ -4521,7 +4549,7 @@
           "type": "git",
           "repo": "anthropics/claude-plugins-official",
           "path": "external_plugins/imessage/skills",
-          "ref": "c976f697a0dd0ea98e9836908c6954f490674239",
+          "ref": "c9308d8f85c0dd11919e9c9620743e5246980241",
           "licenses": [
             "external_plugins/imessage/LICENSE"
           ],
@@ -4544,7 +4572,7 @@
           "type": "git",
           "repo": "anthropics/claude-plugins-official",
           "path": "external_plugins/telegram/skills",
-          "ref": "c976f697a0dd0ea98e9836908c6954f490674239",
+          "ref": "c9308d8f85c0dd11919e9c9620743e5246980241",
           "licenses": [
             "external_plugins/telegram/LICENSE"
           ],
@@ -4579,7 +4607,7 @@
           "type": "git",
           "repo": "tradermonty/claude-trading-skills",
           "path": "skills",
-          "ref": "314ee8b3d4a604d0440cb7c068f694ed18471706",
+          "ref": "bb99b25cc901c7cdfbe4e4b42fd1929903c86119",
           "licenses": [
             "LICENSE"
           ],
@@ -4587,6 +4615,10 @@
             {
               "id": "backtest-expert",
               "description": "Expert guidance for systematic backtesting of trading strategies."
+            },
+            {
+              "id": "blind-backtest-replication",
+              "description": "Prepare separate reviewer and author bundles, freeze each independent backtest submission before opening results, and compare dated selections, sig..."
             },
             {
               "id": "breadth-chart-analyst",
@@ -4611,6 +4643,10 @@
             {
               "id": "cot-contrarian-detector",
               "description": "Detect crowded speculative positioning in CFTC futures markets (COT report analysis) to find contrarian setups using Jason Shapiro's methodology."
+            },
+            {
+              "id": "cross-sectional-edge-miner",
+              "description": "Compare historical US equity signals with simple momentum on identical month-end universes."
             },
             {
               "id": "crypto-regime-analyzer",
@@ -4681,6 +4717,14 @@
               "description": "Critically review strategy drafts from edge-strategy-designer for edge plausibility, overfitting risk, sample size adequacy, and execution realism."
             },
             {
+              "id": "event-edge-miner",
+              "description": "Measure post-earnings drift against same-industry peers from historical release timestamps, first prints, prior consensus vintages and a checked eq..."
+            },
+            {
+              "id": "execution-feasibility-analyzer",
+              "description": "Replay frozen long-only order intents against timestamped quotes, shared cash and separate settlement calendars."
+            },
+            {
               "id": "exit-manager",
               "description": "Evaluate exit rules for saved long positions without placing broker orders."
             },
@@ -4689,8 +4733,16 @@
               "description": "Generate a one-page Market Posture summary with net exposure ceiling, growth-vs-value bias, participation breadth, and new-entry-allowed vs cash-pr..."
             },
             {
+              "id": "failed-rally-screener",
+              "description": "Screen US stocks and ETFs for a major run-up, a correction and a failed rebound on completed daily and weekly bars."
+            },
+            {
               "id": "finviz-screener",
               "description": "Build and open FinViz screener URLs from natural language requests."
+            },
+            {
+              "id": "forward-test-designer",
+              "description": "Plan a forward test before it starts."
             },
             {
               "id": "ftd-detector",
@@ -4713,6 +4765,10 @@
               "description": "Use this skill to track institutional investor ownership changes and portfolio flows using 13F filings data."
             },
             {
+              "id": "japan-trader-tax-guide",
+              "description": "Educational workflow and reference guide for Japan-resident solo traders holding US stocks and ETFs."
+            },
+            {
               "id": "kanchi-dividend-review-monitor",
               "description": "Monitor dividend portfolios with Kanchi-style forced-review triggers (T1-T5) and convert anomalies into OK/WARN/REVIEW states without auto-selling."
             },
@@ -4723,6 +4779,10 @@
             {
               "id": "kanchi-dividend-us-tax-accounting",
               "description": "Provide US dividend tax and account-location workflow for Kanchi-style income portfolios."
+            },
+            {
+              "id": "lookahead-bias-tester",
+              "description": "Test whether earlier backtest decisions change when future observations are removed or modified."
             },
             {
               "id": "macro-regime-detector",
@@ -4789,6 +4849,10 @@
               "description": "Choose and combine statistical analysis, feature diagnostics, machine learning, and validation methods for trading edge discovery and backtest rese..."
             },
             {
+              "id": "rebound-episode-analyzer",
+              "description": "Group repeated rebound signals into selloff episodes."
+            },
+            {
               "id": "relative-strength-ranker",
               "description": "Rank an explicitly defined US-stock universe by multi-period Relative Strength using actual cross-sectional percentiles and common dated, adjusted..."
             },
@@ -4845,8 +4909,20 @@
               "description": "Build a Stockbee-style setup model book from momentum-burst screener candidates, then update 3-day and 5-day forward outcomes with MFE/MAE, stop-hi..."
             },
             {
+              "id": "strategy-ablation-analyzer",
+              "description": "Measure what each strategy rule contributes using paired backtests, leave-one-out comparisons and selected interactions."
+            },
+            {
               "id": "strategy-pivot-designer",
               "description": "Detect backtest iteration stagnation and generate structurally different strategy pivot proposals when parameter tuning reaches a local optimum."
+            },
+            {
+              "id": "strategy-portfolio-analyzer",
+              "description": "Compare explicit, fully funded, long-only allocations of one starting capital across several strategies from dated net series."
+            },
+            {
+              "id": "strategy-research-journal",
+              "description": "Keep an offline, append-only research journal for a strategy family."
             },
             {
               "id": "technical-analyst",
@@ -4871,6 +4947,10 @@
             {
               "id": "trading-skills-navigator",
               "description": "Recommend the right trading workflow, skillset, API profile, and setup path from a natural-language goal."
+            },
+            {
+              "id": "trading-strategy-auditor",
+              "description": "Independently audit a completed backtest before forward testing."
             },
             {
               "id": "uptrend-analyzer",
@@ -4952,7 +5032,7 @@
           "repo": "NVlabs/nanolize",
           "path": "nano-skill",
           "rootSkill": "nano-coding",
-          "ref": "ea6433f3a0481e274e93792c0ca027e27c7577f1",
+          "ref": "7ea403ba87a50bd7fc05b8196891621efb41ee37",
           "licenses": [
             "LICENSE"
           ],
@@ -4978,7 +5058,7 @@
           "type": "git",
           "repo": "arjun988/blender-skills",
           "path": ".claude/skills",
-          "ref": "a681018a9acf664e9e0d3a23f4581aa7e774fae0",
+          "ref": "7867ac6d76b274f6b7fce65d53d996e4aed3ef2c",
           "licenses": [
             "LICENSE"
           ],
