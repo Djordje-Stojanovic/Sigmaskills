@@ -25,7 +25,7 @@ One or two sentences. Pretend you forgot this is an Agent Skills repo (skills, p
 Checks you ran (or will run). Tick when done.
 
 - [ ] Skill / docs still match the stated output contract (or docs-only change is accurate)
-- [ ] Install or invoke path still makes sense (`npx skills add`, Codex, or manual copy) if that surface moved
+- [ ] Install or invoke path still makes sense (Sigma Installer, Codex, or manual copy) if that surface moved
 - [ ] `npm test` passes (installer, package, and skill structure)
 - [ ] CHANGELOG `[Unreleased]` has an entry, if users or maintainers would notice the change
 

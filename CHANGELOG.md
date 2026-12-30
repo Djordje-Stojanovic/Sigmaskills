@@ -32,6 +32,10 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Changed
+
+- `registry/agent-hosts.json` is now owned directly inside Sigmaskills: dropped `vercel-labs/skills` upstream sync metadata (`generatedFrom`, per-host `attribution`), `registry/source.json`, `.github/workflows/registry-sync.yml`, the `registry:sync` script and sync/automation helpers, and all `npx skills add` / `vercel-labs/skills` documentation links (`skills-lock.json` stays untouched for local vendored dev skills). (#545, #521, #537)
+
 ## [0.40.2] — 2026-12-30
 
 ### Changed

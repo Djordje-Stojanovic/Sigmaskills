@@ -10,7 +10,7 @@ import { packInto, installTarball } from './packed.js';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PACKAGE_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 const MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
-// Every module a user runs. Release and registry automation live in scripts/ and never ship.
+// Every module a user runs. Release automation lives in scripts/ and never ships.
 const USER_SRC_FILES = [
   'adoption.js',
   'backup.js',
@@ -94,7 +94,6 @@ test('tarball: pack, inspect contents, install into sandbox, and spawn installed
       'package/registry/packs.json',
       'package/registry/schema.json',
       'package/registry/skill-baselines.json',
-      'package/registry/source.json',
       ...USER_SRC_FILES.map((file) => `package/src/${file}`),
       ...MANIFEST.skills.flatMap((skill) => listFiles(path.join(ROOT, skill.id))
         .map((file) => `package/${skill.id}/${file}`)),

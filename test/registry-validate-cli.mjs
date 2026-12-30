@@ -11,7 +11,7 @@ const schemaPath = path.join(ROOT, 'registry', 'schema.json');
 const snapshot = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'));
 const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
 
-// Structural schema checks (schemaVersion, generatedFrom, host shape, contracts).
+// Structural schema checks (schemaVersion, host shape, contracts).
 const structural = validateSnapshot(snapshot);
 if (!structural.valid) {
   console.error('structural validation failed:', structural.errors);

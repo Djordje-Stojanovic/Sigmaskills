@@ -19,12 +19,12 @@ You work in **Sigmaskills**, a portable [Agent Skills](https://agentskills.io/) 
 |------|------|
 | [`README.md`](README.md) | Short front page: quick start, the skills, one install table, run examples |
 | [`docs/installer.md`](docs/installer.md) | Installer guide: every command, flag, and install method |
-| [`docs/maintainers.md`](docs/maintainers.md) | Maintainer guide: layout, tests, releases, registry automation |
+| [`docs/maintainers.md`](docs/maintainers.md) | Maintainer guide: layout, tests, releases, host registry |
 | [`CHANGELOG.md`](CHANGELOG.md) | Release history (`[Unreleased]` for WIP) |
 | [`DESIGN.md`](DESIGN.md) | The one design file for every site and app UI (tokens, type, layout, components): read it before any UI work. |
 | `sigmareview/` · `sigmaimprove/` · `sigmaship/` · `sigmawrite/` · `sigmaresearch/` · `sigmadeeplook/` · `sigmadebug/` · `sigmacorrect/` · `sigmacreate/` · `sigmacreatearena/` · `sigmacreatetext/` · `sigmacourse/` · `sigmafinanceman/` · `sigmagamemaster/` · `sigmasetup/` · `sigmaask/` · `sigmafreedom/` · `sigmaloop/` · `sigmataste/` · `sigmatour/` · `sigmaclimb/` · `sigmamusk/` · `sigmavast/` · `sigmacollab/` | The skills |
 | [`test/repo-invariants.test.js`](test/repo-invariants.test.js) | `KNOWN_SKILLS` registry + `npm test` guards |
-| `.github/` | Issue forms, PR template, Release and Registry sync workflows |
+| `.github/` | Issue forms, PR template, Release workflow |
 
 When you add a skill (or rename/remove one): update `KNOWN_SKILLS` in [`test/repo-invariants.test.js`](test/repo-invariants.test.js) together with README, the per-skill install lines in `docs/installer.md`, and CHANGELOG, or `npm test` fails on purpose. Folder name = frontmatter `name` = `--skill` id. Every installer pack also needs a setup guide in `sigmasetup/references/packs/<pack>.md`, and every Sigma skill a `### <id>` section in `sigma.md` there; `test/sigmasetup.test.js` fails until both exist. Then run `npm test`.
 
