@@ -21,7 +21,7 @@ The wizard has three steps: What, Where, Review. It writes nothing until you con
 Every choice also has a flag, for scripts and CI:
 
 ```bash
-npx @djordje-stojanovic/sigmaskills install --global --yes              # the core: every Sigma skill, Matt Pocock, tstack
+npx @djordje-stojanovic/sigmaskills install --global --yes              # the core: Sigma, Matt Pocock, tstack, pstack and core kits
 npx @djordje-stojanovic/sigmaskills install --pack threejs --project .  # one pack into one repo
 npx @djordje-stojanovic/sigmaskills install sigmawrite --project .      # one skill
 npx @djordje-stojanovic/sigmaskills https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md  # one skill from GitHub (project scope by default)
@@ -114,48 +114,48 @@ A pack is a group of skills from one or more sources, downloaded at its pinned v
 | Pack | Id | Category | Skills | What it is | Source @ pin |
 |------|----|----------|-------:|------------|--------------|
 | Sigma | `sigma` | Engineering | 24 | The skills above | this package |
-| Matt Pocock | `mattpocock` | Engineering | 40 | Grill, spec, TDD, triage, deep modules | [mattpocock/skills](https://github.com/mattpocock/skills) @ `dc4eb4d` |
-| Three.js | `threejs` | Media | 13 | Geometry, materials, lighting, shaders, R3F | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) @ `0e18186` |
-| HyperFrames | `hyperframes` | Media | 20 | HTML to video, plus the student kit | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) @ `881a2e5`, [nateherkai/hyperframes-student-kit](https://github.com/nateherkai/hyperframes-student-kit) @ `10511e5` |
+| Matt Pocock | `mattpocock` | Engineering | 39 | Grill, spec, TDD, triage, deep modules | [mattpocock/skills](https://github.com/mattpocock/skills) @ `558baad` |
+| Three.js | `threejs` | Media | 18 | Geometry, materials, lighting, shaders, R3F | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) @ `9dd1234` |
+| HyperFrames | `hyperframes` | Media | 21 | HTML to video, plus the student kit | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) @ `9dd7dfd`, [nateherkai/hyperframes-student-kit](https://github.com/nateherkai/hyperframes-student-kit) @ `10511e5` |
 | MiniMax H3 | `minimax-h3` | Media | 9 | Prompt writing and video recipes for MiniMax H3 | [MiniMax-AI/MiniMax-H3](https://github.com/MiniMax-AI/MiniMax-H3) @ `199b7d0` |
-| Anthropic | `anthropic` | Productivity | 19 | docx, pdf, pptx, xlsx, Claude API, MCP builder, skill creator | [anthropics/skills](https://github.com/anthropics/skills) @ `c82f95b` |
-| Design.md | `design-md` | Design | 134 | One brand `DESIGN.md` per skill, at most 3 installed | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) @ `f263c87` |
-| Last 30 Days | `last30days` | Research | 1 | What people said about a topic in the last 30 days | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) @ `2f6d243` |
+| Anthropic | `anthropic` | Productivity | 19 | docx, pdf, pptx, xlsx, Claude API, MCP builder, skill creator | [anthropics/skills](https://github.com/anthropics/skills) @ `719bc4d` |
+| Design.md | `design-md` | Design | 134 | One brand `DESIGN.md` per skill, at most 3 installed | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) @ `990a5dc` |
+| Last 30 Days | `last30days` | Research | 1 | What people said about a topic in the last 30 days | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) @ `9e8da8e` |
 | Financial Services | `financial-services` | Finance | 99 | Anthropic's finance plugins: DCF, LBO, comps, decks, KYC | [anthropics/financial-services](https://github.com/anthropics/financial-services) @ `18162e3` |
-| tstack | `tstack` | Engineering | 9 | Theo Browne's PR skills: full-send, council, babysit-pr | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) @ `1b7c50e` |
+| tstack | `tstack` | Engineering | 9 | Theo Browne's PR skills: full-send, council, babysit-pr | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) @ `b4260d8` |
 | Superpowers | `superpowers` | Engineering | 15 | Brainstorm, plan, execute, TDD, debug, review | [obra/superpowers](https://github.com/obra/superpowers) @ `522986d` |
-| Impeccable | `impeccable` | Design | 1 | Audit, polish, critique and restyle a frontend | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) @ `b6f94b3` |
-| Security Audit | `security-audit` | Engineering | 1 | Find vulnerabilities and verify each one | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) @ `b76cf16` |
+| Impeccable | `impeccable` | Design | 1 | Audit, polish, critique and restyle a frontend | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) @ `98b3a9d` |
+| Security Audit | `security-audit` | Engineering | 1 | Find vulnerabilities and verify each one | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) @ `ff8913c` |
 | Anatomy | `anatomy` | Design | 1 | Interactive isometric drawings of real machines | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) @ `1482e84` |
-| Diagram Design | `diagram-design` | Design | 1 | Editorial diagrams as HTML and SVG | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) @ `d6783b4` |
-| Taste | `taste-skill` | Design | 1 | Art direction so a page does not look generated | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) @ `952435f` |
-| Ponytail | `ponytail` | Engineering | 7 | The smallest change that fully works, plus audits | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) @ `5cc6136` |
-| Anthropic Engineering | `anthropic-engineering` | Engineering | 9 | Architecture, debugging, incidents, system design | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) @ `ac1fedc` |
-| Agent Skills | `agent-skills` | Engineering | 25 | Addy Osmani's spec-to-ship workflow | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) @ `57d90c8` |
-| Caveman | `caveman` | Engineering | 14 | Terse answers, lean build and verify skills | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) @ `c5fea1e` |
+| Diagram Design | `diagram-design` | Design | 1 | Editorial diagrams as HTML and SVG | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) @ `023cd7a` |
+| Taste | `taste-skill` | Design | 2 | Art direction so a page does not look generated | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) @ `033b4aa` |
+| Ponytail | `ponytail` | Engineering | 7 | The smallest change that fully works, plus audits | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) @ `c018488` |
+| Anthropic Engineering | `anthropic-engineering` | Engineering | 9 | Architecture, debugging, incidents, system design | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) @ `cda82fc` |
+| Agent Skills | `agent-skills` | Engineering | 25 | Addy Osmani's spec-to-ship workflow | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) @ `702dac3` |
+| Caveman | `caveman` | Engineering | 14 | Terse answers, lean build and verify skills | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) @ `95227c7` |
 | Claude Red | `claude-red` | Engineering | 79 | Offensive security for authorized tests | [SnailSploit/Claude-Red](https://github.com/SnailSploit/Claude-Red) @ `6196ba7` |
 | Dev Browser | `dev-browser` | Engineering | 1 | The agent drives a real Chrome | [SawyerHood/dev-browser](https://github.com/SawyerHood/dev-browser) @ `520ba5c` |
-| Emil Kowalski | `emil-kowalski` | Design | 20 | Animation, gestures and UI reviews | [emilkowalski/skills](https://github.com/emilkowalski/skills) @ `8660ace` |
-| Marketing Skills | `marketingskills` | Marketing | 53 | Copy, SEO, CRO, ads, email, launches | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) @ `64d38bd` |
-| LinkedIn | `linkedin` | Marketing | 12 | Posts, comments and analytics, drafted for approval | [sergebulaev/linkedin-skills](https://github.com/sergebulaev/linkedin-skills) @ `5fee38c` |
+| Emil Kowalski | `emil-kowalski` | Design | 16 | Animation, gestures and UI reviews | [emilkowalski/skills](https://github.com/emilkowalski/skills) @ `3ee2f06` |
+| Marketing Skills | `marketingskills` | Marketing | 53 | Copy, SEO, CRO, ads, email, launches | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) @ `47035bb` |
+| LinkedIn | `linkedin` | Marketing | 12 | Posts, comments and analytics, drafted for approval | [sergebulaev/linkedin-skills](https://github.com/sergebulaev/linkedin-skills) @ `690673a` |
 | I Have ADHD | `i-have-adhd` | Productivity | 1 | Answers shaped for a reader with ADHD | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) @ `658a9d0` |
 | Baoyu | `baoyu` | Media | 21 | Covers, infographics, comics, slides, posting to X | [Djordje-Stojanovic/baoyu-skills](https://github.com/Djordje-Stojanovic/baoyu-skills) @ `5847f0a` (English fork of [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills)) |
-| Game Dev | `gamedev` | Engineering | 80 | Games in 12 engines, with a router | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) @ `88cd631` |
+| Game Dev | `gamedev` | Engineering | 83 | Games in 12 engines, with a router | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) @ `07bce98` |
 | Monorepo Doctor | `monorepo-doctor` | Engineering | 3 | Read-only JS/TS monorepo audit, cleanup and polyrepo cost | [santoshyadavdev/monorepo-doctor](https://github.com/santoshyadavdev/monorepo-doctor) @ `2371471` |
 | Design Kit | `design-kit` | Design | 2 | Logos from brief to files; editorial charts, decks and reports | [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) @ `9e92d67`, [larashero3-dotcom/lieflat-charts](https://github.com/larashero3-dotcom/lieflat-charts) @ `4b4e75b` |
-| Motion Kit | `motion-kit` | Media | 2 | Logo animation from a raster logo; animated line-art scenes | [nolangz/pixel2motion](https://github.com/nolangz/pixel2motion) @ `79e1304`, [JDhruv14/line-art-animation](https://github.com/JDhruv14/line-art-animation) @ `f9be468` |
+| Motion Kit | `motion-kit` | Media | 2 | Logo animation from a raster logo; animated line-art scenes | [nolangz/pixel2motion](https://github.com/nolangz/pixel2motion) @ `ac0077c`, [JDhruv14/line-art-animation](https://github.com/JDhruv14/line-art-animation) @ `f9be468` |
 | Engineering Kit | `engineering-kit` | Engineering | 1 | Local LLM inference hill-climbing under a memory cap | [sybil-solutions/inference-optimisation-skill](https://github.com/sybil-solutions/inference-optimisation-skill) @ `fda968e` |
-| Three.js Graphics | `threejs-graphics` | Media | 28 | Lighting, shadows, water, clouds, procedural worlds, with a router | [scottstts/Threejs-Awesome-Graphics-Agent-Skills](https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills) @ `9384ecd` |
+| Three.js Graphics | `threejs-graphics` | Media | 30 | Lighting, shadows, water, clouds, procedural worlds, with a router | [scottstts/Threejs-Awesome-Graphics-Agent-Skills](https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills) @ `22ca893` |
 | Three.js Games | `threejs-games` | Media | 10 | Playable browser games, routed by a director skill | [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) @ `def2d5b` |
-| pstack | `pstack` | Engineering | 60 | Lauren Tan's poteto-mode playbooks, principles and review skills | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) @ `67f6abc` |
+| pstack | `pstack` | Engineering | 60 | Lauren Tan's poteto-mode playbooks, principles and review skills | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) @ `af458a9` |
 | Karpathy Guidelines | `karpathy` | Engineering | 1 | Think first, keep it simple, change only what you must | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) @ `2c60614` |
-| ComfyUI Custom Nodes | `comfyui-nodes` | Engineering | 9 | Write ComfyUI custom nodes, V1 and V3 | [jtydhr88/comfyui-custom-node-skills](https://github.com/jtydhr88/comfyui-custom-node-skills) @ `afb2d78` |
-| Claude Plugins | `claude-plugins` | Engineering | 59 | The skills of Anthropic's official Claude Code plugins | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) @ `c976f69` |
-| Trading Skills | `trading` | Finance | 81 | Market breadth, screeners, earnings, options, backtests, trade plans | [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) @ `314ee8b` |
+| ComfyUI Custom Nodes | `comfyui-nodes` | Engineering | 9 | Write ComfyUI custom nodes, V1 and V3 | [jtydhr88/comfyui-custom-node-skills](https://github.com/jtydhr88/comfyui-custom-node-skills) @ `8b16cd8` |
+| Claude Plugins | `claude-plugins` | Engineering | 59 | The skills of Anthropic's official Claude Code plugins | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) @ `c9308d8` |
+| Trading Skills | `trading` | Finance | 94 | Market breadth, screeners, earnings, options, backtests, trade plans | [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) @ `bb99b25` |
 | Frontend | `frontend` | Design | 1 | Builds UI using your own past design feedback and checks four widths | [adamholter/frontend-skill](https://github.com/adamholter/frontend-skill) @ `196f27e` |
-| Blender by arjun988 | `blender-arjun` | Media | 16 | Animation, lighting, materials and art direction | [arjun988/blender-skills](https://github.com/arjun988/blender-skills) @ `a681018` |
+| Blender by arjun988 | `blender-arjun` | Media | 16 | Animation, lighting, materials and art direction | [arjun988/blender-skills](https://github.com/arjun988/blender-skills) @ `7867ac6` |
 | Blender by el4cteo | `blender-el4cteo` | Media | 28 | Modeling, rendering and export | [el4cteo/blender-skills](https://github.com/el4cteo/blender-skills) @ `d26a132` |
-| Nano Coding | `nano-coding` | Engineering | 1 | Standalone lean-coding skill: flat layouts, minimal code | [NVlabs/nanolize](https://github.com/NVlabs/nanolize/tree/main/nano-skill) @ `ea6433f` |
+| Nano Coding | `nano-coding` | Engineering | 1 | Standalone lean-coding skill: flat layouts, minimal code | [NVlabs/nanolize](https://github.com/NVlabs/nanolize/tree/main/nano-skill) @ `7ea403b` |
 
 `local` is a folder of your own skills (`SIGMA_LOCAL_SKILLS_DIR` or `~/.sigmaskills/packs.json`). When two packs ship the same skill name, the earlier pack in this table keeps it. `npx @djordje-stojanovic/sigmaskills packs` prints every pack with its skills.
 

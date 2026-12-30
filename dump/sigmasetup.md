@@ -421,7 +421,6 @@ Source: [mattpocock/skills](https://github.com/mattpocock/skills). Everything he
 ## Optional, ask first
 
 - **Git guard.** Use this skill's guard (`../git-guard.md`), per repo. The pack's own `git-guardrails-claude-code` offers a global install and blocks every push and `git branch -D`; it is frozen upstream.
-- **`setup-pre-commit`** (JavaScript repos only): adds `husky`, `lint-staged` and `prettier` as dev dependencies, runs `npx husky init`, writes `.husky/pre-commit`, `.lintstagedrc` and `.prettierrc` when missing, and adds `"prepare": "husky"`. Undo: remove those dev dependencies, files and the script.
 - **`setup-ts-deep-modules`** (marked in progress upstream): adds `dependency-cruiser`, `.dependency-cruiser.cjs` and a `lint:boundaries` script.
 
 ---

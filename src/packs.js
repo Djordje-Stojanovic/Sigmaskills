@@ -8,7 +8,7 @@ const USER_CONFIG_DIR = '.sigmaskills';
 const USER_CONFIG_FILE = 'packs.json';
 
 /** The packs a Global Installation holds; every other pack is per project. The one place: edit this line, then run the land step. */
-export const CORE_PACKS = ['sigma', 'mattpocock', 'tstack', 'anatomy', 'design-kit', 'motion-kit', 'engineering-kit', 'frontend'];
+export const CORE_PACKS = ['sigma', 'mattpocock', 'tstack', 'anatomy', 'design-kit', 'motion-kit', 'engineering-kit', 'pstack', 'frontend'];
 
 /** The fixed category list. Every pack has one; the wizard groups one-skill sources by it and `/` matches it. */
 export const CATEGORIES = ['Engineering', 'Design', 'Media', 'Research', 'Marketing', 'Finance', 'Productivity'];
@@ -204,7 +204,7 @@ export function resolveSelection(packCatalog, { presets = [], skillIds = [] }) {
       continue;
     }
     if (BUNDLES[name]) {
-      // `core` is the default install: every Sigma skill, the whole Matt Pocock pack and Theo Browne's tstack pack. Every other pack is per project.
+      // `core` is the default global install (CORE_PACKS). Every other pack is per project.
       packCatalog.packs.filter((pack) => BUNDLES[name].includes(pack.id)).forEach(addPack);
       continue;
     }

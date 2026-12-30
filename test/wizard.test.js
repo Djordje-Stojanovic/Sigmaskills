@@ -231,7 +231,7 @@ test('wizard: packs stay packs, single skills sit under their category, and a lo
   try {
     const { io } = await wizard(box, CTRL_C, [], { columns: 80, rows: 60 });
     const first = io.frames().find((frame) => frame.includes('Pick packs'));
-    assert.match(first, /\n│ {2}Packs ─+\n[\s\S]*Matt Pocock[\s\S]*\n│ {2}Design ─+\n[\s\S]*Taste/);
+    assert.match(first, /\n│ {2}Packs ─+\n[\s\S]*Matt Pocock[\s\S]*\n│ {2}Design ─+\n[\s\S]*Impeccable/);
     assert.doesNotMatch(first, /[a-z]\d+\/\d+/, 'a space always separates name and count');
   } finally {
     box.cleanup();
