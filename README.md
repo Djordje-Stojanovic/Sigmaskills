@@ -109,6 +109,16 @@ $sigmaloop Write an overnight loop prompt for Claude Code until 07:00
 $sigmaloop M Finish the open spec; done when the test suite is green
 ```
 
+### From a discussion to a verified change
+
+Use `/sigmaplan quick` for one prompt in chat. It asks no questions and writes no files. Use `/sigmaplan` for a single actionable issue. Add `deep` when you need to track individual requirements and dependencies.
+
+1. `/sigmaplan deep Add offline reading. Preserve bookmarks and prove they survive a restart in airplane mode.`
+2. Resolve any open choices. SigmaPlan keeps the spec and tasks in one issue. Say `draft in chat` to keep it private. Planning stops before implementation.
+3. Use the actual issue number in `/sigmaship #42`. One builder handles the work by default. Add `Use parallel workers for independent tasks` to allow a split. One lead checks the combined result against every requirement.
+
+Use `/sigmaship stop #42` to keep control of the merge. If bookmarks disappear or mobile proof is missing, the lead reports that gap and leaves the PR unready.
+
 ## Packs
 
 For the newest skills on a pack’s default branch, run `npx @djordje-stojanovic/sigmaskills@latest install --pack mattpocock --latest --project .`. Replace `mattpocock` with a pack ID below.
@@ -117,7 +127,7 @@ A pack is a group of skills from one or more sources, downloaded at its pinned v
 
 | Pack | Id | Category | Skills | What it is | Source @ pin |
 |------|----|----------|-------:|------------|--------------|
-| Sigma | `sigma` | Engineering | 24 | The skills above | this package |
+| Sigma | `sigma` | Engineering | 25 | The skills above | this package |
 | Matt Pocock | `mattpocock` | Engineering | 39 | Grill, spec, TDD, triage, deep modules | [mattpocock/skills](https://github.com/mattpocock/skills) @ `558baad` |
 | Three.js | `threejs` | Media | 18 | Geometry, materials, lighting, shaders, R3F | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) @ `9dd1234` |
 | HyperFrames | `hyperframes` | Media | 21 | HTML to video, plus the student kit | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) @ `9dd7dfd`, [nateherkai/hyperframes-student-kit](https://github.com/nateherkai/hyperframes-student-kit) @ `10511e5` |
