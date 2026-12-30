@@ -19,9 +19,24 @@ The installer puts skills on the machine; a repo still needs its own setup (trac
 
 1. **House files.** Run `node <sigmasetup>/scripts/house.mjs check .` (`<sigmasetup>` is the folder this skill is installed in). It prints one row per house file: current, drift or missing, and the repo-only lines a section merge keeps. When it says there is no house source, ask the owner once where the masters live, and show how to save the answer: [house-files.md](references/house-files.md). Done when every house file has a row, or the owner says this repo has none.
 2. **Packs.** Run `npx @djordje-stojanovic/sigmaskills status --project . --json` and `--global --json`; map each skill to its pack with `npx @djordje-stojanovic/sigmaskills list --packs`. For each pack with an installed skill, read `references/packs/<pack>.md` and check what is in place: files, labels (`gh label list`), tools on `PATH`, environment variables by name. A skill the installer did not install (a plugin, a hand copy) counts when the owner names it. Done when every item of every guide is marked present or missing.
-3. **Ask once (or grill when asked).** One numbered list: the house-file rows first (one item for the whole sync, one per section with repo-only lines: keep them or `--exact`, and one per missing house file — except `DESIGN.md`, which is asked once under **Design setup** below), then pack by pack what is missing, the step that fixes it, its undo, and a recommended answer. Mark the owner's own steps: a login, a key, a purchase. A `missing` row is default no: a repo takes a house file only where it asks for one. A `drift` row is the sync itself. When the owner asks to **grill** the repo setup (custom stack, leaving defaults out, tailored design or architecture docs), run a quick grill and confirm the final list of changes before writing anything.
+3. **Ask once (or grill when asked).** One numbered list: the house-file rows first (one item for the whole sync, one per section with repo-only lines: keep them or `--exact`, and one per missing house file — except `DESIGN.md`, which is asked once under **Design setup** below), then pack by pack what is missing, the step that fixes it, its undo, and a recommended answer. Include **Project principles and goals** once in that list or grill, without a recommendation. Mark the owner's own steps: a login, a key, a purchase. A `missing` row is default no: a repo takes a house file only where it asks for one. A `drift` row is the sync itself. When the owner asks to **grill** the repo setup (custom stack, leaving defaults out, tailored design or architecture docs), run a quick grill and confirm the final list of changes before writing anything.
 4. **Do the yes items.** House files: `node <sigmasetup>/scripts/house.mjs apply . --add <the missing files he said yes to>` writes them in one go and prints its undo command; a missing file not in `--add` is not written. A `seed` row means the repo lacks that file: write it from the named template with this repo's facts. Run the chosen design setup if any, then each pack step. Check every step worked; run `house.mjs check .` again, it exits 0. Commit on a branch when the repo uses PRs.
 5. **Report.** A table with the columns Item, Set up, Checked and Undo, one row per change, then what is left for the owner.
+
+## Project principles and goals
+
+On every run, even if both files exist, ask what the owner wants to work through. Suggest options that fit this repo, such as a tradeoff to settle, a result to measure, both, or skip. Offer to review or refine existing decisions. Give no default or preselection. Accept the owner's own words throughout, even beyond the suggestions. If they skip or leave this unanswered, change nothing for this option.
+
+Follow up only on what they chose this time, adapting to each answer. Never invent numbers, priorities or decisions.
+
+- **Principles** (`PRINCIPLES.md`). When two priorities conflict, which wins here and why?
+- **Goals** (`GOALS.md`). What result matters and how will we measure it? Record the check and any measured baseline. Mark unknowns and ask before setting targets.
+
+After the follow-ups, show the proposed text and links for explicit confirmation before writing anything. In step 4, create or update only what the owner approved. Keep these files local to the repo and out of house sync. Preserve all other decisions.
+
+If `AGENTS.md` exists after normal setup, link each approved document once. Reuse existing links outside the shared section. Place new links before `## How we work` or under a separate level-two heading so an exact sync preserves them. Never create `AGENTS.md` for this option.
+
+Verify the approved text and links in step 5. For undo, list only the new files and links to remove and the previous text to restore for edits.
 
 ## Design setup (`DESIGN.md`)
 

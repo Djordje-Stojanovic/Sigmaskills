@@ -72,7 +72,7 @@ Each skill has one job. Say its name to start it.
 | `sigmacreate` | Makes a new skill, public (proven free of personal data) or local to one repo or machine, and ends with it installed and picked up. | |
 | `sigmacreatearena` | Ranks many options by your taste: blind pairs, Elo per metric. | Python 3, a browser |
 | `sigmaloop` | Writes copy-pastable agent briefs in safe parallel waves, or a loop file (goal, score, what must not break, cap) and prompt for an unattended run (Claude Code, Codex, DeepSeek Harness `dsh`, Antigravity, Pi, T3 Code, Cursor / Grok Build, OpenCode) in three sizes: S one agent, M a crew on worktrees, L a crew on rented machines. Never starts the run. | |
-| `sigmasetup` | Sets up a repo for the packs you installed, syncs house files (`ENGINEERING.md`, `DESIGN.md`, `AGENTS.md` sections), surfaces `design-md` / custom design-grill setup, and runs an optional setup grill when asked. | Node.js |
+| `sigmasetup` | Sets up installed packs, syncs house files (`ENGINEERING.md`, `DESIGN.md`, `AGENTS.md` sections), and offers `design-md` or a custom design grill. Each run also offers to work through the repo's principles and goals. | Node.js |
 | `sigmafreedom` | Deletes model-written refusals and moral limits from a repo's agent docs; a lint keeps them out. | Python 3 |
 | `sigmacollab` | Runs one job on rented compute: a Google Colab runtime first (CPU, GPU, TPU), a boat.dev box for what Colab cannot hold, or a vast.ai GPU when Colab refuses. Shows the price first and proves the teardown. | The `boat`, `colab` or `vastai` CLI and its account |
 | `sigmavast` | Points to `sigmacollab`. | - |
