@@ -32,6 +32,7 @@ const KNOWN_SKILLS = [
   { id: 'sigmaask', title: 'SigmaAsk', needsReferences: true },
   { id: 'sigmareview', title: 'SigmaReview', needsReferences: true },
   { id: 'sigmaimprove', title: 'SigmaImprove', needsReferences: true },
+  { id: 'sigmaplan', title: 'SigmaPlan', needsReferences: false },
   { id: 'sigmaship', title: 'SigmaShip', needsReferences: true },
   { id: 'sigmawrite', title: 'SigmaWrite', needsReferences: false },
   { id: 'sigmaresearch', title: 'SigmaResearch', needsReferences: true },

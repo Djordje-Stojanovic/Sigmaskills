@@ -26,6 +26,8 @@ Read the issue, its comments, linked spec, parent map, and `Blocked by` lines. R
 
 The ticket is ready when it has **acceptance criteria you can check**: observable results, or a linked spec that defines them. With no checkable result, an open blocker, or contradictory requirements, stop, say what is missing, and name the next move from the skills installed: a spec or ticket skill (`/to-spec`, `/to-tickets`) for missing criteria, a grilling pass for an unclear goal, SigmaReview or SigmaImprove when there is only a problem, SigmaLoop for several tickets at once, the blocker when one is open. With none installed, write the criteria into the issue by hand.
 
+For a single issue with several tasks, keep one branch and PR. Internal dependencies set the build order. Treat an unresolved external prerequisite as a blocker. Carry forward the user's latest corrections, scope limits, deadline and release conditions. A skipped decision stays open. Use the issue's requirement IDs when present. Ordinary tickets need no new format.
+
 ## 2. Set up
 
 1. Sync: `git fetch origin`, and confirm the base branch (usually `main`) from the repository. Then search open PRs and issues for the same change before you write code: `gh pr list --state open --search "<words>"` and `gh issue list --state open --search "<words>"`. If an open PR already does the job, build on that PR instead and name it in the PR body, which is the ledger.
@@ -40,34 +42,40 @@ Make a first commit (`git commit --allow-empty`: GitHub refuses a PR with no com
 - one checkbox per acceptance criterion;
 - sections for rulings, follow-ups, known reds, and review (the self-review row, plus any rounds the user asked for).
 
-To resume, read the ledger and `git log`, then continue at the first unchecked criterion.
+To resume, compare the ledger and `git log` with the current build. Resume at the first missing or invalidated check. A worker change alone does not reopen settled decisions.
 
 ## 4. Build in tracer bullets
+
+Keep a single builder by default. Build shared prerequisites first. When the user or project explicitly authorizes workers, parallelize only independent, ready tasks where it saves time. Give each worker its scope, constraints, relevant source and dependency results, and the check it must demonstrate. Assign disjoint writes. Workers return changes, evidence and gaps. Only the lead integrates, updates the ledger, pushes and releases.
 
 Work in vertical slices. Each slice is one thin, complete path that makes one criterion true:
 
 1. Write a lean, fast test at the public seam (`new test LOC <= src LOC` when practical; skip redundant micro-tests) and watch it go **red** for the right reason (use `/tdd` when it is installed).
 2. Write the least code that turns it **green**.
-3. Commit with a conventional message that names the issue (`feat(#42): …`) and the attribution line the user or repository asks for, then push. Never skip hooks (`--no-verify`); if one fails, fix the cause.
-4. Tick the criterion in the ledger with its evidence: the test name or command.
+3. Integrate the slice, then commit with a conventional message that names the issue (`feat(#42): …`) and the attribution line the user or repository asks for, then push. Never skip hooks (`--no-verify`); if one fails, fix the cause.
+4. Record what the check showed on the combined build. Tick only the requirements it proves. Recheck affected behavior after overlapping changes.
+
+On long jobs, report verified progress, what remains and any decision needed at meaningful milestones. If a deadline arrives with required evidence missing, follow the agreed fallback. Without one, keep the last verified release live and identify the candidate and outstanding checks.
 
 Keep the change inside the ticket. Put anything else you notice under *Follow-ups*, unbuilt. Match the repository's style. Refactor only what the slice touches, while the tests are green.
 
 **Blast radius, before you mark it ready.** Tests cover the diff; the break hides outside it. A cut of mentor sources once broke 298 quotes on course pages, and every page still loaded. List what the change removes, renames or reshapes (a file, field, key, id, format, default). Find every reader of each outside the diff: other files, data, generated pages, configs, scripts, other repos on this machine; grep for the name and for the same value spelled as data. Write the one fact the change is safe because of ("no page reads `sources.mentor` any more"), and prove it with code that counts readers or broken items before and after: zero broken is the proof, "it still loads" is not. Put the fact and the command with its output in the ledger under *Blast radius*; a fact you could not prove says `unproven` and stays a review finding.
 
-Decide ambiguities yourself and record each as `Ruling: <decision> — <reason> — <cost if wrong>`. Resolve merge conflicts, stale branches, and test failures or timeouts caused by this change (keep unrelated pre-existing failures under *Known reds*). Stop and ask only for genuinely destructive actions outside the ticket (deleting repos, leaking secrets) or a spec that contradicts itself.
+Decide reversible engineering details yourself and record each as `Ruling: <decision> — <reason> — <cost if wrong>`. Resolve merge conflicts, stale branches, and test failures or timeouts caused by this change (keep unrelated pre-existing failures under *Known reds*). Ask before destructive actions outside the ticket, or when contradictory requirements or a reserved user choice block progress.
+
+Before marking ready, walk the actual user path on the integrated result. Compare it with the agreed baseline and every active requirement, including behavior to preserve. Link each check to its observed result in the ledger. Passing test counts or a staged example alone cannot establish the experience. Leave unproven items open and keep the original targets unless the user changes them.
 
 **Done when:** every criterion is ticked with evidence, the full suite and the type check pass locally, run once now (no red except the named known reds). Update project docs or changelog whenever behavior changed. Then mark the PR ready.
 
 ## 5. Self-review
 
-SigmaShip is built to be faster than a full-send flow at the same quality. The builder reviews its own work; no second agent is started.
+The lead reviews the integrated diff. Implementation workers do not add a review round.
 
 1. **Read** your full diff (`git diff origin/<base>...HEAD`) against the ticket, as [review-round.md](references/review-round.md#self-review) lists: anything no criterion needs is reverted; every criterion has its test; the risky files are read in full.
 2. **Run** the change: only the checks for what changed since step 4 (do not re-run an unchanged green full suite), and the app, page or command itself, the way a user meets it. A result you only read is not a result you saw.
 3. Fix every P0–P2 finding with a test first, push, and record the self-review as one row in the ledger's *Review rounds* table (round `self`).
 
-**A second agent only when the user asks** ("with review", "reviewer: <model>", "SigmaShip reviewer: <model>"). Then run up to 2 rounds by [review-round.md](references/review-round.md#when-the-user-asks-for-a-reviewer): a fresh sub-agent of your harness, or the named model by any route that reaches it.
+**A separate reviewer only when the user asks** ("with review", "reviewer: <model>", "SigmaShip reviewer: <model>"). Then run up to 2 rounds by [review-round.md](references/review-round.md#when-the-user-asks-for-a-reviewer): a fresh sub-agent of your harness, or the named model by any route that reaches it.
 
 **Done when:** the self-review (and any round the user asked for) found zero P0–P2 left open. CI is checked once, at land.
 
@@ -85,7 +93,7 @@ Under a run-to-done loop (a `/goal`), the goal line names the printed proof: the
 
 ## Final response
 
-Five lines at most: PR link, criteria met, self-review (what you read and ran) and findings fixed, plus any review round the user asked for, follow-ups and known reds, and cleanup and deploy verified. Under `sigmaship stop`, the last line says the PR is ready and what to check before merging.
+Use at most five lines. Link the PR, summarize verified requirements, review and fixes, and name remaining gaps. Report cleanup and deployment only when verified. Under `sigmaship stop`, give the ready PR and what to check before merging only if step 5 passed. If blocked, name the failed or missing check and what remains live.
 
 ---
 
@@ -265,8 +273,8 @@ Closes #<issue>
 Spec: <link or "in the issue"> · Map: <parent issue or "none">
 
 ## Acceptance
-- [ ] <criterion 1> — evidence: <test name / command>
-- [ ] <criterion 2> — evidence: …
+- [ ] <requirement ID if present> <criterion> — <check on integrated result> → <observed result or gap>
+- [ ] <behavior to preserve, if applicable> — <baseline> → <observed result or gap>
 
 ## Blast radius
 Safe because: <one sentence> — proof: <command> → <output> (or `unproven`)

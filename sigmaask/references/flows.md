@@ -35,6 +35,7 @@ Each example shows the reasoning, so read for the method more than the answer.
 
 | Situation | Path | Note |
 |---|---|---|
+| Turn a discussion into a prompt or one ready issue | `/sigmaplan quick` for a prompt, `/sigmaplan` for an issue, `/sigmaplan deep` for a spec and tasks inside it | Keeps decisions and checks together. Stops before building. |
 | A vague idea, a plan or a feature | `/sigmamusk` and the idea in your own words → one issue → SigmaShip | It works out the case itself and asks what would change the plan. It questions and deletes before it builds. |
 | A big build, many sessions | `grill-with-docs` → `to-spec` → `to-tickets` → SigmaShip (or `implement`) per ticket | Matt Pocock pack. A foggy greenfield effort: `wayfinder` first. |
 | One bug | `diagnosing-bugs` → regression test → SigmaShip | SigmaDebug says "not for one bug". |
@@ -55,6 +56,7 @@ Each example shows the reasoning, so read for the method more than the answer.
 | SigmaCorrect | SigmaShip for the check |
 | SigmaResearch | `grill-with-docs` or `to-spec` with the findings; SigmaImprove when it is about a product |
 | SigmaLoop | paste the prompt or the briefs; SigmaCollab for cloud workers |
+| SigmaPlan | Resolve open choices first. Use SigmaShip for the ready issue or SigmaLoop for an unattended brief. |
 | SigmaShip | done. When the same review comment comes back twice: SigmaCorrect |
 
 ## Standalone Sigma skills
