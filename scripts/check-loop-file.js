@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks a one-agent (shape S) SigmaLoop file: node scripts/check-loop-file.js <file>...
+// Checks a one-agent (shape S) SigmaLoop file: node scripts/check-loop-file.js [--strict] [--allow-placeholders] <file>...
 // It reads words, not meaning: it knows the common wrong testing rules, and no list of those is complete.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -42,7 +42,101 @@ function testingProblems(process) {
   return problems;
 }
 
-export function loopFileProblems(loop, { maxWords = 400, maxTotal = 600 } = {}) {
+const CAP_NEXT_FIELD = String.raw`(?:Stop line|P50|Limiter|Regime|Spend|Critic rounds?|At(?: a)? cap)`;
+const hasPlaceholder = (value) => /<[^>]+>/.test(value);
+const cleanVal = (raw) => raw.replace(/^\*+|\*+$/g, '').trim();
+
+function extractCapField(cap, label, { stopAtParen = false } = {}) {
+  const nextLabel = String.raw`(?:[ \t]+|;[ \t]*)\**\b${CAP_NEXT_FIELD}\b\**[ \t]*:`;
+  const stopBoundary = stopAtParen
+    ? `(?=[;)\\n]|${nextLabel}|$)`
+    : label === 'Stop line'
+      ? `(?=[ \\t]*\\(\\**\\bP50\\b|${nextLabel}|\\n|$)`
+      : `(?=${nextLabel}|\\n|$)`;
+  const valueChars = stopAtParen ? '[^\\n)]*?' : '[^\\n]*?';
+  const re = new RegExp(`\\b${label}\\**[ \\t]*:[ \\t]*\\**[ \\t]*(${valueChars})${stopBoundary}`, 'iu');
+  const match = cap.match(re);
+  return match ? cleanVal(match[1]) : null;
+}
+
+function p50NotEarlierThanStop(p50Val, stopVal) {
+  if (!stopVal) return false;
+  const isoDate = /\b(\d{4}-\d{2}-\d{2})\b/;
+  const clock = /\b(\d{1,2}:\d{2})\b/;
+  const normClock = (c) => {
+    const [h, m] = c.split(':');
+    return `${h.padStart(2, '0')}:${m}`;
+  };
+  const stopDate = stopVal.match(isoDate)?.[1];
+  const p50Date = p50Val.match(isoDate)?.[1];
+  const stopTime = stopVal.match(clock)?.[1];
+  const p50Time = p50Val.match(clock)?.[1];
+  if (stopDate && p50Date && stopTime && p50Time) {
+    return `${p50Date}T${normClock(p50Time)}` >= `${stopDate}T${normClock(stopTime)}`;
+  }
+  if (stopDate && p50Date && p50Date > stopDate) return true;
+  if (!p50Date && stopTime && p50Time && normClock(p50Time) === normClock(stopTime)) return true;
+  return false;
+}
+
+function capProblems(loop, { requireUrgency = false, allowPlaceholders = false } = {}) {
+  const problems = [];
+  const text = rulesText(loop);
+  const cap = text.match(/^## Cap\n([\s\S]*?)(?=^## |(?![\s\S]))/m)?.[1] ?? '';
+
+  const stopVal = extractCapField(cap, 'Stop line');
+  if (requireUrgency) {
+    if (!stopVal || (!allowPlaceholders && hasPlaceholder(stopVal))) {
+      problems.push('cap: missing Stop line');
+    }
+  }
+
+  const p50Val = extractCapField(cap, 'P50', { stopAtParen: true });
+  if (p50Val !== null) {
+    const placeholderOk = allowPlaceholders && hasPlaceholder(p50Val);
+    if (!placeholderOk) {
+      if (!p50Val || hasPlaceholder(p50Val) || /\bsame\b/i.test(p50Val) || !/\d/.test(p50Val) || p50NotEarlierThanStop(p50Val, stopVal)) {
+        problems.push('cap: P50 deadline must be an earlier concrete clock time than Stop line');
+      }
+    }
+  } else if (requireUrgency) {
+    problems.push('cap: missing P50 deadline');
+  }
+
+  const limiterVal = extractCapField(cap, 'Limiter');
+  if (limiterVal !== null) {
+    const placeholderOk = allowPlaceholders && hasPlaceholder(limiterVal);
+    if (!placeholderOk) {
+      if (!limiterVal || hasPlaceholder(limiterVal) || !/\p{L}/u.test(limiterVal) || !/\d/.test(limiterVal)) {
+        problems.push('cap: Limiter needs a named constraint with a measured number');
+      }
+    }
+  } else if (requireUrgency) {
+    problems.push('cap: missing named Limiter');
+  }
+
+  const regimeVal = extractCapField(cap, 'Regime');
+  if (regimeVal !== null) {
+    const placeholderOk = allowPlaceholders && hasPlaceholder(regimeVal) && /\b(?:Starship|Dragon)\b/i.test(regimeVal);
+    if (!placeholderOk) {
+      if (!regimeVal || hasPlaceholder(regimeVal) || !/\b(?:Starship|Dragon)\b/i.test(regimeVal)) {
+        problems.push('cap: Regime must name Starship or Dragon');
+      }
+    }
+  } else if (requireUrgency) {
+    problems.push('cap: missing Regime (Starship or Dragon)');
+  }
+
+  if (requireUrgency) {
+    const eachTurn = text.match(/^## Each turn\n([\s\S]*?)(?=^## |(?![\s\S]))/m)?.[1] ?? '';
+    if (!/\b(?:wall-clock|remaining\s+time|clock)\b/i.test(eachTurn) || !/\blimiter\b/i.test(eachTurn)) {
+      problems.push('each turn: must print remaining wall-clock and current limiter');
+    }
+  }
+  return problems;
+}
+
+export function loopFileProblems(loop, { maxWords = 400, maxTotal = 600, requireUrgency = false, allowPlaceholders = false } = {}) {
   const problems = [];
   const opening = [...loop.matchAll(/^## (.+)$/gm)].slice(0, 4).map((m) => m[1].trim());
   if (opening.join() !== OPENING.join()) problems.push(`opens with ${opening.join(', ')}; expected ${OPENING.join(', ')}`);
@@ -52,13 +146,45 @@ export function loopFileProblems(loop, { maxWords = 400, maxTotal = 600 } = {}) 
   if (total > maxTotal) problems.push(`${total} words in all; at most ${maxTotal}`);
   const crew = process.match(/\b(?:watchdog|shard\w*|orchestrator|worker slots?|crew\.md)\b/i);
   if (crew) problems.push(`crew rule in a one-agent file: "${crew[0]}"`);
-  return [...problems, ...scoreProblems(loop), ...testingProblems(process)];
+  return [...problems, ...scoreProblems(loop), ...capProblems(loop, { requireUrgency, allowPlaceholders }), ...testingProblems(process)];
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  for (const file of process.argv.slice(2)) {
-    const loop = fs.readFileSync(file, 'utf8');
-    const problems = loopFileProblems(loop);
+  const args = process.argv.slice(2);
+  let requireUrgency = false;
+  let allowPlaceholders = false;
+  const files = [];
+  const usage = 'Usage: node scripts/check-loop-file.js [--strict] [--allow-placeholders] <file>...';
+
+  for (const arg of args) {
+    if (arg === '--strict') requireUrgency = true;
+    else if (arg === '--allow-placeholders') allowPlaceholders = true;
+    else if (arg === '-h' || arg === '--help') {
+      console.log(usage);
+      process.exit(0);
+    } else if (arg.startsWith('-')) {
+      console.error(`Unknown flag: ${arg}\n${usage}`);
+      process.exit(2);
+    } else {
+      files.push(arg);
+    }
+  }
+
+  if (!files.length) {
+    console.error(usage);
+    process.exit(2);
+  }
+
+  for (const file of files) {
+    let loop;
+    try {
+      loop = fs.readFileSync(file, 'utf8');
+    } catch (err) {
+      console.error(`FAIL ${file}: ${err.message}`);
+      process.exitCode = 1;
+      continue;
+    }
+    const problems = loopFileProblems(loop, { requireUrgency, allowPlaceholders });
     console.log(`${problems.length ? 'FAIL' : 'PASS'} ${file}: ${wordCount(rulesText(loop))} words, ${wordCount(processText(loop))} of them process, ${Buffer.byteLength(loop)} bytes`);
     for (const p of problems) console.log(`  - ${p}`);
     if (problems.length) process.exitCode = 1;
