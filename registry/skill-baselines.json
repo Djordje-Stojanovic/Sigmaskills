@@ -1697,6 +1697,18 @@
           "references/method.md": "fb5f4684f876eb3557216527ba308185ae223dba40f94e8be4566970c9b63d51",
           "references/report.md": "ebabc522ac35dcfd7538abe4657d4933bf795d5ea20242a968592e0c569e7b41"
         }
+      },
+      {
+        "release": "0.42.0",
+        "revision": "b1bb6915af92ad73a4e0ef2dbbb7a1282b121c7278ed76b4469159c82417b0b1",
+        "files": {
+          "SKILL.md": "92cdc03a07b052ceac4a8363276d5ae829667879ca3f309cd97e3215433f5ce1",
+          "agents/openai.yaml": "fc9f585d84b751aa9978d3b275a9f8b0383a1d57cb49fec27e905e794fa14d5a",
+          "references/harnesses.md": "25905dcb730b3c976888b29981fe14555cf654465c2b2b1a77ec5e96402b7ccf",
+          "references/measure.md": "efd083364caedfce9c5e69a2267209d3317cfa218029b48455e49cdc2f9affe0",
+          "references/method.md": "fb5f4684f876eb3557216527ba308185ae223dba40f94e8be4566970c9b63d51",
+          "references/report.md": "ebabc522ac35dcfd7538abe4657d4933bf795d5ea20242a968592e0c569e7b41"
+        }
       }
     ],
     "sigmawrite": [
@@ -2954,6 +2966,30 @@
       },
       {
         "release": "0.41.0",
+        "revision": "2fc55fa0daaa83e4e59ac6f5d5e3c636aa2471b0ddb96a77d6a2e263badf7df8",
+        "files": {
+          "SKILL.md": "8aa20654759595a47e785b844a5a98d746d84058b31b841b007fa621d42140b0",
+          "agents/openai.yaml": "d1b63a527ef8678641fee22ed17e1d33201c204713b9f11be38dcf7a8ab60fe3",
+          "references/LICENSE-humanizer.txt": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96",
+          "references/amazon-memo.md": "6e6dcb26e4f134969cd7deeadf6faf881f4902e6d40d5e9839752b78ae0cbb71",
+          "references/gui.md": "951fd8d800df5f4ecd842023e1b7b711fda0bc5e75c5cb611b97a21f1d7a49e6",
+          "references/human.md": "d1ec809327dc79ba76a88b2ef6095b89b0db43028e4de860938b9f5a8f970e8c",
+          "references/lanes.md": "8431b9c01a5068d2dcd5be4159d8b55c4ec43ccc3cae429fa10dc61e822c949b",
+          "references/patterns.md": "4a4923a1cc5a97a7819311004ca1d547f26587de9e6854c4ca2558d908fa7366",
+          "references/picktree.md": "abf7e8caa579d2e9b908bfca70a5270156948a3d4394aa34469600493b94d717",
+          "references/questioning.md": "c50094b76054fc9bb9574d227fe589540f79de6438428318d5b2972e0a71bd46",
+          "references/sources.md": "6aba3b2d6f398d79322b8fdb62f7b52cf300bdd4835a875e96eac138cc174e0b",
+          "scripts/aisigns.py": "247ca954627ef409cdaca315620efdcbae676eaac48fbc11fd06090a3584e761",
+          "scripts/factcheck.py": "ce9880bdade4ae0f67330620cb5f9fac4bfbcdfefb5f77801bb848aeb72e715e",
+          "scripts/page-runtime.js": "786554adc55a5306cd3acb94db361f3fb882d9016dd0b6b7aa6f29500fc8d4dd",
+          "scripts/picktree.py": "19ca8c04a719bfacf0c928abf0aa1302d34144346c0fff08b9f0f0b5236bc2db",
+          "scripts/upstream.py": "cf36cfdd793793d80f9c624c449942b79b196af0ed875fc91b78b969f9460070",
+          "upstream/UPSTREAM.json": "03b2ba3465f9dfe4bc4b48cdce79f8b27d3b0eace9674a04398bbb0af0213dac",
+          "upstream/humanizer-SKILL.md": "804a119e924ac30295b298213e0b71b3e38b2667b8ef4fb7b69e9246369b9045"
+        }
+      },
+      {
+        "release": "0.42.0",
         "revision": "2fc55fa0daaa83e4e59ac6f5d5e3c636aa2471b0ddb96a77d6a2e263badf7df8",
         "files": {
           "SKILL.md": "8aa20654759595a47e785b844a5a98d746d84058b31b841b007fa621d42140b0",
@@ -4354,6 +4390,17 @@
           "references/issue.md": "59300698c9a1d32e1d868173b22dea5fcc7ea7b7ca97198faf688256e5638300",
           "references/lenses.md": "c526f56d7750fc7a14177ae6c8a10a144663fb04235a64a926c4423d460d2b21"
         }
+      },
+      {
+        "release": "0.42.0",
+        "revision": "a7ba66cb5802b134276557d5a73a5f7bb87b8973de4b8e13718a015206dd137c",
+        "files": {
+          "SKILL.md": "17884bd9d8c148c582c4972ebc5014ac2a6dff762b0b4ddc39cfa1a8c53cb70b",
+          "agents/openai.yaml": "ba80d59887cef951c006ad52ddd42fa1999d12b464dff17b6bb0b711f7eb505f",
+          "references/categories.md": "58ad43e0da22b5a67f0bec01abc13760ffa835dec9efc07343b07e8326cba7bd",
+          "references/issue.md": "59300698c9a1d32e1d868173b22dea5fcc7ea7b7ca97198faf688256e5638300",
+          "references/lenses.md": "c526f56d7750fc7a14177ae6c8a10a144663fb04235a64a926c4423d460d2b21"
+        }
       }
     ],
     "sigmaship": [
@@ -5263,6 +5310,17 @@
           "agents/openai.yaml": "29f73f7ef65b71dfd4efa27dfef26a961dae98eee2882c63084528b7abef3b96",
           "references/harnesses.md": "25905dcb730b3c976888b29981fe14555cf654465c2b2b1a77ec5e96402b7ccf",
           "references/land.md": "d58abaad36939952adef28f9866963258e37ade928c2500b155099edf1bccb45",
+          "references/review-round.md": "7d13d21cbb0028a97407d410343c1555740bf1fb965be96532464d8240050a1a"
+        }
+      },
+      {
+        "release": "0.42.0",
+        "revision": "ddc446a03d7b3a0adebff68e949b6c4d17fed28a1e7c32f267d51261051e16e4",
+        "files": {
+          "SKILL.md": "cc864fb9da6ff9e085c14dd2df8a0ab78308fe5f666e2315ee9227b077d5d439",
+          "agents/openai.yaml": "29f73f7ef65b71dfd4efa27dfef26a961dae98eee2882c63084528b7abef3b96",
+          "references/harnesses.md": "25905dcb730b3c976888b29981fe14555cf654465c2b2b1a77ec5e96402b7ccf",
+          "references/land.md": "3fc360819b27be3af1573c79c4e206628099eec4225e394495501bde34ceaeb3",
           "references/review-round.md": "7d13d21cbb0028a97407d410343c1555740bf1fb965be96532464d8240050a1a"
         }
       }
@@ -7083,6 +7141,24 @@
           "scripts/sr_core.py": "9f416f33e76d9646aedcd272b650365239d83dcd2465a63a921329fa9b4347bc",
           "scripts/sr_readers.py": "06124a951cf0a065a05da5d0dc2808f340ce803984f4a2e994cbeaa291fa1f81"
         }
+      },
+      {
+        "release": "0.42.0",
+        "revision": "03c789ccc5de65e31be32b969895a110a516a4ec0e7283634dbb21cdac82eae6",
+        "files": {
+          "SKILL.md": "9a0fc5ef85af606ee06c9707607568656be32039b3b88edffbe3886f31a2fcfb",
+          "agents/openai.yaml": "147b99833f77e6d12c4d72424c8b4f06248de7b0ad3f260357429c6a2bce4b68",
+          "references/access-ladder.md": "4e11f4717f0032c069ca8e8ce4feead2ed92753e732cb5caaeec5c4a55462e13",
+          "references/counting.md": "3213da1b93d383c4855a4fdfb8bce2593c6254f8a67736835ce8cd91279c921c",
+          "references/deep-routes.md": "4ae942f2fa784caadcaa1f03e1f2753b6f2df2302a94a52adcaeb306e0a9e093",
+          "references/public-sources.md": "ff2c341d34b0abfb58f366bd763c9608bcd2e87a191f4c00470af5102af46fae",
+          "references/reddit.md": "cdd487eede586122e34a8006cd58b2d75d48da14ba7ea5bbaef115a27f73d3df",
+          "references/x.md": "6d80536a4478281b962a1b01e270fa0a7257a83f40791aa9b6679972c6a3fb8a",
+          "scripts/read.py": "139137602f4d2d035301fc07e8cc21f06af9b496b09db50bb3bbb4daa9888ced",
+          "scripts/source_log.py": "24664764b4cf6dc7b3cd3cf268286a0f98c27d18155fe410936cc47199bd4148",
+          "scripts/sr_core.py": "9f416f33e76d9646aedcd272b650365239d83dcd2465a63a921329fa9b4347bc",
+          "scripts/sr_readers.py": "06124a951cf0a065a05da5d0dc2808f340ce803984f4a2e994cbeaa291fa1f81"
+        }
       }
     ],
     "sigmacreatearena": [
@@ -8646,6 +8722,25 @@
       },
       {
         "release": "0.41.0",
+        "revision": "59d32655070cd5f3e7dd57bd54cd1a61597746e2b7c4cef39d4f08beda5c839e",
+        "files": {
+          "SKILL.md": "8659760956beffe048d3f31ea68844c222c147851c72d8ee001b3779cfc1430c",
+          "agents/openai.yaml": "42b371e61bdef29ea71fbc46153580cafad6de5df10229c0f10dbbcb24eca4ab",
+          "kit/README.md": "1d98ee7b6d4a7b332ca2d45ccddd447e83f15491c255a0b80ebcc4472383fb3c",
+          "kit/screenshots/caption-rank.png": "3a02d0bf0c5d9047649271bf4fc052cc2f8da8dee1fb17f031fcd79cea7f31c4",
+          "kit/screenshots/image-board.png": "3aa55effa50652f62991b316df1e151f4c576d6e9ae9adeda9c0e06451271b51",
+          "kit/screenshots/image-rank.png": "b0dc05828fc706c93e38a9561f4f1b4ba8565f9fbe4339c0a8b9376b8bbfff5c",
+          "kit/template/arena.json": "fc21175edf3efec826c8506a21b79c202e3603c3c4daac1d6a331d9c967a4c12",
+          "kit/template/arena.py": "aff9d2068112e802c51bb5fcdc6fe9f6b779409d004042675c787ce7dfc34fbe",
+          "kit/template/index.html": "f9727496840521619ba092784baca02558b819b5b90ba3dd47059b4f6a298449",
+          "kit/template/make_items.py": "bbacc3ad78bd503063fc0f53d92383c761021237badfe6331f98e6fdd1567b54",
+          "kit/template/selftest.py": "2b2dae9b719e90caad5cbe4176badc63057f08b8e20c39630516cd038d96768e",
+          "kit/template/server.py": "8e03eb83c340a2151273094a47801b35ccaa67b72add5bf1f43de938cc9e3d12",
+          "references/arena-guide.md": "5b1bbd786bbfdde0fa7c19d3fe1812e18e1dad781b431eb8cbed88b3a01b20ce"
+        }
+      },
+      {
+        "release": "0.42.0",
         "revision": "59d32655070cd5f3e7dd57bd54cd1a61597746e2b7c4cef39d4f08beda5c839e",
         "files": {
           "SKILL.md": "8659760956beffe048d3f31ea68844c222c147851c72d8ee001b3779cfc1430c",
@@ -16539,6 +16634,106 @@
           "scripts/dl_xmlvals.py": "e6018c4fd9ec6469c48fea895ed216b2ae2a3d2b663e5005db42dee286574117",
           "scripts/look.py": "0419ad1e8afeaecb1731cba894b9be28c15639a9666ff45e6c2ca7278fcf9e3a"
         }
+      },
+      {
+        "release": "0.42.0",
+        "revision": "5b0c4a2d44c7ec860edc0d9b2b94180c935c7db6dfe34853d12d59a883c683c8",
+        "files": {
+          "SKILL.md": "2d9b7e8d8524a1ec0812d23b41104a203f0698035366c0fea567639273813bb5",
+          "agents/openai.yaml": "019b5763cdb1af585ec74d4abe36e25b27841491cf434bc0bcf593ab7ab2403b",
+          "references/3d.md": "f8e2fcd679ab67010aef0ce261d09764e3c08e53aea82942ee2cbe14e77c3931",
+          "references/archive.md": "63dacf635e50f5cd12aaa6c7a5eb5df25128ec969e15da638933c7059239a9c7",
+          "references/audio.md": "ccf7f832d9e409b2ba08cbd7729b29b1847050200d14552c41e03fca9123b0d5",
+          "references/binary.md": "546a67975b38e7fe499404b838eb2eeee7a3709a1d09a8c40518b0a79aae45ac",
+          "references/code.md": "670ff91d3570a8395f600b1faf206ed3f6817513fbebe2035119ed661b0142fe",
+          "references/data.md": "05c21501e34236fe98b2102abcc4bce3bb3baed79c594f18a6272b0129ac1738",
+          "references/email.md": "2c9a4167e645a718922d991b6ca95b2eccedabdbd6274a279589a5bc4fcb52a2",
+          "references/font.md": "e59dafd6a9b2ed472dedaf1568cc154ca2b29f2ddb0922efbdeee74210a87acc",
+          "references/image.md": "84fed4d205f85f049f7aed2f40cb33c33a05eb9f73c13721679dc72a355605b8",
+          "references/installs.md": "eb2ed8f11aa41c87642b07945d0194906c4114e2d444bd3546437cfd6d35dbd7",
+          "references/notebook.md": "a457145e357fcdfbe2cf6ee8accbad7e5d044c39116405b4017b2a5f40d0ab0e",
+          "references/office.md": "1acfd61a71edf251dc568df3b7a47bf9dcdbdc50f0afade0098ff4943ff4061d",
+          "references/other.md": "eafea04ef4da358644abc62ec012485a36e0cdd12e52f83686ef1e88a9b96a1e",
+          "references/output.md": "643c314904898ebd71ce4170ced68d6ca5e11e3dc06b1f5ca7cd0b0a24c5a5ac",
+          "references/pdf.md": "5ffe4f20269ff976fe79a87b17ad0292a4c5991e1c198735879388f5f8414e8a",
+          "references/video.md": "7492b396964ab2718e9336be7567460f5a7f646d976210f3e79eba3e40d2209e",
+          "references/web.md": "93a099a3a2b07d105c84c91cf04b771d8e8e06db37b2a3d622d57fa3437c6fc4",
+          "scripts/dl_3d.py": "db79de411d7904e6aff9286a1da34ce96a4b83eeaa2910ac6eee98017ad385c1",
+          "scripts/dl_adapt.py": "5a38163deda37df45fb8f05ca1744e52eb785cdd2b68afe3a7391c8ea13096fd",
+          "scripts/dl_ask.py": "f01df528cb87ddf765c004caf72e0adfc355b0a0fea845bee8e44bffce573ca2",
+          "scripts/dl_asklang.py": "10acc9782a80a0d3711ccb792780f0c1c973899768b4d2f5b46f31e966afe21d",
+          "scripts/dl_askx.py": "21f1a2993f024848ff0e908b9f99e21dffd0aae004d8cf9ff7033e72a5a70c83",
+          "scripts/dl_asr.py": "ed5387f16c47c9a3150484e2d900519e5d78da3e53fe49bdc62e373b3d55e346",
+          "scripts/dl_bins.py": "b49ea22efdb006a9f9e52063e1d97caeda39ecb073d788205742e0031231baaa",
+          "scripts/dl_binx.py": "cbde32b08c572e59578c3c649c569d0bd7248d80fd4ebd4c2b9eb69b0fc168ff",
+          "scripts/dl_books.py": "efbae6128cc60383daadff7e544c2fabf7172e92d4841e0239dbb927769aada4",
+          "scripts/dl_cab.py": "6da1ca141ac8702e03df071d70934c0aee3fe2d7bed0adf77394cf836bc23887",
+          "scripts/dl_cal.py": "dea961e954e3d62a416a6556885035656db80c626826fa0be9bd3bf5e77e0192",
+          "scripts/dl_cls.py": "1b6f29590c18fb564fb0de9915ec0154b9f470af52b0d7e9a498b81210b1af6b",
+          "scripts/dl_colmeta.py": "cc481f811e1e6eb7bf44e09ceb314efa2a6ff026c00b755c47dfc4016eb49c4f",
+          "scripts/dl_colour.py": "7aeb8b0313a47176956a3bc256441fb66cc033f0bbfa74f8494647b181e7d436",
+          "scripts/dl_conf.py": "09a7029c77445b5ed8d89a33974022cdc6b5bdb9d86a80e69ebfe8ad199ee9dc",
+          "scripts/dl_cont.py": "2016ebf48c4ebdbab9ae549e98fa4943dc5125deefd4f8f928fd846cb3a3eeb4",
+          "scripts/dl_core.py": "c984a9d63afa9903bf368cf840b165f4096e3548dff0d38a55b50c6be4b15090",
+          "scripts/dl_ctr.py": "6f795f37be98c5d88b0d5fbca94223e3ab858a5a7408ead9e8d8f41464ba4fd8",
+          "scripts/dl_data.py": "450555bc8b2f92c395300959b0e94cf3926634226b8b224fe939aa652200ffcf",
+          "scripts/dl_dbf.py": "4221926f451ff886a52570486000724dced08c63ca3bd1884c8b654e77760f08",
+          "scripts/dl_delim.py": "b8bfac9b35d1681a76c7d8a20e62dea782c008dfcbf35723d7731c93b703993d",
+          "scripts/dl_docs.py": "549ee99c8457243c929181f7379005f53fd1f52842f6f07c4500afb0bda54b81",
+          "scripts/dl_drill.py": "6bc3611d3629521bdce3aa42372dd9d019182e9eac25734e3502059518590db4",
+          "scripts/dl_drill_ext.py": "df8c1cc21a9041e4bdac9e12723093c49b3fe21a5be656891548fccb51a71d20",
+          "scripts/dl_extra.py": "15db3c98e41429f381481fa955b781e101eb2093552f59ff62d893df19922d41",
+          "scripts/dl_files.py": "150464a8e54aed9bfc22d44b033fb54204a0c992296839ba26ac70d49e300592",
+          "scripts/dl_gate.py": "c2aa890798109de0e2accf8103146f1a0e6e5a13cc27ff7931f19b3ac9a87458",
+          "scripts/dl_geo.py": "d21770e27c5cc24b10ca8f663425c3919b900ede11044a462bb2117a5962d2b3",
+          "scripts/dl_legacy.py": "07dd276ec6cb86de30950aa0bace6b8eda7b9eb9b44be30689f4fc875932f3eb",
+          "scripts/dl_lex.py": "c9f35951ae26199da30bfbf36af74fdc49abbddd62a23d8cbc19240b77745b23",
+          "scripts/dl_listcol.py": "8adc32776b29fd96865ff555ed81f52b62c7841bbb690b747e7f200b3ca52ebf",
+          "scripts/dl_logs.py": "904bd83045f387eef666e4b152e9546407c2b702541e6116348537cf58428e37",
+          "scripts/dl_media.py": "03848f058dcbc887423ba3d4368917ccef54ffb3cd6843914a4fa5289e6e8a6f",
+          "scripts/dl_mediax.py": "e59cf087f4ae7a5d8b4eda9c8e5aea318b3fc5a2cc5873fcbec7a042f09b82b5",
+          "scripts/dl_misc.py": "19f4ad0bdd3a3577d7f36ddb8aae3afada56df86f0fa016e8612a99ff126cd52",
+          "scripts/dl_mmeta.py": "dc71c9a5d01cbc6ef8671f386f59b2284c80ceb1a7f2c858b514b19de8e7ab64",
+          "scripts/dl_models.py": "861278163b38d37ae67542f03e69c6f327f2a48ad6f19be2e9fae0fe0d8ea612",
+          "scripts/dl_more.py": "388d72985e8a158e8e1f0a4bb79ea0bfceee6bcb78a334504177fd947c0351c3",
+          "scripts/dl_netcdf.py": "16c507986ebe99ecde766c8882e3a995ea1db094bb6307b0891937769be7e83a",
+          "scripts/dl_ocr.py": "4b72288e876439222138663e3cd9435d4381e2bb995060fb3b57f68ea3a6774d",
+          "scripts/dl_offx.py": "772dc96a2c29177593bac27052f303e47a2e4fab12ff7552ab571056da6f5f52",
+          "scripts/dl_pcap.py": "178b03e8923d7b1ea2f984f77784929615986abfd572c52e2dbcf4f96ce2d3c2",
+          "scripts/dl_pdffacts.py": "365bee7c1e0af832c45ed26f02e5244505bbd0466397e83a6dbed8bbaccdfd98",
+          "scripts/dl_pe.py": "62fd419ee96a722b5efdea1bb719a10671df562f1c01e1f7b8ddeb8d1a66dd91",
+          "scripts/dl_pick.py": "d15aaf8ffb272553d5e1be49554d0a702eda45203f75d109c491117e26c72e64",
+          "scripts/dl_pixel.py": "e5e31105b4c20d6bd4c35953d03cc7fdab113ddeacf6295b5c420cab2720b46e",
+          "scripts/dl_pkgfacts.py": "db7c233624902a3e4d10103091d5eacec3f53d53e9d64b719ae94f7e93aa3586",
+          "scripts/dl_prof.py": "6c5f9576a048b31974dff4fca9d2a3b223211e19da2bb60524f30721a1ca90fd",
+          "scripts/dl_r13.py": "8fa23536b31ae3f3f74807516d6acbba6a0cbc93d93cfb78e2fb344ad4e82504",
+          "scripts/dl_r14.py": "a804f7f7be8840312523735f55758d07228b9b5a4acca7878d9396db552a2ac6",
+          "scripts/dl_r14f2.py": "20a30dd60ca9ea35f3de10ca3fb2029e2c4ceff953c1d9d19794fd9bd52c5895",
+          "scripts/dl_r15.py": "5dfd5c344b418620f3973ca81b455ecee07fb06582c94c1669b40dde46d7f3cd",
+          "scripts/dl_r15f2.py": "543e213d7e66b777180e57177f77c2c9b0e7dc6f83ab3cc7b8ec2a18a2268fa4",
+          "scripts/dl_reg.py": "1d94cbfc1de1519797d0d5a8d43015833915cf84fa3b32003c222a880c6ebc4f",
+          "scripts/dl_rtf.py": "747bce28202e6ec82615aa57e8d90ed2946c2e8fdd327edd98b32a9cf71357a1",
+          "scripts/dl_sample.py": "b2ca9c16fcb746095f419a2ad9419a9f1ba5316164e38a92c5ae5854c760f7b3",
+          "scripts/dl_sav.py": "0150b13e7ef38ffd4f838429f2c952a6ea39b9c6e74a3fc29fd3b56221404ab4",
+          "scripts/dl_sig.py": "987af06b5d18084fbae58e65582323f52eb3b1f12b4633db4bd57c70f634d9ce",
+          "scripts/dl_skel.py": "d1eedbd48a591d01b4f28f454af226f2d0075e50ffd077d1e80c7a70edcef161",
+          "scripts/dl_svg.py": "0e09a161ffd207dd8ed69528acdd398b65e4f9c44221c07db114664e6b29599a",
+          "scripts/dl_tab2.py": "f8322fb277b9c5acc47dce2ab54074f72d931e1e62bbed05e89f8fe62ccff1ce",
+          "scripts/dl_textx.py": "44b38eae840c1cf86c29c8501d70a3ce678e3969b9a92739d68e8f8f105c79ec",
+          "scripts/dl_ts.py": "a579d991a6cf272c81da45fcd64350be122e6c2e22dc47ce15a7a2898b3958cc",
+          "scripts/dl_util.py": "cfd2ea34492521200f8ec0b616006e8825bc1dc64bd757afc5d60653ace1fdb1",
+          "scripts/dl_varmeta.py": "afd88de18a5432f92c368dc8f33c0dad1379573a7e50679e9668fdaab999cd10",
+          "scripts/dl_vba.py": "391490ba454464b80f5b4db96180056280b1cc68f480e9c99def18ca89ba7872",
+          "scripts/dl_view.py": "008b30e231a0ef7e1c3db76d8aaf7fcc95dac32995a93e2c0ba397057c3b8d61",
+          "scripts/dl_wordcount.py": "bae16959a016005d21de1f99275fbba10eefdcc6df2bdd788eb621eadcb3e36e",
+          "scripts/dl_worddoc.py": "e06d1b8060b366007be578303064953ea4747a59498eea508cf9e65bb26daa93",
+          "scripts/dl_write.py": "230e89b1ea02cc8e5cf10f7620f8bf33e1e084bb759093b05a6436fe612da1db",
+          "scripts/dl_xl.py": "f94cfe3b79906e08649497d0114cfa0fc7267ba992cd481caf3d159d7949a9d2",
+          "scripts/dl_xlcalc.py": "780d0f9a0df94f60a3547b0641c5545a57d67c189236d030359b42dea5f891b5",
+          "scripts/dl_xlsb.py": "adfc9835073ff25eaf85865928387b3e0f7ce500ceb9cef2105f05582d10a4d0",
+          "scripts/dl_xmlvals.py": "e6018c4fd9ec6469c48fea895ed216b2ae2a3d2b663e5005db42dee286574117",
+          "scripts/look.py": "0419ad1e8afeaecb1731cba894b9be28c15639a9666ff45e6c2ca7278fcf9e3a"
+        }
       }
     ],
     "storgestudio-arena-create": [
@@ -17456,6 +17651,17 @@
       },
       {
         "release": "0.41.0",
+        "revision": "a9a90afb35b9dd1104d7e6b2fd691e8b90e8ac52e6d333c7a19720eacd378d7d",
+        "files": {
+          "SKILL.md": "1a8a95038110e310e78c2fd066f345f15c975dd5a4af331a9a7170d9a2ff9a07",
+          "agents/openai.yaml": "202d5e64c27f08cb942b175f3ee6dd25be76e33456fe3ecb182bc6a697e97406",
+          "references/doctrine.md": "70feb8fa346aa727397275f7fbb20256ebd86148aa7b694cb8c1f9f1563e4e12",
+          "scripts/guardrail_allowlist.txt": "bb9d0c07636ea19ed1d0e5b5b526446a0d6bb8721815be2fc1982aab745440bd",
+          "scripts/guardrail_lint.py": "f214300c13e2786396092bc1108776948ccac593d8f8ebb604cde2a017357a2a"
+        }
+      },
+      {
+        "release": "0.42.0",
         "revision": "a9a90afb35b9dd1104d7e6b2fd691e8b90e8ac52e6d333c7a19720eacd378d7d",
         "files": {
           "SKILL.md": "1a8a95038110e310e78c2fd066f345f15c975dd5a4af331a9a7170d9a2ff9a07",
@@ -18764,6 +18970,19 @@
       },
       {
         "release": "0.41.0",
+        "revision": "6c70228f53f2453aac1f65faff8331dd5a522b0f4a4cdf379915a6620c9aeb6a",
+        "files": {
+          "SKILL.md": "45d24cb94631d364cf6ece8695d6ea1a29eca7af35d546c1ea8f98d1bdb54c2e",
+          "agents/openai.yaml": "a7e17e86fed8fec40e4b27507d3b284bd393cde6fa6c6d8a95e4fa1c0ff43d83",
+          "references/briefs.md": "3c902729f8a1143fccf0cdd3c4fbe83bd09d5033497c56a59fc7c359c20c2813",
+          "references/harnesses.md": "25905dcb730b3c976888b29981fe14555cf654465c2b2b1a77ec5e96402b7ccf",
+          "references/hosts.md": "ebbe4935564575891010934077640522a8b7d51af2d7401aed8c7f9b328fe1e0",
+          "references/loop-crew.md": "9e98484d5323d63e0a0cc8baf5e66ce72a3220806761ea5978817fdbdf81f5bd",
+          "references/loop-file.md": "894003cceb653275f7a4b6af60a2c253e60974adabd5525edacae1de7843e462"
+        }
+      },
+      {
+        "release": "0.42.0",
         "revision": "6c70228f53f2453aac1f65faff8331dd5a522b0f4a4cdf379915a6620c9aeb6a",
         "files": {
           "SKILL.md": "45d24cb94631d364cf6ece8695d6ea1a29eca7af35d546c1ea8f98d1bdb54c2e",
@@ -20865,6 +21084,33 @@
       },
       {
         "release": "0.41.0",
+        "revision": "faa45042fbc1442ec63287c5b80c528e17ad24d77ca5f37179c99da867b3d3cc",
+        "files": {
+          "SKILL.md": "a570fd7e6a8854310491450919d17d9d4d80cedbafc3650d69e87e9c856ad920",
+          "agents/openai.yaml": "790f918a3402b7750ba7213cc06772e1d4acbf828d5ccc30cafd463c76c8a2c2",
+          "references/design-systems.md": "e1d8aef868a02648d6772a9a05080f7a7126a7fc0cbcfdcf87a2e312658a5b8e",
+          "references/lenses/charts.md": "3f0de895f22db5b30c2eb83457939b5be37553aa3e610791dedca46f55102b36",
+          "references/lenses/colour.md": "1396cdbbd93351a17f995f1c8ad3351a93be73722a0dc46ba14f9fd40d8727ac",
+          "references/lenses/everyone.md": "495850d145a686c52b943c46740b072fbd36bb2aaa63228a6008cd657447de7d",
+          "references/lenses/feel.md": "41fb18cdf8a69d6e86197f6dfe901639885d236c180b873c230cef149482dc86",
+          "references/lenses/first-glance.md": "44d2cb01c21866c1ce84f747e0ae0ef6271aaf221faa1be62919d79337bd6b98",
+          "references/lenses/interface-words.md": "0dc1f0b4bf974b732c2be78c65554739a12ddc87733223442acb74db831f886d",
+          "references/lenses/motion.md": "b4fc49734683d63befc1a6d7f9308ec9480503082a55ecdf51eb19db2cef5c73",
+          "references/lenses/one-bold-place.md": "740be79464fbe5aaedeb5af556a049e34a7bde2adf404e65820e86bd62ea0955",
+          "references/lenses/only-this-one.md": "c94bd7d39e5cca1bdced976e80f50c0e4728becc7f1b262f4266225d5f801c57",
+          "references/lenses/prose.md": "fc547447fd7d8022036977029e9067e7f74caa82e439145b3da4c5cde7048e8d",
+          "references/lenses/rhythm.md": "d860ba187addae6e1f28dee36ecb343644829db7274ea8c43f867c15a97987ce",
+          "references/lenses/spent-defaults.md": "0c28681cf1ad50795aadad0d830b9d93f1751f9df7108a7cb8ccdfb6ec3434c6",
+          "references/lenses/the-pitch.md": "7167de0fabaa751fe06e501acaf83f66cb4b8ffc58a51de477d38bd7537f996c",
+          "references/lenses/type.md": "1796a2c8ebf6038d6fe921264ff6d74cae30245b7502519e6439125d592d3024",
+          "references/plan.md": "3d81dc62225011b1a20e9643262ab9f5b2036be1351e82ef704cad822e2057fa",
+          "references/questions.md": "0916780c3b873b8e70ba7d58156db64902f43aa3b4cce4e971e795066fa0b84b",
+          "references/sources.md": "d9f654442b8cad98e1c403c5d4b09e589491a056a6178c7d22ca95fc723b68e2",
+          "references/wait-what.md": "c5ffc8f9c87f81757b345178a7b7d7e9c74908341143b4702c0c5c62663c6a00"
+        }
+      },
+      {
+        "release": "0.42.0",
         "revision": "faa45042fbc1442ec63287c5b80c528e17ad24d77ca5f37179c99da867b3d3cc",
         "files": {
           "SKILL.md": "a570fd7e6a8854310491450919d17d9d4d80cedbafc3650d69e87e9c856ad920",
@@ -23499,6 +23745,20 @@
           "references/tour.md": "a61b8792757010c0e83b9b7d958b097489b40b99381f5ea6c515a29bab2441d9",
           "scripts/sigmatour.py": "2e5a1f35def67dd2b634e0566f0483a8984b8510b65979dee85a742fa9023b4b"
         }
+      },
+      {
+        "release": "0.42.0",
+        "revision": "31fb393dc0c0db947959979c69c3bf582dff92a19600e585112f29435c2753d4",
+        "files": {
+          "SKILL.md": "fecdabc34d336f8f6d5919e46c369b675c30640f44e2f83d759ece807b4ad791",
+          "agents/openai.yaml": "5570b480f6a580dd80756bb4ae24d36cc303159d7169c03993d213153d297b66",
+          "assets/tour-template.html": "10ca4c5f098e2c188cda808911ff4bc64f8e71342b980065e88fe2c69b5fde00",
+          "references/bundles.md": "79d08729530a2b31d69e3ee23d5c60ea317b66f75802e77d1cf71785afe0bbee",
+          "references/copy.md": "10f968fbc8744cb3d85a6835ed349fb256e4911e4791f19d8df09bd9ac616fa6",
+          "references/questions.md": "f94a1a6cb94343ca75754e6e5e35db338d9fb7d52400648ce48ae0b04a7d354c",
+          "references/tour.md": "a61b8792757010c0e83b9b7d958b097489b40b99381f5ea6c515a29bab2441d9",
+          "scripts/sigmatour.py": "2e5a1f35def67dd2b634e0566f0483a8984b8510b65979dee85a742fa9023b4b"
+        }
       }
     ],
     "sigmafinanceman": [
@@ -25378,6 +25638,35 @@
       },
       {
         "release": "0.41.0",
+        "revision": "f494e38a7ef8dfe0d305721366895a8a6c10fdbcf710d3137df44f502e444ceb",
+        "files": {
+          "SKILL.md": "49aa83b3aa20c5f023a47e391e7d0968a6b564e467ca3299154a2e95d15a257e",
+          "agents/openai.yaml": "413ec7e8187ee4f2b6c8c134ed9e39df4ea85fc8d3af6c0cdb61c93cc6373112",
+          "assets/bond-example.json": "1cc4eeab46ed67936afdc5f1bd217f675aa82c6e85fb17df20c560227b2bc12c",
+          "assets/collectible-example.json": "b3ca2fc8377057cf30af51b0cf56577f0671ef2d79c18940aa42177c3bdd3158",
+          "assets/household-example.json": "a0ed673e5e3c98132833cff0a55dac0347f0a3b31a09714aa56085fa2cf2c55c",
+          "assets/masters.md": "651d8f8c21ebdc3e964373647a6e9a37c102860286fbf3a3d6f520e3955b60ad",
+          "assets/property-example.json": "0e3f88ff1e1253a39ec615f158b453f54e32011066be5688f5e1a5e1e9e458ec",
+          "assets/purchase-example.json": "07887b1053ea7e5e8d100482a243d3d78bbfd26c62e453b197c233d0805796f6",
+          "assets/venture-example.json": "26b84565b4edcaee723ac2f6057cbc5f225ccad7fed2c153e3a50e5670f21d9b",
+          "references/numbers.md": "a4d917c83f7b9024f790354a8e47e17c330df654cba158f6bcffb5d2c0e8e7ed",
+          "references/other-investments.md": "4663d8d115fbbd06ce13297356ac1621053ba37836231a2d69a8a4d768832552",
+          "references/personal-and-tax.md": "7bef61a1a94f0b4bde101fedef7c45b22e1a531d4d8f2b370b2ac29228358706",
+          "references/stocks.md": "307eb100bb42ca7a199f4ca8e6181f47efd44fdd822ea1eb97e86b2524a8573e",
+          "references/workflow.md": "1e5953d88ca06343ef091f6da76b6e777bde29b7e74fb835b098e79befbd8c5d",
+          "scripts/fin_assets.py": "1db2d0113508afc5af0b1fb78c8db12f6310ac38026007f6f1e55121e00aed36",
+          "scripts/fin_data.py": "3b1bf57bdac39362be30aae008f52c0b957f13f1eec72dbf81bb61af3a18e495",
+          "scripts/fin_models.py": "1fbb855a49880214472f95752c53372a11d48994b5981903622e51c8542d6aab",
+          "scripts/fin_pptx.py": "bc520d11f690192541f55962a8c5970f9a04ff857a3c772918fdad041f452d6f",
+          "scripts/fin_report.py": "ccf3251861ff48ce206cb3f3458149daffed8acdf9b997b3a01d3213833b2d9f",
+          "scripts/fin_selftest.py": "f6d16470456338e684fc6603f2a1cc4f4eec28376307217f441ccc3386944173",
+          "scripts/fin_svg.py": "ed3a3ac223487cce63e09d1c0508325cd24ab7d002d14d842714308943ae133b",
+          "scripts/fin_xlsx.py": "37b37578eb707356254fd8a9e813c0b9267b18142532f4c735324f9cfc8e19a1",
+          "scripts/finman.py": "3d1d676c94986533e50bcc09d6d981933d21054626d9002c79819bfab77b5c22"
+        }
+      },
+      {
+        "release": "0.42.0",
         "revision": "f494e38a7ef8dfe0d305721366895a8a6c10fdbcf710d3137df44f502e444ceb",
         "files": {
           "SKILL.md": "49aa83b3aa20c5f023a47e391e7d0968a6b564e467ca3299154a2e95d15a257e",
@@ -28274,6 +28563,62 @@
           "scripts/git-guard.mjs": "c1b05ca8a8c4e0ef0a55b8b1fa1b0f4634275cc380e787c56974d59b5c457bfb",
           "scripts/house.mjs": "437232f24f5d5cac98c2b82c4cf98ebbe446ac3102315a8dc054cb7ac76c81ce"
         }
+      },
+      {
+        "release": "0.42.0",
+        "revision": "74af8b345279b6cb824ec273a3550f1fe6ffe4223451e9ad076922f822cc1c5c",
+        "files": {
+          "SKILL.md": "9a81ae815b480dc356d266cbf824b09580ce08c413673515969856b0f37f43de",
+          "agents/openai.yaml": "b71241a64396cae59e58614512e2f77647cbe1df3529d0dd9dde0c560ac7a44b",
+          "references/git-guard.md": "48299c4a11749c7ff40dfc5535348d9253dee021264fab6f94ea330038ba5c2a",
+          "references/house-files.md": "3c93570b60fac95fe65fe3cfa2a1d31029abc85603ec7348ff610ab082602aa1",
+          "references/packs/agent-skills.md": "0b6e584b8c5671af356392ec6a3f702e6366b2e0034c44c6e3f54f9cd9116e05",
+          "references/packs/anatomy.md": "d19cd88b4b49649f46708fde302256d7489f3ba97875812cac03a24babc1fdd3",
+          "references/packs/anthropic-engineering.md": "96b1db6d8fb1df6632d3e1f80fa1bb022e5e6cd3845fa907449079a8576689a3",
+          "references/packs/anthropic.md": "03cb4d7beb128da9e4870ceaa622527d500a4ba3b91a375589fac65f8874bdc9",
+          "references/packs/baoyu.md": "30a09b621131cda7da3451a2cf8f01841449013b82f04fc6e86ec3ba8270b58a",
+          "references/packs/blender-arjun.md": "4e9b2d2e0e6a1ecdfa747b33b13fc12dbd95675bf5fa46f14e7fdf45645084b6",
+          "references/packs/blender-el4cteo.md": "00b51840c0c3ec4d80984c0a9288d68ed5c71e8e21ca00f423b1300e2606837d",
+          "references/packs/caveman.md": "d323b1b0a011ba930137b1597aedef75ae8dffb37382189f608987d81514c4e4",
+          "references/packs/claude-plugins.md": "e93a74d1720a622d3daab6aaff6bebfdc504f82c328d72f88edbb316542a24d8",
+          "references/packs/claude-red.md": "094d9d1e76b59d4f317ee5f03ba1a8ad18bb32d0d7bc2b0fa7403b86ccd17661",
+          "references/packs/comfyui-nodes.md": "fbe12f512f930f3770e270461870de8e5bcdad95b81509c276dccf21e92b62f5",
+          "references/packs/design-kit.md": "94047775e4947104f360cc8d12318b7d2fd327e190ac2f2f8654e7051ad1476b",
+          "references/packs/design-md.md": "e8240ef0e48459c005d99f27d28bb69cdd3acaa82b9b215d5c60f3644f947d3f",
+          "references/packs/dev-browser.md": "263a44c39670cd932ed10d03cfa41d19712df7a7ab95bdc0302f7cd5197691d8",
+          "references/packs/diagram-design.md": "70e5cc49f22ed26d69f32716c1a76075811e6a9d715a6d8584bc0849fc33bc84",
+          "references/packs/emil-kowalski.md": "4324c97fde9dd2b77a5ee0ef40b082c7d91419c4edfbeff3eceab1713a707fea",
+          "references/packs/engineering-kit.md": "17b60e1ed05445a681ff697d3f9adbb94429458b9a4de052e3f733188dbbb9e2",
+          "references/packs/financial-services.md": "0ea450e2b03971f5b81e16c495ec2261884e74f49dcb023858431d7910bdcdbc",
+          "references/packs/frontend.md": "255afdb51780ee3839fe061dd315a6aa4a0f8d6adfc4f17c9317c67f07c37163",
+          "references/packs/gamedev.md": "1a7e0407f70472204cdd723e97310fd8952bb25fa36183bbd3e1890dd2df5afa",
+          "references/packs/hyperframes.md": "b7b6523f7bab3f446d49f5304340b2baf94dd0ffda2943a72f06548fc049c1dc",
+          "references/packs/i-have-adhd.md": "c4afef48c9e7f553fa77f630d681c39dcc5ee558181fdca556a7ba22938a7ca0",
+          "references/packs/impeccable.md": "d4363b6a69f1431760331ef262a5c0b0701385636b850427948494364e066021",
+          "references/packs/karpathy.md": "8710ad318f0f45dbfec11ca857db289496caa7bc0ff780f3e3c13eb07b6b5119",
+          "references/packs/last30days.md": "90d8156f67e52b00350211e171f8fd3895ad77df9a87327e65964b0b7cdc0a16",
+          "references/packs/linkedin.md": "e7edd1afe420695fdab9c78e8757666560d0b14733f4ae7fb2bc3ddfb6207562",
+          "references/packs/local.md": "73c856d96d5e6347c24f8b2862858d45bb77546a0d2d7b8fe50ebe901f41c863",
+          "references/packs/marketingskills.md": "7ad4059ead5951907213c17713e6200e9ca6690b76a2a5395465564e3e8a9947",
+          "references/packs/mattpocock.md": "9b33da622ddfed0bb53ee1a84f6f945f47df23a2b65da9af37461ae8338efcb7",
+          "references/packs/minimax-h3.md": "55d850a10f1c29d9555eb98f1f8b108bd45a983387c394d511cd8117e731179f",
+          "references/packs/monorepo-doctor.md": "f2f240078d3c5d070d652c14be024a56fe2e06c8537c9a8a778fedf7691a7ea3",
+          "references/packs/motion-kit.md": "6da01e51428042c332ef01d5d0e91fda83abd44b2fe4fa67d71d7235c33b1a56",
+          "references/packs/nano-coding.md": "51b7e04d6e6e6031c5f9487a6632cac85c4897ae115f2dc771de443de7a8e986",
+          "references/packs/ponytail.md": "2a6d2ce9305508c71f383177d295b06db50b6f3d0e1cb138507296daaeed9743",
+          "references/packs/pstack.md": "6f5758491fc9f69660ac1624cc2d589234753577dcbd4ac99eefb628c841eb8c",
+          "references/packs/security-audit.md": "ae11fc26e60e44c1d21a94a1d3ef6b5c72aec377e827bd3edf5f62beddb1aff1",
+          "references/packs/sigma.md": "aa4b45952be263007fde38cab5063fa41a496603dd2c3adda11ee6ae47f93e42",
+          "references/packs/superpowers.md": "4d47cbaa8c106b6eb1dbf408c5754bb080d8b469e33af2bb70faed60b80f3c35",
+          "references/packs/taste-skill.md": "c497d332644be8392dfe8f5c587d6e600095e1b79a2bdb9e0370ea55009a527f",
+          "references/packs/threejs-games.md": "8b07154a0c4896c34ccd9b59baff5879ecfdea29b85567b8bdd9fdbfeaa8a23a",
+          "references/packs/threejs-graphics.md": "7d0d78c7d7795562038a6ed5631d28a3c376cc2673578cc703c671d0f06c5ca7",
+          "references/packs/threejs.md": "9e7f14c81e9ba541ae48a33069ba0bb96dd398a2a738de5585a16b3df68cb06e",
+          "references/packs/trading.md": "3778f82ca8b77318619a1bc9845a488122edb92f75ac2824df4ff92f8d6afd81",
+          "references/packs/tstack.md": "7a0dbd35b8c34ba54456a25ee53898ced2d441635ce81d6ee310cdda87ff5136",
+          "scripts/git-guard.mjs": "c1b05ca8a8c4e0ef0a55b8b1fa1b0f4634275cc380e787c56974d59b5c457bfb",
+          "scripts/house.mjs": "437232f24f5d5cac98c2b82c4cf98ebbe446ac3102315a8dc054cb7ac76c81ce"
+        }
       }
     ],
     "sigmacourse": [
@@ -29110,6 +29455,23 @@
           "references/research-and-books.md": "584cf6dd0b0ebc6f517fc74e3626f52cffa8f7d1dfc5b211a68afc6f34e730cf",
           "references/variety.md": "2e8f2c0addb03b27eef72ea19a200e75a7821f7c24dc2fe9eb0b8568f08b1957"
         }
+      },
+      {
+        "release": "0.42.0",
+        "revision": "fe4e343827d5315fa4980647af7fe188950316e216a078d4953910891128d88b",
+        "files": {
+          "SKILL.md": "05a375d860202bb14520cfdbdb8cd8b94cfd14488d4e97a950770bd8ea6e35db",
+          "agents/openai.yaml": "658aec53141461b5bb68f136bd691423c0e40ba4f97ed1826fc4846dc89d3332",
+          "references/build.md": "1574140311ac622b9d3f7dade876c17bd3b28c3b7f7885dfe91f37fa03652a7f",
+          "references/delivery.md": "b3c82eb36e41719d0786898720701c660056ca7c5a27175c21834a7d23a9c275",
+          "references/grill.md": "606acfea97b7219a89a9e985309174073be82bdc93b4c3870f01b800b605d618",
+          "references/harnesses.md": "25905dcb730b3c976888b29981fe14555cf654465c2b2b1a77ec5e96402b7ccf",
+          "references/hosts.md": "510cd24de20bf2e82c9f18d1d350554d84c5620ad8a520211fbfca4f9e1b72d3",
+          "references/lessons.md": "7aa88656f87b9553a80a60edf41d60a75cfc29e55ec95c4e941f968d682ffe8d",
+          "references/repo-setup.md": "430915b0a05949bcb53bea5a4b69c0ab6a4e0282831972254eb928ab615a88ab",
+          "references/research-and-books.md": "584cf6dd0b0ebc6f517fc74e3626f52cffa8f7d1dfc5b211a68afc6f34e730cf",
+          "references/variety.md": "2e8f2c0addb03b27eef72ea19a200e75a7821f7c24dc2fe9eb0b8568f08b1957"
+        }
       }
     ],
     "sigmamusk": [
@@ -29765,6 +30127,18 @@
       },
       {
         "release": "0.41.0",
+        "revision": "3e70f82a4feccdf9ba93af2c37218d9e5e252fdfba720a6f1dc13ac79e020359",
+        "files": {
+          "SKILL.md": "7153f716eb34af0af47947095428452e391a056fe8a77df0f8da4d049b5918bf",
+          "agents/openai.yaml": "68c4323578632fa0dd3b25574f063f76ae2f2b2a010440fbbd401b000cd5a4d2",
+          "references/codebase.md": "a199f98bb3b37ab734ae7a3dc433572be6b97231738a213d70d087c498d42a33",
+          "references/report.md": "184a125fcbe654a08e8c8890aef8c28a0f9b57ee33d89406092a276fdb245b91",
+          "references/setup.md": "8085c3e57090a9390cac82b4d5bab8b7799687b8d9f432a3beeddde6d77b271f",
+          "references/voice.md": "aeaa87046b470a78acb9e0e115243a24e3cf34de2f09597e283f249ec470b629"
+        }
+      },
+      {
+        "release": "0.42.0",
         "revision": "3e70f82a4feccdf9ba93af2c37218d9e5e252fdfba720a6f1dc13ac79e020359",
         "files": {
           "SKILL.md": "7153f716eb34af0af47947095428452e391a056fe8a77df0f8da4d049b5918bf",
@@ -30461,6 +30835,16 @@
       },
       {
         "release": "0.41.0",
+        "revision": "ca0cb64c3869258aeca897f3978f0c39744a0ca3616273507d66c5173037751c",
+        "files": {
+          "SKILL.md": "07c759507f45d9d8ce2412d0410cb6564fe51f29849c7c08744aff1f3b1fdfe0",
+          "agents/openai.yaml": "14459626d361de51e962be137804a3462d081e639b385e56f65c3b44a71ef3a4",
+          "references/harnesses.md": "25905dcb730b3c976888b29981fe14555cf654465c2b2b1a77ec5e96402b7ccf",
+          "references/proxy.md": "565de0bed900defebb21cba4933ac91ea9fc48fcbf99ca4bb44d506ff8e2b0b2"
+        }
+      },
+      {
+        "release": "0.42.0",
         "revision": "ca0cb64c3869258aeca897f3978f0c39744a0ca3616273507d66c5173037751c",
         "files": {
           "SKILL.md": "07c759507f45d9d8ce2412d0410cb6564fe51f29849c7c08744aff1f3b1fdfe0",
@@ -32108,6 +32492,27 @@
           "references/loop.md": "e4be50717ff10f81eff483fb6f9ec5323c54e2401d61a694235b7950425e2330",
           "references/run.md": "ed2c1d38f952b8d87020bcde9381b60ab948abe377ad9ae9550575991e2630eb"
         }
+      },
+      {
+        "release": "0.42.0",
+        "revision": "fdc2e1482fcddd8085b5d177ed14623c6ac2f61e355a23b1908d9138e160668a",
+        "files": {
+          "SKILL.md": "fe6a72525112659c7db99f9400282e1a7560db19019fcef22885d46745899939",
+          "agents/openai.yaml": "6a3d21a50f9dcb3b675c89761aadbb1353fc32114d3170e40243bddb169205c0",
+          "assets/project-template/_gitignore": "c44009748998c07710ddbecfdc99ba1e3c5830cde0555c165286e2398506656a",
+          "assets/project-template/climb.md": "4430410f375c084c13391bd521ad655eed19ff6876e298e10c15ad8e53085860",
+          "assets/project-template/climb.py": "08df636db6c475b6a6f4539569b3253e63725988f892c3961bcff8517effe0f5",
+          "assets/project-template/ideas.tsv": "633ce27fe12e3a9aba79f3babde08f0706eebfe1ce678b7b668287a89d6c9fd2",
+          "assets/project-template/progress.json": "9ccb3d14142595ca42d3e5ee69190ae6dce1a5f560ed0d56832669419dbe9b15",
+          "assets/project-template/progress.py": "6c5a7704e3911dd56aabc1988420c2387895070e0fca84c8385c8121b6aa2fea",
+          "assets/project-template/project.json": "eeef5746db3701ce76fb7b8f305fcd6e29c06c42ac48c59461b7cbe4b8f5bd01",
+          "assets/project-template/results.tsv": "8e9dbc709c088bf3a3675a034353e81419ade7244bcf715151e4fb6fd20f8e29",
+          "references/examples.md": "c4f8736e987fcebdd5e495df44e2af3924a3a99ad532d50545137cb81009a196",
+          "references/grill.md": "de64c29029a83d0c5486885f1719bbb6b79fe31a516c55890d6ef22637f404e3",
+          "references/harnesses.md": "25905dcb730b3c976888b29981fe14555cf654465c2b2b1a77ec5e96402b7ccf",
+          "references/loop.md": "e4be50717ff10f81eff483fb6f9ec5323c54e2401d61a694235b7950425e2330",
+          "references/run.md": "ed2c1d38f952b8d87020bcde9381b60ab948abe377ad9ae9550575991e2630eb"
+        }
       }
     ],
     "sigmavast": [
@@ -32454,6 +32859,14 @@
           "SKILL.md": "03c13c2c0a0cc7d44d523c6c6355c81681b62ba0343c4b537d6101db617e0d80",
           "agents/openai.yaml": "305e4b27b7d8e80015e367423b66ad8f2b9c6c96ebe11601ed9f32c407440117"
         }
+      },
+      {
+        "release": "0.42.0",
+        "revision": "da28880cc8d1a9c17a6e20d43b371c26299ee652679fd97a10c8cd83a1305f57",
+        "files": {
+          "SKILL.md": "03c13c2c0a0cc7d44d523c6c6355c81681b62ba0343c4b537d6101db617e0d80",
+          "agents/openai.yaml": "305e4b27b7d8e80015e367423b66ad8f2b9c6c96ebe11601ed9f32c407440117"
+        }
       }
     ],
     "sigmacorrect": [
@@ -32771,6 +33184,14 @@
       },
       {
         "release": "0.41.0",
+        "revision": "22c115ced0bd1164134a1d54a1e852324988c467fb6b9ac6bb1436fff1cb74e5",
+        "files": {
+          "SKILL.md": "bbf0d34465a7f7c13ac3b89d91a465f46c21525487801822e217506663188fbb",
+          "agents/openai.yaml": "01b9f52657adc7a4ba0610d0e37a9d140c02517059d1c2c76ceff4f5e605ce57"
+        }
+      },
+      {
+        "release": "0.42.0",
         "revision": "22c115ced0bd1164134a1d54a1e852324988c467fb6b9ac6bb1436fff1cb74e5",
         "files": {
           "SKILL.md": "bbf0d34465a7f7c13ac3b89d91a465f46c21525487801822e217506663188fbb",
@@ -33111,6 +33532,15 @@
       },
       {
         "release": "0.41.0",
+        "revision": "588f2fa8a4df4bbfc5fc789bd0031ce34b8883b8e829528c8f2e1e48dcfc456b",
+        "files": {
+          "SKILL.md": "e982a1543f66dec4d3edf21886c3121c93334da6419cf307df9b353fe402ddcc",
+          "agents/openai.yaml": "d10d4678069cdf3f01032ed3c754db3ac5f713b40577580b81423e4f46c12355",
+          "references/harnesses.md": "25905dcb730b3c976888b29981fe14555cf654465c2b2b1a77ec5e96402b7ccf"
+        }
+      },
+      {
+        "release": "0.42.0",
         "revision": "588f2fa8a4df4bbfc5fc789bd0031ce34b8883b8e829528c8f2e1e48dcfc456b",
         "files": {
           "SKILL.md": "e982a1543f66dec4d3edf21886c3121c93334da6419cf307df9b353fe402ddcc",
@@ -33504,6 +33934,17 @@
           "references/flows.md": "f3b91b5630fee8c98b072adc7d684a2200f954c7eba1654694556427da71bb37",
           "scripts/ask.mjs": "9440412e2a68f03da147b1e13e0df59573d437547aca963f6ed916ca59df1f47"
         }
+      },
+      {
+        "release": "0.42.0",
+        "revision": "d5fa60b3af321a46cfb2af2482e4f3f449571aacf3403c238e230fb76bde5252",
+        "files": {
+          "SKILL.md": "92451fff04743f7a34f19f94c0d523b0918138d847bfedf455f5aa03c875a984",
+          "agents/openai.yaml": "45786cb92037f7edca3f486758293ebc552d981f76270dbae723d759d44cdd77",
+          "references/catalog.json": "632269e07f567d944449b66402a6fb1e1c7f1afaad39982c070fbaf99f923852",
+          "references/flows.md": "64c09947fec4dcb141bc56fe65edb0e81d9e6c3ef85246d78e4823a57f095829",
+          "scripts/ask.mjs": "9440412e2a68f03da147b1e13e0df59573d437547aca963f6ed916ca59df1f47"
+        }
       }
     ],
     "sigmacollab": [
@@ -33865,6 +34306,17 @@
           "references/cards.md": "8192a6ae003f77f019c5fcc680b2246fa9272d384380fc64d5b230d31af6e831",
           "references/long-jobs.md": "d816e14a14f328b972fccf24bd621b10ebcea203bfc098a9ac19367051fc8488"
         }
+      },
+      {
+        "release": "0.42.0",
+        "revision": "bad6792dbff8f532956725735ddc835157ea4b8ba2b6b36365da97df789ddfa1",
+        "files": {
+          "SKILL.md": "38cfaedbb976851b1767115e99952318d376b439277c4c05a36f3fd4a7a0d3a3",
+          "agents/openai.yaml": "14ebd5d439e566bd719a8e57d738185363eb2029bcd3b5259d25d6b7b0ff63c1",
+          "references/boat.md": "81c4e751d86ec1d867410d10e3bd11b2fbf9e0cb42c0cb9103e7c0c8607a8fb3",
+          "references/cards.md": "8192a6ae003f77f019c5fcc680b2246fa9272d384380fc64d5b230d31af6e831",
+          "references/long-jobs.md": "d816e14a14f328b972fccf24bd621b10ebcea203bfc098a9ac19367051fc8488"
+        }
       }
     ],
     "sigmagamemaster": [
@@ -34023,6 +34475,15 @@
       },
       {
         "release": "0.41.0",
+        "revision": "80d483b13d6625c454cd93d3a07676d8fe3eb4793857d3a2390ba0a4b90a4407",
+        "files": {
+          "SKILL.md": "4aa846d040acaf7d5854414b08729d79ddda968d9f2902605213182d1cc3f8cc",
+          "agents/openai.yaml": "4f54ec06900e15cd8944d687f928eddf8569b42993bd1ba321d4c95d4abafe28",
+          "references/balance.md": "283f18af3823a63e94314f00f45e6750c9b57ef153f11399273b0c718cf981a1"
+        }
+      },
+      {
+        "release": "0.42.0",
         "revision": "80d483b13d6625c454cd93d3a07676d8fe3eb4793857d3a2390ba0a4b90a4407",
         "files": {
           "SKILL.md": "4aa846d040acaf7d5854414b08729d79ddda968d9f2902605213182d1cc3f8cc",
@@ -34511,6 +34972,60 @@
           "scripts/store_book.example.json": "bb648e65a947ccdfeb2751be289fcec5acfaafe5c8ecc1d96b1ae79840aa342e",
           "scripts/store_book.json": "66419910891117fb94788443be6bac822992729ede982d7309047c113c674940",
           "scripts/store_book.py": "70a9c7144755f151eb3adc3af8346411da6d2548b40b301abcf924a1214ecdce"
+        }
+      },
+      {
+        "release": "0.42.0",
+        "revision": "cd4dbf7630f54f4a1af0db8c166fdc757a2e06d3f3b4242b39f0ee100dd09609",
+        "files": {
+          "SKILL.md": "f1adaf8bce940d95f6a017e0bf7dc132d2c42923460a5d79586a93034fb245ed",
+          "agents/openai.yaml": "16be5febaa1514397fd1f04114675e32b33cc044c00aa12b40ad9354e8c5e0e2",
+          "references/01-environment-and-mode.md": "d04b5a055bc3f6089819c0f2e1172fd16b7db91981885078b774aa1a49da92c0",
+          "references/02-the-grill-engine.md": "86450d9960219eff2d7119d47ef9caca5118738e63c558e2479d3f244fa9572f",
+          "references/02b-question-bank-and-defaults.md": "1281f2a7167255440692e7d86b5b343413d5d502c0deb2b712d84a46ab27e7d6",
+          "references/03-style-and-voice.md": "37dc9e62bd0c01744e6f8006fd4c95ae6ffb607a45e6afddb837aa5666b0bba7",
+          "references/04-facts-and-register.md": "665871dd43451ff187c280124247bdee42fac186ca1ad1dd4d5de6884931abe2",
+          "references/05-research-and-data.md": "01a39a88633d9c8540c7d48a8346e118a65463bb899501995c733c6747e609b9",
+          "references/06-plan.md": "84d35382d73500e2a8f0e4e80e82a993d2a18e63d3818710c09637ef7f91607d",
+          "references/07-write-and-humanize.md": "6268b4e7291c5d58ab376060de22ad274292ca2b0fda556c4ca0add2d0d03965",
+          "references/08-visuals.md": "8bf851e441b90b9ceaad854977ec06cf920c135b6e3fa3bc7ae84bccf1b33221",
+          "references/09-build-by-output-format.md": "74867a807886971b3207b3ab8d92646e923e9bf8e7842973efcde998a90f9bb6",
+          "references/10-quality-gates-and-reviewers.md": "8e1346a34e1772f71956a4c08a74c0d9ebe68c201e39d796703122fa25cf9921",
+          "references/11-orchestration.md": "e49a2aea84bf86efc9526bb8ec6f142dc2dfcef23030dcc1528b4eb1aa2ae031",
+          "references/12-loops-and-harness-adapters.md": "ecfe24760dc1f4e245d73230f47ccfcc561ce4ff1dd8dd242d59feb660cd30fe",
+          "references/13-skills-catalogue.md": "e1fb62cb94ade0a28c851b230d2e448514b184c694f367817cb716b014a658f5",
+          "references/14-templates.md": "34e823da6900eae5b019a4ffb20490c0eea6045c4ea0775a76c45c78f65aef40",
+          "references/15-worked-example-a-185-page-print-book-built-in-12.md": "fc67e1f37b764df5a856e4ed2240a979f74f034a47d1244709a28206a29c6339",
+          "references/16-forecasts-ebook-edition-and-late-rounds.md": "22a3fd84020b18e50aab63aa588dd9aae845f89cfbfcb8f03e7016430d59268c",
+          "references/harnesses.md": "25905dcb730b3c976888b29981fe14555cf654465c2b2b1a77ec5e96402b7ccf",
+          "scripts/contact_sheet.py": "52dd7aa1ae10883f97c9f16625a35314ab4ae901fb2b0b46b67884169ffdd7f8",
+          "scripts/createtext_check.py": "3537e8fe40567da59eefaef52436329debf5588fe3e5b72bc97b50f3b2c6898f",
+          "scripts/createtext_round.ps1": "ca7a9db850c095c7aaf945c3957640f739cbeb57dfc54e341ef6da39d1acbc82",
+          "scripts/createtext_round.sh": "dbb9441b40f71d003db697ae1220d8eff63fa7d29c6a9ae867d282d573b7d2ca",
+          "scripts/epub_edition.css": "06ac18f0348b3c09f17e78cab860790583b8f84479239bdfadc607324bc9600e",
+          "scripts/epub_edition.py": "f282bb9675b681dd11a02dea622befe2a4d56666b13f34b05b6903b1bbabe084",
+          "scripts/facts_scan.py": "758bdf662b50c2f49d2fa079304d5cac279d2f7bfd740951e83baeb91ec3892e",
+          "scripts/fetch_sec.example.json": "2a6a3db76d87250e0959e67375cf3b108f606db18c3318f35588ec2c97d7bc29",
+          "scripts/fetch_sec.py": "ac1793c904c2bae16dcb0e52bdcac23bb76d100cb60ccd99bc49a9a459256403",
+          "scripts/forecast_spine.example.json": "ac76a055380bd3975af974f78a3179beeb614eeb9fcde53052749b19682c019b",
+          "scripts/forecast_spine.py": "c7b5f4a566c72e5dcf95430a4f326d736a5fb108149610a55f099ad33057829b",
+          "scripts/measure_look.py": "618af245ef787d78454464818cd46ed5fcc568aeeb4fe24e0731cc9aa8dcdb3e",
+          "scripts/measure_voice.py": "b3fa300bcd53bdd7453d088a65e6640c68be9532c9273afb6e56b6bd33ef1eaf",
+          "scripts/persona_score.py": "2cc43d2f26084d285223cbb5000905ec55a9256ddc1499a7affaf767b8217748",
+          "scripts/randomise.py": "d2a58c211195fc5ef421ce2f2732359a2eef7908d56d9a6da76dbfa1d196e62e",
+          "scripts/store_book.example.json": "bb648e65a947ccdfeb2751be289fcec5acfaafe5c8ecc1d96b1ae79840aa342e",
+          "scripts/store_book.json": "66419910891117fb94788443be6bac822992729ede982d7309047c113c674940",
+          "scripts/store_book.py": "70a9c7144755f151eb3adc3af8346411da6d2548b40b301abcf924a1214ecdce"
+        }
+      }
+    ],
+    "sigmaplan": [
+      {
+        "release": "0.42.0",
+        "revision": "3d22af93c603370f81f2345ecb6425ad2c1ce765b5175cf77b2c55e08e2faca2",
+        "files": {
+          "SKILL.md": "a1eaf25c646dfb7cb16502947b6a745d91de6b6756b8b9b2f0b55c9c6452e47b",
+          "agents/openai.yaml": "bf1548851a84b61b18a4d60584a3e354c9f39c5b77ee6fc968ef02ec17b84bf0"
         }
       }
     ]
