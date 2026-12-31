@@ -14,6 +14,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const KNOWN_SKILLS = [
   { id: 'sigmafreedom', title: 'SigmaFreedom', needsReferences: true },
   { id: 'sigmaloop', title: 'SigmaLoop', needsReferences: true },
+  { id: 'sigmafactory', title: 'SigmaFactory', needsReferences: true },
   { id: 'sigmataste', title: 'SigmaTaste', needsReferences: true },
   { id: 'sigmatour', title: 'SigmaTour', needsReferences: true },
   { id: 'sigmaclimb', title: 'SigmaClimb', needsReferences: true },

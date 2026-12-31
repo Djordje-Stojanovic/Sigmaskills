@@ -73,6 +73,7 @@ Each skill has one job. Say its name to start it.
 | `sigmacreate` | Makes a new skill, public (proven free of personal data) or local to one repo or machine, and ends with it installed and picked up. | |
 | `sigmacreatearena` | Ranks many options by your taste: blind pairs, Elo per metric. | Python 3, a browser |
 | `sigmaloop` | Writes copy-pastable agent briefs in safe parallel waves, or a loop file (goal, score, what must not break, cap) and prompt for an unattended run (Claude Code, Codex, DeepSeek Harness `dsh`, Antigravity, Pi, T3 Code, Cursor / Grok Build, OpenCode) in three sizes: S one agent, M a crew on worktrees, L a crew on rented machines. Never starts the run. | |
+| `sigmafactory` | Thin layer over `sigmaloop`, `sigmacollab`, `sigmaship`, and `sigmamusk` to ship large multi-track releases or several repos against a deadline on rented compute: preflight, contract freeze, canary + fan-out, continuous merge train, blind cross-family critic, live-byte ship proof, and ID-list teardown. | `sigmacollab` provider CLI when renting |
 | `sigmasetup` | Sets up installed packs, syncs house files (`ENGINEERING.md`, `DESIGN.md`, `AGENTS.md` sections), and offers `design-md` or a custom design grill. Each run also offers to work through the repo's principles and goals. | Node.js |
 | `sigmafreedom` | Deletes model-written refusals and moral limits from a repo's agent docs; a lint keeps them out. | Python 3 |
 | `sigmacollab` | Runs one job on rented compute: a Google Colab runtime first (CPU, GPU, TPU), a boat.dev box for what Colab cannot hold, or a vast.ai GPU when Colab refuses. Shows the price first and proves the teardown. | The `boat`, `colab` or `vastai` CLI and its account |
@@ -107,6 +108,7 @@ $sigmawrite amazon memo Should we migrate our sync backend to local SQLite?
 $sigmacreatetext Write and design a 12-page illustrated industry report on grid-scale batteries as PDF and HTML
 $sigmaloop Write an overnight loop prompt for Claude Code until 07:00
 $sigmaloop M Finish the open spec; done when the test suite is green
+$sigmafactory Ship v2.0 by 18:00 from specs/v2.md with up to $3 CPU and $3 GPU boxes
 ```
 
 ### From a discussion to a verified change
@@ -127,7 +129,7 @@ A pack is a group of skills from one or more sources, downloaded at its pinned v
 
 | Pack | Id | Category | Skills | What it is | Source @ pin |
 |------|----|----------|-------:|------------|--------------|
-| Sigma | `sigma` | Engineering | 25 | The skills above | this package |
+| Sigma | `sigma` | Engineering | 26 | The skills above | this package |
 | Matt Pocock | `mattpocock` | Engineering | 39 | Grill, spec, TDD, triage, deep modules | [mattpocock/skills](https://github.com/mattpocock/skills) @ `558baad` |
 | Three.js | `threejs` | Media | 18 | Geometry, materials, lighting, shaders, R3F | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) @ `9dd1234` |
 | HyperFrames | `hyperframes` | Media | 21 | HTML to video, plus the student kit | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) @ `9dd7dfd`, [nateherkai/hyperframes-student-kit](https://github.com/nateherkai/hyperframes-student-kit) @ `10511e5` |

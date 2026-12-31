@@ -1,0 +1,10 @@
+interface:
+  display_name: SigmaFactory
+  short_description: Ship large multi-track releases against a deadline on rented compute
+  default_prompt: Use $sigmafactory to plan and run a multi-track release with preflight, continuous merge trains, blind cross-family review, live-byte ship proof, and ID-list teardown.
+policy:
+  products:
+  - chatgpt
+  - codex
+  - atlas
+  allow_implicit_invocation: true
