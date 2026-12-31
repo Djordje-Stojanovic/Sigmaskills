@@ -53,9 +53,10 @@ Run the full gate and fix failures. If an edit cancelled the verdict, get the re
 
 ## Rules for the file
 
-- **Wrong-result test:** if the last bad or laziest result passes every Score line, add the metric or yes/no question that fails it. Closed tickets, green tests, and builder self-checks are never the Score.
+- **Wrong-result test:** if the laziest result passes Score, add what fails it. Tickets, green tests, and self-checks are never Score.
 - **Look:** for seen/heard or unmeasured work. Name every view and ask concrete visible yes/no questions ("View clear of posts?", not "Realistic?"). Missing reference → finding one with its source leads Priority (or mark `reference: none`). Without a second session, owner is critic (`not judged` until reviewed).
-- **Done:** prints recorded gate/verdict/metric artifacts with PASS/FAIL and build id—fast enough to run every turn without re-running gates. Older build results count only when their inputs stayed unchanged.
-- **Remakeable captures:** name their folder and keep this file, owner's words, scorers, scripts, references, source footage, accepted builds, and doc-referenced files (when unsure, keep and report).
-- **P50, limiter, and regime:** `Stop line` is the hard cap; `P50` is an earlier concrete clock target (~50% achievable, never `same`); `Limiter` names the single bottleneck with a measured number and updates as it shifts. **Regime (decidable):** **Dragon** (100%, never stop at 80%) whenever the run will merge, deploy, move money/billing/ledger, or the Score is a ship invariant; **Starship** only when output will not be treated as shipped (reversible learning: short clock, breadth first, drill the limiter, shortest time-to-knowledge, return findings + gaps).
+- **Done:** prints recorded gate/verdict/metric PASS/FAIL + build id—fast, never re-runs gates. Older results count only if inputs match.
+- **Remakeable captures:** name the folder; keep this file, owner's words, scorers, scripts, references, source footage, accepted builds, doc-linked files (unsure → keep).
+- **P50, limiter, regime:** `Stop line` is hard cap; `P50` is an earlier ~50% clock target (never `same`); `Limiter` is one measured bottleneck. **Regime (decidable):** **Dragon** (100%, never stop at 80%) whenever the run will merge, deploy, move money/billing/ledger, or the Score is a ship invariant; **Starship** only when output will not be treated as shipped (reversible learning: short clock, breadth first, drill the limiter, shortest time-to-knowledge, return findings + gaps).
+- **Pre-launch estimate (optional):** before `/goal`, a fresh reviewer (role slot in `AGENTS.md` or user choice) tightens the file, converts slack durations into an aggressive **P50**, and names bottlenecks plus parallel compute/workers to break them.
 - Numbers come from answers or repo; `<30>`-style defaults are recommendations.

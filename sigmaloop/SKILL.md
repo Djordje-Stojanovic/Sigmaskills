@@ -59,17 +59,19 @@ Send one numbered message framed BLUF + SCQA, using 1-3-1 for 3-option calls (Si
 1. **Goal.** Visible/audible/usable end state and quality bar. `Recommended:` draft in owner's words (1–3 sentences). `Alternative:` smaller faster ship.
 2. **Score.** Step-1 test plus reference. `Recommended:` draft with found reference (or request one). `Alternative:` next test on the list.
 3. **Must not break.** Preserved behavior, owner orders (verbatim + date), mechanical guards (fault prevented), deletable scope. `Recommended:` protect live items, peer work, and irreplaceable data; cut only run scratch. `Alternative:` also cut unread records and zero-hit checks.
-4. **Cap.** Hard `Stop line`, earlier `P50` deadline (~50% aggressive target), one measured `Limiter`, decidable `Regime` (**Dragon** 100% if the run will merge, deploy, move money/billing/ledger, or the Score is a ship invariant—never stop at 80%; **Starship** only when output is not treated as shipped: reversible learning, short clock, breadth first, drill the limiter, shortest time-to-knowledge, return findings + gaps), spend limit + meter command, critic rounds. `Recommended:` hard stop + earlier P50, named limiter, matching regime, no spend, 1 critic round. `Alternative:` 2 critic rounds.
+4. **Cap.** Hard `Stop line`, earlier `P50` (~50% target), one measured `Limiter`, `Regime` (**Dragon** 100% if merging, deploying, moving money/billing/ledger, or Score is a ship invariant; **Starship** only for unshipped reversible learning: short clock, breadth first, drill the limiter, return findings + gaps), spend + meter, critic rounds. `Recommended:` hard stop + P50, limiter, matching regime, no spend, 1 critic round. `Alternative:` 2 critic rounds.
 5. **Shape and order.** S/M/L and ranked list (first 10 + count). `Recommended:` S for <5 independent items or no sub-agent host, M for file-disjoint specs, L for heavy builds; value first, blocked last. `Alternative:` next shape down; smallest unblocker first.
 6. **Testing.** `Recommended:` changed units while iterating, one batched compile and verify per wave in M/L, full gate once at Finish. `Alternative:` repo gate per item.
-7. **Crew** (M/L only). Primary model plus **optional** secondary model family for quota failover (ids from user, repo, or host list), worker locations/count, 15-min watchdog. `Recommended:` one strong primary model (optional fallback family), slots capped by CPU and disjoint tracks, rented compute via `sigmacollab` (`sigmacollab/references/cards.md`), watchdog on for L if host has timers. `Alternative:` second provider for reviews; fewer slots.
+7. **Crew** (M/L only). Primary plus **optional** secondary model family for quota failover (from user, repo, or host), workers, 15-min watchdog. `Recommended:` primary (optional fallback), CPU/track-capped slots, `sigmacollab` compute (`sigmacollab/references/cards.md`), watchdog on for L. `Alternative:` second-provider reviews; fewer slots.
 8. **Allowed without asking.** Commit, push, PR, merge, deploy, cleanup, close tickets. `Recommended:` whatever repo rules allow; deploy only when a deploy step exists. `Alternative:` stop at ready PRs.
 
 Blank answers adopt `Recommended:` as a ruling; unapproved actions become "ask". User replies override repo rules (log as ruling); defaults do not.
 
 ## 3. Write the loop file
 
-Fill [loop-file.md](references/loop-file.md) and run its wrong-result test on Score; for M/L append [loop-crew.md](references/loop-crew.md). Save where requested (default `.scratch/loops/<yyyy-mm-dd>-<slug>.md`). For an S loop file, validate it with `node scripts/check-loop-file.js --strict <loop file>` (when present). Run SigmaFreedom's lint when installed (`python <sigmafreedom folder>/scripts/guardrail_lint.py <loop file>`) and rewrite flagged lines (owner orders keep `(owner, <date>)`).
+Fill [loop-file.md](references/loop-file.md) and run its wrong-result test on Score; for M/L append [loop-crew.md](references/loop-crew.md). Default path: `.scratch/loops/<yyyy-mm-dd>-<slug>.md`. For S, run `node scripts/check-loop-file.js --strict <loop file>` (if present). If installed, run `python <sigmafreedom>/scripts/guardrail_lint.py <loop file>`; rewrite flagged lines (keep `(owner, <date>)`).
+
+- **Optional pre-launch Plan & Time Estimator:** before `/goal`, run one fresh reviewer (role slot in `AGENTS.md` or user choice—never hardcode a model) to sharpen the loop file, turn slack durations into an aggressive **P50** deadline, and name exact bottlenecks plus parallel compute/workers that break them.
 
 **Done when:** file opens with Goal, Score, Must not break, Cap; S file passes word limits and `--strict`; you can name which Score line fails the laziest result.
 
@@ -102,7 +104,7 @@ Stop: start no loop and schedule nothing.
 
 1. Loop file path.
 2. Start prompt in one fenced `text` block.
-3. Notes (<= 5 lines): Score line failing a lazy result, rulings, and pre-start owner checks (permission mode, machine awake, Stop command or process kill).
+3. Notes (<= 5 lines): lazy-failing Score line, rulings, pre-start checks (permissions, awake, Stop).
 
 ## Personal instructions
 
