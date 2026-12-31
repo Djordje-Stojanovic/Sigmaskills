@@ -24,7 +24,8 @@
    ["sigmagamemaster","Design, balance and diagnose a game from book-backed knowledge files"],
    ["sigmasetup","Set up a repo for installed packs, house files, and DESIGN.md choices"],
    ["sigmaask","Which skill, and what next, from what is on this machine"],
-   ["sigmaplan","Turn an idea into a brief or one actionable issue"]
+   ["sigmaplan","Turn an idea into a brief or one actionable issue"],
+   ["sigmafactory","Ship large multi-track releases against a deadline on rented compute"]
   ]},
   {"id":"mattpocock","title":"Matt Pocock","blurb":"Skills for real engineers: grill, spec, TDD, triage, deep modules.","refs":{"mattpocock/skills":"558baad362af1352fb24c7998d758ba15ed8d581"},"sources":["mattpocock/skills@558baad362af1352fb24c7998d758ba15ed8d581/skills"],"skills":[
    ["ask-matt","Ask which skill or flow fits your situation."],

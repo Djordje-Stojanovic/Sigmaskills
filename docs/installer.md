@@ -481,6 +481,7 @@ $skill-installer install sigmaplan from https://github.com/Djordje-Stojanovic/Si
 $skill-installer install sigmaship from https://github.com/Djordje-Stojanovic/Sigmaskills
 $skill-installer install sigmafreedom from https://github.com/Djordje-Stojanovic/Sigmaskills
 $skill-installer install sigmaloop from https://github.com/Djordje-Stojanovic/Sigmaskills
+$skill-installer install sigmafactory from https://github.com/Djordje-Stojanovic/Sigmaskills
 $skill-installer install sigmataste from https://github.com/Djordje-Stojanovic/Sigmaskills
 $skill-installer install sigmatour from https://github.com/Djordje-Stojanovic/Sigmaskills
 $skill-installer install sigmaclimb from https://github.com/Djordje-Stojanovic/Sigmaskills
@@ -517,6 +518,7 @@ cp -R Sigmaskills/sigmaplan ~/.agents/skills/sigmaplan
 cp -R Sigmaskills/sigmaship ~/.agents/skills/sigmaship
 cp -R Sigmaskills/sigmafreedom ~/.agents/skills/sigmafreedom
 cp -R Sigmaskills/sigmaloop ~/.agents/skills/sigmaloop
+cp -R Sigmaskills/sigmafactory ~/.agents/skills/sigmafactory
 cp -R Sigmaskills/sigmataste ~/.agents/skills/sigmataste
 cp -R Sigmaskills/sigmatour ~/.agents/skills/sigmatour
 cp -R Sigmaskills/sigmaclimb ~/.agents/skills/sigmaclimb
@@ -549,6 +551,7 @@ Copy-Item -Recurse Sigmaskills\sigmaplan     "$HOME\.agents\skills\sigmaplan"
 Copy-Item -Recurse Sigmaskills\sigmaship     "$HOME\.agents\skills\sigmaship"
 Copy-Item -Recurse Sigmaskills\sigmafreedom  "$HOME\.agents\skills\sigmafreedom"
 Copy-Item -Recurse Sigmaskills\sigmaloop     "$HOME\.agents\skills\sigmaloop"
+Copy-Item -Recurse Sigmaskills\sigmafactory  "$HOME\.agents\skills\sigmafactory"
 Copy-Item -Recurse Sigmaskills\sigmataste    "$HOME\.agents\skills\sigmataste"
 Copy-Item -Recurse Sigmaskills\sigmatour     "$HOME\.agents\skills\sigmatour"
 Copy-Item -Recurse Sigmaskills\sigmaclimb "$HOME\.agents\skills\sigmaclimb"

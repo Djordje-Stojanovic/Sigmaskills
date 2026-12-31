@@ -95,6 +95,7 @@ Each example shows the reasoning, so read for the method more than the answer.
 | Many open topics or doubts | SigmaDebug | Settles one topic at a time. Each fix ships in a background agent through SigmaShip. |
 | The same correction a second time | SigmaCorrect → SigmaShip | It turns the correction into a check or a test. A one-time bug is not a repeat. |
 | Work to run unattended | SigmaLoop → paste the prompt into the host | SigmaLoop writes the prompt and a run file. It never starts the run. |
+| Large multi-track release or multi-repo deadline push on rented compute | SigmaFactory | Thin layer over SigmaLoop, SigmaCollab, SigmaShip, and SigmaMusk: preflight, contract freeze, continuous merge train, blind critic, live-byte ship, and ID-list teardown. |
 | Cloud machines for that work | SigmaCollab | Colab first (CPU, GPU, TPU); boat.dev for what Colab cannot hold; Vast for a GPU Colab refuses. |
 | A bloated repo, machine or setup | `/sigmamusk` and what is bloated | It measures the waste first. The owner decides what stays. |
 
@@ -109,6 +110,7 @@ Each example shows the reasoning, so read for the method more than the answer.
 | SigmaCorrect | SigmaShip for the check |
 | SigmaResearch | `grill-with-docs` or `to-spec` with the findings; SigmaImprove when it is about a product |
 | SigmaLoop | paste the prompt or the briefs; SigmaCollab for cloud workers |
+| SigmaFactory | done when live SHA + bundle hash + live check pass and every `rentals.tsv` ID is gone |
 | SigmaPlan | Resolve open choices first. Use SigmaShip for the ready issue or SigmaLoop for an unattended brief. |
 | SigmaShip | done. When the same review comment comes back twice: SigmaCorrect |
 

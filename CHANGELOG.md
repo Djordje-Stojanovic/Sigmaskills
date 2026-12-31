@@ -32,6 +32,10 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Added
+
+- `sigmafactory`: thin control-layer skill over `sigmaloop`, `sigmacollab`, `sigmaship`, and `sigmamusk` for shipping large multi-track releases or multi-repo pushes against a deadline on rented compute (preflight, frozen contract, canary + fan-out, continuous merge train with horizontal scaling, read-only audit + cross-family blind critic, live-byte ship proof, `rentals.tsv` ID-list teardown, provider failover, strict waiver authority, and 2-message owner UX).
+
 ## [0.43.0] — 2026-12-31
 
 ### Added
