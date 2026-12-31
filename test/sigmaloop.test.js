@@ -14,7 +14,49 @@ const testing = (line) => filled.replace(/^- \*\*Testing.*$/m, () => `- ${line}`
 
 test('the one-agent template and a filled file pass, and the template leaves room to fill', () => {
   assert.deepEqual(loopFileProblems(template, { maxWords: 370 }), []);
+  assert.deepEqual(loopFileProblems(template, { maxWords: 370, requireUrgency: true }), []);
   assert.deepEqual(loopFileProblems(filled), []);
+});
+
+test('urgency fields (P50, Limiter, Regime, clock/limiter turn output) validate cleanly with backward compatibility', () => {
+  const withUrgency = filled
+    .replace(
+      'Stop line: 2026-12-02, 07:00, Europe/Vienna.',
+      'Stop line: 2026-12-02, 07:00, Europe/Vienna (P50: 05:30). Limiter: app.js LCP 4.1s on mobile. Regime: Dragon (100%).',
+    )
+    .replace(
+      'Re-read this file and `out/state.md`.',
+      'Re-read this file and `out/state.md`; print remaining wall-clock and limiter.',
+    );
+  assert.deepEqual(loopFileProblems(withUrgency), []);
+  assert.deepEqual(loopFileProblems(withUrgency, { requireUrgency: true }), []);
+
+  const starshipSameP50 = withUrgency
+    .replace('(P50: 05:30)', '(P50: same)')
+    .replace('Regime: Dragon (100%)', 'Regime: Starship 80/20');
+  assert.deepEqual(loopFileProblems(starshipSameP50, { requireUrgency: true }), []);
+
+  // Legacy fixtures stay valid by default, and requireUrgency catches missing urgency contract.
+  const strictLegacy = loopFileProblems(filled, { requireUrgency: true });
+  assert.equal(strictLegacy.length, 3);
+  assert.match(strictLegacy[0], /^cap: missing P50 deadline/);
+  assert.match(strictLegacy[1], /^cap: missing named Limiter/);
+  assert.match(strictLegacy[2], /^each turn: must print remaining wall-clock and current limiter/);
+
+  // Malformed urgency fields fail even in default mode.
+  const badCases = [
+    ['missing stop line', filled.replace('Stop line: 2026-12-02, 07:00, Europe/Vienna. ', ''), /^cap: missing Stop line/],
+    ['vague P50', withUrgency.replace('P50: 05:30', 'P50: soon'), /^cap: P50 deadline needs/],
+    ['empty P50', withUrgency.replace('P50: 05:30', 'P50: '), /^cap: P50 deadline needs/],
+    ['unmeasured limiter', withUrgency.replace('Limiter: app.js LCP 4.1s on mobile.', 'Limiter: slow mobile render.'), /^cap: Limiter needs/],
+    ['unnamed numeric limiter', withUrgency.replace('Limiter: app.js LCP 4.1s on mobile.', 'Limiter: 4100.'), /^cap: Limiter needs/],
+    ['unknown regime', withUrgency.replace('Regime: Dragon (100%).', 'Regime: balanced.'), /^cap: Regime must name Starship or Dragon/],
+  ];
+  for (const [name, loop, expected] of badCases) {
+    const problems = loopFileProblems(loop);
+    assert.equal(problems.length, 1, `${name}: ${JSON.stringify(problems)}`);
+    assert.match(problems[0], expected, name);
+  }
 });
 
 test('each fault in a filled file is reported on its own', () => {
@@ -90,4 +132,41 @@ test('the crew sections keep the owner\'s landing choice, stop at the cap and se
   assert.match(crew, /At the cap[^\n]*no new job[^\n]*Running jobs finish/);
   assert.match(crew, /finding on the integrated build[^\n]*worker who made that part/);
   assert.match(crew, /Keep a worker until its part is landed and checked/);
+  assert.match(crew, /batched compile and verify per wave/i);
+  assert.match(crew, /pre-declared secondary model family/i);
+  assert.match(crew, /Skip-level proof[^\n]*raw diffs, logs, live bytes/i);
+  assert.match(crew, /names a real person, not "the spec", "CI", or "the swarm"/);
+});
+
+test('sigmaloop, sigmamusk and sigmaship codify urgency, two regimes, agent idiot index and skip-level proof', () => {
+  const loopSkill = read('SKILL.md');
+  const briefs = read('references/briefs.md');
+  const muskSkill = readRoot('sigmamusk/SKILL.md');
+  const muskVoice = readRoot('sigmamusk/references/voice.md');
+  const shipSkill = readRoot('sigmaship/SKILL.md');
+  const shipLand = readRoot('sigmaship/references/land.md');
+
+  assert.match(loopSkill, /print remaining wall-clock, active limiter and the Done command's output last/);
+  assert.match(loopSkill, /pre-declared secondary model family/);
+  assert.match(loopSkill, /batched compile and verify per wave/);
+
+  assert.match(briefs, /### Starship \(Anti-Hyperfixation \/ Pareto 80\/20 Explore\)/);
+  assert.match(briefs, /Time cap:.*Tool-call cap:/);
+  assert.match(briefs, /Breadth first:/);
+  assert.match(briefs, /Stop rule:/);
+
+  assert.match(muskSkill, /agent idiot index/i);
+  assert.match(muskSkill, /owner steers \+ failed compiles \+ idle waits \+ no-op review loops/);
+  assert.match(muskSkill, /P50 deadline/);
+  assert.match(muskSkill, /Starship \(reversible exploration/);
+  assert.match(muskSkill, /Dragon \(irreversible ship/);
+  assert.match(muskSkill, /Skip-level artifact proof/);
+  assert.match(muskVoice, /50th percentile/);
+  assert.match(muskVoice, /law of gas expansion/);
+  assert.match(muskVoice, /skip-level meetings/);
+
+  assert.match(shipSkill, /Dragon regime/);
+  assert.match(shipSkill, /live endpoint, rendered artifact, or live bytes directly/);
+  assert.match(shipLand, /live artifact or live bytes directly/);
+  assert.match(shipLand, /Accept no worker summary, stale state file, or "PR merged" status as deploy proof/);
 });

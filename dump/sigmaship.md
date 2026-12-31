@@ -8,7 +8,7 @@ The files this skill would load on demand follow the main text, each under a "Fi
 
 Take one measurable ticket and ship it end to end without intervention: built, conflicts resolved, in-ticket test failures fixed, self-reviewed, merged, docs updated, deployed, and cleaned up (including stale completed worktrees and local run trash). The ticket is the contract. Every step ends on a check you can observe.
 
-**Default is full end-to-end (steps 1 to 6).** Stop at a green ready PR only when the user explicitly asks (`sigmaship stop`, `no merge`, `stop before merge`), which runs steps 1 to 5 and skips step 6.
+**Default is full end-to-end (steps 1 to 6) in the Dragon regime:** irreversible ship, customer, safety, and data-integrity invariants get 100% proof, blast-radius verification, and direct live-artifact checks (keep reversible exploration, audits, and prototypes in the Starship 80/20 regime before opening a ship ticket). Stop at a green ready PR only when the user explicitly asks (`sigmaship stop`, `no merge`, `stop before merge`), which runs steps 1 to 5 and skips step 6.
 
 Read [review-round.md](references/review-round.md) at step 5, and [land.md](references/land.md) at step 6. Use the shell native to the machine that runs you.
 
@@ -85,7 +85,7 @@ Under `sigmaship stop`, end here: the PR is ready, and the merge is the owner's.
 
 Otherwise you have the owner's standing permission to merge once the land checks pass: do not ask again. After a clean self-review, merge and clean up as [land.md](references/land.md) describes.
 
-After the merge, finish the repository's own follow-through with proof: its deploy step (`<deploy command>`) and one live result, the tracker tick (date, PR number, evidence), and the docs sync when guides changed.
+After the merge, finish the repository's own follow-through with skip-level live proof: run its deploy step (`<deploy command>`) and inspect the live endpoint, rendered artifact, or live bytes directly (a worker's summary, stale state file, or "PR merged" is not deploy proof). Then record the tracker tick (date, PR number, evidence) and run the docs sync when guides changed.
 
 **Done when:** the PR is merged, every linked issue is closed, the map, docs and tracker are updated, the remote and local branches, the feature worktree, any stale already-merged worktrees, and local run trash are gone, local `<base>` equals `origin/<base>`, and the deploy proof is shown. Prove each point with the commands in [land.md](references/land.md#verify).
 
@@ -333,7 +333,7 @@ Also sweep **stale completed worktrees and local run trash**: list `git worktree
 
 ## Deploy and prove
 
-If the repository has a deploy, install, or sync step, run it from the updated main checkout (`<deploy command>`), then one command that shows the new behavior live (a version string, a changed endpoint). A deploy with no proof is not done. If published guides changed, run the docs sync (`<docs sync command>`) and check the page.
+If the repository has a deploy, install, or sync step, run it from the updated main checkout (`<deploy command>`), then inspect the live artifact or live bytes directly with a command (fetch the live endpoint, hash or check the served bundle, verify the live version or behavior). Accept no worker summary, stale state file, or "PR merged" status as deploy proof: a deploy without direct live-byte proof is not done. If published guides changed, run the docs sync (`<docs sync command>`) and verify the live page directly.
 
 ## Verify
 

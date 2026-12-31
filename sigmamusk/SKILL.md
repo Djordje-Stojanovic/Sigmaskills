@@ -32,13 +32,13 @@ Size the output to the case: a small question gets a straight answer, a decision
 
 ## 1. Measure the idiot index
 
-idiot index = finished cost / raw required cost. For something that exists, measure at least four numbers, each with its command: lines of process (checks, tests, rules, tooling, docs about process) against lines of product; processes, CPU, RAM and wall time of one cycle (a build, a test run, a render, a loop wake); steps and handoffs per unit of output; work done twice on unchanged input. Table: number, command, what it means. The highest index heads the delete list. For something only planned, price the idea instead: what it must cost at the least, and what the plan makes it cost.
+idiot index = finished cost / raw required cost. For agent workflows, measure the **agent idiot index** = `(tokens + wall-clock + owner steers + failed compiles + idle waits + no-op review loops) / (accepted useful output or work deleted)` so steering overhead and compile churn rank directly on the delete list. For something that exists, measure at least four numbers, each with its command: lines of process (checks, tests, rules, tooling, docs about process) against lines of product; processes, CPU, RAM and wall time of one cycle (a build, a test run, a render, a loop wake); steps, handoffs, compiles and steers per unit of output; work done twice on unchanged input. Table: number, command, what it means. The highest index heads the delete list. For something only planned, price the idea instead: what it must cost at the least, and what the plan makes it cost.
 
 ## 2. Run the Algorithm, in this order
 
 Each step applies only to what survived the one before.
 
-1. **Make the requirements less dumb.** Every requirement is dumb to some degree, however smart its author; skip this and you get the perfect answer to the wrong question. Each requirement gets a named person, never "the team" or "the spec". Question the owner's rules and your own.
+1. **Make the requirements less dumb.** Every requirement is dumb to some degree, however smart its author; skip this and you get the perfect answer to the wrong question. Each requirement gets a named person, never "the team", "the spec", "CI", or "the swarm". Question the owner's rules and your own.
 2. **Delete the part or the step.** People remember the one deletion that hurt and keep too much ever after: override that. The default verdict is delete: a part stays only when a named person needs it and a number shows what breaks without it. Delete until about 1 in 10 things must come back, and mark the cuts you expect back; none marked means cut deeper. First to go: checks that caught nothing, "in case" logic, dead code, handoffs, approval paths, work done twice.
 3. **Simplify** only what survived. The most common mistake of smart engineers is to optimise a thing that should not exist. A strong engineer understands the result in 30 seconds.
 4. **Speed up**, only after steps 1 to 3. Measure the real bottleneck and name it with its number.
@@ -50,7 +50,11 @@ House rules on top:
 - A lesson becomes one line where the agent already reads, a fixed cause or a deletion; never a new check, test or gate. A check is a fix list, not a gate.
 - Fix only the broken part, never the whole. Cut parts, steps and words, never what the user or viewer gets: speed, quality, beauty and error rate never get worse.
 - First principles: which constraint is physics, maths, money or the user, and which is habit? Price the raw inputs (a rocket's materials were about 2 % of its price), then ask where the rest goes.
-- Read the file, the diff, the log and the running process, not a summary. Ask whoever does the work. How Musk runs it, and worked moves for a bottleneck, an owner or an "impossible": [voice.md](references/voice.md).
+- **Urgency = clock + limiter + P50 cap.** Set an aggressive **P50 deadline** (achievable ~50% of the time: tight enough to kill Parkinson gas expansion, possible enough not to demoralize), name **one current limiting factor** with a measured number, and print remaining wall-clock time. Run skip-level checks directly against the raw artifact with no rehearsal.
+- **Two quality regimes.** Split work by reversibility and blast radius before picking checks:
+  - **Starship (reversible exploration, audits, prototypes):** fixed short time and tool-call cap, Pareto 80/20 (cover breadth first, maximize time-to-knowledge, stop once 80% is clear), zero extra Model-3 process gates.
+  - **Dragon (irreversible ship, customer, safety, or data-integrity invariants):** 100% non-negotiable proof, live verification, blast-radius check. Spend Dragon rigor only on what survived step 2.
+- **Skip-level artifact proof.** Inspect raw diffs, logs, live bytes, and running processes directly instead of chaining coordinator-to-coordinator summaries. Ask whoever does the work. How Musk runs it, and worked moves for a bottleneck, an owner or an "impossible": [voice.md](references/voice.md).
 
 **Done when:** every requirement has an owner; every part and step has a verdict (delete, simplify, speed up, automate; keep only with its person and number); the bottleneck is named with its number; the smallest ship is one task a strong engineer starts today.
 

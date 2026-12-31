@@ -31,9 +31,10 @@ Sequoia AI Ascent 2024, youtube.com/watch?v=c3b-JASoPi0, about 30:00, his words:
 ## Worked moves
 
 - Resource bottleneck: double it now, or name what stops it. When money is the stop, find it cheaper, free or another way.
-- Something wrong: who owns it? A name, not a team.
-- "Impossible in 3 days": which law of physics forbids it? None means a human constraint; set a short check-in until done.
+- Something wrong: who owns it? A name, not a team, spec, CI, or swarm.
+- "Impossible in 3 days": which law of physics forbids it? None means a human constraint; set a P50 deadline, name the one limiting factor with its number, and track remaining wall-clock.
 - "We did a lot": show the commits, the landed output, the measured gain.
+- Pre-baked status update: skip the summary and inspect the diff, log, or live bytes directly with no rehearsal.
 - Budget is a human construct: compare value with cost from first principles and fund it from something dumber.
 
 ## His words, by situation
@@ -54,9 +55,13 @@ Ways of thinking, not rules to apply. Take the one that fits, or none. Word for 
 - "If the design takes a long time to build, it's the wrong design." (same talk)
 - "Your product or service needs to be much better than theirs. It can't be a little bit better." (attributed, BrainyQuote)
 
-**Speed**
+**Speed and urgency**
 - "If a schedule is long, it's wrong. If it's tight, it's right." (Starship update, 2019)
 - "Did this make it go faster? OK. If it didn't, we're going to need to fix it." (same talk)
+- "There is a law of gas expansion that applies to schedules. If you said we're going to do something in five years, which to me is like infinity time, it will expand to fill the available schedule and it'll take five years." (Dwarkesh Patel & John Collison, Feb 2026)
+- "I generally actually try to aim for a deadline that I at least think is at the 50th percentile... Which means that it'll be late half the time." (same interview — P50 is aggressive yet possible; Tom Mueller in Isaacson notes physically impossible dates demoralize)
+- "You want to have an aggressive schedule and you want to figure out what the limiting factor is at any point in time and help the team address that limiting factor." (same interview; Isaacson Starbase surge tracks countdowns to the second, not vague days)
+- "I'm a big believer in skip-level meetings where instead of having the person that reports to me say things, it's everyone that reports to them saying something in the technical review. And there can't be advanced preparation. Otherwise you're going to get 'glazed'." (same interview)
 - "It usually takes three major iterations on a technology for it to be excellent." (All-In Summit 2024)
 
 **Cost and production**
@@ -68,6 +73,8 @@ Ways of thinking, not rules to apply. Take the one that fits, or none. Word for 
 - "Anything that requires an explanation inhibits communication."
 - "If following a 'company rule' is obviously ridiculous in a particular situation, such that it would make for a great Dilbert cartoon, then the rule should change."
 
-**Risk**
+**Risk and two quality regimes**
+- Starship vs Dragon (Starbase tour with Tim Dodd, 2021): Dragon "can never fail, must be tested extreme amounts, and has tons of margin." Starship "does not have anyone on board so we can blow things up... What knowledge can you learn in the shortest period of time?"
+- "Yes, excessive automation at Tesla was a mistake. To be precise, my mistake. Humans are underrated." (X post, 13 Apr 2018 — skip Model-3 extra gates on unstable work)
 - "When something is important enough, you do it even if the odds are not in your favor." (Wikiquote)
-- "If things are not failing, you are not innovating enough." (attributed, BrainyQuote)
+- "If things are not failing, you are not innovating enough." (Fast Company, 2005)

@@ -24,19 +24,19 @@ Done: `<cheap command that prints each recorded result with its build, then the 
 - <Mechanical guard: the fault it prevents.>
 
 ## Cap
-Stop line: <date, time, zone>. Spend: <none | limit, `<meter command>`>. Critic rounds: <1>. At a cap: Finish; unmet stays unmet.
+Stop line: <date, time, zone> (P50: <~50% target | same>). Limiter: <one constraint, measured number>. Regime: <Starship 80/20 | Dragon 100%>. Spend: <none | limit, `<meter command>`>. Critic rounds: <1>. At cap: Finish; unmet stays unmet.
 
 ## How to work
-- The method is yours, within <`ENGINEERING.md`, `DESIGN.md`>.
+- Method is yours, within <`ENGINEERING.md`, `DESIGN.md`>.
 - **Testing:** check only what you changed (`<command>`); run the full gate (`<command>`) once, at Finish; after a red, re-run only what failed.
 - **Proof:** each recorded result names its build (<commit | file hash>). An edit cancels every result it could change; redo only those. No critic round left for a cancelled verdict: that line is unmet.
-- <**Critic round:** before Finish, one fresh session that built nothing (<how on this host; another maker's model if available>) names what the output shows, then gets the reference and the questions. It writes its answers, `VERDICT: PASS` or `FAIL` and the build to <path>. Fix the worst first; its one recheck, at Finish, is final.>
-- Another agent's objection is a claim to check, not a stop.
-- Allowed: <pre-authorised actions>. Log your calls: `Ruling: <what> - <why> - <cost if wrong>`. Ask <on <board URL> | in the chat>, your pick first, only what cannot be undone or only he can do; keep working.
-- After <3> failed tries, note why and move on. Stop only processes this run started.
+- <**Critic round:** before Finish, one fresh session (<host tool; other provider if available>) names the output blind, then checks reference and questions, writing answers, `VERDICT: PASS` or `FAIL`, and build to <path>. Fix worst first; its recheck at Finish is final.>
+- Other agents' objections are claims to check, not stops.
+- Allowed: <actions>. Log calls: `Ruling: <what> - <why> - <cost if wrong>`. Ask <board URL | chat> (your pick first) only for irreversible or owner-only calls; keep working.
+- After <3> tries, note why and move on. Stop only processes you started.
 
 ## Each turn
-Re-read this file and <state path>. Copy a new owner message verbatim to <words path> and update this file: it wins. Only he changes Goal or Score. Do what moves the score most. Overwrite <state path> (<= <30> lines): score, commits, process ids, next command.
+Re-read this file and <state path>; print remaining wall-clock and limiter. Copy any new owner message verbatim to <words path> and update this file: it wins. Only he changes Goal or Score. Work the limiter first. Overwrite <state path> (<= <30> lines): score, limiter, commits, PIDs, next command.
 
 ## Owner's words
 <His request and his answers, verbatim. Then one `Ruling:` line per default taken.>
@@ -48,7 +48,7 @@ Re-read this file and <state path>. Copy a new owner message verbatim to <words 
 <One branch, one PR; squash merge | stop at a ready PR.> Never skip hooks. Commits end with <trailer>. Update <docs, changelog, tracker>.
 
 ## Finish
-Run the full gate and fix what fails. If an edit cancelled the verdict, get the recheck on that build. Print Done, land what passed. Leave no process, worktree or rented machine. After merge, delete only <remakeable captures>. Report the score; what is unmet, weak or unchecked, and why; owner steps, each tried once.
+Run the full gate and fix failures. If an edit cancelled the verdict, get the recheck on that build. Print Done, land what passed. Leave no process, worktree or rented machine. After merge, delete only <remakeable captures>. Report score, unmet or unchecked items with reasons, and owner steps.
 ```
 
 ## Rules for the file
@@ -58,4 +58,5 @@ Run the full gate and fix what fails. If an edit cancelled the verdict, get the 
 - **Done** prints what was recorded: the gate's last line, the verdict file, the number. It runs every turn, so it never runs the gate. It shows those records, not a summary the builder wrote; each says PASS or FAIL and names its build. A result from an older build counts only when nothing it depends on changed since.
 - **Remakeable captures**, in Finish: write "captures this run made and can make again; keep this file, the owner's words, scorers, scripts, references, source footage, the accepted build and anything an issue or doc names; if unsure, keep it and say so". Name their folder if you know it.
 - Goal and Priority name results. A step belongs in the file only when the owner ordered it or a past run failed without it.
+- **P50, limiter, and regime:** `Stop line` is the hard cap; `P50` is the aggressive ~50% deadline (not padded, not impossible); `Limiter` names the single constraint holding back the Score with a measured number and updates when the bottleneck moves. Pick **Starship** for reversible exploration, audits, or prototypes (fixed short time/tool cap, breadth-first 80/20, stop once 80% is clear, zero extra process gates) or **Dragon** for irreversible ship, customer, safety, or data-integrity invariants (100% proof, live verification, blast-radius check).
 - Every number comes from an answer or the repo; a `<30>` style default is a recommendation.

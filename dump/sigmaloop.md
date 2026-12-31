@@ -61,10 +61,10 @@ One numbered message framed BLUF + SCQA, and 1-3-1 where a question has 3 distin
 1. **Goal.** What the user can see, hear or do at the end, and how good it is. `Recommended:` your draft in his words, one to three sentences. `Alternative:` a smaller goal that ships sooner.
 2. **Score.** The test from step 1 that proves it, and its reference. `Recommended:` your draft with the reference you found, or a request for one. `Alternative:` the next test on the list.
 3. **Must not break.** What works today and stays, the user's orders (his sentence and its date), mechanical guards (the fault each prevents), what the run may delete. `Recommended:` protect live items, other agents' work and data that cannot be restored; cut only this run's own scratch. `Alternative:` also cut records no machine reads and checks that never caught anything.
-4. **Cap.** The stop time and zone, each spend limit with its meter command, critic rounds. `Recommended:` a time, no spend, one critic round. `Alternative:` two critic rounds.
+4. **Cap.** Stop line (hard cap) and P50 deadline (~50% aggressive target, not padded), one current limiting factor with a measured number, regime (**Starship** 80/20 explore or **Dragon** 100% ship invariants), spend limit with meter command, critic rounds. `Recommended:` P50 + hard cap, named limiter, matching regime, no spend, one critic round. `Alternative:` two critic rounds.
 5. **Shape and order.** S, M or L, and the ranked list (id, line, size; the first 10 and a count). `Recommended:` S for fewer than about 5 independent items or a host that cannot start agents, M for a spec that splits by files, L when builds are too heavy for the user's machine; value first, blocked items last. `Alternative:` the next shape down; smallest unblocker first.
-6. **Testing.** `Recommended:` only the changed units while working, the full gate once at the end. `Alternative:` the repo's own gate per item.
-7. **Crew** (M and L only). Models (one or two ids from the user, the repo's model page or the host's live list), where workers run, how many, the 15-minute watchdog. `Recommended:` one strong, fast model for every slot, slots capped by CPU cores and independent tracks, rented runs through `sigmacollab` (`sigmacollab/references/cards.md` picks the card), watchdog on for L where the host has a timer. `Alternative:` a second provider's model for reviews; fewer slots.
+6. **Testing.** `Recommended:` only the changed units while working, one batched compile and verify per wave in M/L (not per helper or per error), and the full gate once at the end. `Alternative:` the repo's own gate per item.
+7. **Crew** (M and L only). Primary model plus a pre-declared secondary model family for quota failover (ids from the user, the repo's model page or the host's live list), where workers run, how many, the 15-minute watchdog. `Recommended:` one strong, fast primary model and one fallback family ready before launch, slots capped by CPU cores and independent tracks, rented runs through `sigmacollab` (`sigmacollab/references/cards.md` picks the card), watchdog on for L where the host has a timer. `Alternative:` a second provider's model for reviews; fewer slots.
 8. **Allowed without asking.** Commit, push, PR, merge, deploy, delete merged branches and worktrees, close tickets. `Recommended:` all the repo's own rules allow; deploy only when it names a deploy step. `Alternative:` stop at ready PRs.
 
 After the reply: a blank takes the recommended answer, logged as a ruling. An action the user did not allow is written as "ask". A reply that contradicts the repo wins, a default never does; log the conflict as a ruling.
@@ -91,7 +91,7 @@ The harness is the one the user named; else the one you run in, told by your own
 | OpenCode 2 | `/goal …` in the TUI or Desktop (`opencode run` does not expand it) | `subagent` | `/goal clear` |
 
 ```text
-/goal <The Goal in one sentence>, judged against <reference or target>: `<Done command>` prints <exact text> for the build that ships, or <stop time, zone | spend limit> is reached and the Finish report says what is unmet. Every turn: read the clock and <loop file path> first and follow that file; print the Done command's output last; no sleeping or polling. <M, L: refill a slot in the turn its job ends; at the cap start nothing new and let running jobs finish.> <Watchdog on: keep its timer set.> Limits: <the 2-3 that must hold>.
+/goal <The Goal in one sentence>, judged against <reference or target>: `<Done command>` prints <exact text> for the build that ships, or <stop time, zone | spend limit> is reached and the Finish report says what is unmet. Every turn: read the clock and <loop file path> first and follow that file; print remaining wall-clock, active limiter and the Done command's output last; no sleeping or polling. <M, L: refill a slot in the turn its job ends; at the cap start nothing new and let running jobs finish.> <Watchdog on: keep its timer set.> Limits: <the 2-3 that must hold>.
 ```
 
 **Plain** means a harness with no `/goal`: replace `/goal` with `Work unattended and do not end your turn until this is true:`. Keep the prompt under about 1,000 characters (the lowest host cap is 4,000): it must make sense alone, since some hosts keep only this text. The rest belongs in the loop file.
@@ -158,6 +158,10 @@ Also: detect in-flight PRs and branches (`Closes #N`, `fix/issue-N-…`); skim l
 Then group items into **waves**. Two items are independent only when they touch different files and no shared state (schema, config, lockfile, generated output, the same test fixtures). Independent items share a wave and run in parallel; the rest go in later waves or one after another. When in doubt, sequence: a merge conflict costs more than a wait.
 
 Isolation: parallel writers get a worktree each; a single sequential item may use the main checkout; a `finish-PR` gets a worktree only when other writers run beside it.
+
+**Quality regime:** tag each brief **Starship** or **Dragon** by reversibility and blast radius.
+- **Starship (reversible exploration, audits, prototypes):** fixed short time and tool-call cap, Pareto 80/20 (cover breadth first, maximize time-to-knowledge, stop once 80% is clear), zero extra Model-3 process gates.
+- **Dragon (irreversible ship, customer, safety, or data-integrity invariants):** 100% non-negotiable proof, live verification, blast-radius check.
 
 ## Chat output
 
@@ -260,6 +264,24 @@ CLEANUP: N/A unless you created a worktree — then cleanup only after human mer
 REPORT BACK: Status: DONE | DONE_WITH_CONCERNS | BLOCKED · PR URL · checks run · rulings/open questions · concerns.
 ```
 
+### Starship (Anti-Hyperfixation / Pareto 80/20 Explore)
+
+Use this skeleton for reversible research, audits, prototypes, and deep-reasoning models that otherwise over-drill one corner:
+
+```text
+<audit, prototype, or exploration target>
+
+Regime: Starship (80/20 explore). Time cap: <5-10 min>. Tool-call cap: <15-25>.
+Named limiter: <one question or bottleneck this run resolves>.
+Required reads: <concrete paths>.
+
+Breadth first: cover every target/angle at 80% clarity before drilling into any single detail. Drill deeper only on the named limiter.
+Stop rule: stop and return as soon as 80% of the answer is clear or either cap hits. Skip 100% polish and skip extra process gates; report concrete findings, exact file paths, measured numbers, and open gaps.
+Read the real code for each claim; cite no file you did not open. Leave the repo clean unless the brief asks for a throwaway patch.
+
+REPORT BACK: Status: DONE | DONE_WITH_CONCERNS | BLOCKED · key findings (80% picture) · named limiter verdict · gaps left unchecked.
+```
+
 ### Session
 
 ```text
@@ -305,19 +327,19 @@ Done: `<cheap command that prints each recorded result with its build, then the 
 - <Mechanical guard: the fault it prevents.>
 
 ## Cap
-Stop line: <date, time, zone>. Spend: <none | limit, `<meter command>`>. Critic rounds: <1>. At a cap: Finish; unmet stays unmet.
+Stop line: <date, time, zone> (P50: <~50% target | same>). Limiter: <one constraint, measured number>. Regime: <Starship 80/20 | Dragon 100%>. Spend: <none | limit, `<meter command>`>. Critic rounds: <1>. At cap: Finish; unmet stays unmet.
 
 ## How to work
-- The method is yours, within <`ENGINEERING.md`, `DESIGN.md`>.
+- Method is yours, within <`ENGINEERING.md`, `DESIGN.md`>.
 - **Testing:** check only what you changed (`<command>`); run the full gate (`<command>`) once, at Finish; after a red, re-run only what failed.
 - **Proof:** each recorded result names its build (<commit | file hash>). An edit cancels every result it could change; redo only those. No critic round left for a cancelled verdict: that line is unmet.
-- <**Critic round:** before Finish, one fresh session that built nothing (<how on this host; another maker's model if available>) names what the output shows, then gets the reference and the questions. It writes its answers, `VERDICT: PASS` or `FAIL` and the build to <path>. Fix the worst first; its one recheck, at Finish, is final.>
-- Another agent's objection is a claim to check, not a stop.
-- Allowed: <pre-authorised actions>. Log your calls: `Ruling: <what> - <why> - <cost if wrong>`. Ask <on <board URL> | in the chat>, your pick first, only what cannot be undone or only he can do; keep working.
-- After <3> failed tries, note why and move on. Stop only processes this run started.
+- <**Critic round:** before Finish, one fresh session (<host tool; other provider if available>) names the output blind, then checks reference and questions, writing answers, `VERDICT: PASS` or `FAIL`, and build to <path>. Fix worst first; its recheck at Finish is final.>
+- Other agents' objections are claims to check, not stops.
+- Allowed: <actions>. Log calls: `Ruling: <what> - <why> - <cost if wrong>`. Ask <board URL | chat> (your pick first) only for irreversible or owner-only calls; keep working.
+- After <3> tries, note why and move on. Stop only processes you started.
 
 ## Each turn
-Re-read this file and <state path>. Copy a new owner message verbatim to <words path> and update this file: it wins. Only he changes Goal or Score. Do what moves the score most. Overwrite <state path> (<= <30> lines): score, commits, process ids, next command.
+Re-read this file and <state path>; print remaining wall-clock and limiter. Copy any new owner message verbatim to <words path> and update this file: it wins. Only he changes Goal or Score. Work the limiter first. Overwrite <state path> (<= <30> lines): score, limiter, commits, PIDs, next command.
 
 ## Owner's words
 <His request and his answers, verbatim. Then one `Ruling:` line per default taken.>
@@ -329,7 +351,7 @@ Re-read this file and <state path>. Copy a new owner message verbatim to <words 
 <One branch, one PR; squash merge | stop at a ready PR.> Never skip hooks. Commits end with <trailer>. Update <docs, changelog, tracker>.
 
 ## Finish
-Run the full gate and fix what fails. If an edit cancelled the verdict, get the recheck on that build. Print Done, land what passed. Leave no process, worktree or rented machine. After merge, delete only <remakeable captures>. Report the score; what is unmet, weak or unchecked, and why; owner steps, each tried once.
+Run the full gate and fix failures. If an edit cancelled the verdict, get the recheck on that build. Print Done, land what passed. Leave no process, worktree or rented machine. After merge, delete only <remakeable captures>. Report score, unmet or unchecked items with reasons, and owner steps.
 ```
 
 ## Rules for the file
@@ -339,6 +361,7 @@ Run the full gate and fix what fails. If an edit cancelled the verdict, get the 
 - **Done** prints what was recorded: the gate's last line, the verdict file, the number. It runs every turn, so it never runs the gate. It shows those records, not a summary the builder wrote; each says PASS or FAIL and names its build. A result from an older build counts only when nothing it depends on changed since.
 - **Remakeable captures**, in Finish: write "captures this run made and can make again; keep this file, the owner's words, scorers, scripts, references, source footage, the accepted build and anything an issue or doc names; if unsure, keep it and say so". Name their folder if you know it.
 - Goal and Priority name results. A step belongs in the file only when the owner ordered it or a past run failed without it.
+- **P50, limiter, and regime:** `Stop line` is the hard cap; `P50` is the aggressive ~50% deadline (not padded, not impossible); `Limiter` names the single constraint holding back the Score with a measured number and updates when the bottleneck moves. Pick **Starship** for reversible exploration, audits, or prototypes (fixed short time/tool cap, breadth-first 80/20, stop once 80% is clear, zero extra process gates) or **Dragon** for irreversible ship, customer, safety, or data-integrity invariants (100% proof, live verification, blast-radius check).
 - Every number comes from an answer or the repo; a `<30>` style default is a recommendation.
 
 ---
@@ -351,14 +374,14 @@ Fill the template in loop-file.md first, then put these sections after its How t
 
 ```markdown
 ## Crew
-Slots: <N> workers, each on <its own git worktree | its own rented machine (sigmacollab)>, capped by CPU and by independent tracks; slots behind one checkout, build lock or machine count as one. Models: <one or two ids with effort>; a job that fails twice moves to the stronger one.
+Slots: <N> workers, each on <its own git worktree | its own rented machine (sigmacollab)>, capped by CPU and by independent tracks; slots behind one checkout, build lock or machine count as one. Models: primary <id + effort>, fallback <secondary model family + effort> (pre-declared for quota walls); a job that fails twice moves to the stronger one.
 1. **Tracks, not tickets.** The open items are packed into <N> tracks, one per slot: a spec path and a done line. Tracks share no files, and at most one waits on another. A track with no spec gets one first (`to-spec`, or by hand).
 2. **Before the first worker.** The orchestrator puts shared fixtures (test data, assets, tools) where all workers read them, and proves each gate on the base branch: one that never passes is fixed or cut. A start message is the spec path, the Score lines the track moves, the done line and one rule: end your turn only after every build or check you started has exited.
 3. **Any slot, any job.** In the turn a job ends, its slot takes what unblocks the most: a build, a review, a fix, a gate shard. Keep a worker until its part is landed and checked in the integrated build; then stop it and delete its rented machine.
 4. **Warm sessions.** Fixes reach a track's own session as a message (hosts.md names the tool); a finding on the integrated build goes to the worker who made that part. Only a review starts fresh.
-5. **Orchestrator.** <M: plans, starts and steers workers, and merges each passed track into the feature branch. | L: writes specs, starts, steers and stops workers, answers them and keeps the run's files. Workers do every build, review and commit, and each merge and deploy that is allowed, so its turns stay short.> It alone runs Each turn and writes the state file.
+5. **Orchestrator.** <M: plans, starts and steers workers, and merges each passed track into the feature branch. | L: writes specs, starts, steers and stops workers, answers them and keeps the run's files. Workers do every build, review and commit, and each merge and deploy that is allowed, so its turns stay short.> It alone runs Each turn and writes the state file. **Skip-level proof:** inspect raw diffs, logs, live bytes, and running processes directly instead of chaining coordinator-to-coordinator summaries. Every requirement or gate names a real person, not "the spec", "CI", or "the swarm".
 6. **Review.** The builder re-reads its own diff. Then one fresh reviewer (<another slot | a model of another provider>) runs the change and ends with MERGE or findings; its diff leaves out the paths the repo names as the owner's content. The builder fixes P0-P2, drops style nits, and answers a wrong finding with the command that shows it. <1> round, then the track lands (Crew landing).
-7. **Integrated build.** A cheap smoke on real inputs runs after each merge (a runtime error, a missing asset, a fallback taken). Once it passes, one fresh reviewer, and the critic for seen or heard work, takes this build, not a track on stand-in data. Slow gates run only on a build that passed the smoke, once, at Finish, split across the free slots.
+7. **Integrated build (batched per wave).** Run one batched compile and verify per wave after merging disjoint tracks—skip per-helper or per-error compiles; collect wave errors, fix together, then compile once more. A cheap smoke on real inputs runs after each wave merge (a runtime error, a missing asset, a fallback taken). Once it passes, one fresh reviewer, and the critic for seen or heard work, takes this build, not a track on stand-in data. Slow gates run only on a build that passed the smoke, once, at Finish, split across the free slots.
 8. **At the cap** start no new job. Running jobs finish and write their state; then Finish.
 When accepted output falls while drafts pile up, stop drafting and land.
 
@@ -370,7 +393,7 @@ Watchdog: <off | <15> minutes | none: this host has no timer>. On: one timer (ho
 
 ## Failure rules
 - **Stuck:** no new commit and no new output for <15> minutes, read from the last commit or log line when a notice or the watchdog wakes you. Steer it once. Still stuck: WIP commit, stop, restart from that commit with the same spec, and note the cause as a trap. Stuck <3> times: parked, with the reason.
-- **Provider:** two transient errors (429, rate limit, cut-off run) put a provider last; an account at its limit drops out until its period resets. A model that refuses the task's domain once takes its provider family out for the run.
+- **Provider failover:** when the primary model hits a quota wall, hot-swap active and queued slots straight to the pre-declared secondary model family so the swarm keeps moving without stalling. Two transient errors (429, rate limit, cut-off run) put a provider last; an account at its limit drops out until its period resets. A model that refuses the task's domain once takes its provider family out for the run.
 - **Machines:** at most <N> heavy processes at once; one server and one browser per worker, closed when its check ends. A command on another machine names exact folders and carries a time limit that fits the work. Restart a machine only in the window the answers name: it ends every background job.
 
 ## Crew landing

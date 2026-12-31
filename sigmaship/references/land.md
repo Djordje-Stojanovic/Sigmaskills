@@ -69,7 +69,7 @@ Also sweep **stale completed worktrees and local run trash**: list `git worktree
 
 ## Deploy and prove
 
-If the repository has a deploy, install, or sync step, run it from the updated main checkout (`<deploy command>`), then one command that shows the new behavior live (a version string, a changed endpoint). A deploy with no proof is not done. If published guides changed, run the docs sync (`<docs sync command>`) and check the page.
+If the repository has a deploy, install, or sync step, run it from the updated main checkout (`<deploy command>`), then inspect the live artifact or live bytes directly with a command (fetch the live endpoint, hash or check the served bundle, verify the live version or behavior). Accept no worker summary, stale state file, or "PR merged" status as deploy proof: a deploy without direct live-byte proof is not done. If published guides changed, run the docs sync (`<docs sync command>`) and verify the live page directly.
 
 ## Verify
 

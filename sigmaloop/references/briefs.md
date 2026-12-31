@@ -47,6 +47,10 @@ Then group items into **waves**. Two items are independent only when they touch 
 
 Isolation: parallel writers get a worktree each; a single sequential item may use the main checkout; a `finish-PR` gets a worktree only when other writers run beside it.
 
+**Quality regime:** tag each brief **Starship** or **Dragon** by reversibility and blast radius.
+- **Starship (reversible exploration, audits, prototypes):** fixed short time and tool-call cap, Pareto 80/20 (cover breadth first, maximize time-to-knowledge, stop once 80% is clear), zero extra Model-3 process gates.
+- **Dragon (irreversible ship, customer, safety, or data-integrity invariants):** 100% non-negotiable proof, live verification, blast-radius check.
+
 ## Chat output
 
 Return only these three parts.
@@ -146,6 +150,24 @@ Out of scope: unrelated issues.
 CLEANUP: N/A unless you created a worktree — then cleanup only after human merge or abandon (same checklist as greenfield).
 
 REPORT BACK: Status: DONE | DONE_WITH_CONCERNS | BLOCKED · PR URL · checks run · rulings/open questions · concerns.
+```
+
+### Starship (Anti-Hyperfixation / Pareto 80/20 Explore)
+
+Use this skeleton for reversible research, audits, prototypes, and deep-reasoning models that otherwise over-drill one corner:
+
+```text
+<audit, prototype, or exploration target>
+
+Regime: Starship (80/20 explore). Time cap: <5-10 min>. Tool-call cap: <15-25>.
+Named limiter: <one question or bottleneck this run resolves>.
+Required reads: <concrete paths>.
+
+Breadth first: cover every target/angle at 80% clarity before drilling into any single detail. Drill deeper only on the named limiter.
+Stop rule: stop and return as soon as 80% of the answer is clear or either cap hits. Skip 100% polish and skip extra process gates; report concrete findings, exact file paths, measured numbers, and open gaps.
+Read the real code for each claim; cite no file you did not open. Leave the repo clean unless the brief asks for a throwaway patch.
+
+REPORT BACK: Status: DONE | DONE_WITH_CONCERNS | BLOCKED · key findings (80% picture) · named limiter verdict · gaps left unchecked.
 ```
 
 ### Session

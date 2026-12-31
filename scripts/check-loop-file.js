@@ -42,7 +42,42 @@ function testingProblems(process) {
   return problems;
 }
 
-export function loopFileProblems(loop, { maxWords = 400, maxTotal = 600 } = {}) {
+function capProblems(loop, { requireUrgency = false } = {}) {
+  const problems = [];
+  const text = rulesText(loop);
+  const cap = text.match(/^## Cap\n([\s\S]*?)(?=^## |(?![\s\S]))/m)?.[1] ?? '';
+  if (!/Stop line:\s*\S+/i.test(cap)) problems.push('cap: missing Stop line');
+
+  const p50 = cap.match(/\bP50\s*:\s*([\s\S]*?)(?:\.(?:\s|$)|[;)\n]|$)/i);
+  if (p50) {
+    if (!/(?:\d|\bsame\b|<[^>]+>)/i.test(p50[1].trim())) problems.push('cap: P50 deadline needs a concrete target or "same"');
+  } else if (requireUrgency) {
+    problems.push('cap: missing P50 deadline');
+  }
+
+  const limiter = cap.match(/\bLimiter\s*:\s*([\s\S]*?)(?:\.(?:\s|$)|[;\n]|$)/i);
+  if (limiter) {
+    const val = limiter[1].trim();
+    if (!/[a-z]/i.test(val) || !/(?:\d|<[^>]+>)/.test(val)) problems.push('cap: Limiter needs a named constraint with a measured number');
+  } else if (requireUrgency) {
+    problems.push('cap: missing named Limiter');
+  }
+
+  const regime = cap.match(/\bRegime\s*:\s*([\s\S]*?)(?:\.(?:\s|$)|[;\n]|$)/i);
+  if (regime && !/\b(?:Starship|Dragon)\b/i.test(regime[1])) {
+    problems.push('cap: Regime must name Starship or Dragon');
+  }
+
+  if (requireUrgency) {
+    const eachTurn = text.match(/^## Each turn\n([\s\S]*?)(?=^## |(?![\s\S]))/m)?.[1] ?? '';
+    if (!/\b(?:wall-clock|remaining\s+time|clock)\b/i.test(eachTurn) || !/\blimiter\b/i.test(eachTurn)) {
+      problems.push('each turn: must print remaining wall-clock and current limiter');
+    }
+  }
+  return problems;
+}
+
+export function loopFileProblems(loop, { maxWords = 400, maxTotal = 600, requireUrgency = false } = {}) {
   const problems = [];
   const opening = [...loop.matchAll(/^## (.+)$/gm)].slice(0, 4).map((m) => m[1].trim());
   if (opening.join() !== OPENING.join()) problems.push(`opens with ${opening.join(', ')}; expected ${OPENING.join(', ')}`);
@@ -52,13 +87,15 @@ export function loopFileProblems(loop, { maxWords = 400, maxTotal = 600 } = {}) 
   if (total > maxTotal) problems.push(`${total} words in all; at most ${maxTotal}`);
   const crew = process.match(/\b(?:watchdog|shard\w*|orchestrator|worker slots?|crew\.md)\b/i);
   if (crew) problems.push(`crew rule in a one-agent file: "${crew[0]}"`);
-  return [...problems, ...scoreProblems(loop), ...testingProblems(process)];
+  return [...problems, ...scoreProblems(loop), ...capProblems(loop, { requireUrgency }), ...testingProblems(process)];
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  for (const file of process.argv.slice(2)) {
+  const args = process.argv.slice(2);
+  const requireUrgency = args.includes('--strict');
+  for (const file of args.filter((a) => a !== '--strict')) {
     const loop = fs.readFileSync(file, 'utf8');
-    const problems = loopFileProblems(loop);
+    const problems = loopFileProblems(loop, { requireUrgency });
     console.log(`${problems.length ? 'FAIL' : 'PASS'} ${file}: ${wordCount(rulesText(loop))} words, ${wordCount(processText(loop))} of them process, ${Buffer.byteLength(loop)} bytes`);
     for (const p of problems) console.log(`  - ${p}`);
     if (problems.length) process.exitCode = 1;

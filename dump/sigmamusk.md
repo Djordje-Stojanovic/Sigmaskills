@@ -33,13 +33,13 @@ Size the output to the case: a small question gets a straight answer, a decision
 
 ## 1. Measure the idiot index
 
-idiot index = finished cost / raw required cost. For something that exists, measure at least four numbers, each with its command: lines of process (checks, tests, rules, tooling, docs about process) against lines of product; processes, CPU, RAM and wall time of one cycle (a build, a test run, a render, a loop wake); steps and handoffs per unit of output; work done twice on unchanged input. Table: number, command, what it means. The highest index heads the delete list. For something only planned, price the idea instead: what it must cost at the least, and what the plan makes it cost.
+idiot index = finished cost / raw required cost. For agent workflows, measure the **agent idiot index** = `(tokens + wall-clock + owner steers + failed compiles + idle waits + no-op review loops) / (accepted useful output or work deleted)` so steering overhead and compile churn rank directly on the delete list. For something that exists, measure at least four numbers, each with its command: lines of process (checks, tests, rules, tooling, docs about process) against lines of product; processes, CPU, RAM and wall time of one cycle (a build, a test run, a render, a loop wake); steps, handoffs, compiles and steers per unit of output; work done twice on unchanged input. Table: number, command, what it means. The highest index heads the delete list. For something only planned, price the idea instead: what it must cost at the least, and what the plan makes it cost.
 
 ## 2. Run the Algorithm, in this order
 
 Each step applies only to what survived the one before.
 
-1. **Make the requirements less dumb.** Every requirement is dumb to some degree, however smart its author; skip this and you get the perfect answer to the wrong question. Each requirement gets a named person, never "the team" or "the spec". Question the owner's rules and your own.
+1. **Make the requirements less dumb.** Every requirement is dumb to some degree, however smart its author; skip this and you get the perfect answer to the wrong question. Each requirement gets a named person, never "the team", "the spec", "CI", or "the swarm". Question the owner's rules and your own.
 2. **Delete the part or the step.** People remember the one deletion that hurt and keep too much ever after: override that. The default verdict is delete: a part stays only when a named person needs it and a number shows what breaks without it. Delete until about 1 in 10 things must come back, and mark the cuts you expect back; none marked means cut deeper. First to go: checks that caught nothing, "in case" logic, dead code, handoffs, approval paths, work done twice.
 3. **Simplify** only what survived. The most common mistake of smart engineers is to optimise a thing that should not exist. A strong engineer understands the result in 30 seconds.
 4. **Speed up**, only after steps 1 to 3. Measure the real bottleneck and name it with its number.
@@ -51,7 +51,11 @@ House rules on top:
 - A lesson becomes one line where the agent already reads, a fixed cause or a deletion; never a new check, test or gate. A check is a fix list, not a gate.
 - Fix only the broken part, never the whole. Cut parts, steps and words, never what the user or viewer gets: speed, quality, beauty and error rate never get worse.
 - First principles: which constraint is physics, maths, money or the user, and which is habit? Price the raw inputs (a rocket's materials were about 2 % of its price), then ask where the rest goes.
-- Read the file, the diff, the log and the running process, not a summary. Ask whoever does the work. How Musk runs it, and worked moves for a bottleneck, an owner or an "impossible": [voice.md](references/voice.md).
+- **Urgency = clock + limiter + P50 cap.** Set an aggressive **P50 deadline** (achievable ~50% of the time: tight enough to kill Parkinson gas expansion, possible enough not to demoralize), name **one current limiting factor** with a measured number, and print remaining wall-clock time. Run skip-level checks directly against the raw artifact with no rehearsal.
+- **Two quality regimes.** Split work by reversibility and blast radius before picking checks:
+  - **Starship (reversible exploration, audits, prototypes):** fixed short time and tool-call cap, Pareto 80/20 (cover breadth first, maximize time-to-knowledge, stop once 80% is clear), zero extra Model-3 process gates.
+  - **Dragon (irreversible ship, customer, safety, or data-integrity invariants):** 100% non-negotiable proof, live verification, blast-radius check. Spend Dragon rigor only on what survived step 2.
+- **Skip-level artifact proof.** Inspect raw diffs, logs, live bytes, and running processes directly instead of chaining coordinator-to-coordinator summaries. Ask whoever does the work. How Musk runs it, and worked moves for a bottleneck, an owner or an "impossible": [voice.md](references/voice.md).
 
 **Done when:** every requirement has an owner; every part and step has a verdict (delete, simplify, speed up, automate; keep only with its person and number); the bottleneck is named with its number; the smallest ship is one task a strong engineer starts today.
 
@@ -204,9 +208,10 @@ Sequoia AI Ascent 2024, youtube.com/watch?v=c3b-JASoPi0, about 30:00, his words:
 ## Worked moves
 
 - Resource bottleneck: double it now, or name what stops it. When money is the stop, find it cheaper, free or another way.
-- Something wrong: who owns it? A name, not a team.
-- "Impossible in 3 days": which law of physics forbids it? None means a human constraint; set a short check-in until done.
+- Something wrong: who owns it? A name, not a team, spec, CI, or swarm.
+- "Impossible in 3 days": which law of physics forbids it? None means a human constraint; set a P50 deadline, name the one limiting factor with its number, and track remaining wall-clock.
 - "We did a lot": show the commits, the landed output, the measured gain.
+- Pre-baked status update: skip the summary and inspect the diff, log, or live bytes directly with no rehearsal.
 - Budget is a human construct: compare value with cost from first principles and fund it from something dumber.
 
 ## His words, by situation
@@ -227,9 +232,13 @@ Ways of thinking, not rules to apply. Take the one that fits, or none. Word for 
 - "If the design takes a long time to build, it's the wrong design." (same talk)
 - "Your product or service needs to be much better than theirs. It can't be a little bit better." (attributed, BrainyQuote)
 
-**Speed**
+**Speed and urgency**
 - "If a schedule is long, it's wrong. If it's tight, it's right." (Starship update, 2019)
 - "Did this make it go faster? OK. If it didn't, we're going to need to fix it." (same talk)
+- "There is a law of gas expansion that applies to schedules. If you said we're going to do something in five years, which to me is like infinity time, it will expand to fill the available schedule and it'll take five years." (Dwarkesh Patel & John Collison, Feb 2026)
+- "I generally actually try to aim for a deadline that I at least think is at the 50th percentile... Which means that it'll be late half the time." (same interview — P50 is aggressive yet possible; Tom Mueller in Isaacson notes physically impossible dates demoralize)
+- "You want to have an aggressive schedule and you want to figure out what the limiting factor is at any point in time and help the team address that limiting factor." (same interview; Isaacson Starbase surge tracks countdowns to the second, not vague days)
+- "I'm a big believer in skip-level meetings where instead of having the person that reports to me say things, it's everyone that reports to them saying something in the technical review. And there can't be advanced preparation. Otherwise you're going to get 'glazed'." (same interview)
 - "It usually takes three major iterations on a technology for it to be excellent." (All-In Summit 2024)
 
 **Cost and production**
@@ -241,9 +250,11 @@ Ways of thinking, not rules to apply. Take the one that fits, or none. Word for 
 - "Anything that requires an explanation inhibits communication."
 - "If following a 'company rule' is obviously ridiculous in a particular situation, such that it would make for a great Dilbert cartoon, then the rule should change."
 
-**Risk**
+**Risk and two quality regimes**
+- Starship vs Dragon (Starbase tour with Tim Dodd, 2021): Dragon "can never fail, must be tested extreme amounts, and has tons of margin." Starship "does not have anyone on board so we can blow things up... What knowledge can you learn in the shortest period of time?"
+- "Yes, excessive automation at Tesla was a mistake. To be precise, my mistake. Humans are underrated." (X post, 13 Apr 2018 — skip Model-3 extra gates on unstable work)
 - "When something is important enough, you do it even if the odds are not in your favor." (Wikiquote)
-- "If things are not failing, you are not innovating enough." (attributed, BrainyQuote)
+- "If things are not failing, you are not innovating enough." (Fast Company, 2005)
 
 ---
 
