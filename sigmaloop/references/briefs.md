@@ -1,28 +1,27 @@
 # SigmaLoop Briefs
 
-Turn actionable work into short, paste-ready briefs for other agents: research lightly, emit dispatch lines and fenced briefs, stop. The executing agent implements, validates once at the end, and opens a PR for review.
+Turn actionable work into short, paste-ready briefs: research lightly, emit dispatch lines and fenced briefs, stop. Workers implement, validate once at the end, and open a PR for review.
 
-- **Brief factory only.** Briefs go to chat. The target repo stays as it was: no code, branch, commit, push, PR or file (no `SIGMABRIEF-*.md`).
-- **One shot.** Work items present: research, write, return. No target at all: ask one question (which issues, which work, which repo for `all open`). Grill only when the user asks for it.
-- **Constraints already given** (`do not merge`, skip N, max agents, `approval: auto|plan`) apply without asking again.
-- **Order.** Honor `Depends on` lines. Rank the dispatch list by value: the next free agent takes the most valuable ready brief.
-- **Write for the worker's harness**, the one the user named, else the one you run in. Use its own tools where they help (a native worktree tool, sub-agents); when you do not know them, read its docs (context7, a web search) or write plain git and shell steps that work anywhere.
-- If the repo has `ENGINEERING.md` or `DESIGN.md`, each brief tells its worker to read and follow them (a `DESIGN.md` over about 1,000 words: only the section the ticket needs).
+- **Brief factory only.** Output to chat; leave the target repo untouched (no code, branch, commit, push, PR, or `SIGMABRIEF-*.md`).
+- **One shot.** Work present → research, write, return. No target → ask one question (which issues/work/repo). Grill only if asked.
+- **Honor given constraints** (`do not merge`, skip N, max agents, `approval: auto|plan`) without re-asking.
+- **Order.** Respect `Depends on`; rank by value so each free agent grabs the highest-value ready brief.
+- **Match worker's harness** (named by user, else current). Prefer native worktree/sub-agent tools when known; otherwise check host docs (context7/web) or emit portable git/shell steps.
+- If `ENGINEERING.md` or `DESIGN.md` exists, instruct workers to follow them (if `DESIGN.md` > ~1,000 words, only the relevant section).
 
 ## Inputs
 
-Prefer the repository implied by issue URLs or the current workspace. Accept:
-
-- issue URLs, issue numbers when the repo is clear (`#12`, `12`), `all open` with simple label filters;
-- a SigmaReview report (`SIGMAREVIEW-*.md`) or one wave of it: one brief per finding or per tight group, reusing each finding's fix, proof test and `Done when` verbatim;
-- SigmaImprove category issues: only entries marked `chosen`, with the chosen option and its sketch;
-- features, upgrades, bugs and plain-English tasks outside GitHub;
-- `this session`: a session brief so a fresh agent can continue this conversation. For a run under a loop harness it names the loop file, the handoff file, any scheduled wakes the harness holds and the goal line (one printed command);
+Infer repo from issue URLs or workspace. Accept:
+- issue URLs/numbers (`#12`, `12`) or `all open` with label filters;
+- a SigmaReview report (`SIGMAREVIEW-*.md`) or wave: one brief per finding/group, preserving fix, proof test, and `Done when` verbatim;
+- SigmaImprove `chosen` entries with chosen option and sketch;
+- plain-English features, bugs, or upgrades outside GitHub;
+- `this session`: handoff brief naming loop file, handoff file, scheduled wakes, and goal line;
 - constraints: skip N, do not merge, finish PR M only, max agents.
 
 ## Light research
 
-The minimum that prevents bad briefs:
+Run the minimum needed to avoid bad briefs:
 
 ```text
 gh repo view --json nameWithOwner,url
@@ -31,81 +30,67 @@ gh issue view <N> --json number,title,body,labels,state,comments,url
 gh pr list --state open --json number,title,url,headRefName,body
 ```
 
-Also: detect in-flight PRs and branches (`Closes #N`, `fix/issue-N-…`); skim local standards (`CLAUDE.md`, `AGENTS.md`, `README`, `CONTRIBUTING`, LEARNINGS, version pins) and pick a short required-reads list per brief; note path overlaps across items and upstream blockers; redact secrets from any quoted issue text. Skip deep code archaeology: that is SigmaReview.
+Detect in-flight PRs/branches (`Closes #N`, `fix/issue-N-…`); skim repo standards (`CLAUDE.md`, `AGENTS.md`, `README`, `CONTRIBUTING`, LEARNINGS, version pins) for short required-read paths; note file overlaps and blockers; redact secrets. Skip deep archaeology (that is SigmaReview).
 
 ## Classify each item
 
 | Type | When |
 |------|------|
-| `greenfield` | No open PR addresses the work |
-| `finish-PR` | An open PR or branch already addresses it: finish only, never a second implementation |
-| `skip` | Already on the default branch, fixed, or the user said skip |
-| `blocked` | Upstream-only or a human gate: the smallest workaround or a tracking note |
+| `greenfield` | No open PR covers it |
+| `finish-PR` | Open PR/branch exists: finish only, no duplicate implementation |
+| `skip` | Already on default branch, fixed, or excluded |
+| `blocked` | Upstream/human gate: smallest workaround or tracking note |
 | `session` | Hand this conversation to a fresh agent |
 
-Then group items into **waves**. Two items are independent only when they touch different files and no shared state (schema, config, lockfile, generated output, the same test fixtures). Independent items share a wave and run in parallel; the rest go in later waves or one after another. When in doubt, sequence: a merge conflict costs more than a wait.
+Group items into **waves**. Items are independent only when touching disjoint files and no shared state (schema, config, lockfile, generated files, shared fixtures). Parallelize disjoint items in one wave; sequence overlaps.
 
-Isolation: parallel writers get a worktree each; a single sequential item may use the main checkout; a `finish-PR` gets a worktree only when other writers run beside it.
+Isolation: parallel writers get one worktree each; sequential items may share main; `finish-PR` gets a worktree only alongside other writers.
 
-**Quality regime:** tag each brief **Starship** or **Dragon** by reversibility and blast radius.
-- **Starship (reversible exploration, audits, prototypes):** fixed short time and tool-call cap, Pareto 80/20 (cover breadth first, maximize time-to-knowledge, stop once 80% is clear), zero extra Model-3 process gates.
-- **Dragon (irreversible ship, customer, safety, or data-integrity invariants):** 100% non-negotiable proof, live verification, blast-radius check.
+**Quality regime (decidable split):** tag every brief **Dragon** or **Starship**:
+- **Dragon (100%):** if the run will **merge, deploy, move money/billing/ledger**, or the **Score is a ship invariant** (customer, safety, data-integrity) → 100% proof, blast-radius check, live verification; never stop at 80%.
+- **Starship (reversible learning):** **only** when output will not be treated as shipped (exploration, audits, prototypes) → short clock, breadth first, drill the named limiter, shortest time-to-knowledge, return findings + gaps, zero extra process gates.
 
 ## Chat output
 
-Return only these three parts.
-
-**Dispatch**, one line per item:
-
-```text
-wave N | #N or title | isolation: on|off|ask | type: greenfield|finish-PR|skip|blocked|session
-```
-
-**Briefs**: one standalone fenced `text` block per executing agent, no prose inside the fence.
-
-**Notes**, only when useful: overlaps, upstream waits, already fixed, human-only tests.
+Return only three parts:
+- **Dispatch** (one line per item):
+  `wave N | #N or title | isolation: on|off|ask | type: greenfield|finish-PR|skip|blocked|session`
+- **Briefs:** one standalone fenced `text` block per worker, no prose inside the fence.
+- **Notes** (only if useful): overlaps, upstream waits, already fixed, human-only checks.
 
 ## Invariants every brief carries
 
-1. Exact work target (issue URL and/or plain task).
-2. With `approval: auto` (default), decide, record each decision as `Ruling: <what> — <why> — <cost if wrong>` in the PR body, and stop only for irreversible, security-sensitive, or outside-the-branch actions. With `approval: plan` (only when the user asked), post a plan and focused questions, then wait for approval.
-3. Branch from latest `<base>` (default `main`) **or** continue the existing PR branch (never duplicate in-flight work).
-4. One-sentence definition of done.
-5. Required reads when discoverable (concrete paths, not "read the docs").
-6. Big steps: the whole job in 10-20 tool calls; read each input whole; write each file in one Write. Validate once, at the end (tests or checkpoints if known; else smoke the failure mode). A red that is also red on `origin/<base>` is named, not fixed. For a SigmaReview finding, its proof test must fail before the fix and pass after. Long commands run in the background and exit before your turn ends; no sleep or poll loops.
-7. Commit each finished part as you go, push, open a PR for review (`Closes #N` when applicable).
-8. **Do not merge.**
-9. Self-review: high quality, docs, validation, low regression risk before opening the PR.
-10. Explicit out-of-scope / do-not-touch list.
-11. Use the shell native to the executing machine (PowerShell on Windows, POSIX shell elsewhere). No WSL assumptions.
-12. **Keep any worktree while the PR is open. Cleanup only after human merge or user cancel/abandon.**
-13. Report back in this format: `Status: DONE | DONE_WITH_CONCERNS | BLOCKED` · PR URL · checks run and results · rulings or open questions · concerns.
-14. Before you build, answer three questions in the PR body: "Is there a stupid simple solution?" "How hard is this before you build?" "Could a prompt answer this instead of a feature?"
-15. Sub-agent honesty rule: read the real code for each claim, and cite no file you did not open.
+1. Exact work target (issue URL or task) and `Regime` (`Dragon` or `Starship`).
+2. `approval: auto` (default): decide trade-offs, log `Ruling: <what> — <why> — <cost if wrong>` in PR body, pause only for irreversible/security/out-of-branch calls. `approval: plan` (only when asked): post plan + focused questions, wait.
+3. Branch from latest `<base>` (default `main`) or continue existing PR branch.
+4. One-sentence definition of done and concrete required-read paths.
+5. Big steps (10–20 tool calls): read inputs whole, write each file cleanly, validate once at end (name reds also red on `origin/<base>` without fixing; SigmaReview proof tests must fail before fix and pass after). Long commands run in background and finish before turn end; no sleep/poll.
+6. Commit finished parts, self-review (quality, docs, validation, regression risk), push, open PR (`Closes #N`). **Do not merge.**
+7. Explicit out-of-scope list, native host shell (no WSL assumptions), no secrets.
+8. **Keep worktree while PR is open; clean up only after human merge or abandon.**
+9. Report format: `Status: DONE | DONE_WITH_CONCERNS | BLOCKED` · PR URL · checks run · rulings/open questions · concerns.
+10. Answer in PR body before building: "Is there a stupid simple solution?" "How hard is this before you build?" "Could a prompt answer this instead of a feature?"
+11. Honesty rule: read real code for every claim; cite no unopened file.
 
 ## Worktrees
 
-When isolation is on, the **executing agent** creates the worktree. A native worktree tool of the host (a `/worktree` command, a `--worktree` flag, an `EnterWorktree` tool) comes first: the host can then see and clean up the worktree. Else the git commands below. An agent that already runs inside a linked worktree creates no second one.
-
-Before the add: `git fetch origin`; a main checkout clean enough that the add succeeds; a branch name no other worktree has checked out; a sibling path that does not exist yet. If `git worktree add` fails, fix the prerequisite; do not fall back to editing the shared main checkout while other writers are active.
+When isolation is on, the **worker** creates the worktree (native host tool first, else git below; skip if already in a linked worktree). Prerequisites: `git fetch origin`, clean-enough main checkout, unused branch name, free sibling path (not under `.git`). If creation fails, fix prerequisites instead of writing to shared main alongside other writers.
 
 ```text
 git fetch origin
-git worktree add -b <branch> <sibling-path> origin/<base>    # e.g. ../repo-issue12; do all edits there
+git worktree add -b <branch> <sibling-path> origin/<base>    # e.g. ../repo-issue12
 ```
 
-One branch, one worktree, on a sibling path next to the main repo (not under `.git`).
-
-**Cleanup.** Every worktree brief ends with this block. The executing agent runs it after human merge or abandon, never after `gh pr create`. A brief with no worktree says `Cleanup: N/A — no worktree`.
+**Cleanup** (every worktree brief includes this; run only after human merge or abandon; non-worktree briefs say `Cleanup: N/A — no worktree`):
 
 ```text
-# Only after human merge OR abandon — never while the PR is still open
+# Only after human merge OR abandon — never while PR is open
 gh pr view <N> --json state,mergedAt
-git push origin --delete <branch>   # if remote still exists
-git worktree remove <sibling-path>  # --force only if required
+git push origin --delete <branch>   # if remote remains
+git worktree remove <sibling-path>  # --force only if needed
 git worktree prune
-git branch -D <branch>              # only after the PR shows merged; a squash merge makes -d refuse
-git worktree list                   # path must be gone
+git branch -D <branch>              # after merge (squash makes -d refuse)
+git worktree list                   # confirm path gone
 ```
 
 ## Brief skeletons
@@ -114,24 +99,17 @@ git worktree list                   # path must be gone
 
 ```text
 <issue-url or task>
+Regime: Dragon (100% ship invariants).
 
-Read the work item and the files it touches (gh issue/PR if applicable; web only if needed). Decide trade-offs yourself and log each as a Ruling in the PR body.
+Read the target and touched files. Decide trade-offs and log each as Ruling: <what> — <why> — <cost if wrong> in the PR body.
+Isolation: <on: create worktree from origin/<base> (unique branch, free sibling path) and work there | off (sequential). Cleanup: N/A — no worktree>.
+Follow repo standards and required reads: <paths>.
+Work in big steps (10-20 tool calls), commit finished parts, validate once at end with: <tests/smoke> (name reds also red on origin/<base>, do not fix them). Update docs/LEARNINGS only for non-obvious findings.
+Before building, answer in PR body: "Is there a stupid simple solution?" "How hard is this before you build?" "Could a prompt answer this instead of a feature?" Read real code for every claim; cite no unopened file.
+Self-review diff (quality, docs, validation, blast radius). Push, open PR (Closes #<N>). Do not merge.
+Out of scope: <boundaries>. Stay surgical; prefer delete+simplify. Native shell; no secrets.
 
-Isolation: <on: YOU create the worktree (git fetch; verify clean-enough main checkout, unique branch, free sibling path; then git worktree add -b <branch> <sibling-path> origin/<base>) and do all work there | off (sequential). Cleanup: N/A — no worktree>.
-
-Solve the work. Follow repo standards and these required reads: <paths>.
-Work in big steps: the whole job in 10-20 tool calls, commit each finished part. Validate once at the end with: <tests/smoke>; a red also red on origin/<base> is named, not fixed. Update docs/LEARNINGS only when something non-obvious was learned.
-Before you build, answer in the PR body: "Is there a stupid simple solution?" "How hard is this before you build?" "Could a prompt answer this instead of a feature?" Read the real code for each claim; cite no file you did not open.
-Self-review the diff: quality, docs, validation, low bug risk. Push, open a PR for review (Closes #<N> if an issue). Do not merge.
-
-Out of scope: <boundaries>. Stay surgical. Prefer delete+simplify over new abstractions. Use the shell native to this machine. No secrets in commits, logs or PR text.
-
-CLEANUP (if you created a worktree) — after human merge OR abandon only:
-- confirm merge/abandon
-- delete remote branch if still present
-- git worktree remove <path>; git worktree prune; delete local branch
-- verify with git worktree list
-
+CLEANUP (only after human merge OR abandon): confirm merge/abandon, delete remote branch, git worktree remove <path>, git worktree prune, git branch -D <branch>, verify git worktree list.
 REPORT BACK: Status: DONE | DONE_WITH_CONCERNS | BLOCKED · PR URL · checks run · rulings/open questions · concerns.
 ```
 
@@ -139,48 +117,41 @@ REPORT BACK: Status: DONE | DONE_WITH_CONCERNS | BLOCKED · PR URL · checks run
 
 ```text
 <issue-url>
-Existing PR: <pr-url> (branch <name>)
+Existing PR: <pr-url> (branch <name>) · Regime: Dragon (100% ship invariants).
 
-Read the issue and the existing PR. Do not start a second implementation.
-Continue the existing PR branch. Merge the latest origin/<base> into the branch (never rebase a pushed branch), resolve conflicts carefully (keep both additive doc entries when both are valid), re-validate, push, confirm mergeable.
-Isolation: <on|off>. If on, create a worktree for this PR branch (same create/cleanup rules as greenfield). Otherwise stay on a normal checkout of the PR branch.
-Do not merge. Open/update the PR for review only after self-review for quality, docs, validation, and low bug risk.
-Out of scope: unrelated issues.
-
-CLEANUP: N/A unless you created a worktree — then cleanup only after human merge or abandon (same checklist as greenfield).
-
+Read issue and existing PR; no duplicate implementation.
+Continue existing branch: merge latest origin/<base> (never rebase pushed branch), resolve conflicts cleanly, re-validate, self-review, push, confirm mergeable. Do not merge.
+Isolation: <on: worktree for PR branch (same create/cleanup rules) | off>. Out of scope: unrelated issues.
 REPORT BACK: Status: DONE | DONE_WITH_CONCERNS | BLOCKED · PR URL · checks run · rulings/open questions · concerns.
 ```
 
-### Starship (Anti-Hyperfixation / Pareto 80/20 Explore)
+### Starship (Reversible Learning / Unshipped Explore)
 
-Use this skeleton for reversible research, audits, prototypes, and deep-reasoning models that otherwise over-drill one corner:
+Use only when output will **not** be treated as shipped (audits, prototypes, research). Includes an explicit **agent heuristic** (80/20 breadth-first cap, not Musk's Starship rule) to stop deep-reasoning models from hyperfixating on one corner:
 
 ```text
 <audit, prototype, or exploration target>
 
-Regime: Starship (80/20 explore). Time cap: <5-10 min>. Tool-call cap: <15-25>.
+Regime: Starship (reversible learning — output not shipped). Time cap: <5-10 min>. Tool-call cap: <15-25>.
 Named limiter: <one question or bottleneck this run resolves>.
 Required reads: <concrete paths>.
 
-Breadth first: cover every target/angle at 80% clarity before drilling into any single detail. Drill deeper only on the named limiter.
-Stop rule: stop and return as soon as 80% of the answer is clear or either cap hits. Skip 100% polish and skip extra process gates; report concrete findings, exact file paths, measured numbers, and open gaps.
-Read the real code for each claim; cite no file you did not open. Leave the repo clean unless the brief asks for a throwaway patch.
+Breadth first (agent heuristic: 80/20 pass to prevent hyperfixation): map every target/angle before drilling; drill deeper only on the named limiter to maximize time-to-knowledge.
+Stop rule: stop and return findings + open gaps once the limiter is answered or either cap hits. Skip ship polish and extra process gates; cite exact paths and measured numbers from code you opened. Leave repo clean unless brief requests a throwaway patch.
 
-REPORT BACK: Status: DONE | DONE_WITH_CONCERNS | BLOCKED · key findings (80% picture) · named limiter verdict · gaps left unchecked.
+REPORT BACK: Status: DONE | DONE_WITH_CONCERNS | BLOCKED · key findings · named limiter verdict · open gaps.
 ```
 
 ### Session
 
 ```text
 Continue this work: <one-sentence goal>.
-
-Where it stands: <current state in three to six lines>.
-Decided, with reasons: <decisions the next agent must not reopen>.
-Artifacts (read these; they are the source of truth): <spec, issue, PR, branch, commit, file paths or URLs>.
-Next step: <the first concrete action and how to know it is done>.
-Open questions: <only the ones still open>.
+Where it stands: <3-6 lines>.
+Decided, with reasons: <settled decisions>.
+Artifacts (source of truth): <spec, issue, PR, branch, commit, paths/URLs>.
+Next step: <first concrete action + done check>.
+Open questions: <only open ones>.
 Suggested skills: <e.g. $sigmareview, /tdd, $sigmawrite>.
 ```
 
-Write it for an agent that has never seen this conversation. Point to artifacts instead of copying them. Redact secrets and personal data.
+Write for a fresh agent; link artifacts instead of copying; redact secrets and personal data.

@@ -32,6 +32,11 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Added
+
+- `sigmamusk`, `sigmaloop`, and `sigmaship` now define Musk urgency (`P50` deadline earlier than `Stop line`, one measured limiting factor, remaining wall-clock), decidable **Dragon** (100% ship/merge/deploy/money/billing/ledger invariants) vs **Starship** (unshipped reversible learning) regimes, the agent idiot index, and skip-level live-artifact/hash proof.
+- `scripts/check-loop-file.js --strict` validates `Stop line`, `P50`, `Limiter`, `Regime`, and `Each turn` wall-clock/limiter output while keeping default mode backward compatible.
+
 ## [0.42.0] — 2026-12-30
 
 ### Added
