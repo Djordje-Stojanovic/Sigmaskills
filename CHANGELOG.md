@@ -32,6 +32,8 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.44.0] — 2026-12-31
+
 ### Added
 
 - `sigmafactory`: thin control-layer skill over `sigmaloop`, `sigmacollab`, `sigmaship`, and `sigmamusk` for shipping large multi-track releases or multi-repo pushes against a deadline on rented compute (preflight, frozen contract, canary + fan-out, continuous merge train with horizontal scaling, read-only audit + cross-family blind critic, live-byte ship proof, `rentals.tsv` ID-list teardown, provider failover, strict waiver authority, and 2-message owner UX).
@@ -1326,7 +1328,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.43.0...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.44.0...HEAD
+[0.44.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.43.0...v0.44.0
 [0.43.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.42.0...v0.43.0
 [0.42.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.41.0...v0.42.0
 [0.41.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.40.3...v0.41.0
