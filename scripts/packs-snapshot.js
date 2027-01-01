@@ -7,7 +7,7 @@
  * <clones-dir> holds one shallow clone per repo, named by the repo name
  * (skills, threejs-skills, hyperframes, hyperframes-student-kit, MiniMax-H3, tstack, superpowers, impeccable,
  * security-audit-skill, anatomy, diagram-design, taste-skill, ponytail, logo-design-skill, lieflat-charts,
- * pixel2motion, line-art-animation, inference-optimisation-skill).
+ * pixel2motion, line-art-animation, inference-optimisation-skill, swipe-feed).
  * A pack with a `ref` must be cloned at that commit or tag.
  * The snapshot lets the installer show every group at once, without cloning.
  * Packs this script does not list are kept as they are. So is a pack whose clone is not in <clones-dir>:
@@ -309,6 +309,17 @@ const PACKS = [
     sources: [{
       repo: 'el4cteo/blender-skills', clone: 'el4cteo', path: 'skills',
       ref: 'd26a1324ab74b5e1b952b1f7d5e776231d3aae8e', licenses: ['LICENSE'],
+    }],
+  },
+  {
+    id: 'swipe-feed',
+    title: 'Swipe Feed',
+    blurb: "Adam Holter's X skills: principles for drafting posts and querying X post analytics.",
+    category: 'Marketing',
+    aliases: ['what-works-on-x', 'adamholter-x'],
+    sources: [{
+      repo: 'adamholter/swipe-feed', clone: 'swipe-feed', path: 'skills',
+      ref: '03c141d70b73b81171e7cb4dc26809c6f8ac469d',
     }],
   },
   {

@@ -32,6 +32,10 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+### Added
+
+- `swipe-feed` pack (`adamholter/swipe-feed` `skills/`, pinned to `03c141d`): adds `what-works-on-x` and `x-analytics` as a tracked Marketing pack (`--pack swipe-feed`, aliases `what-works-on-x`, `adamholter-x`), without colliding with `frontend`'s `adamholter` alias. (#560)
+
 ## [0.44.0] — 2026-12-31
 
 ### Added

@@ -172,6 +172,7 @@ A pack is a group of skills from one or more sources, downloaded at its pinned v
 | Blender by arjun988 | `blender-arjun` | Media | 16 | Animation, lighting, materials and art direction | [arjun988/blender-skills](https://github.com/arjun988/blender-skills) @ `7867ac6` |
 | Blender by el4cteo | `blender-el4cteo` | Media | 28 | Modeling, rendering and export | [el4cteo/blender-skills](https://github.com/el4cteo/blender-skills) @ `d26a132` |
 | Nano Coding | `nano-coding` | Engineering | 1 | Standalone lean-coding skill: flat layouts, minimal code | [NVlabs/nanolize](https://github.com/NVlabs/nanolize/tree/main/nano-skill) @ `7ea403b` |
+| Swipe Feed | `swipe-feed` | Marketing | 2 | Principles for drafting X posts and querying X post analytics | [adamholter/swipe-feed](https://github.com/adamholter/swipe-feed) @ `03c141d` |
 
 `local` is a folder of your own skills (`SIGMA_LOCAL_SKILLS_DIR` or `~/.sigmaskills/packs.json`). When two packs ship the same skill name, the earlier pack in this table keeps it. `npx @djordje-stojanovic/sigmaskills packs` prints every pack with its skills.
 
