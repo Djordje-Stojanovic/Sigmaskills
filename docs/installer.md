@@ -168,6 +168,7 @@ A **pack** is a named group of skills. `--preset <pack>` installs all of it, and
 | `blender-arjun` | `arjun988` |
 | `blender-el4cteo` | `el4cteo` |
 | `nano-coding` | `nano`, `nanolize` |
+| `swipe-feed` | `what-works-on-x`, `adamholter-x` |
 | `local` | `own` |
 | `core` | the global default: every Sigma skill and the whole Matt Pocock, tstack, Anatomy, Design Kit, Motion Kit, Engineering Kit, pstack and Frontend packs. `install --global --yes` with no pack, skill or `--all` installs it |
 | `design-pack` | the design trio for one repo with a page: `impeccable`, `taste-skill` and `frontend`, at their pinned commits. `sigmataste` is a Sigma skill, so `core` has it already. `frontend-design` is in the `anthropic` pack (19 skills): add it alone with `install frontend-design`. Research: [`docs/research/design-pack.md`](research/design-pack.md) |

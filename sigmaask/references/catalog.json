@@ -1118,6 +1118,10 @@
    ["blender-texture-baking","Bake a normal map, AO, curvature, thickness, ID or PBR texture set in Blender Cycles."],
    ["blender-video-editing","Edit rendered shots, footage, music, titles and crossfades into an MP4 or image sequence in"],
    ["blender-weather-fx","Light a Blender sky for dawn, golden hour, sunset or a moonlit night with stars."]
+  ]},
+  {"id":"swipe-feed","title":"Swipe Feed","blurb":"Adam Holter's X skills: principles for drafting posts and querying X post analytics.","refs":{"adamholter/swipe-feed":"03c141d70b73b81171e7cb4dc26809c6f8ac469d"},"sources":["adamholter/swipe-feed@03c141d70b73b81171e7cb4dc26809c6f8ac469d/skills"],"skills":[
+   ["what-works-on-x","Use when coming up with, drafting or reviewing posts for X, in any niche, or making a batch of"],
+   ["x-analytics","Query the owner's X post analytics (every post with views, lift, judged labels, measured visuals,"]
   ]}
  ],"hosts":[
   {"id":"adal","name":"AdaL","global":["home",".adal/skills"],"project":".adal/skills"},

@@ -5284,6 +5284,34 @@
       ]
     },
     {
+      "id": "swipe-feed",
+      "title": "Swipe Feed",
+      "blurb": "Adam Holter's X skills: principles for drafting posts and querying X post analytics.",
+      "category": "Marketing",
+      "aliases": [
+        "what-works-on-x",
+        "adamholter-x"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "repo": "adamholter/swipe-feed",
+          "path": "skills",
+          "ref": "03c141d70b73b81171e7cb4dc26809c6f8ac469d",
+          "skills": [
+            {
+              "id": "what-works-on-x",
+              "description": "Use when coming up with, drafting or reviewing posts for X, in any niche, or making a batch of drafts for the swipe feed."
+            },
+            {
+              "id": "x-analytics",
+              "description": "Query the owner's X post analytics (every post with views, lift, judged labels, measured visuals, replies, and breakouts paired with their closest..."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "local",
       "title": "Local",
       "blurb": "A folder of your own skills on this machine.",
