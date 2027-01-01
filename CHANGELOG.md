@@ -32,6 +32,8 @@ All notable changes to [Sigmaskills](https://github.com/Djordje-Stojanovic/Sigma
 
 ## [Unreleased]
 
+## [0.45.0] — 2027-01-01
+
 ### Added
 
 - `swipe-feed` pack (`adamholter/swipe-feed` `skills/`, pinned to `03c141d`): adds `what-works-on-x` and `x-analytics` as a tracked Marketing pack (`--pack swipe-feed`, aliases `what-works-on-x`, `adamholter-x`), without colliding with `frontend`'s `adamholter` alias. (#560)
@@ -1332,7 +1334,8 @@ Ship high-rigor, installable agent skills (not apps): full-repo audits, performa
 | 2026-08-11 | `5dab832` | Add CHANGELOG and mark v0.1.0 as the first Sigmaskills release |
 | 2026-08-11 | `124a666` | Polish v0.1.0 docs for multi-host install and use |
 
-[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.44.0...HEAD
+[Unreleased]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.45.0...HEAD
+[0.45.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.44.0...v0.45.0
 [0.44.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.43.0...v0.44.0
 [0.43.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.42.0...v0.43.0
 [0.42.0]: https://github.com/Djordje-Stojanovic/Sigmaskills/compare/v0.41.0...v0.42.0
